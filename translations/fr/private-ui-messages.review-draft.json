@@ -1092,7 +1092,11 @@
     "private.text.ff566677": "Mot de passe mis à jour",
     "private.text.ff566f40": "Nom ",
     "private.text.fff7de5b": "Assistant de voyage",
-    "private.text.ffff4c4e": "Suggestions d’excursions"
+    "private.text.ffff4c4e": "Suggestions d’excursions",
+    "private.text.3aa5a03d": "Parcourir toutes les destinations",
+    "private.text.92ec4649": "Parcourir toutes les excursions",
+    "private.text.94152500": "Excursions privées exclusives",
+    "private.text.f7e926a6": "Découvrir toutes les expériences"
   },
-  "coverage": 1090
+  "coverage": 1094
 }
