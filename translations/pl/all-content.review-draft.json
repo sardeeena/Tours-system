@@ -11,8 +11,8 @@
     "static_page": 10,
     "ui_catalog": 1,
     "public_ui_messages": 81,
-    "private_ui_messages": 1090,
-    "ui_catalog_messages": 1171,
+    "private_ui_messages": 1094,
+    "ui_catalog_messages": 1175,
     "source_records": 114
   },
   "records": [
@@ -5204,9 +5204,13 @@
         "whatsapp.quickInquiries": "Szybkie pytania",
         "whatsapp.replies": "Szybka odpowiedź",
         "why.subtitle": "Korzystamy z własnych łodzi i pojazdów, z certyfikowanymi kapitanami i przyjaznymi lokalnymi przewodnikami. Płacisz lokalne ceny organizatora, bez marży agencji.",
-        "why.title": "Dlaczego warto rezerwować bezpośrednio u nas?"
+        "why.title": "Dlaczego warto rezerwować bezpośrednio u nas?",
+        "private.text.3aa5a03d": "Przeglądaj wszystkie destynacje",
+        "private.text.92ec4649": "Zobacz wszystkie wycieczki",
+        "private.text.94152500": "Ekskluzywne wycieczki prywatne",
+        "private.text.f7e926a6": "Odkryj wszystkie atrakcje"
       },
-      "private_ui_message_count": 1090
+      "private_ui_message_count": 1094
     },
     {
       "entity_type": "tour",
