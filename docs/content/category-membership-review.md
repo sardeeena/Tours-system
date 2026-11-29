@@ -70,3 +70,8 @@ Before applying any category changes, the content owner/operator should confirm:
 ## Safe next implementation step
 
 Once the above decisions are approved, update the category-to-tour relationships and any inconsistent tour type through a reviewed migration or admin workflow, export the before/after records, verify booking behaviour is unchanged, and run the existing catalogue, SEO, sitemap and browser checks. Do not change prices, availability, pickup rules, cancellation terms or booking configuration as part of taxonomy cleanup.
+
+
+## Production remediation addendum — 29 November 2026
+
+This review remains an approval-gated content recommendation, not an instruction to mutate production taxonomy. The active remediation work keeps category changes separate from blank-page recovery and SEO technical fixes. Before any category relationship is changed, refresh the published catalogue snapshot, obtain the operator decisions listed above, export before/after relationships, and rerun catalogue, public SEO, sitemap and booking regression tests. Do not infer pickup eligibility, tour type, age rules or pricing from category labels.
