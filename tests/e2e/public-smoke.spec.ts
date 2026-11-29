@@ -7,11 +7,27 @@ test('homepage loads and exposes meaningful content', async ({ page }) => {
   await expect(page).toHaveTitle(/Awesome Adventure Tours|Adventure Tours/i);
 });
 
-test('public routes render without server errors', async ({ page }) => {
-  for (const route of ['/excursions', '/about', '/contact']) {
+test('core public pages render visible content instead of blank shells', async ({ page }) => {
+  const routes = [
+    '/excursions',
+    '/destinations',
+    '/experiences',
+    '/blog',
+    '/about',
+    '/contact',
+    '/terms',
+    '/privacy',
+    '/cookie-policy',
+    '/cancellation-policy',
+    '/exclusive',
+    '/support',
+  ];
+
+  for (const route of routes) {
     const response = await page.goto(route);
-    expect(response?.status(), route).toBeLessThan(500);
-    await expect(page.locator('body')).not.toBeEmpty();
+    expect(response?.status(), route).toBeLessThan(400);
+    await expect(page.locator('main').first(), route).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 }).first(), route).toBeVisible();
   }
 });
 
