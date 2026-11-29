@@ -139,3 +139,8 @@ npm run build
 ```
 
 For complete deployment details including Vercel settings, DNS records, and email SMTP configuration, see [**manual.md**](./manual.md).
+
+
+## Historical-document warning and production scope — 29 November 2026
+
+This setup guide is retained as historical reference. Revalidate every repository, hosting provider, domain, database project, environment variable and command against the current Awesome Adventure Tours architecture before use. Do not execute legacy setup, seed, migration or deployment steps against production. Current hosting and database release gates are documented in the Hostinger deployment and database migration safety runbooks. Keep KemetSpirit and other project credentials and data isolated.
