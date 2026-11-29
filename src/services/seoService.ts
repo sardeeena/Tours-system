@@ -189,10 +189,7 @@ export const seoService = {
     }
 
     // 4. Canonical URL
-    const hostname = window.location.hostname.toLowerCase();
-    const canonicalOrigin = hostname === 'awesomeadventure.tours' || hostname === 'www.awesomeadventure.tours'
-      ? 'https://awesomeadventure.tours'
-      : window.location.origin;
+    const canonicalOrigin = 'https://awesomeadventure.tours';
     const canonical = meta.canonicalUrl || `${canonicalOrigin}${window.location.pathname}`;
     setCanonicalUrl(canonical);
 
