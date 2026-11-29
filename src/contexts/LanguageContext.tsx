@@ -134,7 +134,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.documentElement.dir = 'ltr';
+    document.documentElement.dir = SUPPORTED_LANGUAGES[language]?.direction || 'ltr';
   }, [language]);
 
   const t = (key: string, fallback?: string): string => {
