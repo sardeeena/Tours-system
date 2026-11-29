@@ -264,3 +264,8 @@ Before any staging database import is executed:
 | **Storage Configuration** | **PASS** | `tour-media` public bucket and RLS policies verified. |
 | **Automated Test Suite** | **PASS** | 45 / 45 tests passing in `npm run test:catalogue`. |
 | **Readiness Verdict** | **READY** | Ready for staging deployment when live database credentials are provided. |
+
+
+## Historical dry-run report clarification — 29 November 2026
+
+This report describes a historical import dry run, not current production inventory or permission to execute the importer. The live catalogue is already populated and must not be overwritten by the old seed dataset. Re-run the script only in dry-run mode against a disposable test target when needed; any proposed production correction requires a current snapshot, explicit approval, narrow idempotent changes, backup and post-change reconciliation. Do not run live import flags as part of this remediation.
