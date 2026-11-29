@@ -154,6 +154,8 @@ const llmsDestinationBlock = server.slice(llmsDestinationStart, server.indexOf("
 assert.match(sitemapDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'Sitemap excludes unnamed, thin and explicitly noindex destinations consistently');
 assert.match(llmsDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'llms.txt excludes the same destinations as the sitemap');
 assert.match(server, /app\.get\('\/sitemap\.xml'/, 'Public XML sitemap endpoint remains registered');
+assert.match(server, /normalizedPath\.toLowerCase\(\) !== '\/privacy-policy'[\s\S]*?res\.redirect\(301, `\/privacy\$\{query\}`\)/, 'Legacy privacy-policy URLs permanently redirect to the current canonical privacy route');
+
 const sitemapCoreStart = server.indexOf("app.get('/sitemap.xml'");
 const sitemapCoreEnd = server.indexOf('if (publicSupabase)', sitemapCoreStart);
 const sitemapCoreBlock = server.slice(sitemapCoreStart, sitemapCoreEnd);
