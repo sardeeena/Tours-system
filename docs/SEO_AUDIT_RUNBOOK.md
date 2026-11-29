@@ -35,3 +35,8 @@ When a server/SEO release needs an immediate post-deployment audit, update the c
 ## Interpretation
 
 This crawler audits the URLs exposed through the site's sitemap and internal links; it does not prove that Google has indexed them. Use Google Search Console for indexing and real-user Core Web Vitals. Lighthouse results are lab measurements and should be compared across equivalent runs and devices. A blocked crawl is an access result, not an SEO failure score.
+
+
+## Production remediation addendum — 29 November 2026
+
+Crawler output is a diagnostic signal, not a substitute for Google Search Console indexing evidence or field Core Web Vitals. Track crawl status, canonical selection, robots directives, hreflang reciprocity, structured-data validity, internal-link discovery and performance separately. Do not weaken rate limits or access controls to accommodate a crawler returning 429. Investigate wrong canonicals and noindex directives at the page/template level, and preserve accurate last-modified dates rather than manufacturing freshness.
