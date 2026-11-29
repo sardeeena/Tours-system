@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'info' | 'error';
@@ -35,16 +34,11 @@ const ToastMessage: React.FC<{ toast: ToastItem; onDismiss: (id: string) => void
   const isSuccess = toast.type === 'success';
 
   return (
-    <motion.div
-      layout
+    <div
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
       aria-atomic="true"
-      initial={{ opacity: 0, y: -12, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -8, scale: 0.98 }}
-      transition={{ duration: 0.18 }}
-      className={`pointer-events-auto flex w-full items-start gap-3 rounded-xl border p-4 text-sm font-medium shadow-2xl ring-1 ring-black/5 ${ 
+      className={`pointer-events-auto flex w-full items-start gap-3 rounded-xl border p-4 text-sm font-medium shadow-2xl ring-1 ring-black/5 animate-toast-message-enter ${ 
         isSuccess
           ? 'border-emerald-300 bg-white text-emerald-950 dark:border-emerald-700 dark:bg-emerald-950 dark:text-emerald-50'
           : isError
@@ -64,7 +58,7 @@ const ToastMessage: React.FC<{ toast: ToastItem; onDismiss: (id: string) => void
       >
         <X className="h-4 w-4" />
       </button>
-    </motion.div>
+    </div>
   );
 };
 
@@ -99,11 +93,9 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         aria-label="Notifications"
         className="pointer-events-none fixed left-1/2 top-[max(0.75rem,env(safe-area-inset-top))] z-[10000] -translate-x-1/2 flex w-[min(72vw,24rem)] max-w-sm flex-col gap-2 sm:left-6 sm:right-auto sm:top-6 sm:translate-x-0 sm:w-[min(24rem,calc(100vw-3rem))]"
       >
-        <AnimatePresence initial={false} mode="popLayout">
-          {toasts.map((toast) => (
-            <ToastMessage key={toast.id} toast={toast} onDismiss={removeToast} />
-          ))}
-        </AnimatePresence>
+        {toasts.map((toast) => (
+          <ToastMessage key={toast.id} toast={toast} onDismiss={removeToast} />
+        ))}
       </div>
     </ToastContext.Provider>
   );
