@@ -62,7 +62,7 @@ assert.match(server, /path === '\/destinations'/, 'Server-side SEO renderer expl
 assert.match(server, /path === '\/exclusive'[\s\S]*?Fixed price for the entire trip/, 'Server-rendered Exclusive catalogue explains its fixed trip pricing');
 assert.match(server, /  '\/destinations',/, 'Public XML sitemap includes the destinations directory');
 assert.match(server, /  '\/exclusive',/, 'Public XML sitemap includes the dedicated Exclusive catalogue');
-assert.match(server, /aria-label="Site information and policies"[\s\S]*?href="\/privacy"[\s\S]*?href="\/terms"[\s\S]*?href="\/cancellation-policy"[\s\S]*?href="\/cookie-policy"/, 'Server-rendered public pages expose crawlable links to every legal policy');
+assert.match(server, /aria-label="Site information and policies"[\s\S]*?href="\/excursions"[\s\S]*?href="\/destinations"[\s\S]*?href="\/experiences"[\s\S]*?href="\/blog"[\s\S]*?href="\/privacy"[\s\S]*?href="\/terms"[\s\S]*?href="\/cancellation-policy"[\s\S]*?href="\/cookie-policy"/, 'Server-rendered public pages expose crawlable links to key catalogues and every legal policy');
 
 const corePathsStart = server.indexOf('const AWESOME_ADVENTURE_TOURS_CORE_PUBLIC_PATHS');
 const corePathsEnd = server.indexOf('];', corePathsStart);
