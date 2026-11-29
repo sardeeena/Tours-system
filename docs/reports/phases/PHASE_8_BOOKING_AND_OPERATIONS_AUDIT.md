@@ -94,3 +94,8 @@ In `src/services/operationsService.ts`, the `detectAssignmentConflicts()` functi
 2. **Driver Vehicle Assignments:**
    - Fleet vehicles (Mercedes Sprinter VIP, Toyota Coaster, HiAce) tracked with driver phone numbers and passenger counts.
    - Real-time pickup status tracking (`pending`, `confirmed`, `picked_up`, `no_show`, `cancelled`).
+
+
+## Current booking and operations addendum — 29 November 2026
+
+Revalidate booking creation, atomic capacity limits, passenger data, pickup eligibility, departure lifecycle and operational manifests on the current code. Published tours require explicit approved pickup mappings; never invent them. Confirm the allowed departure states are scheduled, confirmed, boarding, in progress, completed and cancelled. Private trips use fixed whole-trip pricing and max capacity, not per-person pricing. No live operational records are changed by this report.
