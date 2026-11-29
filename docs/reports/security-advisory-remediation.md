@@ -39,3 +39,8 @@ The pgTAP regression suite in supabase/tests/security_advisory_remediation.test.
 ## Current advisory review addendum — 29 November 2026
 
 Recheck the dependency and security advisories against the current lockfile and the latest automated dependency-policy workflow. Preserve documented exceptions only when the package, severity, reachability, mitigation, owner and expiry are explicit. Do not suppress a new advisory by broadening an exception. Confirm runtime versus build-only exposure and rerun the production build and security checks after changes.
+
+
+## Current advisory review addendum — 29 November 2026
+
+Recheck the dependency and security advisories against the current lockfile and the latest automated dependency-policy workflow. Preserve documented exceptions only when the package, severity, reachability, mitigation, owner and expiry are explicit. Do not suppress a new advisory by broadening an exception. Confirm runtime versus build-only exposure and rerun the production build and security checks after changes.
