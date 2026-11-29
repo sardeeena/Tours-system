@@ -17,6 +17,7 @@ const bookingPage = read('../src/pages/BookingPage.tsx');
 const appNavigation = read('../src/App.tsx');
 const bookingNotificationWorker = read('../src/server/bookingNotificationWorker.ts');
 const languageContext = read('../src/contexts/LanguageContext.tsx');
+const publicHeader = read('../src/components/common/Header.tsx');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
 
 assert.match(server, /currentTour = data && data\.slug === slug \? data : null/, 'SSR refuses a tour record whose slug differs from the requested URL');
@@ -71,6 +72,8 @@ assert.match(server, /alternates\.set\('x-default', englishUrl\)/, 'Localized si
 assert.match(server, /Reviewed localized pages could not be loaded/, 'Sitemap validates localized content before inclusion');
 assert.ok(server.includes("supportedLanguages: ['en']"), 'Public config advertises English until complete reviewed locales are published');
 assert.match(languageContext, /publishedUiLocales\.includes\(value\.code\)/, 'Languages are advertised only after the complete reviewed content is published');
+assert.match(publicHeader, /supportedLanguages\.map\(/, 'The public language selector uses only locales confirmed by the server publication gate.');
+assert.doesNotMatch(publicHeader, /Object\.values\(SUPPORTED_LANGUAGES\)/, 'The public language selector never exposes every configured but unpublished locale.');
 assert.match(server, /content_translations'[\s\S]*translated_slug[\s\S]*source_checksum/, 'Localized sitemap is based on translation records');
 assert.match(server, /const privateRoute = .*booking.*support/, 'Customer booking, account and support routes are identified before localized target resolution');
 assert.match(server, /body\.confirm_publish !== true/, 'Publishing requires explicit human confirmation');
