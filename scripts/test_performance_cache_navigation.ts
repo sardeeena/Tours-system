@@ -23,6 +23,8 @@ const heroAssetBytes = statSync(new URL('../public/images/hero-white-island.webp
 const logoAssetBytes = statSync(new URL('../public/images/logo.webp', import.meta.url)).size;
 const destinationAssetBytes = ['sharm-el-sheikh', 'hurghada', 'luxor', 'cairo'].map((slug) => statSync(new URL(`../public/images/destinations/${slug}.webp`, import.meta.url)).size);
 const destinationsSection = read('../src/components/home/DestinationsSection.tsx');
+const mediaConfig = read('../src/config/media.ts');
+const tourService = read('../src/services/tourService.ts');
 const footer = read('../src/components/common/Footer.tsx');
 const seoConfig = read('../src/services/seoConfig.ts');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
@@ -40,7 +42,8 @@ assert.ok(logoAssetBytes <= 30_000, `Optimized logo must remain at or below 30 K
 assert.match(footer, /src="\/images\/logo\.webp"[^>]*loading="lazy"[^>]*decoding="async"/, 'Footer uses the small lazy-loaded WebP logo');
 assert.match(seoConfig, /url: `${origin}\/images\/logo\.webp`/, 'Organization schema uses the optimized first-party logo');
 assert.ok(destinationAssetBytes.every((size) => size <= 150_000), 'All four heavy destination card images remain below 150 KB each');
-assert.ok(destinationsSection.includes('OPTIMIZED_DESTINATION_IMAGE_BY_SOURCE[dest.image]'), 'Homepage destination cards use local optimized variants for unchanged source images while preserving admin-updated URLs');
+assert.ok(mediaConfig.includes('getOptimizedDestinationImage') && tourService.includes('getOptimizedDestinationImage(d.main_image)'), 'Published destination records use local optimized images while preserving admin-updated source URLs');
+assert.ok(destinationsSection.includes('getOptimizedDestinationImage(dest.image)'), 'Homepage destination cards use the shared optimized image resolver');
 assert.ok(destinationsSection.includes('decoding="async"') && destinationsSection.includes('fetchPriority="low"'), 'Below-the-fold destination images decode asynchronously at low fetch priority');
 
 
