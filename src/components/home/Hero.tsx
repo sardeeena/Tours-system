@@ -70,6 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
   const [isDocumentVisible, setIsDocumentVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
   const [isInViewport, setIsInViewport] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isConstrainedNetwork, setIsConstrainedNetwork] = useState(false);
   const heroSectionRef = useRef<HTMLElement | null>(null);
 
   // Avoid downloading successive background slides while the page is hidden
@@ -79,6 +80,24 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
     document.addEventListener('visibilitychange', updateVisibility);
     updateVisibility();
     return () => document.removeEventListener('visibilitychange', updateVisibility);
+  }, []);
+
+  useEffect(() => {
+    const connection = (navigator as Navigator & {
+      connection?: {
+        saveData?: boolean;
+        effectiveType?: string;
+        addEventListener?: (type: 'change', listener: () => void) => void;
+        removeEventListener?: (type: 'change', listener: () => void) => void;
+      };
+    }).connection;
+    const updateConnectionPreference = () => {
+      const effectiveType = connection?.effectiveType || '';
+      setIsConstrainedNetwork(Boolean(connection?.saveData || effectiveType === 'slow-2g' || effectiveType === '2g'));
+    };
+    updateConnectionPreference();
+    connection?.addEventListener?.('change', updateConnectionPreference);
+    return () => connection?.removeEventListener?.('change', updateConnectionPreference);
   }, []);
 
   useEffect(() => {
@@ -102,24 +121,25 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
 
   // Auto-advance cinematic background & matching content every 6.5 seconds
   useEffect(() => {
-    if (isPointerOver || !isDocumentVisible || !isInViewport || prefersReducedMotion) return;
+    if (isPointerOver || !isDocumentVisible || !isInViewport || prefersReducedMotion || isConstrainedNetwork) return;
     const interval = setInterval(() => {
       setCurrentSlideIndex((prev) => (prev + 1) % CINEMATIC_SLIDES.length);
     }, 6500);
 
     return () => clearInterval(interval);
-  }, [currentSlideIndex, isPointerOver, isDocumentVisible, isInViewport, prefersReducedMotion]);
+  }, [currentSlideIndex, isPointerOver, isDocumentVisible, isInViewport, prefersReducedMotion, isConstrainedNetwork]);
 
   const slide = CINEMATIC_SLIDES[currentSlideIndex];
   const nextSlide = CINEMATIC_SLIDES[(currentSlideIndex + 1) % CINEMATIC_SLIDES.length];
 
   // Warm the next hero image while the current slide is visible to avoid a blank frame.
   useEffect(() => {
-    if (!isDocumentVisible || !isInViewport || prefersReducedMotion) return;
+    if (!isDocumentVisible || !isInViewport || prefersReducedMotion || isConstrainedNetwork) return;
     const image = new Image();
     image.decoding = 'async';
+    image.fetchPriority = 'low';
     image.src = nextSlide.imageUrl;
-  }, [nextSlide.imageUrl, isDocumentVisible, isInViewport, prefersReducedMotion]);
+  }, [nextSlide.imageUrl, isDocumentVisible, isInViewport, prefersReducedMotion, isConstrainedNetwork]);
 
 
   return (
