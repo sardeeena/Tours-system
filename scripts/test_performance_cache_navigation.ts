@@ -33,7 +33,6 @@ const heroComponent = read('../src/components/home/Hero.tsx');
 const seoConfig = read('../src/services/seoConfig.ts');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 const worker = read('../public/sw.js');
-const app = read('../src/App.tsx');
 const header = read('../src/components/common/Header.tsx');
 const server = read('../server.ts');
 const viteConfig = read('../vite.config.ts');
