@@ -48,6 +48,13 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
   expect(failures, 'sitemap routes must not return blank, missing-title or missing-H1 pages').toEqual([]);
 });
 
+test('mobile first-paint hero fallback is removed after the React hero is ready', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.goto(new URL('/', previewUrl).toString(), { waitUntil: 'load', timeout: 30_000 });
+  await expect(page.locator('#aat-home-paint-fallback')).toHaveCount(0, { timeout: 15_000 });
+  await expect(page.locator('main h1').first()).toContainText(/Orange Bay|Giftun/i);
+});
+
 test('optimized homepage and destination image assets are served locally', async ({ request }) => {
   const assets = [
     '/images/hero-white-island.webp',
