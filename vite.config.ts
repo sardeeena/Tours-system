@@ -12,6 +12,8 @@ export default defineConfig(() => {
       tailwindcss(),
     ],
     build: {
+      // Always remove previous output so deleted/disabled chunks cannot survive a rebuild.
+      emptyOutDir: true,
       modulePreload: {
         // Keep the animation runtime out of the initial document preload list.
         // Vite still preloads it normally when a lazy JavaScript chunk requests it.
