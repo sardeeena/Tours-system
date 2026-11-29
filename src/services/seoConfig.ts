@@ -79,7 +79,7 @@ export function generateHomeJsonLd(origin = getAppOrigin(), includeFaq = false):
     url: origin,
     logo: {
       '@type': 'ImageObject',
-      url: `${origin}/logo.webp`,
+      url: `${origin}/logo.png`,
     },
     image: SEO_DEFAULTS.DEFAULT_OG_IMAGE,
     description: SEO_DEFAULTS.DEFAULT_DESCRIPTION,
