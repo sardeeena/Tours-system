@@ -96,6 +96,8 @@ assert.ok(!app.includes('bookingRepository.getBooking(confirmationReference)'), 
 assert.match(searchModule, /if \(!destOpen \|\| propDestinations \|\| destinationsLoadState !== 'idle'\)/, 'destination options load only when the destination selector opens');
 assert.match(searchModule, /if \(!catOpen \|\| propCategories \|\| categoriesLoadState !== 'idle'\)/, 'category options load only when the activity selector opens');
 assert.match(server, /PUBLIC_HTML_CACHE_TTL_MS = 3 \* 60 \* 1000/, 'anonymous server-rendered public pages reuse database-backed HTML for three minutes');
+assert.match(server, /public, max-age=30, s-maxage=60, stale-while-revalidate=300/, 'public SSR pages can be served stale while the CDN refreshes a sleeping Node.js origin');
+assert.match(server, /Cache-Control', 'private, no-store, max-age=0'/, 'private and booking-related routes remain excluded from shared caching');
 assert.ok(server.includes("publicHtmlCacheKey = req.path.replace(/\\/+$/, '') || '/'") , 'server HTML cache keys normalize trailing-slash variants');
 assert.match(server, /test\(publicHtmlCacheKey\)/, 'tour detail no-store headers use the normalized path');
 assert.match(server, /escapeXml\(origin \+ path\)/, 'server-generated hreflang links escape request-derived paths');
