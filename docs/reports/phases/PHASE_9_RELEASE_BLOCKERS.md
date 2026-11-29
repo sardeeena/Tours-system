@@ -42,3 +42,8 @@ Before promoting any build to the live production domain (`https://awesomeadvent
 ## Current blocker tracking addendum — 29 November 2026
 
 Reassess each blocker against current code, current production behavior and the latest workflow results. Mark an item resolved only when a reproducible test or authoritative owner decision supports closure. Distinguish code defects from external service limitations, missing operator facts and owner actions. Do not close a blocker merely because a PR was created or a build passed.
+
+
+## Current blocker tracking addendum — 29 November 2026
+
+Reassess each blocker against current code, current production behavior and the latest workflow results. Mark an item resolved only when a reproducible test or authoritative owner decision supports closure. Distinguish code defects from external service limitations, missing operator facts and owner actions. Do not close a blocker merely because a PR was created or a build passed.
