@@ -156,3 +156,8 @@ After starting the server on Hostinger, verify the live deployment:
 ## Durable staff notification worker
 
 The production Node process starts the database-backed staff notification scanner when the server-only Supabase secret is configured. It runs every five minutes and uses unique database deduplication keys. Set `STAFF_NOTIFICATION_WORKER_ENABLED=false` only for a controlled maintenance window. It is separate from `BOOKING_NOTIFICATION_WORKER_ENABLED`, which controls customer email delivery through Resend.
+
+
+## Production remediation addendum — 29 November 2026
+
+Current production hosting is the Awesome Adventure Tours Hostinger application, not the legacy Vercel setup described in any historical sections above. The active release path is GitHub-reviewed changes merged to the configured production branch followed by Hostinger's configured deployment automation. For this remediation, do not merge or deploy. Before a future release, verify the intended branch and commit, Node runtime, build command, server entry point, required environment variable names (without printing values), health checks, domain/SSL, and rollback target. Never apply Supabase migrations as an incidental part of a hosting deployment without a separately reviewed database release plan.
