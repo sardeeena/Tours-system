@@ -62,7 +62,7 @@ assert.match(app, /const needsTours = isHome \|\| path === '\/excursions'/, 'non
 assert.match(app, /getPublishedTours\(undefined, isBookingRoute\)/, 'checkout refreshes authoritative tour prices instead of trusting a stale cache');
 assert.match(exclusivePage, /getExclusiveTrips\(true\)/, 'Exclusive booking refreshes its fixed trip price before checkout');
 assert.match(app, /const needsDestinations = isDestinationRoute \|\| \(isHome && refreshAll\)/, 'destination data is loaded on destination routes or explicit homepage refreshes');
-assert.match(app, /const needsCategories = path === '\/experiences' \|\| \(isHome && refreshAll\)/, 'category data is loaded on experience routes or explicit homepage refreshes');
+assert.match(app, /const needsCategories = path === '\/experiences' \|\| path === '\/excursions' \|\| \(isHome && refreshAll\)/, 'category data is loaded on experience and excursions routes or explicit homepage refreshes');
 assert.match(app, /onEnter=\{refreshPublishedDestinations\}/, 'homepage destination data is loaded as its section approaches');
 assert.match(app, /onEnter=\{refreshPublishedCategories\}/, 'homepage category data is loaded as its section approaches');
 assert.match(app, /rootMargin: '400px 0px'/, 'below-the-fold sections load shortly before entering view');
