@@ -167,3 +167,8 @@ A read-only audit of all 50 currently published blog posts found no duplicate ti
 ## Retired public wording scan — 29 November 2026
 
 A read-only scan of public catalogue and SEO metadata found two remaining generic uses of the retired phrase: one anchor sentence in the published article When Is the Best Time to Visit Hurghada? and the About page SEO description. No Kemet Spirit or Red Sea Voyages strings were found in those public content tables. The tracked public source files (static pages, footer, SEO config/service and SSR renderer) also contain none of the retired phrases. Draft PR #313 adds a forward-only, narrowly scoped migration to replace the two database strings and update their real updated_at timestamps. It has not been applied to production.
+
+ 
+## Header Book Now behavior — 29 November 2026
+
+The public header's Book Now button intentionally navigates to /excursions so visitors choose a published tour before entering the booking flow; it does not open a booking form without a selected tour. The App supplied an unused onNavigateBooking callback to Header, so that dead prop was removed. A Playwright regression now clicks Book Now and verifies navigation to the excursions catalogue. This is the intended behavior, not a broken direct-booking link.
