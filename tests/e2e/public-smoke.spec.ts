@@ -69,7 +69,17 @@ test('header menu stays compact across phone, tablet and laptop widths', async (
     await expect(languageSelect).toBeVisible();
     await expect(panel.locator('select')).toHaveCount(1);
     await expect(panel.getByText('Select language', { exact: true })).toHaveCount(0);
-    await expect(languageSelect.locator('option')).toHaveCount(11);
+    const localesResponse = await page.request.get('/api/content-translations/locales').catch(() => null);
+    let publishedLocales: string[] = [];
+    if (localesResponse?.ok()) {
+      const localePayload = await localesResponse.json().catch(() => null);
+      if (localePayload?.success && Array.isArray(localePayload.locales)) {
+        publishedLocales = localePayload.locales.filter((value: unknown): value is string => typeof value === 'string');
+      }
+    }
+    await expect(languageSelect.locator('option')).toHaveCount(1 + publishedLocales.length);
+    const offeredLocales = await languageSelect.locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
+    expect(offeredLocales).toEqual(['en', ...publishedLocales]);
     await expect(page.locator('header a[aria-label="Visit the Awesome Adventure Tours blog"]').last()).toBeVisible();
     const bounds = await panel.boundingBox();
     expect(bounds).not.toBeNull();
