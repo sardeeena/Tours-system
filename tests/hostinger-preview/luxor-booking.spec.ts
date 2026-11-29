@@ -13,12 +13,13 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/visitor/**', (route) => route.fulfill({ status: 204, body: '' }));
 });
 
-test('Luxor detail page is self-canonical and its booking CTA opens the selected reservation', async ({ page }) => {
+test('Luxor detail page keeps the production canonical on preview and its booking CTA opens the selected reservation', async ({ page }) => {
   const response = await page.goto(new URL(luxorPath, previewUrl).toString(), {
     waitUntil: 'domcontentloaded',
     timeout: 60_000,
   });
   expect(response?.status()).toBe(200);
+  expect(response?.headers()['x-robots-tag']).toMatch(/noindex, nofollow/i);
   expect(response?.headers()['cache-control']).toContain('private, no-store');
   expect(response?.headers()['cdn-cache-control']).toBe('no-store');
   expect(response?.headers()['surrogate-control']).toBe('no-store');
@@ -27,7 +28,7 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
     'href',
     `https://awesomeadventure.tours${luxorPath}`
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/i);
 
   const bookingCta = page.getByRole('button', { name: 'Book This Excursion' }).first();
   await expect(bookingCta).toBeVisible({ timeout: 20_000 });
@@ -55,6 +56,7 @@ test('Luxor destination page is self-canonical and indexable', async ({ page }) 
     timeout: 60_000,
   });
   expect(response?.status()).toBe(200);
+  expect(response?.headers()['x-robots-tag']).toMatch(/noindex, nofollow/i);
   expect(response?.headers()['cache-control']).toContain('public');
   expect(response?.headers()['cache-control']).toContain('s-maxage=60');
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
