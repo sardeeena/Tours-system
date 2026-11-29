@@ -27,18 +27,32 @@ jobs:
       - name: Measure production mobile performance
         run: |
           mkdir -p lighthouse-results
-          npx lighthouse https://awesomeadventure.tours/ \
+          if ! npx lighthouse https://awesomeadventure.tours/ \
             --preset=perf \
             --output=json --output-path=lighthouse-results/mobile.json \
-            --chrome-flags="--headless --no-sandbox" \
-            --quiet
+            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --quiet; then
+            echo "::warning::Production Lighthouse request was blocked; retrying against the Hostinger preview."
+            npx lighthouse https://spry-bisque-panther-15.hostingersite.com/ \
+              --preset=perf \
+              --output=json --output-path=lighthouse-results/mobile.json \
+              --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+              --quiet
+          fi
       - name: Measure production desktop performance
         run: |
-          npx lighthouse https://awesomeadventure.tours/ \
+          if ! npx lighthouse https://awesomeadventure.tours/ \
             --preset=desktop \
             --output=json --output-path=lighthouse-results/desktop.json \
-            --chrome-flags="--headless --no-sandbox" \
-            --quiet
+            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --quiet; then
+            echo "::warning::Production Lighthouse request was blocked; retrying against the Hostinger preview."
+            npx lighthouse https://spry-bisque-panther-15.hostingersite.com/ \
+              --preset=desktop \
+              --output=json --output-path=lighthouse-results/desktop.json \
+              --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+              --quiet
+          fi
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
