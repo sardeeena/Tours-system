@@ -12,6 +12,7 @@ const migrationRelease = readText('../supabase/migrations/20261117213711_correct
 const quadFaqCleanup = readText('../supabase/migrations/20261117213225_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const quadFaqCleanupRetry = readText('../supabase/migrations/20261117213227_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const nonMarineFaqCleanup = readText('../supabase/migrations/20261117213351_remove_unrelated_snorkeling_faqs_from_non_marine_tours.sql');
+const luxorSourceReconciliation = readText('../supabase/migrations/20261130123000_reconcile_luxor_full_day_tour_source_facts.sql');
 
 for (const name of ['vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'esbuild', 'tsx']) {
   assert.ok(pkg.devDependencies?.[name], name + ' must remain a development/build dependency');
@@ -62,6 +63,15 @@ assert.match(nonMarineFaqCleanup, /hurghada-desert-quad-safari-atv-adventure-cam
 assert.match(nonMarineFaqCleanup, /st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh/);
 assert.match(nonMarineFaqCleanup, /refusing to delete changed FAQ content/);
 assert.match(nonMarineFaqCleanup, /DELETE FROM public\.tour_faqs/);
+
+assert.match(luxorSourceReconciliation, /valley-of-the-kings-full-day-tour-in-luxor/, 'Luxor source correction targets the exact published tour slug');
+assert.match(luxorSourceReconciliation, /pl\.code = 'luxor-city'[\s\S]*pl\.fee_eur_per_person = 0[\s\S]*pl\.fee_eur_flat = 0/, 'Luxor pickup is enabled only when its existing active zero-fee mapping is verified');
+assert.match(luxorSourceReconciliation, /duration_type = 'Full Day'[\s\S]*duration_hours = 10/, 'The ten-hour Luxor excursion is normalized to the Full Day duration type');
+assert.match(luxorSourceReconciliation, /Free cancellation is available up to 24 hours[\s\S]*50% refund[\s\S]*non-refundable/, 'The Luxor FAQ is aligned with its authoritative cancellation policy');
+assert.match(luxorSourceReconciliation, /DELETE FROM public\.tour_inclusions duplicate[\s\S]*canonical\.sort_order < duplicate\.sort_order/, 'Only the later exact duplicate inclusion is removed');
+assert.doesNotMatch(luxorSourceReconciliation, /[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i,
+  'Luxor source correction resolves the tour by stable slug, not a generated UUID');
+
 
 
 const tourChunkFiles = ['tours-01-02','tours-03-04','tours-05-06','tours-07-08','tours-09-10','tours-11-12','tours-13-14','tours-15-16','tours-17-18','tours-19-20','tours-21-22','tours-23-25'];
