@@ -134,9 +134,9 @@ assert.match(header, /w-\[min\(25rem,calc\(100vw-1\.5rem\)\)\]/, 'mobile menu is
 assert.match(header, /max-h-\[min\(72dvh,calc\(100dvh-5rem-env\(safe-area-inset-bottom\)\)\)\]/, 'mobile menu scrolls within the viewport on small devices');
 assert.match(header, /event\.key === 'Escape'/, 'mobile menu closes with Escape');
 assert.match(header, /aria-controls="mobile-navigation-menu"/, 'menu toggle identifies its controlled panel');
-assert.match(seo, /logo\.png/, 'client SEO uses the canonical brand logo');
-assert.match(server, /logo\.png/, 'server-rendered metadata uses the canonical brand logo');
-assert.doesNotMatch(server + seo, /logo\.webp|logo\.jpg/, 'legacy logo variants are not referenced by public metadata');
+assert.match(seo, /images\/logo\.webp/, 'client SEO uses the optimized canonical brand logo');
+assert.match(server, /images\/logo\.webp/, 'server-rendered metadata uses the optimized canonical brand logo');
+assert.doesNotMatch(server + seo, /\/logo\.png|logo\.jpg/, 'legacy logo variants are not referenced by public metadata');
 
 const sourceRoot = fileURLToPath(new URL('../src/', import.meta.url));
 const sourceFiles = (directory: string): string[] => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
