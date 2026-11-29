@@ -76,6 +76,10 @@ const compareBar = read('../src/components/common/CompareFloatingBar.tsx');
 const notFound = read('../src/components/common/NotFoundPage.tsx');
 const css = read('../src/index.css');
 const builtHtml = read('../dist/index.html');
+const builtAssetNames = readdirSync(new URL('../dist/assets/', import.meta.url));
+for (const retiredComponent of ['FloatingAIChatbot', 'FloatingWhatsAppButton', 'WeatherConditionsBar', 'OfflineIndicator', 'PWAInstallPrompt']) {
+  assert.ok(!builtAssetNames.some((asset) => asset.includes(retiredComponent)), retiredComponent + ' remains source-only and is not emitted into the production bundle');
+}
 const viteConfig = read('../vite.config.ts');
 assert.ok(!app.includes("from 'motion/react'") && !hero.includes("from 'motion/react'") && !searchModule.includes("from 'motion/react'") && !toastContext.includes("from 'motion/react'") && !header.includes("from 'motion/react'") && !compareBar.includes("from 'motion/react'") && !notFound.includes("from 'motion/react'"), 'initial public shell components do not eagerly import the motion runtime');
 assert.ok(css.includes('.hero-search-enter') && css.includes('.animate-header-drawer-enter') && css.includes('.page-transition-enter') && css.includes('.search-dropdown-enter') && css.includes('.animate-toast-message-enter'), 'CSS replacements preserve public shell and hero entrance transitions');
