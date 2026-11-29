@@ -59,7 +59,7 @@ test('server-rendered blog index links every published article in the sitemap', 
   expect(blogResponse.status()).toBe(200);
   const html = await blogResponse.text();
   const linkedSlugs = new Set(
-    [...html.matchAll(/<a\\b[^>]*href=["']\\/blog\\/([^"'?#]+)["']/gi)]
+    [...html.matchAll(/<a\b[^>]*href=["']\/blog\/([^"'?#]+)["']/gi)]
       .map((match) => decodeURIComponent(match[1]))
   );
   const missing = blogUrls
