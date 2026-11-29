@@ -14,5 +14,12 @@ export function useSeo(metadata: SeoMetadata | null): void {
     metadata?.canonicalUrl,
     metadata?.ogImage,
     metadata?.ogType,
+    metadata?.ogTitle,
+    metadata?.ogDescription,
+    metadata?.ogImageAlt,
+    metadata?.twitterCard,
+    metadata?.robotsIndex,
+    metadata?.robotsFollow,
+    metadata?.schemaJsonLd,
   ]);
 }
