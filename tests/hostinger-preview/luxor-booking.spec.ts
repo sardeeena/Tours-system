@@ -33,7 +33,7 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
 
   await expect(page).toHaveURL(new RegExp(`/booking\\?tour=${luxorSlug}`), { timeout: 20_000 });
   await expect(page.getByRole('heading', { name: 'Reserve Your Excursion' })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText('From Hurghada: Luxor Day Trip, Karnak Temple & Valley of the Kings')).toBeVisible();
+  await expect(page.locator('main').getByRole('heading', { name: /From Hurghada: Luxor Day Trip/ })).toBeVisible();
 });
 
 test('Luxor destination page is self-canonical and indexable', async ({ page }) => {
@@ -46,7 +46,7 @@ test('Luxor destination page is self-canonical and indexable', async ({ page }) 
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    new URL(destinationPath, previewUrl).toString()
+    `https://awesomeadventure.tours${destinationPath}`
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 });
