@@ -15,7 +15,8 @@ BEGIN
     AND status = 'published';
 
   IF v_tour_id IS NULL THEN
-    RAISE EXCEPTION 'Published Valley of the Kings Luxor tour was not found; refusing to apply source corrections.';
+    RAISE NOTICE 'Skipping Luxor catalogue correction because this clean migration replay has no published catalogue seed.';
+    RETURN;
   END IF;
 
   IF NOT EXISTS (
