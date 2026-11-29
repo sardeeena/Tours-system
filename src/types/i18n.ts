@@ -2,13 +2,15 @@ export type EuropeanLocaleCode =
   | 'en' | 'de' | 'it' | 'ro' | 'ru'
   | 'fr' | 'nl' | 'pl' | 'cs' | 'sv' | 'es';
 
-export type LanguageCode = EuropeanLocaleCode;
+export type AdditionalManagedLocaleCode = 'ar';
+export type LanguageCode = EuropeanLocaleCode | AdditionalManagedLocaleCode;
 
 export interface LanguageConfig {
   code: LanguageCode;
   name: string;
   localName: string;
   flag: string;
+  direction?: 'ltr' | 'rtl';
 }
 
 /** The exact public language scope approved for Awesome Adventure Tours. */
@@ -24,6 +26,7 @@ export const SUPPORTED_LANGUAGES: Record<LanguageCode, LanguageConfig> = {
   cs: { code: 'cs', name: 'Czech', localName: 'Čeština', flag: '🇨🇿' },
   sv: { code: 'sv', name: 'Swedish', localName: 'Svenska', flag: '🇸🇪' },
   es: { code: 'es', name: 'Spanish', localName: 'Español', flag: '🇪🇸' },
+  ar: { code: 'ar', name: 'Arabic', localName: 'العربية', flag: '🇪🇬', direction: 'rtl' },
 };
 
 export interface LocaleRolloutConfig {
@@ -52,6 +55,11 @@ export const EUROPEAN_LOCALE_ROLLOUT: readonly LocaleRolloutConfig[] = [
   { code: 'cs', englishName: 'Czech', nativeName: 'Čeština', region: 'europe', rollout: 'planned', direction: 'ltr' },
   { code: 'sv', englishName: 'Swedish', nativeName: 'Svenska', region: 'europe', rollout: 'planned', direction: 'ltr' },
   { code: 'es', englishName: 'Spanish', nativeName: 'Español', region: 'europe', rollout: 'planned', direction: 'ltr' },
+] as const;
+
+/** Non-European managed locales supported by the same review-before-publish pipeline. */
+export const ADDITIONAL_MANAGED_LOCALES = [
+  { code: 'ar', englishName: 'Arabic', nativeName: 'العربية', direction: 'rtl' },
 ] as const;
 
 export const isEuropeanLocaleCode = (value: string): value is EuropeanLocaleCode =>
