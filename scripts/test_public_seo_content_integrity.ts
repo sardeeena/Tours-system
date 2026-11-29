@@ -130,7 +130,7 @@ assert.match(destinationRenderer, /if \(activeDestination\)/, 'Published destina
 assert.doesNotMatch(destinationRenderer, /if \(activeDestination && destinationTours\.length > 0\)/, 'Destination rendering does not incorrectly turn empty published destinations into 404s');
 assert.match(destinationRenderer, /There are no published excursions for this destination yet/, 'Empty destination pages provide useful crawlable fallback content');
 assert.match(luxorSeoMigration, /WHERE slug = 'luxor'[\s\S]*?status = 'published'/, 'Luxor SEO migration targets only the published Luxor destination');
-assert.match(luxorSeoMigration, /v_published_tours < 2/, 'Luxor indexing correction is guarded by the documented two-published-tour threshold');
+assert.match(luxorSeoMigration, /IF v_destination_id IS NOT NULL[\s\S]*?IF v_published_tours >= 2 THEN/, 'Luxor indexing correction is a no-op without a destination row and requires the documented two-published-tour threshold');
 assert.match(luxorSeoMigration, /robots_index = true[\s\S]*?robots_follow = true/, 'Qualified Luxor metadata becomes indexable and followable');
 assert.match(destinationRenderer, /noindex = destinationTours\.length < 2 && \(destinationDescription\.length \+ destinationTagline\.length\) < 650/, 'Thin destination pages remain noindex');
 const sitemapDestinationStart = server.indexOf("const [destinationResult, tourDestinationResult]");
