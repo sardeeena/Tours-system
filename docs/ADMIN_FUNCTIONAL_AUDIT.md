@@ -66,3 +66,8 @@ The admin application declares 61 tab identifiers. The sidebar exposes the 59 pr
 3. WhatsApp sends and online gateway payment flows remain untestable until their providers are configured. Manual payment recording and provider-disabled states will still be tested without creating production transactions.
 4. Any production write test will use disposable test records only after an isolated/staging environment is available; production customer, booking, departure and payment data will not be used as test fixtures.
 5. Production runtime logs confirm that the server-side booking notification worker starts successfully and polls the durable Supabase queue. This proves worker activation, not successful delivery of a real email; delivery still requires a controlled staging test and provider webhook/reconciliation verification.
+
+
+## Production remediation addendum — 29 November 2026
+
+The route inventory and coverage counts above are a dated audit baseline, not proof that every admin workflow is currently production-ready. The active release gate requires role-by-role authorization tests, denied-action tests, mobile/tablet layout checks, and end-to-end verification for bookings, reviews, departures, finance and support. Reconcile this inventory with the current sidebar and route registry before closing any gap. Do not grant broader permissions merely to make a test pass.
