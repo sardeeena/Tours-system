@@ -61,6 +61,7 @@ jobs:
           if optimized_bytes > 180_000:
               raise SystemExit("Optimized hero exceeds the 180 KB release budget.")
 
+          logo_source_bytes = Path("public/logo.png").stat().st_size
           logo = ImageOps.exif_transpose(Image.open("public/logo.png"))
           has_alpha = "A" in logo.getbands() or "transparency" in logo.info
           logo = logo.convert("RGBA" if has_alpha else "RGB")
@@ -69,9 +70,15 @@ jobs:
           logo_output.parent.mkdir(parents=True, exist_ok=True)
           logo.save(logo_output, "WEBP", quality=88, method=6)
           logo_bytes = logo_output.stat().st_size
-          print(f"Logo original: {Path('public/logo.png').stat().st_size:,} bytes; optimized: {logo_bytes:,} bytes; dimensions: {logo.size}")
-          if logo_bytes >= Path("public/logo.png").stat().st_size or logo_bytes > 80_000:
-              raise SystemExit("Optimized logo must be smaller than 80 KB and smaller than the source.")
+          logo_png_output = Path("public/logo.optimized.png")
+          logo.save(logo_png_output, "PNG", optimize=True, compress_level=9)
+          logo_png_bytes = logo_png_output.stat().st_size
+          print(f"Logo original: {logo_source_bytes:,} bytes; WebP: {logo_bytes:,} bytes; PNG: {logo_png_bytes:,} bytes; dimensions: {logo.size}")
+          if logo_bytes > 30_000:
+              raise SystemExit("Optimized WebP logo exceeds the 30 KB budget.")
+          if logo_png_bytes > 80_000 or (logo_source_bytes > 80_000 and logo_png_bytes >= logo_source_bytes):
+              raise SystemExit("Optimized PNG logo must be below 80 KB and smaller than an oversized source.")
+          logo_png_output.replace("public/logo.png")
 
           destination_sources = {
               "sharm-el-sheikh": "https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794698747197-ym6i48-Boattrip098.webp",
@@ -108,7 +115,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/hero-white-island.webp public/images/logo.webp public/images/destinations
+          git add public/logo.png public/images/hero-white-island.webp public/images/logo.webp public/images/destinations
           if git diff --cached --quiet; then
             echo "Optimized hero already current; no commit needed."
             exit 0
