@@ -50,3 +50,8 @@ In accordance with the Phase 8 requirements and Focus Mode request:
 - No production database truncation or bulk modification.
 - No live payments or real SMS/WhatsApp messages were executed during testing.
 - No secrets or service-role keys exposed.
+
+
+## Historical implementation report clarification — 29 November 2026
+
+This report is retained as a record of the earlier phase. Current release claims require fresh tests against the current source, including regressions introduced by later changes. Keep unresolved limitations visible and append new dated evidence. Do not use this historical completion report as a substitute for the current production readiness gate.
