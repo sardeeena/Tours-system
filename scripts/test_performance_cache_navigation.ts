@@ -73,7 +73,7 @@ assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fet
 assert.match(hero, /connection\?\.saveData \|\| effectiveType === 'slow-2g' \|\| effectiveType === '2g'/, 'hero carousel avoids background downloads on constrained or data-saving networks');
 assert.match(hero, /image\.fetchPriority = 'low'/, 'next hero slide preloading yields priority to critical page content');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
-assert.match(exclusivePage, /Private charters by request[\\s\\S]*href="\\/contact"/, 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
+assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
 
 assert.match(searchModule, /if \(!destOpen \|\| propDestinations \|\| destinationsLoadState !== 'idle'\)/, 'destination options load only when the destination selector opens');
 assert.match(searchModule, /if \(!catOpen \|\| propCategories \|\| categoriesLoadState !== 'idle'\)/, 'category options load only when the activity selector opens');
