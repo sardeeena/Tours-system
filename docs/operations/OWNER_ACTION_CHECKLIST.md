@@ -224,3 +224,8 @@ In the confirmed Awesome Adventure GA4 property, change the web stream's default
 ## Localization approvals required — 29 November 2026
 
 Confirm the approved language scope before translation generation. The current code allowlist is en, de, it, ro, ru, fr, nl, pl, cs, sv and es; Arabic was requested previously but is not in this current allowlist. Approve whether Arabic should be added. Approve the translation provider/API budget for generating the missing drafts, then assign human reviewers for public content, customer UI, transactional templates, SEO titles/descriptions and slugs. No locale should be published until all required records are reviewed and the database publication gate passes.
+
+
+## Performance and authenticated-admin acceptance — 29 November 2026
+
+Arrange a measured mobile/desktop Lighthouse or CrUX run when valid credits/tool access are available, and review the 78-object tour-media library (35.55 MiB total; largest object 1.85 MiB) for responsive variants and compression without overwriting originals. Provide an isolated staging admin test fixture or approve a controlled test account so the team can verify all 63 admin tabs and high-risk workflows without using production credentials. No live Storage object or admin account was changed in this audit.
