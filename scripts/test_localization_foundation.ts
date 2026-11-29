@@ -11,6 +11,7 @@ const bookingLocaleMigration = read('../supabase/migrations/20261116160000_booki
 const expandedBookingLocaleMigration = read('../supabase/migrations/20261116170000_expand_booking_customer_locale_languages.sql');
 const allCustomerLocalesMigration = read('../supabase/migrations/20261117230000_expand_all_customer_locales.sql');
 const approvedLocaleMigration = read('../supabase/migrations/20261124100000_restrict_customer_locale_allowlist.sql');
+const arabicLocaleMigration = read('../supabase/migrations/20261130110000_add_arabic_customer_locale.sql');
 const bookingRepository = read('../src/services/bookingRepository.ts');
 const bookingPage = read('../src/pages/BookingPage.tsx');
 const appNavigation = read('../src/App.tsx');
@@ -111,6 +112,7 @@ assert.match(migration, /ADD COLUMN IF NOT EXISTS preferred_locale/, 'Customer c
 assert.match(migration, /ADD COLUMN IF NOT EXISTS locale text NOT NULL DEFAULT 'en'/, 'Communication templates are locale-aware');
 assert.match(migration, /ENABLE ROW LEVEL SECURITY/, 'Translation content is protected by RLS');
 assert.match(migration, /REVOKE ALL ON TABLE public\.content_translations FROM PUBLIC, anon, authenticated/, 'Translation drafts are not exposed to public or authenticated Data API roles');
+assert.match(arabicLocaleMigration, /'ar'[\s\S]*private\.create_booking_atomic_with_locale/, 'Arabic is accepted by the booking RPC while its public rollout remains publication-gated');
 assert.match(migration, /CREATE TRIGGER trg_capture_business_audit[\s\S]*private\.capture_business_audit\(\)/, 'Translation lifecycle changes use the private business audit trigger');
 assert.match(bookingLocaleMigration, /CREATE OR REPLACE FUNCTION public\.create_booking_atomic_with_locale/, 'Locale-aware booking RPC exists');
 assert.match(bookingLocaleMigration, /CREATE OR REPLACE FUNCTION private\.create_booking_atomic_with_locale[\s\S]*SECURITY DEFINER[\s\S]*SET search_path = ''/, 'Private locale-aware booking implementation has a locked definer search path');
