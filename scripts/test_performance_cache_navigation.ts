@@ -20,6 +20,9 @@ const exclusive = read('../src/services/exclusiveTripService.ts');
 const html = read('../index.html');
 const heroMedia = read('../src/config/media.ts');
 const heroAssetBytes = statSync(new URL('../public/images/hero-white-island.webp', import.meta.url)).size;
+const logoAssetBytes = statSync(new URL('../public/images/logo.webp', import.meta.url)).size;
+const footer = read('../src/components/common/Footer.tsx');
+const seoConfig = read('../src/services/seoConfig.ts');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 const worker = read('../public/sw.js');
 const app = read('../src/App.tsx');
@@ -31,6 +34,10 @@ assert.match(heroMedia, /HERO_IMAGE_URL = '\/images\/hero-white-island\.webp'/, 
 assert.ok(heroAssetBytes <= 100_000, `Optimized homepage hero must remain at or below 100 KB (got ${heroAssetBytes} bytes)`);
 assert.match(html, /rel="preload" as="image" href="\/images\/hero-white-island\.webp"/, 'Initial HTML preloads the optimized local hero asset');
 assert.match(html, /og:image" content="https:\/\/awesomeadventure\.tours\/images\/hero-white-island\.webp"/, 'Social metadata points at the production-hosted optimized hero');
+assert.ok(logoAssetBytes <= 30_000, `Optimized logo must remain at or below 30 KB (got ${logoAssetBytes} bytes)`);
+assert.match(footer, /src="\/images\/logo\.webp"[^>]*loading="lazy"[^>]*decoding="async"/, 'Footer uses the small lazy-loaded WebP logo');
+assert.match(seoConfig, /url: `${origin}\/images\/logo\.webp`/, 'Organization schema uses the optimized first-party logo');
+
 
 assert.match(cache, /localStorage\.getItem/, 'public catalogue cache persists across page reloads');
 assert.match(cache, /localStorage\.setItem/, 'public catalogue cache stores successful reads');
