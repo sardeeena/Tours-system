@@ -204,3 +204,13 @@ PR #312 is a draft and is not deployed. Do not treat its route smoke test or a g
 - [ ] Each supported language's complete booking path, translated metadata, canonical/hreflang and RTL behavior where applicable.
 
 Record actual date, tester, deployed commit, test data and outcome in the evidence log above. Never use real customer personal data. A failed or unverified check remains open; do not mark it complete based only on source-code inspection.
+
+
+## Operator decisions required for recently published tours — 29 November 2026
+
+Before these tours can accept online reservations, confirm the supplier-approved departure dates/times, operating days, supplier/resource mode and capacity for:
+- Horse Riding in Hurghada – Sea & Desert Adventure
+- Luxor West Bank Private Tour: Kings, Queens & Hatshepsut Temple with Lunch
+- Valley of the Kings Full-Day Tour in Luxor
+
+The first two already have active pickup mappings; the Valley of the Kings tour is configured without pickup. Do not create confirmed departure slots or promise pickup until the operator provides the missing schedule and supplier facts. The existing 25-tour availability horizon and 100-capacity supplier departures were verified read-only; no production records were changed.
