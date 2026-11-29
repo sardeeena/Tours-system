@@ -1627,6 +1627,14 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
   animation: aat-header-drawer-enter 160ms ease-out both;
 }
 
+@keyframes aat-toast-message-enter {
+  from { opacity: 0; transform: translateY(-12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast-message-enter {
+  animation: aat-toast-message-enter 180ms ease-out both;
+}
+
 @keyframes aat-search-dropdown-enter {
   from { opacity: 0; transform: translateY(6px) scale(.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1690,6 +1698,7 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
   .animate-header-dropdown-enter,
   .animate-header-drawer-enter,
   .animate-compare-bar-enter,
+  .animate-toast-message-enter,
   .search-dropdown-enter,
   .hero-background-enter,
   .hero-background-exit,
