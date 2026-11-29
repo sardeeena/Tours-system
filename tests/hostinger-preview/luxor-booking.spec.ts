@@ -19,6 +19,9 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
     timeout: 60_000,
   });
   expect(response?.status()).toBe(200);
+  expect(response?.headers()['cache-control']).toContain('private, no-store');
+  expect(response?.headers()['cdn-cache-control']).toBe('no-store');
+  expect(response?.headers()['surrogate-control']).toBe('no-store');
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -52,6 +55,8 @@ test('Luxor destination page is self-canonical and indexable', async ({ page }) 
     timeout: 60_000,
   });
   expect(response?.status()).toBe(200);
+  expect(response?.headers()['cache-control']).toContain('public');
+  expect(response?.headers()['cache-control']).toContain('s-maxage=60');
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
