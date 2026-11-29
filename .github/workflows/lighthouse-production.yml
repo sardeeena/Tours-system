@@ -175,7 +175,7 @@ jobs:
           if (preflight) console.log('\nProduction HTTP preflight:\n' + preflight);
           if (files.length === 0) {
             console.error('No Lighthouse report was produced. The production audit is incomplete and cannot pass the release gate.');
-            if (edgeBlocked || (preflight && /\\t(403|429)\\t/.test(preflight))) {
+            if (edgeBlocked || (preflight && /\t(403|429)\t/.test(preflight))) {
               console.error('Result: BLOCKED BY PRODUCTION EDGE — Lighthouse scores are unavailable.');
             }
             process.exit(1);
