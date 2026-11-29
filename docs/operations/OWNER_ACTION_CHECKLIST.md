@@ -190,3 +190,17 @@ Record completion date, tester and outcome for the critical checks:
 | WhatsApp delivery (if enabled) |  |  |
 | Mobile production smoke test |  |  |
 
+
+
+## Addendum — 29 November 2026: current acceptance gate
+
+PR #312 is a draft and is not deployed. Do not treat its route smoke test or a green CI run as completion of owner acceptance. After the PR is approved and deployed through the normal release process, the owner/tester still needs to verify on the live site:
+
+- [ ] Guest booking from excursion discovery through confirmation and booking lookup, including a safe refresh/retry after a simulated interruption.
+- [ ] Guest review submission without an administrator account, with moderation state and public visibility behaving as intended.
+- [ ] Customer sign-in, password recovery and role restrictions.
+- [ ] Critical admin workflows for bookings, departures, capacity, pickup mappings and user permissions.
+- [ ] Mobile and desktop performance using real-user/Core Web Vitals evidence, not crawler response time alone.
+- [ ] Each supported language's complete booking path, translated metadata, canonical/hreflang and RTL behavior where applicable.
+
+Record actual date, tester, deployed commit, test data and outcome in the evidence log above. Never use real customer personal data. A failed or unverified check remains open; do not mark it complete based only on source-code inspection.
