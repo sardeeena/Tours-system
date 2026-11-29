@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - test/guest-review-persistence-and-release-gates
     paths:
       - ".github/workflows/lighthouse-production.yml"
       - "public/robots.txt"
@@ -32,6 +33,7 @@ jobs:
 
       # The build stamps robots.txt with this exact commit SHA; a previous release can never satisfy this gate.
       - name: Wait for the Hostinger deployment marker for this release
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
