@@ -34,7 +34,7 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
       failures.push(`${path}: status=${response.status()}, title=${hasTitle}, h1=${hasH1}, htmlBytes=${html.length}`);
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    await new Promise((resolve) => setTimeout(resolve, 2_000));
   }
 
   expect(failures, 'sitemap routes must not return blank, missing-title or missing-H1 pages').toEqual([]);
