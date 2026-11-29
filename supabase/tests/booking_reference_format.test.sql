@@ -2,13 +2,13 @@ BEGIN;
 SELECT plan(6);
 SELECT matches(
   private.generate_booking_reference('2026-11-18'),
-  '^AA-[0-9]{6}$',
-  'new booking references use the agreed AA- plus six-digit format'
+  '^AWE-[0-9]{8}-[0-9]{6}$',
+  'new booking references use the agreed date-based AWE format'
 );
 SELECT is(
   length(private.generate_booking_reference('2026-11-18')),
-  9,
-  'new booking references never exceed nine characters'
+  19,
+  'new booking references use the AWE prefix, eight-digit date and six-digit suffix'
 );
 SELECT isnt(
   private.generate_booking_reference('2026-11-18'),
@@ -18,7 +18,7 @@ SELECT isnt(
 SELECT isnt(
   private.generate_booking_reference('2026-11-18'),
   private.generate_booking_reference('2026-12-01'),
-  'random generator also distinguishes bookings across departure dates'
+  'date segment distinguishes references across departure dates'
 );
 SELECT ok(
   position(
@@ -29,14 +29,14 @@ SELECT ok(
     'RST-'
     IN pg_get_functiondef(to_regprocedure('private.create_booking_atomic(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text)'))
   ) = 0,
-  'language-aware guest checkout uses the compact reference generator instead of the legacy RST UUID format'
+  'language-aware guest checkout uses the current reference generator instead of the legacy RST UUID format'
 );
 SELECT ok(
   position(
     'CONTINUE;'
     IN pg_get_functiondef(to_regprocedure('private.create_booking_atomic(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text)'))
   ) > 0,
-  'language-aware guest checkout retries a concurrent compact-reference collision'
+  'language-aware guest checkout retries a concurrent reference collision'
 );
 SELECT * FROM finish();
 ROLLBACK;
