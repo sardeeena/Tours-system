@@ -79,3 +79,8 @@ After the webhook receiver is deployed:
 5. Check Resend's webhook delivery logs and the admin Communications & Automation Hub after a real email event.
 
 The receiver verifies the Svix signature against the raw request body, rejects stale/invalid signatures, and stores each event idempotently. Do not disable signature verification.
+
+
+## Production remediation addendum — 29 November 2026
+
+This communication runbook is operational guidance, not evidence that a provider configuration is currently active. Verify current Hostinger deployment status, DNS, SSL, mail sender verification, SMTP routing and recipient addresses directly before making changes. Keep communications branded Awesome Adventure Tours, never expose credentials, and do not merge or deploy during the active remediation hold. Record a timestamp and tested message type for each delivery check.
