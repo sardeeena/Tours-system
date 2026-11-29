@@ -28,6 +28,8 @@ const destinationsSection = read('../src/components/home/DestinationsSection.tsx
 const mediaConfig = read('../src/config/media.ts');
 const tourService = read('../src/services/tourService.ts');
 const footer = read('../src/components/common/Footer.tsx');
+const app = read('../src/App.tsx');
+const heroComponent = read('../src/components/home/Hero.tsx');
 const seoConfig = read('../src/services/seoConfig.ts');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 const worker = read('../public/sw.js');
@@ -39,6 +41,9 @@ const viteConfig = read('../vite.config.ts');
 assert.match(heroMedia, /HERO_IMAGE_URL = '\/images\/hero-white-island\.webp'/, 'Homepage hero uses the locally optimized asset rather than the 478 KB storage original');
 assert.ok(heroAssetBytes <= 100_000, `Optimized homepage hero must remain at or below 100 KB (got ${heroAssetBytes} bytes)`);
 assert.match(html, /rel="preload" as="image" href="\/images\/hero-white-island\.webp"/, 'Initial HTML preloads the optimized local hero asset');
+assert.ok(html.includes('id="aat-home-paint-fallback"') && html.includes('classList.add(\'aat-home-paint-fallback\')'), 'Mobile homepage paints a static first-party hero before React mounts');
+assert.ok(heroComponent.includes("getElementById('aat-home-paint-fallback')?.remove()"), 'React hero removes the static paint fallback once its own image loads or errors');
+assert.ok(app.includes('const SiteMotionSystem = lazy(') && app.includes('const Footer = lazy(') && app.includes('deferredUiReady'), 'Non-critical motion and footer code are deferred away from the initial render');
 assert.match(html, /og:image" content="https:\/\/awesomeadventure\.tours\/images\/hero-white-island\.webp"/, 'Social metadata points at the production-hosted optimized hero');
 assert.ok(logoAssetBytes <= 30_000, `Optimized WebP logo must remain at or below 30 KB (got ${logoAssetBytes} bytes)`);
 assert.ok(logoPngBytes <= 80_000, `Email-compatible PNG logo must remain at or below 80 KB (got ${logoPngBytes} bytes)`);
