@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const previewUrl = process.env.HOSTINGER_PREVIEW_URL ?? 'https://spry-bisque-panther-15.hostingersite.com';
+const previewUrl = process.env.PREVIEW_URL || process.env.HOSTINGER_PREVIEW_URL || 'https://simple-papayawhip-panther-74.hostingersite.com';
 
 function extractSitemapLocations(xml: string): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1].trim());
@@ -46,6 +46,27 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
   }
 
   expect(failures, 'sitemap routes must not return blank, missing-title or missing-H1 pages').toEqual([]);
+});
+
+test('server-rendered blog index links every published article in the sitemap', async ({ request }) => {
+  const sitemapResponse = await request.get(new URL('/sitemap.xml', previewUrl).toString(), { timeout: 30_000 });
+  expect(sitemapResponse.status()).toBe(200);
+  const blogUrls = extractSitemapLocations(await sitemapResponse.text())
+    .filter((location) => new URL(location).pathname.startsWith('/blog/'));
+  expect(blogUrls.length, 'sitemap should expose the published blog catalogue').toBeGreaterThan(0);
+
+  const blogResponse = await request.get(new URL('/blog', previewUrl).toString(), { timeout: 30_000 });
+  expect(blogResponse.status()).toBe(200);
+  const html = await blogResponse.text();
+  const linkedSlugs = new Set(
+    [...html.matchAll(/<a\\b[^>]*href=["']\\/blog\\/([^"'?#]+)["']/gi)]
+      .map((match) => decodeURIComponent(match[1]))
+  );
+  const missing = blogUrls
+    .map((location) => decodeURIComponent(new URL(location).pathname.slice('/blog/'.length)))
+    .filter((slug) => !linkedSlugs.has(slug));
+
+  expect(missing, 'every sitemap article should have an incoming server-rendered anchor link').toEqual([]);
 });
 
 test('key public routes hydrate to non-empty visible content', async ({ page }) => {
