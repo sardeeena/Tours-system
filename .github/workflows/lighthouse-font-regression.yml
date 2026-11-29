@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   lighthouse:
-    if: github.head_ref == 'perf/preload-brand-fonts'
+    if: github.head_ref == 'perf/preload-brand-fonts' || github.head_ref == 'test/guest-review-persistence-and-release-gates'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,10 +29,10 @@ jobs:
       - name: Measure mobile performance
         run: |
           mkdir -p lighthouse-results
-          npx lighthouse https://elegant-slateblue-dunlin-15.hostingersite.com/ \
+          npx lighthouse https://simple-papayawhip-panther-74.hostingersite.com/ \
             --preset=perf \
             --output=json --output-path=lighthouse-results/mobile.json \
-            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --chrome-flags="--headless --no-sandbox --user-agent=AwesomeAdventureSiteAudit/1.0" \
             --quiet
       - name: Measure desktop performance
         run: |
@@ -41,6 +41,22 @@ jobs:
             --output=json --output-path=lighthouse-results/desktop.json \
             --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
             --quiet
+      - name: Validate mobile and desktop Lighthouse reports
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          for (const mode of ['mobile', 'desktop']) {
+            const path = `lighthouse-results/${mode}.json`;
+            if (!existsSync(path)) throw new Error(`Missing ${mode} Lighthouse report`);
+            const report = JSON.parse(readFileSync(path, 'utf8'));
+            const score = report.categories?.performance?.score;
+            const lcp = report.audits?.['largest-contentful-paint']?.numericValue;
+            if (!Number.isFinite(score) || !Number.isFinite(lcp)) {
+              throw new Error(`Invalid ${mode} report: performance score or LCP is missing`);
+            }
+            console.log(`${mode}: performance=${Math.round(score * 100)}, LCP=${Math.round(lcp)}ms`);
+          }
+          NODE
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
