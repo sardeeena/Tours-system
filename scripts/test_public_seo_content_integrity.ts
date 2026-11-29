@@ -17,6 +17,7 @@ const bookingPayment = read('../src/components/booking/StepPayment.tsx');
 const booking = read('../src/pages/BookingPage.tsx');
 const slugMigration = read('../supabase/migrations/20261125202009_fix_sharm_safari_slug_and_redundant_index.sql');
 const slugMigrationTest = read('../supabase/tests/seo_slug_and_index_cleanup.test.sql');
+const luxorSeoMigration = read('../supabase/migrations/20261129100000_enable_luxor_destination_indexability.sql');
 const appConfig = read('../src/config/appConfig.ts');
 
 assert.match(footer, /About Awesome Adventure Tours<\/a>\s*<\/li>\s*<li>\s*<a href="https:\/\/www\.tripadvisor/, 'Footer support links use valid sibling list items');
@@ -128,6 +129,9 @@ const destinationRenderer = server.slice(destinationStart, server.indexOf("\n  }
 assert.match(destinationRenderer, /if \(activeDestination\)/, 'Published destination pages render even when they have no published excursions');
 assert.doesNotMatch(destinationRenderer, /if \(activeDestination && destinationTours\.length > 0\)/, 'Destination rendering does not incorrectly turn empty published destinations into 404s');
 assert.match(destinationRenderer, /There are no published excursions for this destination yet/, 'Empty destination pages provide useful crawlable fallback content');
+assert.match(luxorSeoMigration, /WHERE slug = 'luxor'[\s\S]*?status = 'published'/, 'Luxor SEO migration targets only the published Luxor destination');
+assert.match(luxorSeoMigration, /v_published_tours < 2/, 'Luxor indexing correction is guarded by the documented two-published-tour threshold');
+assert.match(luxorSeoMigration, /robots_index = true[\s\S]*?robots_follow = true/, 'Qualified Luxor metadata becomes indexable and followable');
 assert.match(destinationRenderer, /noindex = destinationTours\.length < 2 && \(destinationDescription\.length \+ destinationTagline\.length\) < 650/, 'Thin destination pages remain noindex');
 const sitemapDestinationStart = server.indexOf("const [destinationResult, tourDestinationResult]");
 const sitemapDestinationEnd = server.indexOf("if (publicSupabase)", sitemapDestinationStart + 20);
