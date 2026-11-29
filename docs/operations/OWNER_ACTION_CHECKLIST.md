@@ -214,3 +214,8 @@ Before these tours can accept online reservations, confirm the supplier-approved
 - Valley of the Kings Full-Day Tour in Luxor
 
 The first two already have active pickup mappings; the Valley of the Kings tour is configured without pickup. Do not create confirmed departure slots or promise pickup until the operator provides the missing schedule and supplier facts. The existing 25-tour availability horizon and 100-capacity supplier departures were verified read-only; no production records were changed.
+
+
+## GA4 configuration follow-up — 29 November 2026
+
+In the confirmed Awesome Adventure GA4 property, change the web stream's default URL from the www host to the canonical non-www host, then register the event-scoped custom dimensions documented in ANALYTICS_GA4_ADMIN_SETUP.md. Confirm the property timezone/currency remain intentional. The connected reporting integration is read-only for these Admin settings, so this is an owner action; do not substitute a different property or measurement ID.
