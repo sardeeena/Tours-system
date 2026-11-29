@@ -197,3 +197,8 @@ Scenario: 2 Adults, 1 Child (childPriceEur: 25), 1 Infant, Makadi Bay Pickup (fe
 # `VERIFIED READY FOR STAGING & PRODUCTION PREVIEW`
 
 All public pages, components, routes, calculations, and synchronization mechanisms have been audited and verified. No fabricated business metrics, static review mocks, or silent fallbacks remain. Automated assertions pass at 100% (239/239). The platform is ready for deployment verification on staging.
+
+
+## Staging evidence clarification — 29 November 2026
+
+This report describes staging verification from an earlier phase. Confirm the staging environment still represents the current application and that its database, secrets and provider integrations are isolated from production before reusing any test. Repeat the relevant tests on the current release candidate and document any environment-specific gaps. Do not interpret historical staging success as current production acceptance.
