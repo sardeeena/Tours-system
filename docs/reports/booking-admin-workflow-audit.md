@@ -22,3 +22,8 @@ This document records the controls reviewed alongside the booking-admin implemen
 ## Production safety
 
 This pull request contains migrations and code only. It does not run booking/payment/refund RPCs against production, alter existing booking records, or change Auth dashboard settings. Production migration application and deployment require the normal release approval.
+
+
+## Booking-reference correction — 29 November 2026
+
+The currently approved customer-facing format is AWE-YYYYMMDD-123456. A live read-only review found that the production generator still emitted AA-123456, despite the earlier date-based format migration. The forward-only migration 20261129100000_restore_awe_date_booking_reference.sql restores the AWE date prefix for new bookings only. Existing AA-, base-36 AA, RST- and RSE-format references remain accepted by customer lookup and are not rewritten. The migration is proposed in draft PR #314 and has not been applied to production. Validate guest checkout, email/voucher output, lookup, cancellation and legacy-reference compatibility before any database release.
