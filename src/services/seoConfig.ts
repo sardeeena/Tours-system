@@ -11,7 +11,7 @@ export const SEO_DEFAULTS = {
   DEFAULT_TITLE: 'Awesome Adventure Tours | Red Sea Boat Trips & Safaris',
   DEFAULT_DESCRIPTION:
     'Discover boat trips, island experiences, snorkeling, diving and desert safaris across Egypt. Compare tour details and book with confidence.',
-  DEFAULT_OG_IMAGE: HERO_IMAGE_URL,
+  DEFAULT_OG_IMAGE: `${getAppOrigin()}${HERO_IMAGE_URL}`,
   DEFAULT_LOCALE: 'en_US',
   KEYWORDS: [
     'Egypt boat trips',
