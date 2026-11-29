@@ -23,6 +23,21 @@ test('Luxor tour publishes a self-canonical indexable server-rendered page', asy
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 });
 
+test('Luxor destination landing page is indexable and self-canonical', async ({ page }) => {
+  const destinationPath = '/destinations/luxor';
+  const response = await page.goto(new URL(destinationPath, previewUrl).toString(), {
+    waitUntil: 'domcontentloaded',
+    timeout: 60_000,
+  });
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `https://awesomeadventure.tours${destinationPath}`
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
+});
+
 test('Luxor booking route renders directly on the Hostinger preview', async ({ page }) => {
   const response = await page.goto(new URL(`/booking?tour=${luxorSlug}`, previewUrl).toString(), {
     waitUntil: 'domcontentloaded',
