@@ -33,7 +33,7 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
           <section className="w-full max-w-xl rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-[#111E2E]">
             <h1 className="font-display text-2xl font-bold">This page could not be displayed</h1>
             <p className="mt-3 text-sm leading-6 text-stone-600 dark:text-slate-300">
-              Something interrupted the page. Reload to try again. Your booking details have not been submitted by this recovery screen.
+              Something interrupted the page. Reload to try again. If you were booking, check your booking status before submitting again.
             </p>
             <button
               type="button"
