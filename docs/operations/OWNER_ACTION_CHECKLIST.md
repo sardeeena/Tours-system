@@ -219,3 +219,8 @@ The first two already have active pickup mappings; the Valley of the Kings tour 
 ## GA4 configuration follow-up — 29 November 2026
 
 In the confirmed Awesome Adventure GA4 property, change the web stream's default URL from the www host to the canonical non-www host, then register the event-scoped custom dimensions documented in ANALYTICS_GA4_ADMIN_SETUP.md. Confirm the property timezone/currency remain intentional. The connected reporting integration is read-only for these Admin settings, so this is an owner action; do not substitute a different property or measurement ID.
+
+
+## Localization approvals required — 29 November 2026
+
+Confirm the approved language scope before translation generation. The current code allowlist is en, de, it, ro, ru, fr, nl, pl, cs, sv and es; Arabic was requested previously but is not in this current allowlist. Approve whether Arabic should be added. Approve the translation provider/API budget for generating the missing drafts, then assign human reviewers for public content, customer UI, transactional templates, SEO titles/descriptions and slugs. No locale should be published until all required records are reviewed and the database publication gate passes.
