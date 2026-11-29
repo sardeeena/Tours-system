@@ -1096,7 +1096,8 @@
     "private.text.3aa5a03d": "Parcourir toutes les destinations",
     "private.text.92ec4649": "Parcourir toutes les excursions",
     "private.text.94152500": "Excursions privées exclusives",
-    "private.text.f7e926a6": "Découvrir toutes les expériences"
+    "private.text.f7e926a6": "Découvrir toutes les expériences",
+    "private.text.4f30a077": "Une interruption a empêché l’affichage de cette page. Rechargez-la pour réessayer. Si vous étiez en train de réserver, vérifiez l’état de votre réservation avant de la soumettre à nouveau."
   },
-  "coverage": 1094
+  "coverage": 1095
 }
