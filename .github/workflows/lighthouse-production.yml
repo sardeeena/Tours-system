@@ -134,7 +134,7 @@ jobs:
                 "--output=json"
                 "--output-path=lighthouse-reports/${page}-${device}.json"
                 "--quiet"
-                "--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage"
+                "--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage --user-agent=AwesomeAdventureSiteAudit/1.0"
               )
               if [ "${device}" = "desktop" ]; then args+=("--preset=desktop"); fi
               if lighthouse "${args[@]}" > "${log}" 2>&1; then
@@ -174,15 +174,26 @@ jobs:
             : '';
           if (preflight) console.log('\nProduction HTTP preflight:\n' + preflight);
           if (files.length === 0) {
-            console.log('No Lighthouse report was produced. Check the preflight and per-page logs; a 403/429 from the production edge is reported as blocked, not as a performance score.');
-            if (edgeBlocked || (preflight && /\t(403|429)\t/.test(preflight))) {
-              console.log('Result: BLOCKED BY PRODUCTION EDGE — Lighthouse scores are unavailable.');
-              process.exit(0);
+            console.error('No Lighthouse report was produced. The production audit is incomplete and cannot pass the release gate.');
+            if (edgeBlocked || (preflight && /\\t(403|429)\\t/.test(preflight))) {
+              console.error('Result: BLOCKED BY PRODUCTION EDGE — Lighthouse scores are unavailable.');
             }
-            console.error('No Lighthouse reports were produced and no edge block was detected.');
             process.exit(1);
           }
-          if (edgeBlocked) console.log('Warning: The production edge blocked at least one browser audit; scores below are partial only.');
+          const failedReports = files.filter((file) => {
+            const report = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+            return Boolean(report.runtimeError) || Object.values(report.categories || {}).some((category) => category.score == null);
+          });
+          if (failedReports.length > 0 || edgeBlocked) {
+            console.error('Incomplete Lighthouse reports: ' + [...failedReports, ...(edgeBlocked ? ['production-edge-block'] : [])].join(', '));
+            process.exit(1);
+          }
+          const expectedReports = ['home-mobile.json', 'home-desktop.json', 'terms-mobile.json', 'terms-desktop.json', 'tour-mobile.json', 'tour-desktop.json'];
+          const missingReports = expectedReports.filter((file) => !files.includes(file));
+          if (missingReports.length > 0) {
+            console.error('Missing representative Lighthouse reports: ' + missingReports.join(', '));
+            process.exit(1);
+          }
           const pct = (value) => value == null ? 'n/a' : String(Math.round(value * 100));
           const ms = (value) => value == null ? 'n/a' : String(Math.round(value));
           console.log('| Page | Device | Performance | Accessibility | Best practices | SEO | LCP ms | CLS | TBT ms | TTFB ms |');
