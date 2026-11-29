@@ -152,3 +152,8 @@ This violates the agreed Option A control unless the operator explicitly confirm
 ## Guest review permission-error verification — 29 November 2026
 
 The current review form submits through POST /api/reviews/submit; guest submissions intentionally omit Authorization. The server validates the payload and inserts with its server-only Supabase client, always setting is_published=false and verified_booking=false. The reviews table has RLS enabled; anonymous users have SELECT only for published reviews and no direct INSERT/UPDATE/DELETE grants. This is the correct security boundary and avoids requiring administrator privileges for guest submissions. A new source-contract test is added to the full CI suite to prevent regression. No live test review was inserted into production, so the final browser-to-server-to-database journey still requires an isolated staging fixture before release acceptance.
+
+ 
+## Locale-route indexing verification — 29 November 2026
+
+Google Search Console URL inspection was run for /de/excursions, /it/excursions, /ro/excursions, /ru/excursions, /fr/excursions, /nl/excursions, /pl/excursions, /cs/excursions, /sv/excursions, /es/excursions and /ar/excursions. All 11 are currently unknown to Google. This is consistent with the production translation table containing no reviewed or published records and no locale-ready content journeys; it is not evidence that Google has rejected translated content. Keep locale URLs out of the sitemap until each locale has a complete, reviewed and published customer journey. The requested Arabic locale is not in the current 11-language code allowlist, so that scope conflict remains an owner decision.
