@@ -119,3 +119,42 @@ The live zone master now contains 11 active zones: hurghada-city, makadi-bay, sa
 ### Release rule
 
 No current mapping can be certified as explicitly approved from database evidence alone. Do not treat is_active = true, a historical admin insert, or the 19 November migration as operator approval. Do not delete or rewrite live mappings automatically. Record an explicit decision for every published tour and zone, then implement an approval record in the database so future checkout, admin changes and CI can enforce Option A. Until then, this remains a release blocker and no new pickup mappings should be inferred from destination, title or marketing copy.
+
+ 
+## Complete current mapping register for owner review — 29 November 2026
+
+The table below is the complete read-only list of active mappings currently attached to the 27 published pickup-enabled tours. Amounts are the current master-data per-person fees, not confirmed commercial approvals. Every row is currently **approval not recorded** until the operator explicitly confirms the exact zones, coverage and fee.
+
+| Published tour | Current active zones and current fee/person | Approval |
+|---|---|---|
+| Afternoon Desert Safari with Echo Mountains & Bedouin Village | sharm-el-sheikh €0 | Pending |
+| Cairo Pyramids, Sphinx & Egyptian Museum Day Trip from Sharm El Sheikh | sharm-el-sheikh €0 | Pending |
+| El Gouna: Desert Quad Safari, Bedouin Village & Camel Ride | el-gouna-local-excursions €0 | Pending — system-generated |
+| El Gouna: Jeep Desert Safari, BBQ Dinner & Stargazing Experience | el-gouna-local-excursions €0 | Pending — system-generated |
+| From Hurghada: Luxor Day Trip, Karnak Temple & Valley of the Kings | hurghada-city €0 | Pending — system-generated |
+| From Sharm: White Island and Ras Mohamed Snorkeling Trip | sharm-el-sheikh €0 | Pending |
+| Giftun Island & Orange Bay Yacht Trip with Snorkeling & Lunch | hurghada-city €0; makadi-bay €5; sahl-hasheesh €5; el-gouna €10; soma-bay €10; safaga €10 | Pending |
+| Grand Egyptian Museum Guided Tour with Entry Ticket | cairo-giza €0 | Pending — system-generated |
+| Horse Riding in Hurghada – Sea & Desert Adventure | hurghada-city €0; makadi-bay €5; sahl-hasheesh €5; el-gouna €10; soma-bay €10; safaga €10 | Pending — operator-created mapping, approval not recorded |
+| Hurghada Airport to Hotel – Private Arrival Transfer | hurghada-airport €0 | Pending — system-generated |
+| Hurghada Desert Quad Safari: ATV Adventure, Camel Ride & Bedouin Village | hurghada-city €0 | Pending — system-generated |
+| Hurghada Desert Stargazing Safari: Jeep Adventure, Bedouin Dinner & Telescope Experience | hurghada-city €0; makadi-bay €5; sahl-hasheesh €5; el-gouna €10; soma-bay €10; safaga €10 | Pending |
+| Hurghada Dolphin Watching & Snorkeling Boat Trip | hurghada-city €0 | Pending |
+| Hurghada: Hula Hula Island Yacht Trip with Snorkeling & Lunch | hurghada-city €0 | Pending — system-generated |
+| Hurghada Parasailing & Banana Boat Adventure with Hotel Pickup | hurghada-city €0 | Pending — system-generated |
+| Hurghada Quad Bike Safari: Desert Ride, Camel Experience & Bedouin Village | hurghada-city €0; makadi-bay €5; sahl-hasheesh €5; el-gouna €10; soma-bay €10; safaga €10 | Pending |
+| Luxor West Bank Private Tour: Kings, Queens & Hatshepsut Temple with Lunch | luxor-city €0 | Pending — operator-created mapping, approval not recorded |
+| Mount Sinai Sunrise Hike & St. Catherine’s Monastery from Sharm El Sheikh | sharm-el-sheikh €0 | Pending |
+| Old Cairo Full-Day Tour: Islamic & Coptic Heritage with Lunch | cairo-giza €0 | Pending — system-generated |
+| Orange Bay Island Boat Trip from Hurghada | hurghada-city €0; makadi-bay €5; sahl-hasheesh €5; el-gouna €10; soma-bay €10; safaga €10 | Pending — operator-created mapping, approval not recorded |
+| Ras Mohamed & White Island: Diving & Snorkeling Boat Trip | sharm-el-sheikh €0 | Pending — system-generated |
+| Sharm El Sheikh Private City Tour: Old Market, Mosque & Cathedral | sharm-el-sheikh €0 | Pending |
+| Sharm El Sheikh: Ras Mohammed, Magic Lake & Snorkeling Adventure | sharm-el-sheikh €0 | Pending |
+| Sharm: Super Safari ATV, Camel Ride, Stargazing & BBQ Dinner | sharm-el-sheikh €0 | Pending |
+| Sinai Adventure: Colored Canyon, Blue Hole & Dahab | sharm-el-sheikh €0 | Pending |
+| St. Catherine Monastery & Dahab Day Trip from Sharm El Sheikh | sharm-el-sheikh €0 | Pending |
+| Ultimate Sinai Desert Safari: Quad, Camel & BBQ Adventure | sharm-el-sheikh €0 | Pending — system-generated |
+
+**Separate inconsistency:** Valley of the Kings Full-Day Tour in Luxor currently has a luxor-city mapping row even though pickup_available is false. Confirm whether pickup should be offered; do not activate it merely because the mapping exists.
+
+To approve a row, the operator must confirm the pickup service is actually supplied for that tour, exact hotels/area boundaries, whether the fee is per person or flat, the amount and currency, and the customer-facing wording. A simple confirmation that a zone is active globally is not enough. Until approval is recorded, all rows remain pending in this worksheet.
