@@ -162,3 +162,8 @@ Google Search Console URL inspection was run for /de/excursions, /it/excursions,
 ## Blog catalogue uniqueness and depth check — 29 November 2026
 
 A read-only audit of all 50 currently published blog posts found no duplicate title, SEO title or SEO description values. Body length ranges from 357 to 1,087 words (480-word average); none is under 300 words, 42 are 300–499 words and 8 are 500+ words. The current content still uses a consistent editorial structure, but the articles contain topic-specific sections and the current Google duplicate-canonical snapshot predates the 19–28 November content updates. Do not treat the old canonical decisions as proof of current exact duplicate content. Reassess after Google recrawls; if duplicate-canonical states persist, compare actual rendered body similarity and improve the affected pages individually with verified operator facts rather than bulk rewriting.
+
+ 
+## Retired public wording scan — 29 November 2026
+
+A read-only scan of public catalogue and SEO metadata found two remaining generic uses of the retired phrase: one anchor sentence in the published article When Is the Best Time to Visit Hurghada? and the About page SEO description. No Kemet Spirit or Red Sea Voyages strings were found in those public content tables. The tracked public source files (static pages, footer, SEO config/service and SSR renderer) also contain none of the retired phrases. Draft PR #313 adds a forward-only, narrowly scoped migration to replace the two database strings and update their real updated_at timestamps. It has not been applied to production.
