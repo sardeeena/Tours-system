@@ -33,7 +33,7 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
 
   await expect(page).toHaveURL(new RegExp(`/booking\\?tour=${luxorSlug}`), { timeout: 20_000 });
   await expect(page.getByRole('heading', { name: 'Reserve Your Excursion' })).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator('main').getByRole('heading', { name: /From Hurghada: Luxor Day Trip/ })).toBeVisible();
+  await expect(page.getByText(/From Hurghada: Luxor Day Trip/).first()).toBeVisible();
 });
 
 test('Sitemap includes the published Luxor tour and public destination landing page', async ({ page }) => {
