@@ -28,6 +28,8 @@ assert.match(script,/const dryRun = flags\.includes\('--dry-run'\)/,'Import supp
 assert.match(script,/if \(applyFlag && dryRun\)/,'Conflicting dry-run and apply flags are rejected');
 assert.match(script,/const apply = applyFlag && !dryRun/,'Dry-run always prevents draft upserts');
 assert.match(workflow,/translations:import -- \.\/translations\/(?:fr\/french|nl\/dutch|pl\/polish)-import-bundle\.review-draft\.json --strict --dry-run/g,'CI validates all locale bundles explicitly in read-only dry-run mode');
+assert.match(workflow,/git diff --name-only[\s\S]*translations\/[\s\S]*src\/i18n\//,'Live translation source validation is limited to PRs that change translation or localization files');
+assert.match(workflow,/steps\.translation-changes\.outputs\.changed == 'true'/,'Unrelated performance and application PRs skip unnecessary live Supabase translation reads');
 assert.match(script,/flags\.includes\('--apply'\)/,'Import apply mode is parsed independently from validation flags');
 assert.match(script,/flags\.includes\('--strict'\)/,'CI can request strict dry-run validation');
 assert.match(script,/if \(strict && skipped > 0\)[\s\S]*Strict translation validation failed/,'Strict validation fails when any draft would be skipped');
