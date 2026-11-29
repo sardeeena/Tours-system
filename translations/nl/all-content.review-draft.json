@@ -11,8 +11,8 @@
     "communication_template": 18,
     "ui_catalog": 1,
     "public_ui_messages": 81,
-    "private_ui_messages": 1090,
-    "ui_catalog_messages": 1171,
+    "private_ui_messages": 1094,
+    "ui_catalog_messages": 1175,
     "source_records": 114
   },
   "records": [
@@ -5302,9 +5302,13 @@
         "whatsapp.quickInquiries": "Snelle vragen",
         "whatsapp.replies": "Snel antwoord",
         "why.subtitle": "We werken samen met lokale activiteitenaanbieders, ervaren schippers en gidsen. Per excursie vermelden we de uitvoerende aanbieder en de inbegrepen diensten.",
-        "why.title": "Waarom rechtstreeks bij ons boeken?"
+        "why.title": "Waarom rechtstreeks bij ons boeken?",
+        "private.text.3aa5a03d": "Alle bestemmingen bekijken",
+        "private.text.92ec4649": "Alle excursies bekijken",
+        "private.text.94152500": "Exclusieve privétrips",
+        "private.text.f7e926a6": "Alle ervaringen ontdekken"
       },
-      "private_ui_message_count": 1090
+      "private_ui_message_count": 1094
     },
     {
       "entity_type": "tour",

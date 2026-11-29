@@ -71,7 +71,7 @@ export const BlogContent: React.FC<BlogContentProps> = ({ content, className = '
     const quote = line.match(/^>\s?(.+)$/);
     if (heading) {
       flushParagraph(); flushList();
-      const Tag = heading[1].length === 1 ? 'h2' : 'h3';
+      const Tag = heading[1].length <= 2 ? 'h2' : 'h3';
       blocks.push(<Tag key={`h-${blocks.length}`} className="font-display font-bold text-[#102B35] dark:text-white mt-8 mb-3">{renderInline(heading[2], `h-${blocks.length}-`)}</Tag>);
     } else if (bullet || number) {
       flushParagraph();

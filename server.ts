@@ -6069,7 +6069,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
         if (heading) {
           flushParagraph(); flushList();
           const headingLevel = heading[0].match(/^#+/)?.[0].length || 1;
-          const headingTag = headingLevel === 1 ? 'h2' : 'h3';
+          const headingTag = headingLevel <= 2 ? 'h2' : 'h3';
           blocks.push(`<${headingTag}>${seoRenderInline(heading[1], 180)}</${headingTag}>`);
         } else if (bullet) {
           flushParagraph();
@@ -6200,6 +6200,23 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   const canonicalPath = localizedLegalFallback ? path : localePath ? requestedPath : path;
   const canonical = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
   if (localizedLegalFallback) noindex = true;
+
+  // Keep essential public destinations and legal policies discoverable in the
+  // server-rendered HTML before the client application hydrates its full footer.
+  if (statusCode === 200 && pageKind !== 'not-found') {
+    body += '<nav aria-label="Site information and policies"><p class="seo-muted">Useful pages: ' +
+      '<a href="/about">About</a> · ' +
+      '<a href="/excursions">Excursions</a> · ' +
+      '<a href="/destinations">Destinations</a> · ' +
+      '<a href="/experiences">Experiences</a> · ' +
+      '<a href="/blog">Travel Journal</a> · ' +
+      '<a href="/exclusive">Exclusive private trips</a> · ' +
+      '<a href="/contact">Contact</a> · ' +
+      '<a href="/privacy">Privacy Policy</a> · ' +
+      '<a href="/terms">Terms &amp; Conditions</a> · ' +
+      '<a href="/cancellation-policy">Cancellation &amp; Refund Policy</a> · ' +
+      '<a href="/cookie-policy">Cookie Policy</a></p></nav>';
+  }
   const cmsSocialProfiles: string[] = [];
   if (publicSupabase) {
     try {

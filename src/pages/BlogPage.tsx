@@ -65,7 +65,7 @@ export const BlogPage: React.FC<{ slug?: string; onNavigate:(path:string)=>void 
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
       <button type="button" onClick={()=>onNavigate('/blog')} className="text-sm font-semibold text-[#0A6C74] dark:text-teal-300 mb-8">← Back to the blog</button>
       {loading ? <div className="animate-pulse h-72 rounded-3xl bg-stone-200 dark:bg-slate-800"/> : article ? <>
-        {article.cover_image_url && <img src={article.cover_image_url} alt={article.title} className="w-full max-h-[520px] object-cover rounded-3xl mb-10"/>}
+        {article.cover_image_url && <img src={article.cover_image_url} alt={article.title} fetchPriority="high" decoding="async" className="w-full max-h-[520px] object-cover rounded-3xl mb-10"/>}
         <div className="text-xs uppercase tracking-[.2em] text-[#0A6C74] dark:text-teal-300 font-bold mb-4">{article.category?.name||'Awesome Adventure Tours Journal'}</div>
         <h1 className="font-display text-4xl sm:text-6xl leading-tight font-bold mb-6">{article.title}</h1>
         <div className="flex flex-wrap gap-5 text-sm text-stone-500 dark:text-slate-400 mb-5"><span>{article.author_name}</span><span>{dateLabel(article.published_at)}</span><span>{article.reading_time_minutes || 1} min read</span></div>
