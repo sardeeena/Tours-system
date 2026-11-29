@@ -145,8 +145,8 @@ const sourceFiles = (directory: string): string[] => readdirSync(directory, { wi
   return /\.(?:tsx?|jsx?|css|html)$/.test(entry.name) ? [path] : [];
 });
 const legacyLogoReferences = sourceFiles(sourceRoot)
-  .filter((path) => /logo\.(?:webp|jpg)/i.test(readFileSync(path, 'utf8')))
+   .filter((path) => /logo\.(?:png|jpg)/i.test(readFileSync(path, 'utf8')))
   .map((path) => relative(sourceRoot, path));
-assert.deepEqual(legacyLogoReferences, [], 'all active source components use the canonical logo asset');
+assert.deepEqual(legacyLogoReferences, [], 'active source components do not reference oversized legacy PNG/JPG logo variants');
 
 console.log('Public caching boundaries, deferred loading, mobile navigation and canonical logo checks passed.');
