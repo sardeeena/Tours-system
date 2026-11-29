@@ -2,18 +2,18 @@ import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
-import { EuropeanLocaleCode } from '../src/types/i18n';
+import { LanguageCode } from '../src/types/i18n';
 import { INITIAL_STATIC_PAGES } from '../src/data/staticPages';
 import { TRANSLATIONS } from '../src/i18n/translations';
 import { collectPrivateUiMessages } from './generate_private_ui_catalog';
 
-type Locale = Exclude<EuropeanLocaleCode, 'en'>;
+type Locale = Exclude<LanguageCode, 'en'>;
 type Draft = {
   entity_type: string; entity_key: string; locale: Locale; translated_slug?: string;
   title?: string; summary?: string; seo_title?: string; seo_description?: string;
   content: Record<string, unknown>; source_checksum: string;
 };
-const LOCALES = new Set<Locale>(['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es']);
+const LOCALES = new Set<Locale>(['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar']);
 const ENTITY_TYPES = new Set(['tour','destination','blog_post','static_page','communication_template','ui_catalog']);
 const stable = (value: any): string => {
   if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
