@@ -6,14 +6,14 @@ SELECT plan(10);
 SELECT ok(
   position('private.generate_booking_reference(p_booking_date)' IN pg_get_functiondef(to_regprocedure('private.create_booking_atomic(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text)'))) > 0
   AND position('extensions.gen_random_bytes(3)' IN pg_get_functiondef(to_regprocedure('private.generate_booking_reference(date)'))) > 0
-  AND position('AA' IN pg_get_functiondef(to_regprocedure('private.generate_booking_reference(date)'))) > 0,
-  'atomic booking function delegates to the cryptographically random nine-character reference generator'
+  AND position('AWE-' IN pg_get_functiondef(to_regprocedure('private.generate_booking_reference(date)'))) > 0,
+  'atomic booking function delegates to the cryptographically random date-based AWE reference generator'
 );
 
 SELECT ok(
   position('lpad(v_number::text, 6, ''0'')' IN pg_get_functiondef(to_regprocedure('private.generate_booking_reference(date)'))) > 0
   AND position('900000' IN pg_get_functiondef(to_regprocedure('private.generate_booking_reference(date)'))) > 0,
-  'reference generator creates six decimal digits after the AA- prefix'
+  'reference generator creates six decimal digits after the AWE date prefix'
 );
 
 SELECT ok(
