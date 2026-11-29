@@ -39,7 +39,7 @@ const tourDetailStart = app.indexOf('// Dynamic Tour for TourDetailPage');
 const tourDetailEnd = app.indexOf('// Synchronize document title', tourDetailStart);
 const tourDetailEffect = app.slice(tourDetailStart, tourDetailEnd);
 assert.ok(tourDetailEffect.includes('let isCurrent = true;'), 'Tour detail lookup tracks the active route');
-assert.ok(tourDetailEffect.includes('current?.slug === tourDetailSlug ? current : null'), 'Changing tour routes clears content belonging to a different slug');
+assert.ok(tourDetailEffect.includes('setCurrentTourDetail(null)') && tourDetailEffect.includes('setResolvedTourDetailSlug(null)'), 'Changing tour routes clears previous detail content and waits for the new slug to resolve');
 assert.ok(tourDetailEffect.includes('if (!isCurrent) return;'), 'Late responses from an inactive tour route are ignored');
 assert.ok(tourDetailEffect.includes('fullTour?.slug === tourDetailSlug'), 'Fetched tour data must match the requested route slug');
 assert.ok(app.includes('if (currentTourDetail && currentTourDetail.slug === tourDetailSlug)'), 'The page never renders a previous tour under a new URL');
