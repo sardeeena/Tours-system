@@ -72,3 +72,8 @@ The first-party session metadata currently stores UTM values when a consented se
 3. Confirm `purchase` does not appear for pending or unpaid bookings.
 4. After creating the custom definitions, wait 24–48 hours and verify the dimensions/metrics in Explorations.
 5. Compare GA4 counts with the first-party visitor funnel only over identical date ranges and with consent coverage noted. They are not expected to match when visitors deny consent or use blockers.
+
+
+## Production remediation addendum — 29 November 2026
+
+Property IDs, measurement IDs, timezone and currency in this runbook are historical configuration observations and must be rechecked in the currently connected GA4 property before changes. Do not replace live GTM/GA4 identifiers based on this document alone. Validate consent behavior and ensure no customer-identifying booking data is sent as analytics parameters. Any Admin API configuration change remains a separate owner-approved task.
