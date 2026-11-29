@@ -289,3 +289,8 @@ To advance the platform from its current production-ready foundation to full ent
 ---
 
 *End of Technical Audit Report.*
+
+
+## Historical audit clarification — 29 November 2026
+
+This audit is a dated snapshot. Preserve its original evidence and compare each finding with the current source, CI and production state before treating it as resolved. The active remediation requires a current page/feature inventory, route-level browser checks, performance evidence, SEO/indexing validation and operator sign-off. No historic pass statement substitutes for current verification.
