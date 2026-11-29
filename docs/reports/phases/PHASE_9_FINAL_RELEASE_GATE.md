@@ -57,3 +57,8 @@ Before executing `vercel --prod` or repointing DNS for `https://awesomeadventure
 - [ ] **Configure Transactional Email / WhatsApp:** Supply Resend API key and Meta WhatsApp Cloud API credentials to verify real guest delivery.
 - [ ] **Final Smoke Test:** Verify one complete booking cycle in the staging environment.
 - [ ] **Production DNS Cutover:** Follow the step-by-step DNS and domain linking instructions in `manual.md`.
+
+
+## Current release gate addendum — 29 November 2026
+
+This is a historical release gate and must be reconciled with the active remediation tracker. The current release cannot be approved until every functional, security, SEO, performance, localization, backup and operational blocker is resolved and verified on the exact PR head. Keep PRs unmerged and production undeployed while the owner has explicitly placed the release on hold.
