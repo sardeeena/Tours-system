@@ -6206,6 +6206,10 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   if (statusCode === 200 && pageKind !== 'not-found') {
     body += '<nav aria-label="Site information and policies"><p class="seo-muted">Useful pages: ' +
       '<a href="/about">About</a> · ' +
+      '<a href="/excursions">Excursions</a> · ' +
+      '<a href="/destinations">Destinations</a> · ' +
+      '<a href="/experiences">Experiences</a> · ' +
+      '<a href="/blog">Travel Journal</a> · ' +
       '<a href="/exclusive">Exclusive private trips</a> · ' +
       '<a href="/contact">Contact</a> · ' +
       '<a href="/privacy">Privacy Policy</a> · ' +
