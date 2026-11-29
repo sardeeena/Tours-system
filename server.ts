@@ -20,7 +20,7 @@ import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting
 import { getTourAdultRateEur } from './src/services/pricingService';
 import { HERO_IMAGE_URL } from './src/config/media';
 import { APP_CONFIG } from './src/config/appConfig';
-import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
+import { ADDITIONAL_MANAGED_LOCALES, EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
 import { PRIVATE_UI_SOURCE_CATALOG } from './src/i18n/privateUiCatalog.generated';
 import { resolveWhatsAppLocaleLanguageMap, selectWhatsAppTemplateLanguage } from './src/lib/whatsappLocaleMapping';
@@ -3551,10 +3551,11 @@ app.get('/api/content-translations/resolve', rateLimit(90, 60_000), cachePublicR
 
 // Super Admin + AAL2 bulk translation generation. Every generated row is a draft;
 // this endpoint never marks content reviewed or publishes it.
-const BULK_TRANSLATION_LOCALES: Record<string, string> = Object.fromEntries(
-  EUROPEAN_LOCALE_ROLLOUT.filter((locale) => locale.code !== 'en')
-    .map((locale) => [locale.code, locale.englishName]),
-);
+const BULK_TRANSLATION_LOCALES: Record<string, string> = Object.fromEntries([
+  ...EUROPEAN_LOCALE_ROLLOUT.filter((locale) => locale.code !== 'en')
+    .map((locale) => [locale.code, locale.englishName] as const),
+  ...ADDITIONAL_MANAGED_LOCALES.map((locale) => [locale.code, locale.englishName] as const),
+]);
 async function getBulkTranslationCandidates(): Promise<Array<{ entity_type: string; entity_key: string }>> {
   if (!serverSupabase) throw new Error('Translation database unavailable.');
   const results = await Promise.all([
@@ -6400,7 +6401,8 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${seoHtmlEscape(canonical)}" />`);
   html = html.replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, '');
   if (localePath) {
-    html = html.replace(/<html\b([^>]*)>/i, (_match, attrs) => '<html' + String(attrs).replace(/\s+lang=["'][^"']*["']/i, '').replace(/\s+dir=["'][^"']*["']/i, '') + ' lang="' + escapeXml(localePath.locale) + '" dir="' + 'ltr' + '">');
+    const localeDirection = localePath.locale === 'ar' ? 'rtl' : 'ltr';
+    html = html.replace(/<html\b([^>]*)>/i, (_match, attrs) => '<html' + String(attrs).replace(/\s+lang=["'][^"']*["']/i, '').replace(/\s+dir=["'][^"']*["']/i, '') + ' lang="' + escapeXml(localePath.locale) + '" dir="' + localeDirection + '">');
     const alternateLinks: string[] = [];
     alternateLinks.push('<link rel="alternate" hreflang="en" href="' + escapeXml(origin + path) + '">');
     alternateLinks.push('<link rel="alternate" hreflang="x-default" href="' + escapeXml(origin + path) + '">');
