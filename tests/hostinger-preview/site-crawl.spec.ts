@@ -30,9 +30,9 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
       }
 
       const html = await response.text();
-      const hasTitle = /<title(?:\\s[^>]*)?>[\\s\\S]*?<\\/title>/i.test(html);
-      const hasH1 = /<h1(?:\\s[^>]*)?>[\\s\\S]*?<\\/h1>/i.test(html);
-      const hasRootContent = html.length > 1_000 && /<body(?:\\s[^>]*)?>/i.test(html);
+      const hasTitle = /<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i.test(html);
+      const hasH1 = /<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i.test(html);
+      const hasRootContent = html.length > 1_000 && /<body(?:\s[^>]*)?>/i.test(html);
 
       if (response.status() !== 200 || !hasTitle || !hasH1 || !hasRootContent) {
         return `${path}: status=${response.status()}, title=${hasTitle}, h1=${hasH1}, htmlBytes=${html.length}`;
