@@ -58,13 +58,7 @@ export const HOMEPAGE_FAQS = [
  * Resolves current website origin safely across SSR / browser contexts
  */
 export function getAppOrigin(): string {
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    const hostname = window.location.hostname.toLowerCase();
-    if (hostname === 'awesomeadventure.tours' || hostname === 'www.awesomeadventure.tours') {
-      return 'https://awesomeadventure.tours';
-    }
-    return window.location.origin;
-  }
+  // Preview, localhost and custom preview hosts must not leak into canonical URLs.
   return 'https://awesomeadventure.tours';
 }
 
