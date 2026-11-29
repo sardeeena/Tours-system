@@ -19,6 +19,7 @@ import { EXPECTED_AWESOME_ADVENTURE_TOURS_SUPABASE_PROJECT_REF, isExpectedAwesom
 import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting';
 import { getTourAdultRateEur } from './src/services/pricingService';
 import { HERO_IMAGE_URL } from './src/config/media';
+import { APP_CONFIG } from './src/config/appConfig';
 import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
 import { PRIVATE_UI_SOURCE_CATALOG } from './src/i18n/privateUiCatalog.generated';
@@ -38,6 +39,16 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     return res.redirect(308, `https://awesomeadventure.tours${req.originalUrl}`);
   }
   next();
+});
+
+// Keep the former legal-page URL as a permanent redirect so old links and
+// indexed references consolidate on the current canonical Privacy route.
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const normalizedPath = req.path.replace(/\/+$/, '') || '/';
+  if (normalizedPath.toLowerCase() !== '/privacy-policy') return next();
+  const queryIndex = req.originalUrl.indexOf('?');
+  const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+  return res.redirect(301, `/privacy${query}`);
 });
 
 const PORT = process.env.PORT || 3000;
@@ -1339,8 +1350,8 @@ app.post('/api/webhooks/whatsapp', rateLimit(180, 60_000), async (req: Request, 
 app.get('/api/config', rateLimit(120, 60_000), (_req: Request, res: Response) => {
   res.json({
     brandName: 'Awesome Adventure Tours',
-    hotline: '+20 151 5212741',
-    whatsappUrl: 'https://wa.me/201515212741',
+    hotline: APP_CONFIG.SUPPORT_PHONE,
+    whatsappUrl: `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '')}`, 
     operatingHours: '06:00 - 22:00 EET (Daily)',
     currencyDefault: 'EUR',
     supportedCurrencies: ['EUR', 'USD', 'GBP', 'EGP'],
@@ -4621,10 +4632,15 @@ app.get('/sitemap.xml', cachePublicResponse(300_000, 'public, max-age=300, stale
   const urls = new Map<string, string | undefined>();
   const alternatesByUrl = new Map<string, Map<string, string>>();
   const seoExclusions = await loadAwesomeAdventureToursSeoIndexExclusions();
+  const staticPages = await loadAwesomeAdventureToursPages();
   for (const route of AWESOME_ADVENTURE_TOURS_CORE_PUBLIC_PATHS) {
     const pageSlug = route === '/' ? 'home' : route.slice(1);
-    if (seoExclusions.pageSlugs.has(pageSlug)) continue;
-    urls.set(`${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}${route === '/' ? '/' : route}`, undefined);
+    const staticPage = staticPages.find((page: any) => page?.slug === pageSlug);
+    if (seoExclusions.pageSlugs.has(pageSlug) || staticPage?.seoIndexable === false) continue;
+    urls.set(
+      `${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}${route === '/' ? '/' : route}`,
+      toSitemapDate(staticPage?.updated_at || staticPage?.lastUpdated)
+    );
   }
 
   if (publicSupabase) {
@@ -4815,7 +4831,7 @@ app.get('/llms.txt', cachePublicResponse(300_000, 'public, max-age=300, stale-wh
     '',
     '## Business identity',
     '- Operator: Awesome Adventure Tours',
-    '- Telephone: +20 151 5212741',
+    `- Telephone: ${APP_CONFIG.SUPPORT_PHONE}`, 
     '- Office: 2nd floor, Bostan Cafe, Madres, Hurghada, Red Sea Governorate, Egypt',
     '- Service area: Hurghada, Egypt’s Red Sea coast and selected destinations across Egypt',
     '- Customer-service languages: Multilingual support for international travellers; contact us in your preferred language',
@@ -5825,7 +5841,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
       <h2>Explore published excursions</h2><p><a href="/excursions">Browse all excursions</a></p>
       <div class="seo-grid">${cards || '<p>Explore the excursions catalogue for currently published experiences and details.</p>'}</div>
       <h2>About Awesome Adventure Tours</h2><p>Explore our <a href="/about">about page</a>, learn about <a href="/booking-conditions">booking terms and conditions</a>, or <a href="/contact">contact our Hurghada team</a>.</p>
-      <p>Phone: <a href="tel:+201515212741">+20 151 5212741</a></p></main>`;
+      <p>Phone: <a href="tel:${APP_CONFIG.SUPPORT_PHONE.replace(/\s/g, '')}">${seoHtmlEscape(APP_CONFIG.SUPPORT_PHONE)}</a></p></main>`;
   } else if (path === '/destinations') {
     pageKind = 'destinations';
     seoIdentifier = 'destinations';
@@ -6257,7 +6273,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     url: origin,
     logo: `${origin}/logo.png`,
     description: 'Excursions and experiences along Egypt’s Red Sea coast, based in Hurghada, Egypt.',
-    telephone: '+201515212741',
+    telephone: APP_CONFIG.SUPPORT_PHONE,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '2nd floor, Bostan Cafe, Madres',
@@ -6273,7 +6289,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     knowsAbout: ['Red Sea coastal experiences', 'Boat trips', 'Island day trips', 'Snorkeling', 'Scuba diving', 'Desert safaris', 'Hurghada travel experiences'],
     contactPoint: [{
       '@type': 'ContactPoint',
-      telephone: '+201515212741',
+      telephone: APP_CONFIG.SUPPORT_PHONE,
       contactType: 'customer service',
       availableLanguage: 'Multilingual',
       url: `${origin}/contact`,
@@ -6477,7 +6493,7 @@ async function startServer() {
         '- Full agent index: https://awesomeadventure.tours/llms.txt',
         '',
         '## Contact',
-        '- Phone: +20 151 5212741',
+        `- Phone: ${APP_CONFIG.SUPPORT_PHONE}`, 
         '- Office: 2nd floor, Bostan Cafe, Madres, Hurghada, Red Sea Governorate, Egypt',
         '',
         '## Published excursions',

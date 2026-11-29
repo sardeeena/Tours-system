@@ -34,3 +34,10 @@ test('production PWA manifest and service worker assets are served', async ({ re
   expect(workerResponse.status()).toBe(200);
   expect(workerResponse.headers()['content-type']).toContain('javascript');
 });
+
+
+test('legacy privacy-policy URL permanently redirects to the canonical privacy page and preserves query parameters', async ({ request }) => {
+  const response = await request.get('/privacy-policy?source=legacy', { maxRedirects: 0 });
+  expect(response.status()).toBe(301);
+  expect(response.headers().location).toBe('/privacy?source=legacy');
+});

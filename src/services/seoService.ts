@@ -1,4 +1,5 @@
 import { Category, Tour } from '../types';
+import { APP_CONFIG } from '../config/appConfig';
 import { supabase, isSupabaseConfigured } from './supabaseClient';
 import { readPublicDataCache, writePublicDataCache } from './publicDataCache';
 
@@ -253,13 +254,13 @@ export const seoService = {
         seller: {
           '@type': 'TravelAgency',
           name: SITE_NAME,
-          telephone: '+201515212741',
+          telephone: APP_CONFIG.SUPPORT_PHONE,
         },
       },
       provider: {
         '@type': 'TravelAgency',
         name: SITE_NAME,
-        telephone: '+201515212741',
+        telephone: APP_CONFIG.SUPPORT_PHONE,
         url: origin,
       },
       itinerary: {
@@ -384,7 +385,7 @@ export const seoService = {
       alternateName: 'Awesome Adventure Tours',
       description: DEFAULT_DESCRIPTION,
       url: origin,
-      telephone: '+201515212741',
+      telephone: APP_CONFIG.SUPPORT_PHONE,
       priceRange: '€€',
       currenciesAccepted: 'EUR, USD, GBP, EGP',
       paymentAccepted: 'Cash, Credit Card, Pay at Pickup',

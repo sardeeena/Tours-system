@@ -154,6 +154,34 @@ const llmsDestinationBlock = server.slice(llmsDestinationStart, server.indexOf("
 assert.match(sitemapDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'Sitemap excludes unnamed, thin and explicitly noindex destinations consistently');
 assert.match(llmsDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'llms.txt excludes the same destinations as the sitemap');
 assert.match(server, /app\.get\('\/sitemap\.xml'/, 'Public XML sitemap endpoint remains registered');
+assert.match(server, /normalizedPath\.toLowerCase\(\) !== '\/privacy-policy'[\s\S]*?res\.redirect\(301, `\/privacy\$\{query\}`\)/, 'Legacy privacy-policy URLs permanently redirect to the current canonical privacy route');
+const seoService = read('../src/services/seoService.ts');
+assert.match(seoService, /APP_CONFIG\.SUPPORT_PHONE/, 'Tour JSON-LD uses the central support phone configuration');
+assert.doesNotMatch(seoService, /\+201515212741/, 'Tour JSON-LD does not retain a hard-coded support phone number');
+assert.match(server, /APP_CONFIG\.SUPPORT_PHONE/, 'Server-rendered Organization and ContactPoint schema use the central support phone');
+assert.doesNotMatch(server, /\+201515212741/, 'Server-rendered schema does not retain a hard-coded support phone number');
+const brandCleanupMigration = read('../supabase/migrations/20261129100200_remove_legacy_red_sea_excursions_brand_copy.sql');
+const retiredCategoryPhrase = 'Red Sea ' + 'excursions';
+const oldArticleAnchor = 'current Hurghada and ' + retiredCategoryPhrase;
+assert.ok(brandCleanupMigration.includes(oldArticleAnchor), 'Brand cleanup migration targets the legacy article anchor');
+assert.ok(brandCleanupMigration.includes('current Hurghada boat trips, island days and desert safaris'), 'Brand cleanup migration supplies the updated article anchor');
+assert.ok(brandCleanupMigration.includes(retiredCategoryPhrase), 'Brand cleanup migration targets the legacy About SEO wording');
+assert.ok(brandCleanupMigration.includes('boat trips, island experiences and desert tours'), 'Brand cleanup migration supplies the updated About SEO description');
+const retiredBrandPhrases = ['Kemet ' + 'Spirit', 'Red Sea ' + 'Voyages', 'Red Sea ' + 'Excursions'];
+for (const [label, source] of [['static pages', pages], ['SEO config', seoConfig], ['SEO service', seoService], ['server-rendered pages', server], ['footer', footer]]) {
+  assert.ok(!retiredBrandPhrases.some((phrase) => source.toLowerCase().includes(phrase.toLowerCase())), `Public ${label} source does not expose retired brand wording`);
+}
+
+
+
+
+const sitemapCoreStart = server.indexOf("app.get('/sitemap.xml'");
+const sitemapCoreEnd = server.indexOf('if (publicSupabase)', sitemapCoreStart);
+const sitemapCoreBlock = server.slice(sitemapCoreStart, sitemapCoreEnd);
+assert.match(sitemapCoreBlock, /const staticPages = await loadAwesomeAdventureToursPages\(\)/, 'Sitemap uses the current static-page records when generating core public URLs');
+assert.match(sitemapCoreBlock, /staticPage\?\.seoIndexable === false/, 'Core sitemap URLs respect explicit static-page noindex settings');
+assert.match(sitemapCoreBlock, /toSitemapDate\(staticPage\?\.updated_at \|\| staticPage\?\.lastUpdated\)/, 'Core static-page sitemap entries expose their real last-modified date');
+
 assert.match(server, /app\.get\('\/llms\.txt'/, 'AI discovery llms.txt endpoint remains registered');
 const tourRendererStart = server.indexOf("} else if (path.startsWith('/excursions/'))");
 const tourRendererEnd = server.indexOf("} else if (path === '/blog')", tourRendererStart);
