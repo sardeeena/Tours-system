@@ -13,8 +13,8 @@ assert.ok(anonKey, 'SUPABASE_ANON_KEY must be set to verify direct anonymous wri
 const admin = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const anon = createClient(supabaseUrl, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const slug = `guest-review-persistence-fixture-${Date.now()}`;
-let tourId: string | null = null;
-let reviewId: string | null = null;
+let tourId = null;
+let reviewId = null;
 
 try {
   const { data: tour, error: tourError } = await admin.from('tours').insert({
