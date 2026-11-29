@@ -63,3 +63,8 @@ This checklist defines the criteria required for sign-off prior to production pr
 | Provider Honesty | Disconnected providers marked as offline; no silent fakes | Verified in Test Suite 8 | Verified in Test Suite 8 |
 | Email Relay Delivery | Real staging SMTP / Resend test transactional email | N/A (Requires Test API Keys) | **Pending Live Test Credentials** |
 | WhatsApp Business Delivery | Meta WhatsApp Cloud API sandbox notification | N/A (Requires Test API Keys) | **Pending Live Test Credentials** |
+
+
+## Current staging acceptance addendum — 29 November 2026
+
+Re-run this checklist on an isolated staging environment using the current release candidate. Cover guest and authenticated journeys, all public routes, private trips, review moderation, admin roles, finance, support, email and translation routes. Confirm staging credentials and data are not shared with production. Record commit SHA and test evidence; do not check off historical results as current.
