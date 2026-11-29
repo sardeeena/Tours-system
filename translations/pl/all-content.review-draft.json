@@ -11,8 +11,8 @@
     "static_page": 10,
     "ui_catalog": 1,
     "public_ui_messages": 81,
-    "private_ui_messages": 1094,
-    "ui_catalog_messages": 1175,
+    "private_ui_messages": 1097,
+    "ui_catalog_messages": 1178,
     "source_records": 114
   },
   "records": [
@@ -5208,9 +5208,12 @@
         "private.text.3aa5a03d": "Przeglądaj wszystkie destynacje",
         "private.text.92ec4649": "Zobacz wszystkie wycieczki",
         "private.text.94152500": "Ekskluzywne wycieczki prywatne",
-        "private.text.f7e926a6": "Odkryj wszystkie atrakcje"
+        "private.text.f7e926a6": "Odkryj wszystkie atrakcje",
+        "private.text.4708a42c": "Przeglądaj wycieczki ",
+        "private.text.b0661084": "Nie mogliśmy znaleźć wybranej wycieczki. Mogła zostać wycofana z publikacji lub jej link do rezerwacji jest nieaktualny. Wróć do katalogu wycieczek i wybierz dostępną wycieczkę. ",
+        "private.text.cd41b3d5": "Ta wycieczka jest niedostępna do rezerwacji"
       },
-      "private_ui_message_count": 1094
+      "private_ui_message_count": 1097
     },
     {
       "entity_type": "tour",
