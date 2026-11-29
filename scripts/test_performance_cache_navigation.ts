@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,12 +18,19 @@ const seo = read('../src/services/seoService.ts');
 const blog = read('../src/services/blogService.ts');
 const exclusive = read('../src/services/exclusiveTripService.ts');
 const html = read('../index.html');
+const heroMedia = read('../src/config/media.ts');
+const heroAssetBytes = statSync(new URL('../public/images/hero-white-island.webp', import.meta.url)).size;
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 const worker = read('../public/sw.js');
 const app = read('../src/App.tsx');
 const header = read('../src/components/common/Header.tsx');
 const server = read('../server.ts');
 const viteConfig = read('../vite.config.ts');
+
+assert.match(heroMedia, /HERO_IMAGE_URL = '\/images\/hero-white-island\.webp'/, 'Homepage hero uses the locally optimized asset rather than the 478 KB storage original');
+assert.ok(heroAssetBytes <= 100_000, `Optimized homepage hero must remain at or below 100 KB (got ${heroAssetBytes} bytes)`);
+assert.match(html, /rel="preload" as="image" href="\/images\/hero-white-island\.webp"/, 'Initial HTML preloads the optimized local hero asset');
+assert.match(html, /og:image" content="https:\/\/awesomeadventure\.tours\/images\/hero-white-island\.webp"/, 'Social metadata points at the production-hosted optimized hero');
 
 assert.match(cache, /localStorage\.getItem/, 'public catalogue cache persists across page reloads');
 assert.match(cache, /localStorage\.setItem/, 'public catalogue cache stores successful reads');
