@@ -69,7 +69,7 @@ assert.match(app, /const needsDestinations = isDestinationRoute \|\| \(isHome &&
 assert.match(app, /const needsCategories = path === '\/experiences' \|\| path === '\/excursions' \|\| \(isHome && refreshAll\)/, 'category data is loaded on experience and excursions routes or explicit homepage refreshes');
 assert.match(app, /onEnter=\{refreshPublishedDestinations\}/, 'homepage destination data is loaded as its section approaches');
 assert.match(app, /onEnter=\{refreshPublishedCategories\}/, 'homepage category data is loaded as its section approaches');
-assert.match(app, /rootMargin: '400px 0px'/, 'below-the-fold sections load shortly before entering view');
+assert.match(app, /rootMargin: '200px 0px'/, 'below-the-fold sections load shortly before entering view');
 assert.match(app, /const PopularTours = lazy\(/, 'tour-card code is split from the initial homepage bundle');
 assert.match(app, /const ReviewsSection = lazy\(/, 'review content is split from the initial homepage bundle');
 const hero = read('../src/components/home/Hero.tsx');
