@@ -4621,10 +4621,15 @@ app.get('/sitemap.xml', cachePublicResponse(300_000, 'public, max-age=300, stale
   const urls = new Map<string, string | undefined>();
   const alternatesByUrl = new Map<string, Map<string, string>>();
   const seoExclusions = await loadAwesomeAdventureToursSeoIndexExclusions();
+  const staticPages = await loadAwesomeAdventureToursPages();
   for (const route of AWESOME_ADVENTURE_TOURS_CORE_PUBLIC_PATHS) {
     const pageSlug = route === '/' ? 'home' : route.slice(1);
-    if (seoExclusions.pageSlugs.has(pageSlug)) continue;
-    urls.set(`${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}${route === '/' ? '/' : route}`, undefined);
+    const staticPage = staticPages.find((page: any) => page?.slug === pageSlug);
+    if (seoExclusions.pageSlugs.has(pageSlug) || staticPage?.seoIndexable === false) continue;
+    urls.set(
+      `${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}${route === '/' ? '/' : route}`,
+      toSitemapDate(staticPage?.updated_at || staticPage?.lastUpdated)
+    );
   }
 
   if (publicSupabase) {
