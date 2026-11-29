@@ -79,3 +79,8 @@ The French, Dutch and Polish JSON files in this PR are review drafts, not approv
 - No translation was imported, marked reviewed or published.
 - No tour prices, booking rules, availability, pickup settings, itinerary, inclusions or cancellation terms were changed.
 - No category SEO metadata was populated. The selected-filter metadata path now reads the CMS fields, but the fields remain empty and there are no dedicated category landing pages.
+
+
+## Production remediation addendum — 29 November 2026
+
+The counts and observations above are a dated, read-only snapshot and must not be presented as a live current count without a fresh query. The translation bundles remain review drafts unless the current database explicitly records human approval and publication. Keep source product facts, pickup mappings, age guidance, cancellation terms and prices unchanged until the operator verifies them. Current remediation must recheck public page output against the live catalogue and record any drift rather than silently overwriting source data.
