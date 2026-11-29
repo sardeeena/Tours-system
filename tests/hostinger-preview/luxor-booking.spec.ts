@@ -59,3 +59,41 @@ test('Luxor destination page is self-canonical and indexable', async ({ page }) 
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 });
+
+test('guest can complete the review form without administrator privileges', async ({ page }) => {
+  await page.route('**/api/reviews/submit', async (route) => {
+    const request = route.request();
+    const payload = request.postDataJSON();
+    expect(request.method()).toBe('POST');
+    expect(request.headers()['authorization']).toBeUndefined();
+    expect(payload).toMatchObject({
+      tourSlug: luxorSlug,
+      authorName: 'Preview Guest',
+      rating: 5,
+      travelerType: 'Couple',
+    });
+    expect(payload.comment.length).toBeGreaterThanOrEqual(20);
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, status: 'pending', reviewId: 'preview-only-review' }),
+    });
+  });
+
+  const response = await page.goto(new URL(luxorPath, previewUrl).toString(), {
+    waitUntil: 'domcontentloaded',
+    timeout: 60_000,
+  });
+  expect(response?.status()).toBe(200);
+
+  await page.getByRole('tab', { name: 'Reviews' }).click();
+  await page.getByRole('button', { name: 'Write a Review' }).click();
+  await page.locator('input[placeholder="e.g. Thomas K."]').fill('Preview Guest');
+  await page.locator('textarea[placeholder^="Tell us about"]').fill(
+    'This is a preview-only guest review used to verify the public submission flow.'
+  );
+  await page.locator('form .flex.space-x-1 svg').nth(4).click();
+  await page.getByRole('button', { name: 'Submit Review' }).click();
+
+  await expect(page.getByText('Thank You for Your Feedback!')).toBeVisible({ timeout: 15_000 });
+});
