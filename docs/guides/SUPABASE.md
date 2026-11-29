@@ -42,3 +42,8 @@ Always verify the project reference in the Supabase dashboard before running SQL
 The production database is larger than the legacy 33-table schema described in archived documentation. Use the live schema and current migrations as the source of truth; do not use old table counts or old seed SQL as a basis for changes.
 
 For project-specific deployment configuration, use [the Hostinger deployment guide](./HOSTINGER_DEPLOYMENT_GUIDE.md). For administrator account lifecycle, use [the admin account guide](./ADMIN_ACCOUNT_LIFECYCLE.md).
+
+
+## Production remediation addendum — 29 November 2026
+
+The current production Supabase project is Awesome Adventure Tours; this guide must not be used to target another project. Before any operation, verify the project reference and compare all local and remote migration versions. Never run reset, seed, push or repair commands to diagnose migration history. Keep service-role credentials out of the browser, source control and logs, and test RLS for both permitted and denied roles. The latest recorded parity snapshot is dated and must be repeated before release.
