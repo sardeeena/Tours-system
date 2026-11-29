@@ -102,8 +102,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-3.5">
               <img 
-                src="/logo.png" 
-                alt="Awesome Adventure Tours Logo" 
+                src="/images/logo.webp" 
+                alt="Awesome Adventure Tours Logo" loading="lazy" decoding="async" fetchPriority="low" 
                 width="160"
                 height="160"
                 loading="lazy"
