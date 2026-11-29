@@ -1829,7 +1829,6 @@ function MainApp() {
         onOpenMyBooking={() => navigate('/my-booking')}
         onNavigateHome={() => navigate('/')}
         onNavigateExcursions={() => navigate('/excursions')}
-        onNavigateBooking={() => navigate('/booking')}
         onNavigateLogin={() => navigate('/login')}
         onNavigateRegister={() => navigate('/register')}
         onNavigateAccount={() => navigate('/account')}
