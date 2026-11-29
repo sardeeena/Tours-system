@@ -158,6 +158,9 @@ assert.match(server, /normalizedPath\.toLowerCase\(\) !== '\/privacy-policy'[\s\
 const seoService = read('../src/services/seoService.ts');
 assert.match(seoService, /APP_CONFIG\.SUPPORT_PHONE/, 'Tour JSON-LD uses the central support phone configuration');
 assert.doesNotMatch(seoService, /\+201515212741/, 'Tour JSON-LD does not retain a hard-coded support phone number');
+assert.match(server, /APP_CONFIG\.SUPPORT_PHONE/, 'Server-rendered Organization and ContactPoint schema use the central support phone');
+assert.doesNotMatch(server, /\+201515212741/, 'Server-rendered schema does not retain a hard-coded support phone number');
+
 
 
 const sitemapCoreStart = server.indexOf("app.get('/sitemap.xml'");
