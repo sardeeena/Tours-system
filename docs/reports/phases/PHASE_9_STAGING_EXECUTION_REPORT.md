@@ -100,3 +100,8 @@ Phase 8 reported **311 passing assertions across 13 test suites**. We independen
   - `STG-FIN-10`: Live Stripe/PayPal Sandbox Processing (BLOCKED — Sandbox secrets unprovisioned)
   - `STG-COM-01`: Live SMTP / Resend Transactional Email Delivery (BLOCKED — Sandbox secrets unprovisioned)
   - `STG-COM-02`: Live WhatsApp Cloud API Message Delivery (BLOCKED — Sandbox secrets unprovisioned)
+
+
+## Historical staging execution clarification — 29 November 2026
+
+This report describes a prior staging execution. Repeat the tests against the current commit and a known isolated staging dataset before relying on the results. Record actual run timestamps, failures, skipped cases and environment differences. Historical pass status must not be represented as current production verification.
