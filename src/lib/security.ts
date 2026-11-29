@@ -69,7 +69,7 @@ export function isValidPhoneNumber(phone: string): boolean {
 }
 
 /**
- * Accepts new nine-character references and previously issued formats so
+ * Accepts the current date-based AWE references and previously issued formats so
  * existing customers can continue retrieving their original bookings.
  */
 export function isValidBookingReference(ref: string): boolean {
