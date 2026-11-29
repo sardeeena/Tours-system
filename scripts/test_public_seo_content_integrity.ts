@@ -155,6 +155,7 @@ const blogSeoEnd = app.indexOf("if (['/login'", blogSeoStart);
 const blogSeoRoute = app.slice(blogSeoStart, blogSeoEnd);
 assert.ok(!blogSeoRoute.includes('seoService.apply'), 'App does not overwrite article-specific server SEO with a generic blog title');
 assert.ok(blogPage.includes('article.seo_title') && blogPage.includes('article.seo_description'), 'Blog articles apply their own stored SEO title and description');
+assert.match(blogPage, /fetchPriority="high" decoding="async"/, 'Above-the-fold article cover image receives high fetch priority and asynchronous decoding');
 assert.ok(server.includes('function seoRenderInline('), 'Server-rendered blog content has a dedicated safe Markdown inline renderer');
 assert.ok(blogContent.includes("const Tag = heading[1].length <= 2 ? 'h2' : 'h3'"), 'Hydrated blog Markdown maps level-one and level-two headings to h2 beneath the article h1, and level-three headings to h3');
 assert.ok(server.includes("const headingTag = headingLevel <= 2 ? 'h2' : 'h3'"), 'Server-rendered blog headings use the same accessible hierarchy as the hydrated article');
