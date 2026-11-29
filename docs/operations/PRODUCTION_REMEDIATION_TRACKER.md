@@ -172,3 +172,6 @@ A read-only scan of public catalogue and SEO metadata found two remaining generi
 ## Header Book Now behavior — 29 November 2026
 
 The public header's Book Now button intentionally navigates to /excursions so visitors choose a published tour before entering the booking flow; it does not open a booking form without a selected tour. The App supplied an unused onNavigateBooking callback to Header, so that dead prop was removed. A Playwright regression now clicks Book Now and verifies navigation to the excursions catalogue. This is the intended behavior, not a broken direct-booking link.
+
+ 
+The same retired-wording scan found zero published customer reviews containing those phrases. The two database matches identified above are the only current public catalogue/SEO records found in the reviewed content tables; user-generated review content is not modified.
