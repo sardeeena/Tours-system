@@ -306,7 +306,7 @@ export const STATIC_ROUTE_SEO: Record<string, (origin: string, locale?: string) 
     ],
     canonicalUrl: `${origin}/excursions`,
     ogType: 'website',
-    ogImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    ogImage: HERO_IMAGE_URL,
     ogImageAlt: 'White sandbar beach in the Red Sea',
     twitterCard: 'summary_large_image',
     schemaJsonLd: generateBreadcrumbsJsonLd(
