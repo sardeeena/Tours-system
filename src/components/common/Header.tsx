@@ -488,7 +488,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             id="book-excursion-header-btn"
             onClick={handleBookingClick}
-            className="inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-xl shadow-xs transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-xl shadow-xs transition-all motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
           >
             {t('nav.bookExcursion')}
           </button>
@@ -499,7 +499,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={handleBookingClick}
-            className="hidden sm:inline-flex min-h-11 items-center px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-lg shadow-xs transition-all hover:scale-[1.02] active:scale-[0.96] cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex min-h-11 items-center px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-lg shadow-xs transition-all motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.96] cursor-pointer whitespace-nowrap"
           >
             <span>{t('nav.bookExcursion')}</span>
           </button>
