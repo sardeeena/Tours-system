@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-lighthouse-${{ github.event.pull_request.number }}
+  group: production-lighthouse-performance-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   lighthouse:
-    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard' || github.head_ref == 'test/guest-review-persistence-and-release-gates'
+    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
