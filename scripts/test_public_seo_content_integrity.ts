@@ -197,6 +197,10 @@ assert.doesNotMatch(cookieConsent, /GTM-MZVP38WC/, 'Retired Google Tag Manager c
 assert.match(cookieConsent, /choices\.marketing && !document\.getElementById\('aat-gtm-script'\)/, 'Google Tag Manager loads only after marketing consent');
 assert.match(cookieConsent, /gtag\?\.\('consent', 'update'/, 'Google Consent Mode is updated when visitors save their preferences');
 assert.match(blogPage, /getPublishedBlogPosts\(60\)/, 'Blog catalogue can display all 50 planned published articles');
+const blogIndexSeoStart = server.indexOf("} else if (path === '/blog')");
+const blogIndexSeoEnd = server.indexOf("} else if (path.startsWith('/blog/'))", blogIndexSeoStart);
+const blogIndexSeo = server.slice(blogIndexSeoStart, blogIndexSeoEnd);
+assert.match(blogIndexSeo, /\.limit\(60\)/, 'Server-rendered blog index exposes links for all 50 planned published articles so sitemap URLs are internally discoverable');
 const blogSeoStart = app.indexOf("if (currentPath.startsWith('/blog/'))");
 const blogSeoEnd = app.indexOf("if (['/login'", blogSeoStart);
 const blogSeoRoute = app.slice(blogSeoStart, blogSeoEnd);
