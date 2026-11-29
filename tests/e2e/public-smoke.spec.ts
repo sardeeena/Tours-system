@@ -47,6 +47,11 @@ test('Exclusive private-trip catalogue renders with fixed-price-per-trip messagi
   await expect(page.getByText(/price is for the whole trip, not each person/i)).toBeVisible();
 });
 
+test('unpublished Arabic routes fail closed until the managed locale is fully published', async ({ page }) => {
+  const response = await page.goto('/ar/destinations/luxor');
+  expect(response?.status()).toBe(404);
+});
+
 test('not-found route has a rendered page', async ({ page }) => {
   const response = await page.goto('/this-route-should-not-exist-playwright');
   expect(response?.status()).toBeLessThan(500);
@@ -69,7 +74,17 @@ test('header menu stays compact across phone, tablet and laptop widths', async (
     await expect(languageSelect).toBeVisible();
     await expect(panel.locator('select')).toHaveCount(1);
     await expect(panel.getByText('Select language', { exact: true })).toHaveCount(0);
-    await expect(languageSelect.locator('option')).toHaveCount(11);
+    const publishedLocalesResponse = await page.request.get('/api/content-translations/locales');
+    if (publishedLocalesResponse.ok()) {
+      const publishedLocales = await publishedLocalesResponse.json();
+      expect(Array.isArray(publishedLocales.locales)).toBe(true);
+      expect(publishedLocales.locales).not.toContain('ar');
+      await expect(languageSelect.locator('option')).toHaveCount(publishedLocales.locales.length + 1);
+    } else {
+      // Local Vite smoke runs without production Supabase credentials expose English only.
+      await expect(languageSelect.locator('option')).toHaveCount(1);
+    }
+    await expect(languageSelect.locator('option[value="ar"]')).toHaveCount(0);
     await expect(page.locator('header a[aria-label="Visit the Awesome Adventure Tours blog"]').last()).toBeVisible();
     const bounds = await panel.boundingBox();
     expect(bounds).not.toBeNull();
