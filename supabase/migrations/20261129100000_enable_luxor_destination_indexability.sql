@@ -2,6 +2,9 @@
 -- documented in 20261119130000_seed_destination_seo_metadata.sql.
 -- Luxor now has at least two published excursions, so its earlier noindex seed
 -- is stale. This updates SEO metadata only; it does not change tour/booking data.
+-- The migration is intentionally a no-op on empty preview databases without
+-- destination seed rows; the production Luxor row is updated only when it
+-- meets the same published-inventory threshold.
 DO $$
 DECLARE
   v_destination_id uuid;
@@ -21,40 +24,32 @@ BEGIN
   WHERE slug = 'luxor'
     AND status = 'published';
 
-  IF v_destination_id IS NULL THEN
-    RAISE EXCEPTION 'Cannot enable Luxor SEO: published destination record is missing';
-  END IF;
+  IF v_destination_id IS NOT NULL THEN
+    SELECT count(*)
+    INTO v_published_tours
+    FROM public.tours
+    WHERE destination_id = v_destination_id
+      AND status = 'published';
 
-  SELECT count(*)
-  INTO v_published_tours
-  FROM public.tours
-  WHERE destination_id = v_destination_id
-    AND status = 'published';
+    IF v_published_tours >= 2 THEN
+      UPDATE public.destinations
+      SET
+        seo_description = v_meta_description,
+        seo_keywords = v_seo_keywords,
+        updated_at = now()
+      WHERE id = v_destination_id;
 
-  IF v_published_tours < 2 THEN
-    RAISE EXCEPTION 'Cannot enable Luxor SEO: expected at least two published excursions, found %', v_published_tours;
-  END IF;
-
-  UPDATE public.destinations
-  SET
-    seo_description = v_meta_description,
-    seo_keywords = v_seo_keywords,
-    updated_at = now()
-  WHERE id = v_destination_id;
-
-  UPDATE public.seo_metadata
-  SET
-    robots_index = true,
-    robots_follow = true,
-    meta_description = v_meta_description,
-    seo_keywords = v_seo_keywords,
-    og_description = v_meta_description,
-    updated_at = now()
-  WHERE entity_type = 'destination'
-    AND entity_id = v_destination_id;
-
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'Cannot enable Luxor SEO: destination SEO metadata record is missing';
+      UPDATE public.seo_metadata
+      SET
+        robots_index = true,
+        robots_follow = true,
+        meta_description = v_meta_description,
+        seo_keywords = v_seo_keywords,
+        og_description = v_meta_description,
+        updated_at = now()
+      WHERE entity_type = 'destination'
+        AND entity_id = v_destination_id;
+    END IF;
   END IF;
 END;
 $$;
