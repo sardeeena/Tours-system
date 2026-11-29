@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Header } from './components/common/Header';
-import { Footer } from './components/common/Footer';
-import { CookieConsent } from './components/common/CookieConsent';
-import { VisitorAnalyticsTracker } from './components/common/VisitorAnalyticsTracker';
 const WishlistDrawer = lazy(() => import('./components/common/WishlistDrawer').then(m => ({ default: m.WishlistDrawer })));
 const CompareModal = lazy(() => import('./components/common/CompareModal').then(m => ({ default: m.CompareModal })));
-import { CompareFloatingBar } from './components/common/CompareFloatingBar';
 import { Hero } from './components/home/Hero';
+const Footer = lazy(() => import('./components/common/Footer').then((module) => ({ default: module.Footer })));
+const CookieConsent = lazy(() => import('./components/common/CookieConsent').then((module) => ({ default: module.CookieConsent })));
+const VisitorAnalyticsTracker = lazy(() => import('./components/common/VisitorAnalyticsTracker').then((module) => ({ default: module.VisitorAnalyticsTracker })));
+const CompareFloatingBar = lazy(() => import('./components/common/CompareFloatingBar').then((module) => ({ default: module.CompareFloatingBar })));
+const SiteMotionSystem = lazy(() => import('./components/common/SiteMotionSystem').then((module) => ({ default: module.SiteMotionSystem })));
 const PopularTours = lazy(() => import('./components/home/PopularTours').then((module) => ({ default: module.PopularTours })));
 const ExperienceCategories = lazy(() => import('./components/home/ExperienceCategories').then((module) => ({ default: module.ExperienceCategories })));
 const DestinationsSection = lazy(() => import('./components/home/DestinationsSection').then((module) => ({ default: module.DestinationsSection })));
@@ -120,7 +121,6 @@ const AdminBlogManager = lazy(() => import('./components/admin/AdminBlogManager'
 const AdminTickets = lazy(() => import('./components/admin/AdminTickets').then(m => ({ default: m.AdminTickets })));
 const AdminLoginPage = lazy(() => import('./components/admin/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const HelpInquiryModal = lazy(() => import('./components/common/HelpInquiryModal').then(m => ({ default: m.HelpInquiryModal })));
-import { SiteMotionSystem } from './components/common/SiteMotionSystem';
 
 // CRM Modules (Lazy-Loaded)
 const CrmDashboard = lazy(() => import('./components/admin/crm/CrmDashboard').then(m => ({ default: m.CrmDashboard })));
@@ -278,6 +278,38 @@ function MainApp() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
     return parseLocalePath(window.location.pathname)?.pathname || window.location.pathname || '/';
   });
+
+  // Defer non-critical global UI and scroll-motion code until the browser is idle.
+  const [deferredUiReady, setDeferredUiReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const activate = () => {
+      if (!cancelled) setDeferredUiReady(true);
+    };
+    const idleWindow = window as unknown as {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (handle: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const handle = idleWindow.requestIdleCallback(activate, { timeout: 3500 });
+      return () => {
+        cancelled = true;
+        idleWindow.cancelIdleCallback?.(handle);
+      };
+    }
+    const handle = window.setTimeout(activate, 1800);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(handle);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (currentPath !== '/') {
+      document.getElementById('aat-home-paint-fallback')?.remove();
+      document.documentElement.classList.remove('aat-home-paint-fallback');
+    }
+  }, [currentPath]);
 
   const [searchParams, setSearchParams] = useState<URLSearchParams>(() => {
     return new URLSearchParams(window.location.search);
@@ -1824,9 +1856,13 @@ function MainApp() {
 
   return (
     <div className={`public-site min-h-screen flex flex-col bg-[#FAF8F5] dark:bg-[#0A1118] text-[#111A24] dark:text-[#F1F5F9] transition-colors duration-200 ${currentPath.startsWith('/admin') ? 'public-site-admin-route' : ''}`}>
-      <SiteMotionSystem />
-      <CookieConsent />
-      <VisitorAnalyticsTracker path={currentPath} />
+      {deferredUiReady && (
+        <Suspense fallback={null}>
+          <SiteMotionSystem />
+          <CookieConsent />
+          <VisitorAnalyticsTracker path={currentPath} />
+        </Suspense>
+      )}
       {/* Global Header */}
       <Header
         currentCurrency={currentCurrency}
@@ -1852,8 +1888,10 @@ function MainApp() {
         <Suspense fallback={<PublicPageLoadingFallback />}>{renderCurrentView()}</Suspense>
       </div>
 
-      {/* Global Commercial Footer */}
-      <Footer
+      {/* Global Commercial Footer is code-split and loaded only as visitors approach it. */}
+      <DeferredHomeSection minHeight="16rem">
+        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '16rem' }} />}>
+          <Footer
         onSelectDestination={(dest) => {
           setInitialSearchFilter({ destination: dest, category: 'All' });
           navigate('/excursions');
@@ -1871,8 +1909,10 @@ function MainApp() {
           setHelpSelectedTour(null);
           setIsHelpInquiryOpen(true);
         }}
-        onOpenCookieSettings={() => { window.dispatchEvent(new Event('awesome:open-cookie-settings')); }}
-      />
+          onOpenCookieSettings={() => { window.dispatchEvent(new Event('awesome:open-cookie-settings')); }}
+          />
+        </Suspense>
+      </DeferredHomeSection>
 
 
 
@@ -1905,11 +1945,13 @@ function MainApp() {
       )}
 
       {/* Floating Comparison Sticky Trigger Bar */}
-      {!isAdminRoute && (
-        <CompareFloatingBar
-          allTours={liveTours}
-          onOpenCompareModal={openCompare}
-        />
+      {deferredUiReady && !isAdminRoute && (
+        <Suspense fallback={null}>
+          <CompareFloatingBar
+            allTours={liveTours}
+            onOpenCompareModal={openCompare}
+          />
+        </Suspense>
       )}
 
       {/* Global Help & Support Inquiry Modal */}
