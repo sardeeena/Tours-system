@@ -25,8 +25,9 @@ assert.equal(regionalFallback.mapping.en, 'en_US');
 
 assert.equal(resolveWhatsAppLocaleLanguageMap('{not-json', 'en').valid, false);
 assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ xx: 'xx_XX' }), 'en').valid, false, 'Unknown application locales cannot be allowlisted.');
-assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ pt: 'pt_BR' }), 'en').valid, false, 'Locales outside the agreed 11-language scope cannot be allowlisted.');
-assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ ar: 'ar' }), 'en').valid, false, 'Locales outside the agreed 11-language scope cannot be allowlisted.');
+assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ pt: 'pt_BR' }), 'en').valid, false, 'Locales outside the configured language catalogue cannot be allowlisted.');
+assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ ar: 'ar' }), 'en').valid, true, 'Arabic is a supported app locale and may be mapped when a Meta template is explicitly approved.');
+assert.equal(selectWhatsAppTemplateLanguage('ar', 'en', defaults.mapping), 'en', 'Arabic safely uses the approved English fallback until a Meta template is configured.');
 assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ fr: 'fr-fr' }), 'en').valid, false, 'Meta language codes must use the documented case-sensitive format.');
 assert.equal(resolveWhatsAppLocaleLanguageMap(JSON.stringify({ fr: 'fr_FR' }), 'xx').valid, false, 'Fallback language must also be explicitly approved.');
 
