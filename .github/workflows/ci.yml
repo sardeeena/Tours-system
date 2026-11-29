@@ -332,6 +332,46 @@ jobs:
       - name: Run pgTAP database security tests
         run: supabase test db
 
+      - name: Install Node dependencies for the guest-review HTTP integration
+        run: npm ci --include=dev --no-audit --no-fund
+
+      - name: Build the server for the guest-review HTTP integration
+        run: npm run build
+
+      - name: Prove guest review HTTP submission persists through the local Supabase stack
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -a
+          eval "$(supabase status -o env)"
+          set +a
+          export NODE_ENV=test
+          export PORT=4173
+          export SUPABASE_URL="$API_URL"
+          export SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY"
+          export SUPABASE_ANON_KEY="$ANON_KEY"
+          node server.js > /tmp/awesome-adventure-review-test-server.log 2>&1 &
+          SERVER_PID=$!
+          cleanup() {
+            kill "$SERVER_PID" 2>/dev/null || true
+            wait "$SERVER_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:4173/api/health >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/awesome-adventure-review-test-server.log
+            echo "Local Express test server did not become ready." >&2
+            exit 1
+          fi
+          node scripts/test_guest_review_http.mjs
+
       - name: Verify simultaneous bookings cannot oversell a departure
         run: |
           set -a
