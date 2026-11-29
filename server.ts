@@ -5739,7 +5739,7 @@ function seoUpsertMeta(html: string, kind: 'name' | 'property', key: string, val
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `${tag}</head>`);
 }
 
-async function renderAwesomeAdventureToursPublicHtml(pathname: string, template: string): Promise<{ html: string; statusCode: number; noindex: boolean; nofollow: boolean }> {
+async function renderAwesomeAdventureToursPublicHtml(pathname: string, template: string, requestHostname = 'awesomeadventure.tours'): Promise<{ html: string; statusCode: number; noindex: boolean; nofollow: boolean }> {
   const requestedPath = pathname.replace(/\/+$/, '') || '/';
   const localePath = parseLocalePath(requestedPath);
   let path = localePath?.pathname || requestedPath;
@@ -6214,6 +6214,13 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   }
   title = seoBoundedTitle(title) || 'Awesome Adventure Tours';
   description = seoBoundedDescription(description) || 'Explore published excursions and experiences across Egypt’s Red Sea coast.';
+  // Temporary Hostinger preview domains must never become indexable duplicates.
+  // Keep canonical URLs on the public production origin on every host.
+  const isProductionHost = ['awesomeadventure.tours', 'www.awesomeadventure.tours'].includes(requestHostname.toLowerCase());
+  if (!isProductionHost) {
+    noindex = true;
+    nofollow = true;
+  }
   const canonicalPath = localizedLegalFallback ? path : localePath ? requestedPath : path;
   const canonical = `${origin}${canonicalPath === '/' ? '/' : canonicalPath}`;
   if (localizedLegalFallback) noindex = true;
@@ -6549,14 +6556,14 @@ async function startServer() {
 
       try {
         const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
-        const publicHtmlCacheKey = req.path.replace(/\/+$/, '') || '/';
+        const publicHtmlCacheKey = `${req.hostname.toLowerCase()}:${req.path.replace(/\/+$/, '') || '/'}`;
         const cachedHtml = publicHtmlResponseCache.get(publicHtmlCacheKey);
         let rendered: Awaited<ReturnType<typeof renderAwesomeAdventureToursPublicHtml>>;
         if (cachedHtml && cachedHtml.expiresAt > Date.now()) {
           rendered = cachedHtml.rendered;
         } else {
           if (cachedHtml) publicHtmlResponseCache.delete(publicHtmlCacheKey);
-          rendered = await renderAwesomeAdventureToursPublicHtml(req.path, indexHtml);
+          rendered = await renderAwesomeAdventureToursPublicHtml(req.path, indexHtml, req.hostname);
           if (rendered.statusCode === 200) {
             publicHtmlResponseCache.set(publicHtmlCacheKey, { expiresAt: Date.now() + PUBLIC_HTML_CACHE_TTL_MS, rendered });
             if (publicHtmlResponseCache.size > 100) {
@@ -6570,7 +6577,7 @@ async function startServer() {
         if (rendered.noindex) {
           res.setHeader('X-Robots-Tag', `noindex, ${rendered.nofollow ? 'nofollow' : 'follow'}`);
         }
-        const isTourDetailRoute = /^\/(?:[a-z]{2}\/)?excursions\/[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(publicHtmlCacheKey);
+        const isTourDetailRoute = /^\/(?:[a-z]{2}\/)?excursions\/[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(req.path.replace(/\/+$/, '') || '/');
         if (isTourDetailRoute) {
           // Prevent an intermediary cache from serving one excursion's HTML under another
           // excursion URL. Tour pages contain route-specific title, body and booking links.
