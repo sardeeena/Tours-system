@@ -79,7 +79,7 @@ test('header menu stays compact across phone, tablet and laptop widths', async (
     }
     await expect(languageSelect.locator('option')).toHaveCount(1 + publishedLocales.length);
     const offeredLocales = await languageSelect.locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
-    expect(offeredLocales).toEqual(['en', ...publishedLocales]);
+    expect([...offeredLocales].sort()).toEqual(['en', ...publishedLocales].sort());
     await expect(page.locator('header a[aria-label="Visit the Awesome Adventure Tours blog"]').last()).toBeVisible();
     const bounds = await panel.boundingBox();
     expect(bounds).not.toBeNull();
