@@ -31,6 +31,7 @@ const homeFaq = readFileSync(new URL('../src/components/home/HomeFAQ.tsx', impor
 const seoConfig = readFileSync(new URL('../src/services/seoConfig.ts', import.meta.url), 'utf8');
 const seoService = readFileSync(new URL('../src/services/seoService.ts', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const bookingPage = readFileSync(new URL('../src/pages/BookingPage.tsx', import.meta.url), 'utf8');
 const appConfig = readFileSync(new URL('../src/config/appConfig.ts', import.meta.url), 'utf8');
 const sitemapStart = server.indexOf("app.get('/sitemap.xml'");
 const llmsStart = server.indexOf("app.get('/llms.txt'");
@@ -121,6 +122,7 @@ assert.match(seoService, /schemaJsonLd\?: Record<string, unknown> \| null/, 'SEO
 assert.match(app, /schemaJsonLd: null/, 'Private customer and admin routes clear stale public JSON-LD during SPA navigation');
 assert.ok(app.includes("const isLocaleIndependentPath = /^\\/(?:admin|booking"), 'Private booking and account routes bypass the public translation resolver');
 assert.ok(app.includes('&customer_locale=\u0024{encodeURIComponent(currentLocale)}'), 'Booking navigation preserves the selected locale for customer-facing booking communications');
+assert.match(bookingPage, /ROUTABLE_LOCALE_CODES\.includes/, 'Booking communications accept every routeable managed locale, including Arabic');
 assert.match(app, /'blog',[\s\S]*?generateStaticPageJsonLd/, 'The blog index replaces stale route schema with its own page schema');
 assert.match(server, /if \(privateRoute\.test\(req\.path\)\)[\s\S]*?X-Robots-Tag', 'noindex, nofollow'/, 'Private SPA routes receive an HTTP-level noindex directive before HTML is served');
 assert.match(server, /slug && slug !== 'about'/, 'Sitemap and llms discovery preserve the explicitly indexable About page');
