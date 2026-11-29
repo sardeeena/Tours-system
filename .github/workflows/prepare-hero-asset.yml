@@ -72,17 +72,46 @@ jobs:
           print(f"Logo original: {Path('public/logo.png').stat().st_size:,} bytes; optimized: {logo_bytes:,} bytes; dimensions: {logo.size}")
           if logo_bytes >= Path("public/logo.png").stat().st_size or logo_bytes > 80_000:
               raise SystemExit("Optimized logo must be smaller than 80 KB and smaller than the source.")
+
+          destination_sources = {
+              "sharm-el-sheikh": "https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794698747197-ym6i48-Boattrip098.webp",
+              "hurghada": "https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794698761078-i17pcl-Orange_Beach.webp",
+              "luxor": "https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794699075326-7oloqr-luxorlandmarks.webp",
+              "cairo": "https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794698756992-oufv9t-Giza_890.webp",
+          }
+          for slug, url in destination_sources.items():
+              request = Request(url, headers={"User-Agent": "AwesomeAdventureAssetOptimizer/1.0"})
+              with urlopen(request, timeout=45) as response:
+                  original = response.read()
+              image = ImageOps.exif_transpose(Image.open(BytesIO(original))).convert("RGB")
+              width, height = image.size
+              if width / height > target_ratio:
+                  crop_width = round(height * target_ratio)
+                  left = (width - crop_width) // 2
+                  image = image.crop((left, 0, left + crop_width, height))
+              else:
+                  crop_height = round(width / target_ratio)
+                  top = (height - crop_height) // 2
+                  image = image.crop((0, top, width, top + crop_height))
+              image = image.resize((800, 450), Image.Resampling.LANCZOS)
+              destination_output = Path(f"public/images/destinations/{slug}.webp")
+              destination_output.parent.mkdir(parents=True, exist_ok=True)
+              image.save(destination_output, "WEBP", quality=76, method=6)
+              optimized_size = destination_output.stat().st_size
+              print(f"{slug}: {len(original):,} -> {optimized_size:,} bytes; dimensions: {image.size}")
+              if optimized_size >= len(original) or optimized_size > 150_000:
+                  raise SystemExit(f"Optimized {slug} image must be smaller than the source and below 150 KB.")
           PY
-      - name: Commit optimized hero and logo assets to the PR branch
+      - name: Commit optimized hero, logo and destination assets to the PR branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/hero-white-island.webp public/images/logo.webp
+          git add public/images/hero-white-island.webp public/images/logo.webp public/images/destinations
           if git diff --cached --quiet; then
             echo "Optimized hero already current; no commit needed."
             exit 0
           fi
-          git commit -m "perf(images): add compressed homepage hero and logo assets"
+          git commit -m "perf(images): add compressed homepage, logo and destination assets"
           git push origin "HEAD:${GITHUB_REF_NAME}"
