@@ -67,6 +67,12 @@ assert.match(app, /onEnter=\{refreshPublishedCategories\}/, 'homepage category d
 assert.match(app, /rootMargin: '400px 0px'/, 'below-the-fold sections load shortly before entering view');
 assert.match(app, /const PopularTours = lazy\(/, 'tour-card code is split from the initial homepage bundle');
 assert.match(app, /const ReviewsSection = lazy\(/, 'review content is split from the initial homepage bundle');
+const hero = read('../src/components/home/Hero.tsx');
+assert.match(app, /resolvedTourDetailSlug !== tourDetailSlug/, 'tour detail routes remain in a loading state until their own detail request resolves, rather than trusting catalogue loading');
+assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fetched when the unrelated catalogue list changes');
+assert.match(hero, /connection\?\.saveData \|\| effectiveType === 'slow-2g' \|\| effectiveType === '2g'/, 'hero carousel avoids background downloads on constrained or data-saving networks');
+assert.match(hero, /image\.fetchPriority = 'low'/, 'next hero slide preloading yields priority to critical page content');
+
 assert.match(searchModule, /if \(!destOpen \|\| propDestinations \|\| destinationsLoadState !== 'idle'\)/, 'destination options load only when the destination selector opens');
 assert.match(searchModule, /if \(!catOpen \|\| propCategories \|\| categoriesLoadState !== 'idle'\)/, 'category options load only when the activity selector opens');
 assert.match(server, /PUBLIC_HTML_CACHE_TTL_MS = 3 \* 60 \* 1000/, 'anonymous server-rendered public pages reuse database-backed HTML for three minutes');
