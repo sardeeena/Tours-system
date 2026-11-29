@@ -26,6 +26,9 @@ test('core public pages render visible content instead of blank shells', async (
     '/support',
   ];
 
+  for (const staticRoute of ['/about', '/contact', '/why-us', '/marine-safety', '/booking-conditions', '/terms', '/privacy', '/cookie-policy', '/cancellation-policy']) {
+    expect(routes, `static route ${staticRoute} is covered by the public smoke suite`).toContain(staticRoute);
+  }
   expect(new Set(routes).size, 'public smoke route list contains no duplicates').toBe(routes.length);
   expect(routes.length, 'public smoke suite covers the documented public route set').toBe(15);
 
