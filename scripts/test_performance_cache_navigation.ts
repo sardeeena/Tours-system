@@ -91,7 +91,7 @@ assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fet
 assert.match(hero, /loading="eager"[\s\S]*?fetchPriority="high"/, 'the single hero image receives high priority');
 assert.doesNotMatch(hero, /nextSlide|new Image\(|setInterval|CINEMATIC_SLIDES/, 'the static hero never preloads additional slide images');
 assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
-assert.ok(html.includes('https://awesomeadventure.tours/logo.png') && !html.includes('preconnect" href="https://images.unsplash.com'), 'static social image fallback is first-party and does not open an unused third-party connection');
+assert.ok(html.includes('1794701564858-yfp2o4-White_island.webp') && !html.includes('images.unsplash.com'), 'static social metadata reuses the first-party hero image without a third-party image dependency');
 assert.ok(app.includes("confirmedBooking?.bookingReference === confirmationReference"), 'confirmation routes render only the booking matching the requested reference');
 assert.ok(app.includes('/my-booking?ref=') && app.includes('Verify and view my voucher'), 'refreshed confirmation URLs route customers to email/phone-verified booking lookup');
 assert.ok(!app.includes('bookingRepository.getBooking(confirmationReference)'), 'direct confirmation URLs never query private booking rows without verification');
