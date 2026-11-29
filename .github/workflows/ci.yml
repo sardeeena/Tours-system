@@ -200,6 +200,9 @@ jobs:
       - name: Verify public discovery routes, filtering and failure states
         run: npm run test:public-discovery
 
+      - name: Verify public performance, route loading and recovery states
+        run: npm run test:performance-cache
+
       - name: Verify read-only MCP protocol and tool boundaries
         run: npm run test:mcp-protocol
 
