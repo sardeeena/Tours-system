@@ -26,3 +26,8 @@ After the migration is applied, verify:
 - Cover images can be uploaded to the existing `tour-media` bucket under `blog/`; uploaded files are registered in `media_assets` and the cover URL can also be entered manually.
 - The first version supports one language per post. Translation records and hreflang are future work.
 - Scheduled posts use a future `published_at` timestamp and become public automatically when the timestamp arrives; no background worker or open browser is needed. Public catalogue queries use a stored reading-time value and avoid downloading article bodies.
+
+
+## Production remediation addendum — 29 November 2026
+
+Keep public blog output limited to published articles whose publication time has arrived. Recheck that article routes, metadata, canonical URLs, structured data, sitemap and llms.txt agree. Editorial updates must preserve established slugs unless a tested redirect is part of the same reviewed change. Avoid bulk rewriting complete articles or inserting promotional third-party links without editorial approval and factual review.
