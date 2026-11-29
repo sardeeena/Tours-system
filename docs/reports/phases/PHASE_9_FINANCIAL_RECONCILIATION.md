@@ -113,3 +113,8 @@ $$\text{Constraint:} \quad R_{new} \le Balance_{refundable}$$
 ## Current financial reconciliation addendum — 29 November 2026
 
 Repeat reconciliation with controlled fixtures and a read-only production review where appropriate. Verify booking totals, currency conversion boundaries, discounts, extras, deposits, payment transactions, refunds, invoices and ledger balances. Preserve immutable transaction history and do not repair discrepancies by overwriting financial records. Any production correction requires a documented, approved, auditable procedure.
+
+
+## Current financial reconciliation addendum — 29 November 2026
+
+Repeat reconciliation with controlled fixtures and a read-only production review where appropriate. Verify booking totals, currency conversion boundaries, discounts, extras, deposits, payment transactions, refunds, invoices and ledger balances. Preserve immutable transaction history and do not repair discrepancies by overwriting financial records. Any production correction requires a documented, approved, auditable procedure.
