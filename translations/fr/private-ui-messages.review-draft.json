@@ -1096,9 +1096,12 @@
     "private.text.92ec4649": "Parcourir toutes les excursions",
     "private.text.94152500": "Excursions privées exclusives",
     "private.text.f7e926a6": "Découvrir toutes les expériences",
-    "private.text.4f30a077": "Une interruption a empêché l’affichage de cette page. Rechargez-la pour réessayer. Si vous étiez en train de réserver, vérifiez l’état de votre réservation avant de la soumettre à nouveau."
+    "private.text.4f30a077": "Une interruption a empêché l’affichage de cette page. Rechargez-la pour réessayer. Si vous étiez en train de réserver, vérifiez l’état de votre réservation avant de la soumettre à nouveau.",
+    "private.text.4708a42c": "Parcourir les excursions ",
+    "private.text.b0661084": "Nous n’avons pas trouvé l’excursion sélectionnée. Elle a peut-être été dépubliée ou son lien de réservation est obsolète. Veuillez retourner au catalogue des excursions et choisir une excursion disponible. ",
+    "private.text.cd41b3d5": "Cette excursion n’est pas disponible à la réservation"
   },
-  "coverage": 1094,
+  "coverage": 1097,
   "legacy_content": {
     "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
   }
