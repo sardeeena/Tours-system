@@ -102,7 +102,8 @@ assert.match(footer, /TripAdvisor Profile/, 'Public footer labels the TripAdviso
 assert.match(footer, /tripadvisor\.co\.uk\/Attraction_Review-g297549-d34759384/, 'Footer uses the verified TripAdvisor listing URL');
 assert.match(staticPages, /2nd floor, Bostan Cafe, Madres, Hurghada, Egypt/, 'Static trust pages use the owner-confirmed office address');
 assert.doesNotMatch(staticPages, /New Marina|Berth B-14/, 'Static trust pages remove the retired office address');
-assert.match(schema, /\+201515212741/, 'Business schema retains the verified public telephone number');
+assert.match(schema, /telephone:\s*APP_CONFIG\.SUPPORT_PHONE/, 'Business schema uses the central verified public telephone configuration');
+assert.match(appConfig, /SUPPORT_PHONE:\s*'\+20 151 5212741'/, 'Central application config retains the verified public telephone number');
 assert.match(schema, /knowsAbout:/, 'Business entity declares its visible service expertise');
 assert.match(schema, /'@type': 'BreadcrumbList'/, 'Public pages expose breadcrumb structured data');
 assert.match(schema, /mainEntityId/, 'Page entities link to their primary tour, destination or article entity');
