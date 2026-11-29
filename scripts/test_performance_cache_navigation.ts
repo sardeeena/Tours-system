@@ -69,6 +69,11 @@ assert.match(app, /rootMargin: '400px 0px'/, 'below-the-fold sections load short
 assert.match(app, /const PopularTours = lazy\(/, 'tour-card code is split from the initial homepage bundle');
 assert.match(app, /const ReviewsSection = lazy\(/, 'review content is split from the initial homepage bundle');
 const hero = read('../src/components/home/Hero.tsx');
+const compareBar = read('../src/components/common/CompareFloatingBar.tsx');
+const notFound = read('../src/components/common/NotFoundPage.tsx');
+const css = read('../src/index.css');
+assert.ok(!app.includes("from 'motion/react'") && !hero.includes("from 'motion/react'") && !header.includes("from 'motion/react'") && !compareBar.includes("from 'motion/react'") && !notFound.includes("from 'motion/react'"), 'initial public shell components do not eagerly import the motion runtime');
+assert.ok(css.includes('.hero-background-enter') && css.includes('.animate-header-drawer-enter') && css.includes('.page-transition-enter'), 'CSS replacements preserve public shell and hero entrance transitions');
 assert.match(app, /resolvedTourDetailSlug !== tourDetailSlug/, 'tour detail routes remain in a loading state until their own detail request resolves, rather than trusting catalogue loading');
 assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fetched when the unrelated catalogue list changes');
 assert.match(hero, /connection\?\.saveData \|\| effectiveType === 'slow-2g' \|\| effectiveType === '2g'/, 'hero carousel avoids background downloads on constrained or data-saving networks');
