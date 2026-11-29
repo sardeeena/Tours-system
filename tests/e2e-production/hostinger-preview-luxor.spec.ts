@@ -9,6 +9,20 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/visitor/**', (route) => route.fulfill({ status: 204, body: '' }));
 });
 
+test('Luxor tour publishes a self-canonical indexable server-rendered page', async ({ page }) => {
+  const response = await page.goto(new URL(luxorPath, previewUrl).toString(), {
+    waitUntil: 'domcontentloaded',
+    timeout: 60_000,
+  });
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    `https://awesomeadventure.tours${luxorPath}`
+  );
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
+});
+
 test('Luxor booking route renders directly on the Hostinger preview', async ({ page }) => {
   const response = await page.goto(new URL(`/booking?tour=${luxorSlug}`, previewUrl).toString(), {
     waitUntil: 'domcontentloaded',
