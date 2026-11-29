@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
         </p>
       </div>
 
-      <div className="relative z-20 ml-0 mr-auto mt-6 w-full max-w-5xl pb-1 sm:mt-8">
+      <div className="relative z-20 ml-0 mr-auto mt-6 w-full max-w-5xl pb-1 hero-search-enter sm:mt-8">
         <SearchModule onSearch={onSearch} resultCount={resultCount} destinations={destinations} categories={categories} />
       </div>
     </div>
