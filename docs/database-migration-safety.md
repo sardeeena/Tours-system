@@ -39,3 +39,8 @@ The migration-history guard checks that:
 - migration files are non-empty.
 
 The local database job then applies the complete migration set to a fresh local database and runs the database tests. These checks validate repository consistency and clean-build behavior; they do not claim that the hosted schema is identical to the repository.
+
+
+## Production remediation addendum — 29 November 2026
+
+The latest read-only parity check recorded 183 local migration versions and 183 remote versions for the Awesome Adventure Tours production project, with no missing or unapplied versions at the time checked. This is a dated observation, not a permanent guarantee. Before any future schema release, repeat the comparison, inspect the full diff, confirm the target project reference and run clean-database migration plus RLS tests. Stop on any remote-only version; never reset, repair or push migrations as a diagnostic shortcut. No production migration was applied in this remediation.
