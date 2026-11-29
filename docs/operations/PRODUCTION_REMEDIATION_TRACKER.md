@@ -91,3 +91,12 @@
 - No production secrets may be committed or requested in chat.
 - No fabricated operational or legal details may be published.
 - Merge only after CI, local migration/RLS tests, production build and scoped review pass. Deploy and verify separately; a merged PR is not proof of live production readiness.
+
+
+## Addendum — 29 November 2026 (PR #312 follow-up)
+
+**Current change scope:** PR #312 adds a root-level React error boundary and expands public-route browser smoke coverage. A recovery-message wording change avoids telling customers that a booking was definitely not submitted; customers are instead told to verify booking status before retrying. French and Dutch review-draft UI catalogues were synchronized with the new source message key, retaining the superseded copy in legacy fields rather than discarding it.
+
+**Latest known verification at this addendum:** the previous PR head failed the TypeScript/build job because the Dutch review-draft UI catalogue retained the old private-message key. The Dutch draft was updated to match the current source key. The next commit's workflows were still running when this note was prepared; do not mark PR #312 green until all required checks for the current head complete successfully.
+
+**Not yet proven by this PR:** full-site functional correctness, real guest review submission on production, end-to-end guest booking and duplicate-submit behavior, mobile performance/Core Web Vitals, Google indexing/canonical resolution, publication-quality translations, and every admin workflow. Continue these as separate evidence-backed remediation items. Do not weaken security or invent business inventory to make a test pass.
