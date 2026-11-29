@@ -1,6 +1,7 @@
 import React from 'react';
 import { SearchModule } from './SearchModule';
 import { Destination, Category } from '../../types';
+import { HERO_IMAGE_URL } from '../../config/media';
 
 interface HeroProps {
   onSearch: (filters: { destination: string; category: string; date: string; guests: number }) => void;
@@ -9,14 +10,12 @@ interface HeroProps {
   categories?: Category[];
 }
 
-const HERO_IMAGE = 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp';
-
 export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations, categories }) => (
   <section className="relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#E2F1F3] via-[#EFF7F8] to-[#FAF8F5] text-stone-900 dark:bg-[#0E1B2A] dark:text-white">
     {/* One optimized hero image: no rotating slides, hidden preloads or background image swaps. */}
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <img
-        src={HERO_IMAGE}
+        src={HERO_IMAGE_URL}
         alt=""
         aria-hidden="true"
         width="1920"
