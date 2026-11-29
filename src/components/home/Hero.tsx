@@ -21,6 +21,8 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
         loading="eager"
         fetchPriority="high"
         decoding="async"
+        onLoad={() => document.getElementById('aat-home-paint-fallback')?.remove()}
+        onError={() => document.getElementById('aat-home-paint-fallback')?.remove()}
         className="h-full w-full object-cover object-center"
       />
     </div>
