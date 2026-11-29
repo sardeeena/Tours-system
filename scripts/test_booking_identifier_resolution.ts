@@ -11,7 +11,7 @@ import {
 const databaseId = '8f8c4f5a-1d21-4f1d-a2b8-9e1f4c6a2d10';
 
 assert.equal(formatBookingReference('2026-11-18', 123456), 'AWE-20261118-123456');
-assert.equal(formatBookingReference('2026-11-18', 123456).length, 20);
+assert.equal(formatBookingReference('2026-11-18', 123456).length, 19);
 assert.equal(isValidBookingReference('AWE-20261118-123456'), true);
 assert.equal(isValidBookingReference('AA-123456'), true, 'previously issued six-digit references remain valid');
 assert.equal(isValidBookingReference('AA0002N9C'), true, 'previously issued base-36 compact references remain valid');
