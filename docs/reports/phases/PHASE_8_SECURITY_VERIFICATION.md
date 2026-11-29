@@ -59,3 +59,8 @@ A comprehensive recursive scan was conducted across all source files in the `src
 2. **Sanitized CSV Exports:**
    - Administrative CSV exports for manifests and financial reports escape spreadsheet formula injection vectors (`=`, `+`, `-`, `@`).
    - Prevents CSV formula injection attacks when files are opened in Microsoft Excel or Google Sheets.
+
+
+## Current security verification addendum — 29 November 2026
+
+Re-run security checks against the exact release candidate: dependency policy, secret exposure, server-side authorization, RLS allow/deny behavior, admin provisioning, MFA enforcement, abuse controls and safe error handling. Keep privileged keys server-only and preserve negative tests. Any security exception must be explicit, scoped and time-bound; do not disable protections to make public workflows pass.
