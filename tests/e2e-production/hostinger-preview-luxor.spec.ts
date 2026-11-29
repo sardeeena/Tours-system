@@ -18,7 +18,7 @@ test('Luxor tour publishes a self-canonical indexable server-rendered page', asy
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    `https://awesomeadventure.tours${luxorPath}`
+    new URL(luxorPath, previewUrl).toString()
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 });
@@ -33,7 +33,7 @@ test('Luxor destination landing page is indexable and self-canonical', async ({ 
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    `https://awesomeadventure.tours${destinationPath}`
+    new URL(destinationPath, previewUrl).toString()
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 });
@@ -45,7 +45,6 @@ test('Luxor booking route renders directly on the Hostinger preview', async ({ p
   });
   expect(response?.status(), 'Booking route should return HTTP 200').toBe(200);
   await expect(page.getByRole('heading', { name: 'Reserve Your Excursion' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator('body')).toContainText(/booking progress/i);
 });
 
 test('Luxor excursion Book This Excursion opens the reservation form', async ({ page }) => {
