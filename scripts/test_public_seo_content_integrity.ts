@@ -71,6 +71,7 @@ assert.match(hero, /Orange Bay &amp;/, 'hero uses the evergreen Orange Bay headl
 assert.match(hero, /Giftun Island/, 'hero retains the approved Giftun Island headline');
 assert.match(hero, /Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
 assert.ok(media.includes('HERO_IMAGE_URL') && hero.includes('src={HERO_IMAGE_URL}'), 'hero uses the single shared image constant');
+assert.equal((hero.match(/<img\\b/g) || []).length, 1, 'homepage hero renders exactly one image element');
 assert.ok(seoConfig.includes('DEFAULT_OG_IMAGE: HERO_IMAGE_URL'), 'homepage SEO and structured data reuse the first-party hero image');
 assert.ok(!seoConfig.includes('images.unsplash.com'), 'SEO defaults do not reference the retired third-party hero image');
 assert.ok(hero.includes('loading="eager"') && hero.includes('fetchPriority="high"'), 'the single hero image is loaded with high priority');
