@@ -23,6 +23,7 @@ const worker = read('../public/sw.js');
 const app = read('../src/App.tsx');
 const header = read('../src/components/common/Header.tsx');
 const server = read('../server.ts');
+const viteConfig = read('../vite.config.ts');
 
 assert.match(cache, /localStorage\.getItem/, 'public catalogue cache persists across page reloads');
 assert.match(cache, /localStorage\.setItem/, 'public catalogue cache stores successful reads');
@@ -80,7 +81,6 @@ const builtAssetNames = readdirSync(new URL('../dist/assets/', import.meta.url))
 for (const retiredComponent of ['FloatingAIChatbot', 'FloatingWhatsAppButton', 'WeatherConditionsBar', 'OfflineIndicator', 'PWAInstallPrompt']) {
   assert.ok(!builtAssetNames.some((asset) => asset.includes(retiredComponent)), retiredComponent + ' remains source-only and is not emitted into the production bundle');
 }
-const viteConfig = read('../vite.config.ts');
 assert.ok(!app.includes("from 'motion/react'") && !hero.includes("from 'motion/react'") && !searchModule.includes("from 'motion/react'") && !toastContext.includes("from 'motion/react'") && !header.includes("from 'motion/react'") && !compareBar.includes("from 'motion/react'") && !notFound.includes("from 'motion/react'"), 'initial public shell components do not eagerly import the motion runtime');
 assert.ok(css.includes('.hero-search-enter') && css.includes('.animate-header-drawer-enter') && css.includes('.page-transition-enter') && css.includes('.search-dropdown-enter') && css.includes('.animate-toast-message-enter'), 'CSS replacements preserve public shell and hero entrance transitions');
 assert.ok(viteConfig.includes("hostType === 'html'") && viteConfig.includes("vendor-motion-"), 'Vite only defers motion preload for the initial HTML while leaving lazy JavaScript import preloads intact');
