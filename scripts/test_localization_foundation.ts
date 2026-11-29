@@ -122,9 +122,10 @@ assert.match(bookingLocaleMigration, /preferred_locale = p_customer_locale/, 'Cu
 assert.match(bookingLocaleMigration, /NOT IN \('en', 'de', 'it', 'ro', 'ru'\)/, 'Original locale migration establishes the initial allowlist');
 assert.match(expandedBookingLocaleMigration, /NOT IN \('en', 'de', 'it', 'ro', 'ru', 'fr', 'es', 'nl', 'pl', 'pt'\)/, 'Historical migration records the initial ten-locale allowlist');
 assert.match(allCustomerLocalesMigration, /NOT IN/, 'Historical migration expands the booking locale allowlist.');
-assert.match(approvedLocaleMigration, /'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'/, 'Forward migration restricts booking locale writes to the eleven approved languages.');
-assert.match(approvedLocaleMigration, /position\('''ar''' IN v_definition\) > 0/, 'Forward migration removes Arabic from the customer locale allowlist.');
-for (const locale of ['en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es']) {
+assert.match(approvedLocaleMigration, /'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'/, 'Historical migration restricts booking locale writes to the eleven approved languages.');
+assert.match(approvedLocaleMigration, /position\('''ar''' IN v_definition\) > 0/, 'Historical migration initially removes Arabic from the customer locale allowlist.');
+assert.match(arabicLocaleMigration, /'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar'/, 'New migration explicitly adds Arabic to the customer locale allowlist.');
+for (const locale of ['en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar']) {
   assert.ok(allCustomerLocalesMigration.includes(`'${locale}'`), `Forward migration allows booking locale ${locale}`);
 }
 
