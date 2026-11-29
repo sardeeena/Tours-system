@@ -321,7 +321,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   };
 
   const handleConfirmBooking = async () => {
-    if (!currentTour) return;
+    if (!currentTour || !pricing) return;
     if (!selectedDepartureId || !selectedDepartureTime) {
       setCurrentStep(1);
       showToast('Please select a confirmed departure time before continuing.', 'error');
@@ -421,7 +421,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
     }
   };
 
-  if (!currentTour) {
+  if (!currentTour || !pricing) {
     return (
       <div className="bg-[#FAF8F5] min-h-screen flex items-center justify-center px-4 py-16">
         <section className="w-full max-w-xl rounded-sm border border-[#E8E3DA] bg-white p-6 sm:p-8 text-center">
