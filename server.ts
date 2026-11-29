@@ -18,7 +18,7 @@ import { INITIAL_STATIC_PAGES } from './src/data/staticPages';
 import { EXPECTED_AWESOME_ADVENTURE_TOURS_SUPABASE_PROJECT_REF, isExpectedAwesomeAdventureToursSupabaseUrl } from './src/lib/supabaseProjectGuard';
 import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting';
 import { getTourAdultRateEur } from './src/services/pricingService';
-import { HERO_IMAGE_URL } from './src/config/media';
+import { HERO_IMAGE_URL, getOptimizedDestinationImage } from './src/config/media';
 import { APP_CONFIG } from './src/config/appConfig';
 import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
@@ -6137,7 +6137,8 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
       const destinationTagline = seoPlainText(activeDestination.tagline, 500);
       description = seoPlainText(activeDestination.seo_description || destinationDescription || destinationTagline, 300);
       noindex = destinationTours.length < 2 && (destinationDescription.length + destinationTagline.length) < 650;
-      pageImage = seoSafeImage(activeDestination.main_image) || pageImage;
+      const optimizedDestinationImage = getOptimizedDestinationImage(activeDestination.main_image);
+      pageImage = seoSafeImage(optimizedDestinationImage?.startsWith('/') ? `${origin}${optimizedDestinationImage}` : optimizedDestinationImage) || pageImage;
       const cards = destinationTours.map(seoTourCard).filter(Boolean).join('');
       body = `<main id="seo-initial-content"><nav><a href="/">Home</a> / <a href="/excursions">Excursions</a> / ${seoHtmlEscape(seoPlainText(activeDestination.name, 120))}</nav>
         <article><h1>Excursions in ${seoHtmlEscape(seoPlainText(activeDestination.name, 120))}</h1>
