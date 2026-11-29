@@ -158,3 +158,8 @@ Because live email delivery involves external SMTP transmission and external use
 ## 6. Readiness Statement
 
 **The fix is 100% complete, verified by the automated test suite, and READY for manual end-to-end testing.** No fake six-digit codes or mock storage remain. All existing signup, signin, admin, and excursion flows remain unaffected.
+
+
+## Production remediation addendum — 29 November 2026
+
+This report records a prior password-recovery fix and is not proof of current end-to-end delivery. Re-test the complete recovery path using a controlled account: request, email delivery, authorized redirect, token verification, password update, session behavior and invalid/expired token handling. Keep provider credentials private and ensure errors are safe and actionable without exposing token values. Do not change production auth settings without a separately reviewed plan.
