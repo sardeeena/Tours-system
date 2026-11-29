@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   lighthouse:
-    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard'
+    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard' || github.head_ref == 'test/guest-review-persistence-and-release-gates'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
