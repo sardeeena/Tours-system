@@ -40,7 +40,7 @@ assert.match(html, /rel="preload" as="image" href="\/images\/hero-white-island\.
 assert.match(html, /og:image" content="https:\/\/awesomeadventure\.tours\/images\/hero-white-island\.webp"/, 'Social metadata points at the production-hosted optimized hero');
 assert.ok(logoAssetBytes <= 30_000, `Optimized logo must remain at or below 30 KB (got ${logoAssetBytes} bytes)`);
 assert.match(footer, /src="\/images\/logo\.webp"[^>]*loading="lazy"[^>]*decoding="async"/, 'Footer uses the small lazy-loaded WebP logo');
-assert.match(seoConfig, /url: `${origin}\/images\/logo\.webp`/, 'Organization schema uses the optimized first-party logo');
+assert.ok(seoConfig.includes("url: `${origin}/images/logo.webp`"), 'Organization schema uses the optimized first-party logo');
 assert.ok(destinationAssetBytes.every((size) => size <= 150_000), 'All four heavy destination card images remain below 150 KB each');
 assert.ok(mediaConfig.includes('getOptimizedDestinationImage') && tourService.includes('getOptimizedDestinationImage(d.main_image)'), 'Published destination records use local optimized images while preserving admin-updated source URLs');
 assert.ok(destinationsSection.includes('getOptimizedDestinationImage(dest.image)'), 'Homepage destination cards use the shared optimized image resolver');
