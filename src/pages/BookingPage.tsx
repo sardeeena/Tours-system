@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../contexts/ToastContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ROUTABLE_LOCALE_CODES } from '../i18n/localeRouting';
 
 interface BookingPageProps {
   tours: Tour[];
@@ -54,7 +55,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   const { showToast } = useToast();
   const { language } = useLanguage();
   const requestedCustomerLocale = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('customer_locale') : null;
-  const customerLocale = requestedCustomerLocale && ['en', 'de', 'it', 'ro', 'ru', 'fr', 'es', 'nl', 'pl', 'pt'].includes(requestedCustomerLocale) ? requestedCustomerLocale : language;
+  const customerLocale = requestedCustomerLocale && ROUTABLE_LOCALE_CODES.includes(requestedCustomerLocale as (typeof ROUTABLE_LOCALE_CODES)[number]) ? requestedCustomerLocale : language;
 
   // Find current tour or fallback
   const [selectedTourSlug, setSelectedTourSlug] = useState<string>(
