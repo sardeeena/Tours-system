@@ -157,3 +157,8 @@ The current review form submits through POST /api/reviews/submit; guest submissi
 ## Locale-route indexing verification — 29 November 2026
 
 Google Search Console URL inspection was run for /de/excursions, /it/excursions, /ro/excursions, /ru/excursions, /fr/excursions, /nl/excursions, /pl/excursions, /cs/excursions, /sv/excursions, /es/excursions and /ar/excursions. All 11 are currently unknown to Google. This is consistent with the production translation table containing no reviewed or published records and no locale-ready content journeys; it is not evidence that Google has rejected translated content. Keep locale URLs out of the sitemap until each locale has a complete, reviewed and published customer journey. The requested Arabic locale is not in the current 11-language code allowlist, so that scope conflict remains an owner decision.
+
+ 
+## Blog catalogue uniqueness and depth check — 29 November 2026
+
+A read-only audit of all 50 currently published blog posts found no duplicate title, SEO title or SEO description values. Body length ranges from 357 to 1,087 words (480-word average); none is under 300 words, 42 are 300–499 words and 8 are 500+ words. The current content still uses a consistent editorial structure, but the articles contain topic-specific sections and the current Google duplicate-canonical snapshot predates the 19–28 November content updates. Do not treat the old canonical decisions as proof of current exact duplicate content. Reassess after Google recrawls; if duplicate-canonical states persist, compare actual rendered body similarity and improve the affected pages individually with verified operator facts rather than bulk rewriting.
