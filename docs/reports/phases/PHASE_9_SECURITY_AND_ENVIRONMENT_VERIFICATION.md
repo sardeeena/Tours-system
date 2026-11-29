@@ -100,3 +100,8 @@ In Phase 8, the `section#why-us-section` (`WhyChooseUs` component) was removed f
 ## Current security and environment addendum — 29 November 2026
 
 Reconfirm the production project, hosting application, domain, secret boundaries and deployment configuration before release. Keep Awesome Adventure Tours isolated from KemetSpirit and other projects. Verify least privilege, MFA, RLS, server-only secrets and dependency policy. Do not disclose environment values or change production configuration as part of a documentation-only update.
+
+
+## Current security and environment addendum — 29 November 2026
+
+Reconfirm the production project, hosting application, domain, secret boundaries and deployment configuration before release. Keep Awesome Adventure Tours isolated from KemetSpirit and other projects. Verify least privilege, MFA, RLS, server-only secrets and dependency policy. Do not disclose environment values or change production configuration as part of a documentation-only update.
