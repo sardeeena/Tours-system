@@ -96,6 +96,7 @@ assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-conte
 assert.ok(read('../index.html').includes('href="/images/hero-white-island.webp"'), 'HTML preloads the locally optimized hero image used by the component');
 assert.ok(read('../index.html').includes('property="og:image" content="https://awesomeadventure.tours/images/hero-white-island.webp"'), 'static Open Graph metadata points to the first-party optimized hero image');
 assert.match(server, /let pageImage = HERO_IMAGE_URL\.startsWith\('http'\)/, 'server-rendered structured data resolves the local hero image to an absolute URL');
+assert.match(server, /getOptimizedDestinationImage\(activeDestination\.main_image\)/, 'Server-rendered destination SEO uses optimized local image variants when the source image is unchanged');
 
 assert.match(tourService, /if \(toursError\)[\s\S]*?throw new Error\(`Unable to calculate published excursion counts:/, 'destination count failures are surfaced instead of silently showing zero');
 
