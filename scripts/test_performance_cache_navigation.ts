@@ -102,8 +102,8 @@ assert.match(searchModule, /if \(!catOpen \|\| propCategories \|\| categoriesLoa
 assert.match(server, /PUBLIC_HTML_CACHE_TTL_MS = 3 \* 60 \* 1000/, 'anonymous server-rendered public pages reuse database-backed HTML for three minutes');
 assert.match(server, /public, max-age=30, s-maxage=60, stale-while-revalidate=300/, 'public SSR pages can be served stale while the CDN refreshes a sleeping Node.js origin');
 assert.match(server, /Cache-Control', 'private, no-store, max-age=0'/, 'private and booking-related routes remain excluded from shared caching');
-assert.ok(server.includes("publicHtmlCacheKey = req.path.replace(/\\/+$/, '') || '/'") , 'server HTML cache keys normalize trailing-slash variants');
-assert.match(server, /test\(publicHtmlCacheKey\)/, 'tour detail no-store headers use the normalized path');
+assert.ok(server.includes("publicHtmlCacheKey = `${req.hostname.toLowerCase()}:${req.path.replace(/\\/+$/, '') || '/'}`"), 'server HTML cache keys normalize trailing-slash variants and isolate hosts');
+assert.match(server, /\.test\(req\.path\.replace\(\/\\\/+\$\/, ''\) \|\| '\/'\)/, 'tour detail no-store headers use the normalized request path after host-specific cache lookup');
 assert.match(server, /escapeXml\(origin \+ path\)/, 'server-generated hreflang links escape request-derived paths');
 assert.match(server, /escapeXml\(origin \+ requestedPath\)/, 'localized hreflang links escape the requested URL');
 assert.match(server, /publicHtmlResponseCache\.size > 100/, 'server HTML cache has a bounded entry count');
