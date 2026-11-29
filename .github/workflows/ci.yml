@@ -97,6 +97,9 @@ jobs:
       - name: Verify abuse prevention and rate limits
         run: npm run test:abuse
 
+      - name: Verify public guest-review submission and server-side persistence contract
+        run: npm run test:public-review-submission
+
       - name: Verify password recovery flows
         run: npm run test:recovery
 
