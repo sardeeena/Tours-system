@@ -1,6 +1,7 @@
 import { Tour, Destination } from '../types';
 import { SeoMetadata } from './seoService';
 import { APP_CONFIG } from '../config/appConfig';
+import { HERO_IMAGE_URL } from '../config/media';
 
 /**
  * Global Site-Wide SEO Constants & Branding Identifiers
@@ -10,7 +11,7 @@ export const SEO_DEFAULTS = {
   DEFAULT_TITLE: 'Awesome Adventure Tours | Red Sea Boat Trips & Safaris',
   DEFAULT_DESCRIPTION:
     'Discover boat trips, island experiences, snorkeling, diving and desert safaris across Egypt. Compare tour details and book with confidence.',
-  DEFAULT_OG_IMAGE: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&h=630&q=85',
+  DEFAULT_OG_IMAGE: HERO_IMAGE_URL,
   DEFAULT_LOCALE: 'en_US',
   KEYWORDS: [
     'Egypt boat trips',
@@ -79,7 +80,7 @@ export function generateHomeJsonLd(origin = getAppOrigin(), includeFaq = false):
     url: origin,
     logo: {
       '@type': 'ImageObject',
-      url: `${origin}/logo.webp`,
+      url: `${origin}/logo.png`,
     },
     image: SEO_DEFAULTS.DEFAULT_OG_IMAGE,
     description: SEO_DEFAULTS.DEFAULT_DESCRIPTION,
@@ -305,7 +306,7 @@ export const STATIC_ROUTE_SEO: Record<string, (origin: string, locale?: string) 
     ],
     canonicalUrl: `${origin}/excursions`,
     ogType: 'website',
-    ogImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    ogImage: HERO_IMAGE_URL,
     ogImageAlt: 'White sandbar beach in the Red Sea',
     twitterCard: 'summary_large_image',
     schemaJsonLd: generateBreadcrumbsJsonLd(

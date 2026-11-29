@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { Compass, Search, Home, ArrowRight, CalendarCheck } from 'lucide-react';
 import { Tour, CurrencyConfig } from '../../types';
 import { formatPrice } from '../../data/toursData';
@@ -31,13 +30,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.25 }}
-      className="min-h-[70vh] max-w-5xl mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center text-center"
-    >
+    <div className="min-h-[70vh] max-w-5xl mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center text-center animate-page-transition-enter">
       {/* 404 Badge */}
       <div className="w-16 h-16 rounded-2xl bg-[#E8F3F4] text-[#0A6C74] flex items-center justify-center mb-6 shadow-sm">
         <Compass className="w-8 h-8 animate-spin-slow" />
@@ -154,6 +147,6 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
           </div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };

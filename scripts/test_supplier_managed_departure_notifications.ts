@@ -31,10 +31,12 @@ assert.match(list, /\.is\('archived_at', null\)/, 'archived false-positive recor
 assert.match(list, /\.order\('created_at',[\s\S]*?\.order\('id'/);
 assert.match(communication, /export async function checkAndGenerateStaffNotifications/, 'manual/background scanner remains available');
 
-const firstHeroImage = hero.match(/imageUrl: '([^']+)'/)?.[1];
-assert.ok(firstHeroImage, 'hero has a first slide image');
-assert.ok(html.includes('rel="preload" as="image" href="' + firstHeroImage + '" fetchpriority="high"'), 'HTML preloads the actual first hero image');
-assert.doesNotMatch(html, /rel="preload" as="image" href="https:\/\/images\.unsplash\.com/, 'unrelated Unsplash image is not preloaded');
+const media = read('../src/config/media.ts');
+const heroImage = media.match(/HERO_IMAGE_URL = '([^']+)'/)?.[1];
+assert.ok(heroImage && hero.includes('src={HERO_IMAGE_URL}'), 'hero renders the single shared first-party image');
+assert.ok(html.includes('rel="preload" as="image" href="' + heroImage + '" fetchpriority="high"'), 'HTML preloads the actual single hero image');
+assert.doesNotMatch(hero, /CINEMATIC_SLIDES|imageUrl:|setInterval|new Image\(/, 'hero no longer has rotating slides or speculative image downloads');
+assert.doesNotMatch(html, /images\.unsplash\.com/, 'static homepage metadata no longer depends on an external Unsplash image');
 
 assert.match(exclusivePage, /available dates, departure times and guest limits/);
 assert.match(exclusivePage, /total price for the whole trip/);

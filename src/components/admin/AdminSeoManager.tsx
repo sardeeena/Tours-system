@@ -141,7 +141,7 @@ export const AdminSeoManager: React.FC = () => {
     let defaultTitle = 'Awesome Adventure Tours | Egypt Tours & Experiences in Egypt';
     let defaultDesc = 'Explore published boat trips and experiences across Egypt in Egypt. Review each tour page for its current description, price, duration, inclusions and booking details.';
     let defaultCanonical = 'https://awesomeadventure.tours/';
-    let defaultOgImage = 'https://awesomeadventure.tours/logo.webp';
+    let defaultOgImage = 'https://awesomeadventure.tours/logo.png';
     let defaultRobotsIndex = true;
     let defaultRobotsFollow = true;
     let forceNoIndex = currentScope === 'pages' && entityId === 'privacy';
@@ -151,7 +151,7 @@ export const AdminSeoManager: React.FC = () => {
       '@id': 'https://awesomeadventure.tours/#organization',
       name: 'Awesome Adventure Tours',
       url: 'https://awesomeadventure.tours',
-      logo: 'https://awesomeadventure.tours/logo.webp',
+      logo: 'https://awesomeadventure.tours/logo.png',
     };
 
     if (currentScope === 'tours') {

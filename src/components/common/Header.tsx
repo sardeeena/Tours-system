@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
   Menu, 
   X, 
@@ -375,15 +374,8 @@ export const Header: React.FC<HeaderProps> = ({
                 <ChevronDown className={`w-3 h-3 text-stone-500 dark:text-slate-400 transition-transform ${userDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
-              <AnimatePresence>
-                {userDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 mt-1.5 w-56 bg-white border border-stone-200 rounded-lg shadow-xl py-1 z-50 text-xs overflow-hidden"
-                  >
+              {userDropdownOpen && (
+                  <div className="absolute right-0 mt-1.5 w-56 bg-white border border-stone-200 rounded-lg shadow-xl py-1 z-50 text-xs overflow-hidden animate-header-dropdown-enter">
                     <div className="px-3 py-2 border-b border-stone-100 bg-stone-50/70">
                       <p className="font-bold text-stone-900 truncate">{user.fullName}</p>
                       <p className="text-[11px] text-stone-500 truncate">{user.email}</p>
@@ -447,9 +439,8 @@ export const Header: React.FC<HeaderProps> = ({
                         <span>Sign Out</span>
                       </button>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           ) : (
             <div className="flex items-center space-x-1.5 shrink-0">
@@ -493,29 +484,25 @@ export const Header: React.FC<HeaderProps> = ({
           )}
 
           {/* Book Excursion */}
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             type="button"
             id="book-excursion-header-btn"
             onClick={handleBookingClick}
-            className="inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-xl shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex min-h-11 items-center px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-xl shadow-xs transition-all motion-safe:hover:scale-[1.03] motion-safe:active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
           >
             {t('nav.bookExcursion')}
-          </motion.button>
+          </button>
         </div>
 
         {/* Mobile menu button & actions */}
         <div className="flex items-center space-x-2 2xl:hidden shrink-0">
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.96 }}
+          <button
             type="button"
             onClick={handleBookingClick}
-            className="hidden sm:inline-flex min-h-11 items-center px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-lg shadow-xs transition-all cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex min-h-11 items-center px-3 py-1.5 text-xs font-semibold text-white bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] rounded-lg shadow-xs transition-all motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.96] cursor-pointer whitespace-nowrap"
           >
             <span>{t('nav.bookExcursion')}</span>
-          </motion.button>
+          </button>
 
           <a
             href="/blog"
@@ -541,18 +528,13 @@ export const Header: React.FC<HeaderProps> = ({
     </div>
 
       {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
+      {mobileMenuOpen && (
+          <div
             ref={mobileMenuRef}
             id="mobile-navigation-menu"
             role="region"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute right-3 sm:right-6 top-full z-50 w-[min(25rem,calc(100vw-1.5rem))] 2xl:hidden border border-[#E8E3DA] dark:border-slate-700 rounded-2xl bg-[#FAF8F5] dark:bg-[#0E1B2A] px-4 py-4 sm:px-5 sm:py-5 shadow-2xl max-h-[min(72dvh,calc(100dvh-5rem-env(safe-area-inset-bottom)))] overflow-y-auto overscroll-contain touch-pan-y origin-top-right"
+            className="absolute right-3 sm:right-6 top-full z-50 w-[min(25rem,calc(100vw-1.5rem))] 2xl:hidden animate-header-drawer-enter border border-[#E8E3DA] dark:border-slate-700 rounded-2xl bg-[#FAF8F5] dark:bg-[#0E1B2A] px-4 py-4 sm:px-5 sm:py-5 shadow-2xl max-h-[min(72dvh,calc(100dvh-5rem-env(safe-area-inset-bottom)))] overflow-y-auto overscroll-contain touch-pan-y origin-top-right"
           >
             <nav className="flex flex-col space-y-3.5 text-base font-medium text-[#0E1B2A] dark:text-slate-100">
               {/* Mobile User Profile Section */}
@@ -825,9 +807,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </a>
               </div>
             </nav>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 };

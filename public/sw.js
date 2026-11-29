@@ -1,6 +1,6 @@
 // Cache-first for same-origin static assets only. Never cache HTML,
 // Supabase/API responses, authentication, bookings, availability or customer data.
-const STATIC_CACHE = 'aat-static-v2';
+const STATIC_CACHE = 'aat-static-v3';
 const MAX_CACHED_ASSETS = 120;
 const STATIC_FILE = /\.(?:avif|css|gif|ico|jpe?g|js|mjs|png|svg|webp|woff2?)$/i;
 const PRIVATE_PATH = /^\/(?:api|auth|rest|mcp|admin)(?:\/|$)/i;

@@ -174,13 +174,16 @@ async function importDrafts(path: string, apply: boolean, strict: boolean = fals
   console.log((apply?'Imported ':'Dry run: would import ')+accepted+' drafts; skipped '+skipped+'. No record was published.');
 }
 const [mode,path,...flags] = process.argv.slice(2);
-const apply = flags.includes('--apply');
+const applyFlag = flags.includes('--apply');
+const dryRun = flags.includes('--dry-run');
+if (applyFlag && dryRun) throw new Error('Choose either --dry-run or --apply, not both.');
+const apply = applyFlag && !dryRun;
 const strict = flags.includes('--strict');
 if (mode==='export' && path) await exportBundle(path);
 else if (mode==='import' && path) await importDrafts(path,apply,strict);
 else {
   console.log('Usage: npm run translations:export -- ./translation-source.json');
-  console.log('       npm run translations:import -- ./translation-drafts.json [--strict] [--apply]');
-  console.log('Import defaults to dry-run. --strict fails if any record would be skipped. --apply writes draft rows only; reviewed/published rows are preserved.');
+  console.log('       npm run translations:import -- ./translation-drafts.json [--strict] [--dry-run] [--apply]');
+  console.log('Import defaults to dry-run; --dry-run makes that intent explicit. --strict fails if any record would be skipped. --apply writes draft rows only; reviewed/published rows are preserved.');
   process.exitCode=1;
 }

@@ -5,6 +5,8 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const app = read('../src/App.tsx');
 const pages = read('../src/data/staticPages.ts');
 const hero = read('../src/components/home/Hero.tsx');
+const media = read('../src/config/media.ts');
+const seoConfig = read('../src/services/seoConfig.ts');
 const tourService = read('../src/services/tourService.ts');
 const server = read('../server.ts');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
@@ -47,7 +49,7 @@ const tourDetailStart = app.indexOf('// Dynamic Tour for TourDetailPage');
 const tourDetailEnd = app.indexOf('// Synchronize document title', tourDetailStart);
 const tourDetailEffect = app.slice(tourDetailStart, tourDetailEnd);
 assert.ok(tourDetailEffect.includes('let isCurrent = true;'), 'Tour detail lookup tracks the active route');
-assert.ok(tourDetailEffect.includes('current?.slug === tourDetailSlug ? current : null'), 'Changing tour routes clears content belonging to a different slug');
+assert.ok(tourDetailEffect.includes('setCurrentTourDetail(null)') && tourDetailEffect.includes('setResolvedTourDetailSlug(null)'), 'Changing tour routes clears previous detail content and waits for the new slug to resolve');
 assert.ok(tourDetailEffect.includes('if (!isCurrent) return;'), 'Late responses from an inactive tour route are ignored');
 assert.ok(tourDetailEffect.includes('fullTour?.slug === tourDetailSlug'), 'Fetched tour data must match the requested route slug');
 assert.ok(app.includes('if (currentTourDetail && currentTourDetail.slug === tourDetailSlug)'), 'The page never renders a previous tour under a new URL');
@@ -79,8 +81,19 @@ assert.match(server, /override\?\.robots_index === false && !\(pageKind === 'sta
 assert.match(server, /override\?\.robots_follow === false && !\(pageKind === 'static' && seoIdentifier === 'about'\)/, 'About remains followable in server-rendered HTML');
 
 assert.doesNotMatch(hero, /Water 26°C|Water 25°C|Visibility 28m|Visibility 35m|Dolphin Pods Active|Sea Turtles Active/, 'hero does not publish unsupported live sea or wildlife conditions');
-assert.match(hero, /title1: 'Orange Bay &'/, 'hero uses evergreen tour headlines instead of current-condition claims');
-assert.match(hero, /subtitle: 'Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
+assert.match(hero, /Orange Bay &amp;/, 'hero uses the evergreen Orange Bay headline');
+assert.match(hero, /Giftun Island/, 'hero retains the approved Giftun Island headline');
+assert.match(hero, /Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
+assert.ok(media.includes('HERO_IMAGE_URL') && hero.includes('src={HERO_IMAGE_URL}'), 'hero uses the single shared image constant');
+assert.equal((hero.match(/<img\b/g) || []).length, 1, 'homepage hero renders exactly one image element');
+assert.ok(seoConfig.includes('DEFAULT_OG_IMAGE: HERO_IMAGE_URL'), 'homepage SEO and structured data reuse the first-party hero image');
+assert.ok(!seoConfig.includes('images.unsplash.com'), 'SEO defaults do not reference the retired third-party hero image');
+assert.ok(hero.includes('loading="eager"') && hero.includes('fetchPriority="high"'), 'the single hero image is loaded with high priority');
+assert.doesNotMatch(hero, /CINEMATIC_SLIDES|currentSlideIndex|previousSlideIndex|setInterval|new Image\(/, 'hero has no rotating slides or speculative image downloads');
+assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-content-enter/, 'hero does not retain removed slideshow animation classes');
+assert.ok(read('../index.html').includes('href="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'HTML preloads the same single hero image used by the component');
+assert.ok(read('../index.html').includes('property="og:image" content="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'static Open Graph metadata reuses the first-party hero image');
+assert.ok(server.includes('let pageImage = HERO_IMAGE_URL'), 'server-rendered metadata defaults to the first-party hero image');
 
 assert.match(tourService, /if \(toursError\)[\s\S]*?throw new Error\(`Unable to calculate published excursion counts:/, 'destination count failures are surfaced instead of silently showing zero');
 

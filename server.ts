@@ -18,6 +18,7 @@ import { INITIAL_STATIC_PAGES } from './src/data/staticPages';
 import { EXPECTED_AWESOME_ADVENTURE_TOURS_SUPABASE_PROJECT_REF, isExpectedAwesomeAdventureToursSupabaseUrl } from './src/lib/supabaseProjectGuard';
 import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting';
 import { getTourAdultRateEur } from './src/services/pricingService';
+import { HERO_IMAGE_URL } from './src/config/media';
 import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
 import { PRIVATE_UI_SOURCE_CATALOG } from './src/i18n/privateUiCatalog.generated';
@@ -5785,7 +5786,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let currentInclusions: any[] = [];
   let currentExclusions: any[] = [];
   let currentItinerary: any[] = [];
-  let pageImage = `${origin}/logo.png`;
+  let pageImage = HERO_IMAGE_URL;
   let visibleDestinations: any[] = [];
   let seoEntityType = 'page';
   let seoIdentifier = 'home';
@@ -6562,7 +6563,7 @@ async function startServer() {
           res.setHeader('Surrogate-Control', 'no-store');
         } else {
           res.setHeader('Cache-Control', rendered.statusCode === 200
-            ? 'public, max-age=30, s-maxage=60, stale-while-revalidate=30'
+            ? 'public, max-age=30, s-maxage=60, stale-while-revalidate=300'
             : 'no-store');
         }
         return res.send(rendered.html);

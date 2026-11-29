@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Scale, X, ArrowRight } from 'lucide-react';
 import { Tour } from '../../types';
 import { useComparison } from '../../contexts/ComparisonContext';
@@ -20,14 +19,7 @@ export const CompareFloatingBar: React.FC<CompareFloatingBarProps> = ({
   if (selectedTours.length === 0) return null;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 80, opacity: 0 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[92%] sm:w-auto bg-white/95 dark:bg-[#0E1B2A] text-stone-900 dark:text-white rounded-full shadow-2xl border border-stone-200/90 dark:border-slate-700/80 px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-6 backdrop-blur-md transition-colors"
-      >
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[92%] sm:w-auto bg-white/95 dark:bg-[#0E1B2A] text-stone-900 dark:text-white rounded-full shadow-2xl border border-stone-200/90 dark:border-slate-700/80 px-4 py-2.5 flex items-center justify-between gap-3 sm:gap-6 backdrop-blur-md transition-colors animate-compare-bar-enter">
         <div className="flex items-center space-x-2.5">
           <div className="w-8 h-8 rounded-full bg-[#0A6C74] flex items-center justify-center text-white shrink-0">
             <Scale className="w-4 h-4" />
@@ -84,7 +76,6 @@ export const CompareFloatingBar: React.FC<CompareFloatingBarProps> = ({
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-      </motion.div>
-    </AnimatePresence>
+    </div>
   );
 };

@@ -106,7 +106,11 @@ export const ExclusiveTripsPage: React.FC<Props> = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(340px,.82fr)] gap-8">
         <section className="space-y-5">
           <div className="flex items-center justify-between gap-3"><h2 className="text-2xl font-bold">Choose your trip</h2><span className="text-sm text-stone-500">{trips.length} experiences</span></div>
-          {trips.length === 0 && <div className="rounded-2xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-7">No exclusive trips are currently published. Please check back soon.</div>}
+          {trips.length === 0 && <div className="rounded-2xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-7">
+            <h3 className="text-lg font-semibold">Private charters by request</h3>
+            <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-slate-300">There are no private trips available to reserve online at the moment. Contact our team to discuss a private boat or yacht outing and the options currently available.</p>
+            <a href="/contact" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-800 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-900">Contact our team</a>
+          </div>}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {trips.map((trip) => {
               const image = trip.tours.tour_images?.[0]?.image_url;

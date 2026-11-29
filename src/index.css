@@ -1598,3 +1598,76 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
 .public-site:not(.public-site-admin-route) .aa-tour-summary {
   box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
 }
+
+
+/* Lightweight CSS equivalents for the small public-shell transitions. Keeping
+   these effects in CSS avoids loading the animation runtime before it is needed. */
+@keyframes aat-page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-transition-enter,
+.animate-page-transition-enter {
+  animation: aat-page-enter 200ms ease-out both;
+}
+
+@keyframes aat-header-dropdown-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-header-dropdown-enter {
+  animation: aat-header-dropdown-enter 150ms ease-out both;
+}
+
+@keyframes aat-header-drawer-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-header-drawer-enter {
+  animation: aat-header-drawer-enter 160ms ease-out both;
+}
+
+@keyframes aat-toast-message-enter {
+  from { opacity: 0; transform: translateY(-12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast-message-enter {
+  animation: aat-toast-message-enter 180ms ease-out both;
+}
+
+@keyframes aat-search-dropdown-enter {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.search-dropdown-enter {
+  animation: aat-search-dropdown-enter 150ms ease-out both;
+}
+
+@keyframes aat-compare-bar-enter {
+  from { opacity: 0; transform: translate(-50%, 80px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.animate-compare-bar-enter {
+  animation: aat-compare-bar-enter 360ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes aat-hero-search-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-search-enter {
+  animation: aat-hero-search-enter 600ms 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter,
+  .animate-page-transition-enter,
+  .animate-header-dropdown-enter,
+  .animate-header-drawer-enter,
+  .animate-compare-bar-enter,
+  .animate-toast-message-enter,
+  .search-dropdown-enter,
+  .hero-search-enter {
+    animation: none !important;
+  }
+}

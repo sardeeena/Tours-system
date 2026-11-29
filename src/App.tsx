@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { CookieConsent } from './components/common/CookieConsent';
@@ -590,25 +589,23 @@ function MainApp() {
     return searchParams.get('tour') || undefined;
   }, [currentPath, searchParams]);
 
-  // Asynchronously retrieve confirmed booking if loading direct confirmation URL
-  useEffect(() => {
-    if (confirmationReference && (!confirmedBooking || confirmedBooking.bookingReference !== confirmationReference)) {
-      bookingRepository.getBooking(confirmationReference).then((found) => {
-        if (found) {
-          setConfirmedBooking(found);
-        }
-      });
-    }
-  }, [confirmationReference, confirmedBooking]);
+  // Direct confirmation URLs never read private booking rows without verification.
+  // The booking created in the current session can be shown from state; a refreshed
+  // or shared link must go through the email/phone-verified My Booking lookup.
+
 
   // Dynamic Tour for TourDetailPage (fetched from Supabase or fallback)
   const [currentTourDetail, setCurrentTourDetail] = useState<Tour | null>(null);
+  const [resolvedTourDetailSlug, setResolvedTourDetailSlug] = useState<string | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
 
-    // Never keep displaying a previous excursion while the new route is loading.
-    setCurrentTourDetail((current) => current?.slug === tourDetailSlug ? current : null);
+    // Resolve each detail route independently from the catalogue list. The
+    // catalogue may finish first (or be served from cache), so it must not be
+    // used as a signal that the full detail request has completed.
+    setCurrentTourDetail(null);
+    setResolvedTourDetailSlug(null);
 
     if (!tourDetailSlug) {
       return () => {
@@ -616,26 +613,24 @@ function MainApp() {
       };
     }
 
-    // Check the in-memory list first, but only use a record for this exact slug.
-    const quickFind = liveTours.find((t) => t.slug === tourDetailSlug);
-    if (quickFind) {
-      setCurrentTourDetail(quickFind);
-    }
-
-    // Ignore late responses from an excursion route that is no longer active.
-    getTourBySlug(tourDetailSlug, isAdmin).then((fullTour) => {
-      if (!isCurrent) return;
-      if (fullTour?.slug === tourDetailSlug) {
-        setCurrentTourDetail(fullTour);
-      } else if (!quickFind) {
+    getTourBySlug(tourDetailSlug, isAdmin)
+      .then((fullTour) => {
+        if (!isCurrent) return;
+        setCurrentTourDetail(fullTour?.slug === tourDetailSlug ? fullTour : null);
+      })
+      .catch((error) => {
+        if (!isCurrent) return;
+        console.warn('Could not load this excursion detail:', error);
         setCurrentTourDetail(null);
-      }
-    });
+      })
+      .finally(() => {
+        if (isCurrent) setResolvedTourDetailSlug(tourDetailSlug);
+      });
 
     return () => {
       isCurrent = false;
     };
-  }, [tourDetailSlug, liveTours, isAdmin]);
+  }, [tourDetailSlug, isAdmin]);
 
   // Synchronize document title, OpenGraph tags, and Schema.org for all routes
   useEffect(() => {
@@ -1529,7 +1524,7 @@ function MainApp() {
 
     // 1. Confirmation Screen: /booking/confirmation/:bookingReference
     if (confirmationReference) {
-      if (confirmedBooking) {
+      if (confirmedBooking?.bookingReference === confirmationReference) {
         return (
           <BookingConfirmationPage
             booking={confirmedBooking}
@@ -1540,11 +1535,17 @@ function MainApp() {
       }
 
       return (
-        <div className="min-h-screen bg-[#FAF8F5] py-20 px-4 text-center">
-          <div className="w-8 h-8 border-2 border-[#0A6C74] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <h2 className="font-display text-lg font-bold text-stone-900">Loading Voucher Details...</h2>
-          <p className="text-xs text-stone-500 mt-1">Retrieving reference: {confirmationReference}</p>
-        </div>
+        <main role="alert" className="min-h-[60vh] bg-[#FAF8F5] px-4 py-20 text-center">
+          <h1 className="font-display text-2xl font-bold text-stone-900">Verify your booking to view the voucher</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-stone-600">
+            For your security, booking details cannot be displayed from a reference alone. Enter the booking reference and the email address or phone number used when you reserved.
+          </p>
+          <p className="mt-2 text-xs text-stone-500">Reference: {confirmationReference}</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a href={`/my-booking?ref=${encodeURIComponent(confirmationReference)}`} className="rounded-xl bg-[#0A6C74] px-5 py-3 text-sm font-semibold text-white">Verify and view my voucher</a>
+            <a href="/contact" className="rounded-xl border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-800">Contact our team</a>
+          </div>
+        </main>
       );
     }
 
@@ -1651,8 +1652,11 @@ function MainApp() {
         );
       }
 
-      if (!loadingTours) {
-        return (
+      if (resolvedTourDetailSlug !== tourDetailSlug) {
+        return <TourDetailSkeleton />;
+      }
+
+      return (
           <div className="min-h-[60vh] max-w-xl mx-auto px-4 py-20 text-center">
             <div className="w-14 h-14 rounded-full bg-stone-100 text-[#0A6C74] flex items-center justify-center mx-auto mb-4 border border-stone-200">
               <Compass className="w-7 h-7" />
@@ -1679,9 +1683,6 @@ function MainApp() {
             </div>
           </div>
         );
-      }
-
-      return <TourDetailSkeleton />;
     }
 
     // 5. Excursions Discovery Page: /excursions
@@ -1841,19 +1842,10 @@ function MainApp() {
         }}
       />
 
-      {/* Main View Flow with Smooth Page Entrance */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentPath}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="flex-1 flex flex-col"
-        >
-          <Suspense fallback={<PublicPageLoadingFallback />}>{renderCurrentView()}</Suspense>
-        </motion.div>
-      </AnimatePresence>
+      {/* Keep the subtle page transition in CSS so the motion runtime is not required at startup. */}
+      <div key={currentPath} className="page-transition-enter flex-1 flex flex-col">
+        <Suspense fallback={<PublicPageLoadingFallback />}>{renderCurrentView()}</Suspense>
+      </div>
 
       {/* Global Commercial Footer */}
       <Footer
