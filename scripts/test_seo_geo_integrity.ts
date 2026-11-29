@@ -30,6 +30,11 @@ const stepPickup = readFileSync(new URL('../src/components/booking/StepPickup.ts
 const homeFaq = readFileSync(new URL('../src/components/home/HomeFAQ.tsx', import.meta.url), 'utf8');
 const seoConfig = readFileSync(new URL('../src/services/seoConfig.ts', import.meta.url), 'utf8');
 const seoService = readFileSync(new URL('../src/services/seoService.ts', import.meta.url), 'utf8');
+const clientTourSeoStart = seoService.indexOf('generateTourSeo(tour: Tour): SeoMetadata');
+const clientTourSeoEnd = seoService.indexOf('generateCategorySeo(', clientTourSeoStart);
+const clientTourSeo = clientTourSeoStart >= 0 && clientTourSeoEnd > clientTourSeoStart
+  ? seoService.slice(clientTourSeoStart, clientTourSeoEnd)
+  : '';
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const bookingPage = readFileSync(new URL('../src/pages/BookingPage.tsx', import.meta.url), 'utf8');
 const appConfig = readFileSync(new URL('../src/config/appConfig.ts', import.meta.url), 'utf8');
@@ -132,6 +137,9 @@ assert.ok(server.includes('Starting price: ${price}'), 'Homepage Markdown respon
 assert.doesNotMatch(schema, /aggregateRating|reviewRating|openingHoursSpecification|priceRange|geo:/, 'Schema does not invent reviews, hours, prices or geographic coordinates');
 assert.doesNotMatch(schema, /'@type': 'Product'/, 'Excursion TouristTrip schema is not misclassified as a retail Product or merchant listing');
 assert.doesNotMatch(seoConfig, /'@type': 'Product'|'@type': 'Offer'|'@type': 'AggregateRating'/, 'Client-side tour and destination JSON-LD does not emit retail Product, Offer or rating markup');
+assert.ok(clientTourSeo.length > 0, 'Client tour SEO metadata helper is present');
+assert.match(clientTourSeo, /canonicalUrl: tourUrl/, 'Client tour SEO metadata retains the exact tour canonical URL');
+assert.doesNotMatch(clientTourSeo, /offers|aggregateRating|reviewRating/i, 'Hydrated client tour schema does not reintroduce retail offers or unverified rating markup');
 assert.match(blogSeoTitlesMigration, /Coral Reef Etiquette: Responsible Snorkeling Guide/, 'Top coral-reef Search Console opportunity is reflected in the article SEO title');
 assert.match(blogSeoTitlesMigration, /char_length\(COALESCE\(seo_title, ''\)\) > 60/, 'Blog SEO title migration guards against title truncation');
 assert.match(adminSeo, /contentLength >= 650/, 'Admin destination indexability threshold matches the public renderer and sitemap');
