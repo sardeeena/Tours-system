@@ -30,12 +30,12 @@ export function shouldUseLocalBookingCache(
 }
 
 
-const CURRENT_BOOKING_REFERENCE_PATTERN = /^AWE-\\d{8}-\\d{6}$/;
+const CURRENT_BOOKING_REFERENCE_PATTERN = /^AWE-\d{8}-\d{6}$/;
 const LEGACY_BOOKING_REFERENCE_PATTERNS = [
-  /^AA-\\d{6}$/,
+  /^AA-\d{6}$/,
   /^AA[A-Z0-9]{7}$/,
-  /^RST-\\d{4}-[A-Z0-9]{4,32}$/,
-  /^RSE-\\d{4,8}$/,
+  /^RST-\d{4}-[A-Z0-9]{4,32}$/,
+  /^RSE-\d{4,8}$/,
 ];
 
 /** Format the customer-facing AWE-YYYYMMDD-123456 booking reference. */
