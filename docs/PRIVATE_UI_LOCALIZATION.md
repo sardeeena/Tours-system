@@ -39,3 +39,8 @@ The communications status endpoint reports the active mapping and whether it is 
 ## Operational boundary
 
 This PR changes application code and translation-source extraction only. It does not apply a production migration, generate production translation rows, publish machine translations, or change Meta Business Manager. Draft generation requires the deployed Gemini secret and a Super Admin AAL2 session; final publication requires human review.
+
+
+## Production remediation addendum — 29 November 2026
+
+Private customer UI localization must include recovery/error states and remain synchronized with the extracted source message catalogue. When a source key changes, update every applicable language review bundle while retaining retired text in the documented legacy area where required by the import validator. Validate the guest booking, booking lookup, support and account flows in each published language; do not expose raw technical errors or translate user-entered values, prices, references or dates.
