@@ -36,6 +36,15 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
   await expect(page.locator('main').getByRole('heading', { name: /From Hurghada: Luxor Day Trip/ })).toBeVisible();
 });
 
+test('Sitemap includes the published Luxor tour and public destination landing page', async ({ page }) => {
+  const response = await page.request.get(new URL('/sitemap.xml', previewUrl).toString(), { timeout: 60_000 });
+  expect(response.status()).toBe(200);
+  const sitemap = await response.text();
+  expect(sitemap).toContain(`https://awesomeadventure.tours/excursions/${luxorSlug}`);
+  expect(sitemap).toContain('https://awesomeadventure.tours/destinations/luxor');
+  expect(sitemap).toContain('https://awesomeadventure.tours/exclusive');
+});
+
 test('Luxor destination page is self-canonical and indexable', async ({ page }) => {
   const destinationPath = '/destinations/luxor';
   const response = await page.goto(new URL(destinationPath, previewUrl).toString(), {
