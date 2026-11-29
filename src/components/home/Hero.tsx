@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { SearchModule } from './SearchModule';
 import { Destination, Category } from '../../types';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -66,6 +65,7 @@ const CINEMATIC_SLIDES: TourSlide[] = [
 export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations, categories }) => {
   const { isDark } = useTheme();
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [previousSlideIndex, setPreviousSlideIndex] = useState<number | null>(null);
   const [isPointerOver, setIsPointerOver] = useState(false);
   const [isDocumentVisible, setIsDocumentVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
   const [isInViewport, setIsInViewport] = useState(true);
@@ -123,6 +123,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
   useEffect(() => {
     if (isPointerOver || !isDocumentVisible || !isInViewport || prefersReducedMotion || isConstrainedNetwork) return;
     const interval = setInterval(() => {
+      setPreviousSlideIndex(currentSlideIndex);
       setCurrentSlideIndex((prev) => (prev + 1) % CINEMATIC_SLIDES.length);
     }, 6500);
 
@@ -130,7 +131,14 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
   }, [currentSlideIndex, isPointerOver, isDocumentVisible, isInViewport, prefersReducedMotion, isConstrainedNetwork]);
 
   const slide = CINEMATIC_SLIDES[currentSlideIndex];
+  const previousSlide = previousSlideIndex === null ? null : CINEMATIC_SLIDES[previousSlideIndex];
   const nextSlide = CINEMATIC_SLIDES[(currentSlideIndex + 1) % CINEMATIC_SLIDES.length];
+
+  useEffect(() => {
+    if (previousSlideIndex === null) return;
+    const timeout = window.setTimeout(() => setPreviousSlideIndex(null), 1350);
+    return () => window.clearTimeout(timeout);
+  }, [previousSlideIndex]);
 
   // Warm the next hero image while the current slide is visible to avoid a blank frame.
   useEffect(() => {
@@ -149,24 +157,26 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
       onMouseEnter={() => setIsPointerOver(true)}
       onMouseLeave={() => setIsPointerOver(false)}
     >
-      {/* Cinematic Layer: Smooth Cross-fading background image with slow Ken Burns pan/zoom */}
+      {/* CSS-driven cross-fade and Ken Burns effect keep the motion library out of the initial bundle. */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={slide.id}
-            initial={prefersReducedMotion ? false : { scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1.015, opacity: isDark ? 0.9 : 1 }}
-            exit={{ scale: prefersReducedMotion ? 1.015 : 1.06, opacity: 0 }}
-            transition={{
-              opacity: { duration: prefersReducedMotion ? 0 : 1.35, ease: 'easeInOut' },
-              scale: { duration: prefersReducedMotion ? 0 : 6.5, ease: 'easeOut' }
-            }}
-            className="absolute inset-0 bg-cover bg-center will-change-transform"
+        {previousSlide && !prefersReducedMotion && (
+          <div
+            key={`previous-${previousSlide.id}`}
+            className="absolute inset-0 bg-cover bg-center will-change-transform hero-background-exit"
             style={{
-              backgroundImage: `url('${slide.imageUrl}')`,
-            }}
+              backgroundImage: `url('${previousSlide.imageUrl}')`,
+              '--aat-hero-opacity': isDark ? 0.9 : 1,
+            } as React.CSSProperties}
           />
-        </AnimatePresence>
+        )}
+        <div
+          key={slide.id}
+          className={`absolute inset-0 bg-cover bg-center will-change-transform ${prefersReducedMotion ? 'hero-background-static' : 'hero-background-enter'}`}
+          style={{
+            backgroundImage: `url('${slide.imageUrl}')`,
+            '--aat-hero-opacity': isDark ? 0.9 : 1,
+          } as React.CSSProperties}
+        />
       </div>
 
       {/* Subtle tonal treatment: preserve photo detail, protect headline contrast, and avoid a washed-out white veil. */}
@@ -177,14 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
         
         {/* Dynamic Synchronized Headline & Narrative based on active cinematic tour */}
         <div className="max-w-3xl mr-auto ml-0 mb-5 sm:mb-6 min-h-[100px] sm:min-h-[120px] rounded-2xl sm:rounded-3xl border border-white/35 bg-white/30 dark:bg-[#0E1B2A]/40 backdrop-blur-sm shadow-lg shadow-black/10 px-4 py-4 sm:px-6 sm:py-5 text-left [direction:ltr]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={slide.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -16 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: 'easeOut' }}
-            >
+          <div key={slide.id} className={prefersReducedMotion ? '' : 'hero-content-enter'}>
               {/* Dynamic Headline */}
               <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-stone-900 dark:text-white leading-[1.12] mb-3 text-left [text-wrap:balance] drop-shadow-[0_1px_1px_rgba(255,255,255,0.12)]">
                 {slide.title1}{' '}
@@ -197,20 +200,14 @@ export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations,
               <p className="text-sm sm:text-base lg:text-lg text-stone-800 dark:text-white font-medium leading-relaxed max-w-2xl drop-shadow-sm ml-0 mr-auto text-left">
                 {slide.subtitle}
               </p>
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
 
 
         {/* Booking / Search Module */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.6, delay: prefersReducedMotion ? 0 : 0.2 }}
-          className="relative z-20 mt-6 sm:mt-8 w-full max-w-5xl ml-0 mr-auto pb-1"
-        >
+        <div className={`relative z-20 mt-6 sm:mt-8 w-full max-w-5xl ml-0 mr-auto pb-1 ${prefersReducedMotion ? '' : 'hero-search-enter'}`}>
           <SearchModule onSearch={onSearch} resultCount={resultCount} destinations={destinations} categories={categories} />
-        </motion.div>
+        </div>
 
 
 
