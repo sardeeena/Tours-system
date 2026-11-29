@@ -1,8 +1,8 @@
 BEGIN;
 
 -- Restore the owner-approved, readable AWE-YYYYMMDD-123456 format.
--- The per-date counter table was created by the earlier date-based reference
--- migration and remains available. Historical booking references are untouched.
+-- The date is part of the public reference; the six-digit suffix remains
+-- cryptographically random. Historical booking references are untouched.
 -- No historical rows are rewritten; the existing unique constraint and
 -- caller retry loop continue to protect concurrent reference collisions.
 
@@ -31,7 +31,7 @@ BEGIN
       lpad(v_number::text, 6, '0');
 
     -- A reference may have been imported or issued by an earlier deployment.
-    -- Advance the counter again rather than reusing any historical reference.
+    -- Retry rather than reusing any historical reference.
     EXIT WHEN NOT EXISTS (
       SELECT 1
       FROM public.bookings
