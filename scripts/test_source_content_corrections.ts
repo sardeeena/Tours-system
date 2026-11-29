@@ -65,6 +65,7 @@ assert.match(nonMarineFaqCleanup, /refusing to delete changed FAQ content/);
 assert.match(nonMarineFaqCleanup, /DELETE FROM public\.tour_faqs/);
 
 assert.match(luxorSourceReconciliation, /valley-of-the-kings-full-day-tour-in-luxor/, 'Luxor source correction targets the exact published tour slug');
+assert.match(luxorSourceReconciliation, /IF v_tour_id IS NULL THEN[\s\S]*RAISE NOTICE[\s\S]*RETURN;/, 'Clean unseeded Supabase migration replay safely skips this live-catalogue-only correction');
 assert.match(luxorSourceReconciliation, /pl\.code = 'luxor-city'[\s\S]*pl\.fee_eur_per_person = 0[\s\S]*pl\.fee_eur_flat = 0/, 'Luxor pickup is enabled only when its existing active zero-fee mapping is verified');
 assert.match(luxorSourceReconciliation, /duration_type = 'Full Day'[\s\S]*duration_hours = 10/, 'The ten-hour Luxor excursion is normalized to the Full Day duration type');
 assert.match(luxorSourceReconciliation, /Free cancellation is available up to 24 hours[\s\S]*50% refund[\s\S]*non-refundable/, 'The Luxor FAQ is aligned with its authoritative cancellation policy');
