@@ -246,17 +246,6 @@ export const seoService = {
       description: tour.shortDescription,
       image: [tour.primaryImage, ...(tour.galleryImages || [])],
       touristType: ['Snorkelers', 'Couples', 'Families', 'Divers'],
-      offers: {
-        '@type': 'Offer',
-        price: tour.priceEur,
-        priceCurrency: 'EUR',
-        url: tourUrl,
-        seller: {
-          '@type': 'TravelAgency',
-          name: SITE_NAME,
-          telephone: APP_CONFIG.SUPPORT_PHONE,
-        },
-      },
       provider: {
         '@type': 'TravelAgency',
         name: SITE_NAME,
@@ -274,15 +263,6 @@ export const seoService = {
       },
     };
 
-    if (tour.reviewCount > 0 && tour.rating > 0) {
-      schemaJsonLd.aggregateRating = {
-        '@type': 'AggregateRating',
-        ratingValue: tour.rating.toFixed(1),
-        reviewCount: tour.reviewCount,
-        bestRating: '5',
-        worstRating: '1',
-      };
-    }
 
     return {
       title,
