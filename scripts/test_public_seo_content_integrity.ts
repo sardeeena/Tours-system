@@ -65,8 +65,14 @@ assert.match(server, /override\?\.robots_index === false && !\(pageKind === 'sta
 assert.match(server, /override\?\.robots_follow === false && !\(pageKind === 'static' && seoIdentifier === 'about'\)/, 'About remains followable in server-rendered HTML');
 
 assert.doesNotMatch(hero, /Water 26°C|Water 25°C|Visibility 28m|Visibility 35m|Dolphin Pods Active|Sea Turtles Active/, 'hero does not publish unsupported live sea or wildlife conditions');
-assert.match(hero, /title1: 'Orange Bay &'/, 'hero uses evergreen tour headlines instead of current-condition claims');
-assert.match(hero, /subtitle: 'Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
+assert.match(hero, /Orange Bay &amp;/, 'hero uses the evergreen Orange Bay headline');
+assert.match(hero, /Giftun Island/, 'hero retains the approved Giftun Island headline');
+assert.match(hero, /Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
+assert.match(hero, /const HERO_IMAGE = 'https:\\/\\/uvtbtpxtrrmaublrztgv\\.supabase\\.co\\/storage\\/v1\\/object\\/public\\/tour-media\\/tours\\/1794701564858-yfp2o4-White_island\\.webp'/, 'hero uses the single approved optimized image');
+assert.match(hero, /loading="eager"[\\s\\S]*?fetchPriority="high"/, 'the single hero image is loaded with high priority');
+assert.doesNotMatch(hero, /CINEMATIC_SLIDES|currentSlideIndex|previousSlideIndex|setInterval|new Image\\(/, 'hero has no rotating slides or speculative image downloads');
+assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-content-enter/, 'hero does not retain removed slideshow animation classes');
+assert.match(read('../index.html'), /<link rel="preload" as="image" href="https:\\/\\/uvtbtpxtrrmaublrztgv\\.supabase\\.co\\/storage\\/v1\\/object\\/public\\/tour-media\\/tours\\/1794701564858-yfp2o4-White_island\\.webp"/, 'HTML preloads the same single hero image used by the component');
 
 assert.match(tourService, /if \(toursError\)[\s\S]*?throw new Error\(`Unable to calculate published excursion counts:/, 'destination count failures are surfaced instead of silently showing zero');
 
