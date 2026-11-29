@@ -76,3 +76,8 @@ All test suites were executed sequentially via `npm run test:all`. The results a
 ## Historical verification baseline clarification — 29 November 2026
 
 This baseline records the state at the time of the original verification. Preserve it as history and append current evidence only after repeating the relevant test against the current commit. Revalidate database parity, RLS, public routing, booking workflows, email, admin permissions and deployment assumptions. Unverified or environment-blocked checks must remain open.
+
+
+## Historical verification baseline clarification — 29 November 2026
+
+This baseline records the state at the time of the original verification. Preserve it as history and append current evidence only after repeating the relevant test against the current commit. Revalidate database parity, RLS, public routing, booking workflows, email, admin permissions and deployment assumptions. Unverified or environment-blocked checks must remain open.
