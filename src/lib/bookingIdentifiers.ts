@@ -64,7 +64,7 @@ export function isValidBookingReference(reference: string | null | undefined): b
 
 /**
  * Browser-side placeholder used for idempotency and local development only.
- * Production replaces it with the collision-safe database sequence value.
+ * Production replaces it with the collision-safe database-generated value.
  */
 export function generateLocalBookingReference(bookingDate: string | Date = new Date()): string {
   const random = new Uint32Array(1);
