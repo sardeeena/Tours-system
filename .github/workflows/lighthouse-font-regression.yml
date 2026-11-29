@@ -36,10 +36,10 @@ jobs:
             --quiet
       - name: Measure desktop performance
         run: |
-          npx lighthouse https://elegant-slateblue-dunlin-15.hostingersite.com/ \
+          npx lighthouse https://simple-papayawhip-panther-74.hostingersite.com/ \
             --preset=desktop \
             --output=json --output-path=lighthouse-results/desktop.json \
-            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --chrome-flags="--headless --no-sandbox --user-agent=AwesomeAdventureSiteAudit/1.0" \
             --quiet
       - name: Validate mobile and desktop Lighthouse reports
         run: |
