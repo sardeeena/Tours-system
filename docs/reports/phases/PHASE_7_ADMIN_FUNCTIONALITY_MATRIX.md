@@ -45,3 +45,8 @@
 | **Reporting** | Operations KPI | `OperationsAnalyticsView.tsx`| Aggregate Operations Engine | Vessel Utilization %, Guide Hours, Daily Pax Density | Multi-table live calculation | Live calculated | **Operational** |
 | **Reporting** | Customer Insights| `CustomerAnalyticsView.tsx`| Aggregate Customer Engine | Nationalities Breakdown, Hotel Distribution, Interests | Live Supabase + `getPublishedTours()` | Live calculated | **Operational** |
 | **Reporting** | Report Builder | `ReportBuilderView.tsx` | Multi-Dimensional Query Engine | 8-Dimensional Filters, Summary Totals, CSV / Print PDF | Live Supabase + `getPublishedTours()` | Live calculated | **Operational** |
+
+
+## Current admin coverage addendum — 29 November 2026
+
+Use this matrix as a route inventory, not as proof that every action works. Current acceptance requires testing each role against each sensitive action, including explicit denial cases, and checking desktop, tablet and mobile behavior. Reconcile all tabs with the current permission registry and ensure superadmin-only settings remain restricted. Record failures with route, role, action and expected result.

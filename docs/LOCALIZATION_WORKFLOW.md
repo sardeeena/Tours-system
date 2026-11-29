@@ -53,3 +53,12 @@ The default is a dry run. `--apply` upserts only `draft` rows, never marks them 
 
 No migration or production write is run by this workflow automatically.
 \n\n## Automatic first-visit language selection\n\nThe first public visit is matched against the browser's ordered language preferences after the server has returned its complete published-locale allowlist. Region variants (for example `es-ES` and `pl-PL`) map to the approved base language. A manually selected language is saved when storage is available. Explicit locale-prefixed URLs always take priority. There is no IP-based language inference. If a locale is not fully published, the visitor stays on or falls back to English rather than seeing mixed or incomplete content.\n
+
+## Production remediation addendum — 29 November 2026
+
+This workflow is the governing publication gate for managed translations. Before release, compare the current source catalogue against each language's review bundle and published database records; confirm every required key, plural form, interpolation and private customer journey is covered. A passing key-count test is necessary but not sufficient: a qualified human must review language quality and operator-sensitive facts. Keep draft bundles unpublished until approval and test language-prefixed routes, canonical/hreflang, metadata and booking flows.
+
+
+## Live publication-state addendum — 29 November 2026
+
+The current production translation table contains only 10 German draft records and 10 French draft records, with zero reviewed and zero published records. Other language review bundles in the repository are drafts only and are not live translations. Do not expose a locale-prefixed page as translated until all public content, private customer UI, communication templates, SEO metadata and slugs have been reviewed and published for that locale. Arabic is not in the current 11-language allowlist; resolve the earlier Arabic request against the current approved language scope before adding it to the release.

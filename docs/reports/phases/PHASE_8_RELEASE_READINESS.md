@@ -55,3 +55,8 @@ In accordance with Phase 8 instructions requiring an objective evaluation ground
 
 *Rationale:*  
 All 13 automated test suites (311 assertions) pass with 100% compliance, the production build compiles without error, database RLS policies are verified to block unauthorized operations, financial idempotency and refund bounds are mathematically enforced, and operational conflict detection catches overlapping excursion schedules. However, because live external payment gateway credentials and messaging provider tokens are intentionally not configured in this test environment, actual live external gateway transactions and customer notifications remain unverified against real third-party staging APIs.
+
+
+## Current release readiness addendum — 29 November 2026
+
+The current release remains blocked until the exact PR head has green CI, browser tests cover the required journeys, production health and SEO evidence are current, all translation publication gates are satisfied, backups/restore are verified, and owner acceptance is complete. A green build or migration replay alone is insufficient. Do not merge or deploy while any blocker remains.

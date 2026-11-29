@@ -106,3 +106,8 @@ Current buckets observed at the time of this runbook: `avatars` (public), `tour-
 
 - [Supabase database backups](https://supabase.com/docs/guides/platform/backups)
 - [Supabase CLI backup and restore](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
+
+
+## Production remediation addendum — 29 November 2026
+
+A backup is not considered verified until both database exports and every Storage object have been copied to protected off-site storage and a restore has been rehearsed in an isolated non-production project. This remediation has not performed a production backup, restore or data mutation. Confirm the exact Awesome Adventure Tours project reference before any operation, protect credentials, record backup timestamps and retention, and never use a production reset as a diagnostic step.

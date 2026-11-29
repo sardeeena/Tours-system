@@ -36,7 +36,6 @@ interface HeaderProps {
   onNavigateHome?: () => void;
   onNavigateExcursions?: () => void;
   onNavigateExclusive?: () => void;
-  onNavigateBooking?: (tourSlug?: string) => void;
   onNavigateLogin?: () => void;
   onNavigateRegister?: () => void;
   onNavigateAccount?: () => void;
@@ -54,7 +53,6 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigateHome,
   onNavigateExcursions,
   onNavigateExclusive,
-  onNavigateBooking,
   onNavigateLogin,
   onNavigateRegister,
   onNavigateAccount,

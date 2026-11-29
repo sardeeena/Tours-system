@@ -91,3 +91,87 @@
 - No production secrets may be committed or requested in chat.
 - No fabricated operational or legal details may be published.
 - Merge only after CI, local migration/RLS tests, production build and scoped review pass. Deploy and verify separately; a merged PR is not proof of live production readiness.
+
+
+## Addendum — 29 November 2026 (PR #312 follow-up)
+
+**Current change scope:** PR #312 adds a root-level React error boundary and expands public-route browser smoke coverage. A recovery-message wording change avoids telling customers that a booking was definitely not submitted; customers are instead told to verify booking status before retrying. French and Dutch review-draft UI catalogues were synchronized with the new source message key, retaining the superseded copy in legacy fields rather than discarding it.
+
+**Latest known verification at this addendum:** the previous PR head failed the TypeScript/build job because the Dutch review-draft UI catalogue retained the old private-message key. The Dutch draft was updated to match the current source key. The next commit's workflows were still running when this note was prepared; do not mark PR #312 green until all required checks for the current head complete successfully.
+
+**Not yet proven by this PR:** full-site functional correctness, real guest review submission on production, end-to-end guest booking and duplicate-submit behavior, mobile performance/Core Web Vitals, Google indexing/canonical resolution, publication-quality translations, and every admin workflow. Continue these as separate evidence-backed remediation items. Do not weaken security or invent business inventory to make a test pass.
+
+
+## Live catalogue and departure coverage — 29 November 2026
+
+Read-only production verification for Awesome Adventure Tours found 28 published tours, 27 with pickup enabled, and all 27 pickup-enabled tours have at least one active pickup-location mapping. There are 8,925 future daily availability rows across 25 tours, covering 29 November 2026 through 20 November 2027. The 11,067 future confirmed departures all have capacity 100 and use supplier resource-management mode; unassigned internal guides, vessels and drivers are therefore not treated as a defect for these supplier-managed slots.
+
+Three recently published tours have no future availability rows and no confirmed departures: Horse Riding in Hurghada – Sea & Desert Adventure (created 22 November), Luxor West Bank Private Tour: Kings, Queens & Hatshepsut Temple with Lunch (created 28 November), and Valley of the Kings Full-Day Tour in Luxor (created 28 November). The first two have pickup enabled and active mappings; the Valley of the Kings tour has pickup disabled. Do not invent departure times, supplier confirmation or capacity rows. Keep these three products visible only with an honest contact/request path until the operator confirms their schedule and supplier arrangement. This is an open operational blocker, not a reason to fabricate availability.
+
+
+## Expanded Search Console, crawler and hosting evidence — 29 November 2026
+
+Search Console URL inspection was run for all 50 published blog posts and all 28 published excursion pages, plus the main static public pages. The snapshot reported 9/50 blog posts indexed and 41 marked as duplicate with a different Google-selected canonical; for excursions it reported 13/28 indexed, 6 duplicate-canonical, 7 discovered-not-indexed and 2 unknown to Google. All 50 blog posts were updated between 19 and 28 November, and all 28 published tours between 19 and 28 November. Most Google last-crawl timestamps are 12–15 November, before those updates. Treat these statuses as stale until Google recrawls the current content; do not bulk-delete or rewrite articles based solely on these old canonical selections. The current sitemap already uses database updated_at for blog and tour entries. PR #313 adds truthful lastmod values for core static pages and respects explicit noindex flags.
+
+OpenSEO's latest excursion crawl and blog crawl each reached the 50-page budget, leaving 73 and 66 discovered URLs respectively unvisited. It intermittently received HTTP 429 for the El Gouna quad-safari page and Privacy page; those same pages succeeded in other crawls. Do not weaken rate limiting or security for the audit bot. Observed crawler response times ranged roughly 22–433 ms; these are HTTP fetch timings, not LCP/INP/CLS or field Core Web Vitals. Lighthouse attempts returned INSUFFICIENT_CREDITS, so mobile/desktop performance scores remain unverified. Hostinger runtime logs over the last day show graceful Node.js idle shutdown after approximately 300 seconds and subsequent startup, with no application stack trace or crash evidence. This platform lifecycle may contribute to cold starts, but it does not prove the reported client-side slowness is resolved.
+
+GA4 Admin inspection shows one web stream, three configured key events, zero custom dimensions, and the stream's default URL still set to https://www.awesomeadventure.tours while the canonical website is non-www. GA4 organic reporting for 30 October–26 November has only 6 sessions, 1 active user, and zero key events/transactions; the property was created on 21 November, so this is an immature baseline, not a stable conversion trend. Align the stream default URL with the canonical host and register the documented event-scoped dimensions in GA4 Admin as a separate owner-authorized configuration task.
+
+
+## Live managed-translation publication audit — 29 November 2026
+
+A read-only production query of public.content_translations found only 10 German draft records and 10 French draft records. Every row is translation_state=draft; none has reviewed_at or published_at. No Dutch, Polish, Italian, Russian, Romanian, Czech, Swedish or Spanish records are currently stored in this table. The repository contains French, Dutch and Polish review bundles, but those files are not equivalent to reviewed/published database translations. The locale publication gate must continue to keep incomplete languages unavailable rather than serving partial journeys or English content under a translated URL.
+
+The code's current approved 11-language scope is English, German, Italian, Romanian, Russian, French, Dutch, Polish, Czech, Swedish and Spanish. Arabic was requested in an earlier localization discussion but is absent from the current approved scope and route allowlist. Resolve that scope conflict explicitly before calling localization complete. Generating the missing language drafts also requires an approved translation provider/budget and human review of operational facts; no machine-generated translation has been published by this audit.
+
+
+## Asset weight and remaining performance evidence — 29 November 2026
+
+A read-only Storage inventory found 78 objects in the public tour-media bucket totaling 35.55 MiB (average 466.8 KiB, largest 1.85 MiB). The current single homepage hero image is a 478 KiB WebP. Several secondary tour images are 0.9–1.8 MiB WebP files and may contribute to perceived page weight when their cards are rendered. The app already lazy-loads major routes and uses lazy image loading in many cards, and Vite has vendor chunk separation; however, this is not a substitute for a measured browser waterfall. Lighthouse could not run because the connected audit account returned INSUFFICIENT_CREDITS, and no authenticated browser waterfall is available in this session. Do not claim the speed issue is fixed from crawler response times alone. Image re-encoding/resize remains a separate asset task; the previously supplied 69-image archive was deferred and no Storage object was overwritten.
+
+Authenticated admin workflows also remain only partially verified: source-level module/permission tests and unauthenticated route guards run in CI, but a real authenticated admin browser session for all 63 tabs and destructive/financial workflows has not been exercised in this audit. Keep this gap open until a dedicated isolated test-admin fixture or approved staging test account is available; do not use production customer/admin credentials in CI.
+
+
+## Supabase advisor review — 29 November 2026
+
+The current Supabase advisor snapshot reports no health lints. Security reports one INFO item for public.booking_lifecycle_events (RLS enabled with no policies) and one WARN for leaked-password protection being disabled. The lifecycle table is intentionally service-role-only with no anon/authenticated table policies; keep that restriction. Leaked-password protection remains intentionally disabled under the owner's prior Free-plan decision; do not enable it or upgrade the project without approval. Performance reports 126 unused indexes. Do not bulk-drop them: many are foreign-key, booking, CRM, finance or future operational indexes and low current traffic can leave legitimate indexes unused. Review each index with query plans and table workload before any proposed removal. No database schema, policy, index or auth setting was changed by this advisor review.
+
+
+## Static-page and destination indexing detail — 29 November 2026
+
+Further URL inspections confirm that /contact, /cancellation-policy, /cookie-policy and four of the five currently published destination pages (Cairo, El Gouna, Hurghada and Sharm el-Sheikh) are indexed. /luxor is currently unknown to Google. /terms is discovered but not indexed. Google still reports old noindex states for /about and /privacy, but its last crawl was 12 November, before the About page's 15 November update and the Privacy Policy's 28 November update; current source marks Privacy indexable and the other fallback legal pages indexable by default. /why-us, /marine-safety and /booking-conditions are explicitly configured seoIndexable=false and should remain out of the sitemap/index. PR #313 supplies real static-page lastmod dates and redirects the former /privacy-policy URL to /privacy. Recheck after Google recrawls; do not change intended noindex pages or fabricate freshness.
+
+ 
+## Pickup mapping approval blocker — 29 November 2026
+
+The 17 November pickup approval worksheet is stale. Current production has 28 published tours, 27 pickup-enabled tours and active mappings for all 27, but tour_pickup_locations has no approval metadata. Audit logs prove that migration 20261119140000_reconcile_published_tour_pickup_mappings.sql inserted 11 destination-derived mappings on 19 November with no authenticated user context. These are not explicit operator approvals. Other mappings were inserted/replaced by authenticated accounts, but there is still no separate approval record. pickup_locations.is_active only activates a zone globally; it does not approve the zone for a specific tour. One current mapping row exists for Valley of the Kings even though pickup_available=false.
+
+This violates the agreed Option A control unless the operator explicitly confirms each mapping. No production changes were made during this audit. Do not assume or bulk-approve the 27 mappings, and do not delete them without owner direction. A durable fix needs per-tour mapping approval metadata, an admin approval workflow, checkout/API filtering to approved mappings only, and regression tests. Operator decisions for all current tour/zone pairs are required before the release can be certified.
+
+ 
+## Guest review permission-error verification — 29 November 2026
+
+The current review form submits through POST /api/reviews/submit; guest submissions intentionally omit Authorization. The server validates the payload and inserts with its server-only Supabase client, always setting is_published=false and verified_booking=false. The reviews table has RLS enabled; anonymous users have SELECT only for published reviews and no direct INSERT/UPDATE/DELETE grants. This is the correct security boundary and avoids requiring administrator privileges for guest submissions. A new source-contract test is added to the full CI suite to prevent regression. No live test review was inserted into production, so the final browser-to-server-to-database journey still requires an isolated staging fixture before release acceptance.
+
+ 
+## Locale-route indexing verification — 29 November 2026
+
+Google Search Console URL inspection was run for /de/excursions, /it/excursions, /ro/excursions, /ru/excursions, /fr/excursions, /nl/excursions, /pl/excursions, /cs/excursions, /sv/excursions, /es/excursions and /ar/excursions. All 11 are currently unknown to Google. This is consistent with the production translation table containing no reviewed or published records and no locale-ready content journeys; it is not evidence that Google has rejected translated content. Keep locale URLs out of the sitemap until each locale has a complete, reviewed and published customer journey. The requested Arabic locale is not in the current 11-language code allowlist, so that scope conflict remains an owner decision.
+
+ 
+## Blog catalogue uniqueness and depth check — 29 November 2026
+
+A read-only audit of all 50 currently published blog posts found no duplicate title, SEO title or SEO description values. Body length ranges from 357 to 1,087 words (480-word average); none is under 300 words, 42 are 300–499 words and 8 are 500+ words. The current content still uses a consistent editorial structure, but the articles contain topic-specific sections and the current Google duplicate-canonical snapshot predates the 19–28 November content updates. Do not treat the old canonical decisions as proof of current exact duplicate content. Reassess after Google recrawls; if duplicate-canonical states persist, compare actual rendered body similarity and improve the affected pages individually with verified operator facts rather than bulk rewriting.
+
+ 
+## Retired public wording scan — 29 November 2026
+
+A read-only scan of public catalogue and SEO metadata found two remaining generic uses of the retired phrase: one anchor sentence in the published article When Is the Best Time to Visit Hurghada? and the About page SEO description. No Kemet Spirit or Red Sea Voyages strings were found in those public content tables. The tracked public source files (static pages, footer, SEO config/service and SSR renderer) also contain none of the retired phrases. Draft PR #313 adds a forward-only, narrowly scoped migration to replace the two database strings and update their real updated_at timestamps. It has not been applied to production.
+
+ 
+## Header Book Now behavior — 29 November 2026
+
+The public header's Book Now button intentionally navigates to /excursions so visitors choose a published tour before entering the booking flow; it does not open a booking form without a selected tour. The App supplied an unused onNavigateBooking callback to Header, so that dead prop was removed. A Playwright regression now clicks Book Now and verifies navigation to the excursions catalogue. This is the intended behavior, not a broken direct-booking link.
+
+ 
+The same retired-wording scan found zero published customer reviews containing those phrases. The two database matches identified above are the only current public catalogue/SEO records found in the reviewed content tables; user-generated review content is not modified.

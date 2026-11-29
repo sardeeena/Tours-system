@@ -42,3 +42,8 @@ The ticket creation trigger links the requester to their own CRM customer record
 
 ## Deployment
 Apply the migration `20261112090000_unified_ticket_management.sql` through the repository's normal Supabase migration workflow. Do not run the migration manually against production while the PR is under review. The pgTAP assertions in `supabase/tests/unified_ticket_management.test.sql` verify RLS, grants, permission seeds, private attachment configuration and trigger presence.
+
+
+## Production remediation addendum — 29 November 2026
+
+Ticket workflows must enforce server-side permission checks for creation, assignment, priority changes, internal notes and replies. Customer-facing ticket views must not leak internal notes or staff-only metadata. Test role-based visibility, attachment handling, mobile layouts, notification delivery and failure recovery. Keep staff priority selection explicit and do not grant broad admin privileges to make support actions succeed.

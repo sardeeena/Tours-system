@@ -34,3 +34,13 @@ https://supabase.com/docs/guides/auth/password-security
 ## Verification
 
 The pgTAP regression suite in supabase/tests/security_advisory_remediation.test.sql verifies function execution boundaries, invoker/definer separation, RLS presence, restrictive deny policies, and browser-role table privileges. Production application behavior is not changed by the deny policies because browser roles already have no grants; service-role and guarded server-side routines retain their existing paths.
+
+
+## Current advisory review addendum — 29 November 2026
+
+Recheck the dependency and security advisories against the current lockfile and the latest automated dependency-policy workflow. Preserve documented exceptions only when the package, severity, reachability, mitigation, owner and expiry are explicit. Do not suppress a new advisory by broadening an exception. Confirm runtime versus build-only exposure and rerun the production build and security checks after changes.
+
+
+## Current advisory review addendum — 29 November 2026
+
+Recheck the dependency and security advisories against the current lockfile and the latest automated dependency-policy workflow. Preserve documented exceptions only when the package, severity, reachability, mitigation, owner and expiry are explicit. Do not suppress a new advisory by broadening an exception. Confirm runtime versus build-only exposure and rerun the production build and security checks after changes.

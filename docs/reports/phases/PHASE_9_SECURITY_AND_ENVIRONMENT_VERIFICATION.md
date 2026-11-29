@@ -95,3 +95,13 @@ In Phase 8, the `section#why-us-section` (`WhyChooseUs` component) was removed f
 2. Mounted `<WhyChooseUs />` with id `why-us-section` directly between `DestinationsSection` and `ReviewsSection`.
 3. Added `Why Choose Us` to desktop navigation (`Header.tsx` lines 416-421) and mobile navigation drawer (`Header.tsx` lines 900-906).
 4. Verified responsive styling and dark mode compatibility.
+
+
+## Current security and environment addendum — 29 November 2026
+
+Reconfirm the production project, hosting application, domain, secret boundaries and deployment configuration before release. Keep Awesome Adventure Tours isolated from KemetSpirit and other projects. Verify least privilege, MFA, RLS, server-only secrets and dependency policy. Do not disclose environment values or change production configuration as part of a documentation-only update.
+
+
+## Current security and environment addendum — 29 November 2026
+
+Reconfirm the production project, hosting application, domain, secret boundaries and deployment configuration before release. Keep Awesome Adventure Tours isolated from KemetSpirit and other projects. Verify least privilege, MFA, RLS, server-only secrets and dependency policy. Do not disclose environment values or change production configuration as part of a documentation-only update.

@@ -41,3 +41,7 @@ Security notification templates are supplied but configured disabled in local co
 3. Confirm `RESEND_FROM_NAME`, `RESEND_REPLY_TO`, `BOOKING_NOTIFICATION_EMAIL`, and `BOOKING_NOTIFICATION_WORKER_ENABLED=true`.
 4. Configure the Resend webhook signing secret in Hostinger.
 5. Use an explicitly approved test mailbox for delivery tests; deployment does not send test emails.
+
+## Production remediation addendum — 29 November 2026
+
+Treat the production sender identity, verified Resend domain, SMTP configuration and recipient routing as environment-specific values that must be checked in the current provider and Supabase settings before changing templates. Booking emails must use the current Awesome Adventure Tours branding and the approved booking reference format; do not revive legacy brand names or older long-form reference formats. Test guest booking confirmation, password recovery and delivery failures in a controlled environment. Never place credentials in documentation, source control or logs.

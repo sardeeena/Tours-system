@@ -1,4 +1,4 @@
-# 🏺 Awesome Adventure Tours — Red Sea Excursions & Operations Platform
+# 🏺 Awesome Adventure Tours — Tours & Operations Platform
 
 > A full-stack tour discovery, excursion booking, customer experience, and operations platform built for the Red Sea tourism market.
 
@@ -551,3 +551,8 @@ A code merge or green CI pipeline does not complete owner-only tasks. Do not mar
 ## 📄 License
 
 See the repository [LICENSE](./LICENSE) file for licensing terms.
+
+
+## Current remediation status — 29 November 2026
+
+The current recovery and public-route smoke-test work is tracked in [PR #312](https://github.com/sardeeena/Tours-system/pull/312). The PR remains a draft and must not be treated as merged or deployed. Its latest commit is undergoing CI, dependency, production-availability and Playwright checks; a green result on an earlier commit does not validate a later commit. The route smoke test covers selected public routes, not every interactive feature. Guest booking/review acceptance, full performance/Core Web Vitals, Google indexing, managed locale publication and admin workflows still require separate evidence. See the [production remediation tracker](./docs/operations/PRODUCTION_REMEDIATION_TRACKER.md) and [owner checklist](./docs/operations/OWNER_ACTION_CHECKLIST.md). Historical claims and counts elsewhere in this README remain historical unless independently reverified.

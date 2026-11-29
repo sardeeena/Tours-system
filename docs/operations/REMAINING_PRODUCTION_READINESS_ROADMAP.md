@@ -135,3 +135,10 @@ For every release:
 - No legal tax invoice is issued without verified legal/tax details.
 - No existing customer, booking, payment, invoice, user or availability record is deleted or reset.
 - No KemetSpirit or other project is in scope.
+
+
+## Addendum — 29 November 2026: current verification and sequencing
+
+PR #312 is the active draft for root-level blank-page recovery and selected public-route smoke tests. It remains unmerged and undeployed. Its CI must be green on the latest head SHA before it is used as a baseline for subsequent remediation. A green route smoke test does not certify every feature or page interaction.
+
+After that gate, continue in this order: (1) resolve every failing CI/browser test without weakening security or deleting historical information; (2) verify all public routes and lazy-loaded pages; (3) exercise guest booking, booking lookup, cancellation and guest review submission end to end; (4) audit admin RBAC and critical operations; (5) measure mobile/desktop Core Web Vitals and address confirmed bottlenecks; (6) validate canonical, sitemap, robots, hreflang and Google indexing with fresh evidence; (7) complete managed translation review and locale routing; (8) reconcile documentation against current source, migration ledger and production evidence. Record each finding with reproduction steps, fix commit and test evidence. Production DB changes, merge and deployment remain separately authorized actions.

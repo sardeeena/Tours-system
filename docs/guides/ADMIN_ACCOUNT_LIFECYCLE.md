@@ -31,3 +31,8 @@ Restart the Node.js application after changing environment variables. Supabase A
 7. Test invitation, suspension/reactivation, and reset using a disposable test account only.
 
 Loading the directory is read-only and does not modify production accounts.
+
+
+## Production remediation addendum — 29 November 2026
+
+Administrator provisioning and role changes remain privileged operations. Use the current server/database-controlled provisioning path and verify the resulting profile and app metadata; never elevate an account by editing client-controlled profile fields or exposing service-role credentials. Confirm MFA enforcement for administrator and superadministrator accounts, test denied access for lower roles, and retain an auditable recovery path. Any account-specific live verification must be performed against the Awesome Adventure Tours project only.

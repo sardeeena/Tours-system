@@ -35,3 +35,8 @@ Individual commands are documented in the root [README](../README.md) and define
 - Do not pass production credentials on the command line or commit them.
 - Scripts that import or mutate catalogue/admin data must be treated as controlled operations; use their dry-run/confirmation options where provided.
 - Never assume a test script is harmless merely because its filename begins with `test_`.
+
+
+## Current scripts safety addendum — 29 November 2026
+
+Before running any script, inspect its target environment, default mode, write behavior and required confirmation flags. Prefer dry-run and isolated test data. Never run legacy catalogue import, destructive cleanup, production migration or live notification scripts against the production project without a reviewed change plan and explicit authorization. Keep credentials out of command history and output, and record the exact script version and result.

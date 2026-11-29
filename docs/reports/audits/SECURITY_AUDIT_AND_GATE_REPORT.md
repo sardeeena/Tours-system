@@ -152,3 +152,8 @@ The backend gateway endpoint `/api/db/query` enforces:
    - Private secrets (`sb_secret_...`, `service_role` JWTs, Gemini keys, payment secrets) are isolated to the backend and never exposed to `VITE_*` variables or client bundles.
 6. **Feature Preservation**:
    - All booking, customer portal, admin, finance, CRM, availability, and tour operations are preserved.
+
+
+## Security release-gate addendum — 29 November 2026
+
+Security findings must be revalidated against the exact release commit and current dependency tree. Require server-side authorization, RLS negative tests, secret scanning, dependency policy checks, abuse/rate-limit coverage and safe error handling. Do not relax RLS, CSP, rate limits or authentication controls to silence test failures or crawler errors. Any exception needs a documented owner, scope, expiry and compensating control.

@@ -71,3 +71,13 @@ All test suites were executed sequentially via `npm run test:all`. The results a
    - Test runs operate with Supabase anonymous client connection.
    - Offline and headless persistence uses an in-memory fallback layer (`memoryStore`) when browser `localStorage` is not available.
    - External gateways (Stripe, PayPal, WhatsApp Business) report status honestly: when API keys are absent, they are reported as disconnected rather than silently simulated as successful.
+
+
+## Historical verification baseline clarification — 29 November 2026
+
+This baseline records the state at the time of the original verification. Preserve it as history and append current evidence only after repeating the relevant test against the current commit. Revalidate database parity, RLS, public routing, booking workflows, email, admin permissions and deployment assumptions. Unverified or environment-blocked checks must remain open.
+
+
+## Historical verification baseline clarification — 29 November 2026
+
+This baseline records the state at the time of the original verification. Preserve it as history and append current evidence only after repeating the relevant test against the current commit. Revalidate database parity, RLS, public routing, booking workflows, email, admin permissions and deployment assumptions. Unverified or environment-blocked checks must remain open.

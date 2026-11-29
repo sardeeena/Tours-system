@@ -108,3 +108,8 @@ This document provides step-by-step procedures to manually verify that administr
 - **Expected Result:**
   - The summary KPI cards update immediately to reflect the count, gross revenue, guest count, and collection percentage.
   - CSV file downloads instantly with sanitized quoting and UTF-8 BOM encoding.
+
+
+## Current manual acceptance addendum — 29 November 2026
+
+Execute these acceptance scenarios against the current release candidate, not a historical build. Include keyboard and touch navigation, responsive forms/modals, direct deep links, guest booking without account, guest review submission and moderation, admin permissions, private-trip empty state, email failure handling, translation coverage and safe recovery after errors. Use isolated test data and record screenshots/log references for failures.

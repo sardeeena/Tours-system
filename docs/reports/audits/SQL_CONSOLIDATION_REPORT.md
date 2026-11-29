@@ -287,3 +287,8 @@ Every Supabase database reference in the React/TypeScript codebase was cross-ref
 - Do **NOT** run `complete_schema.sql` on an active database containing production data, as it is designed for clean initializations.
 - Continue using the chronological incremental migrations in `supabase/migrations/`.
 - Future schema modifications should be authored as new timestamped migration scripts in `supabase/migrations/`.
+
+
+## Historical SQL report clarification — 29 November 2026
+
+This report does not authorize SQL consolidation, migration repair or production schema changes. The production release process must retain incremental forward-only migrations, compare the full local and remote version histories, and stop on any mismatch. Validate changes by clean database replay and pgTAP/RLS tests. Do not rewrite already-applied migration history or use reset/repair commands as a troubleshooting shortcut.

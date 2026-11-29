@@ -190,3 +190,47 @@ Record completion date, tester and outcome for the critical checks:
 | WhatsApp delivery (if enabled) |  |  |
 | Mobile production smoke test |  |  |
 
+
+
+## Addendum — 29 November 2026: current acceptance gate
+
+PR #312 is a draft and is not deployed. Do not treat its route smoke test or a green CI run as completion of owner acceptance. After the PR is approved and deployed through the normal release process, the owner/tester still needs to verify on the live site:
+
+- [ ] Guest booking from excursion discovery through confirmation and booking lookup, including a safe refresh/retry after a simulated interruption.
+- [ ] Guest review submission without an administrator account, with moderation state and public visibility behaving as intended.
+- [ ] Customer sign-in, password recovery and role restrictions.
+- [ ] Critical admin workflows for bookings, departures, capacity, pickup mappings and user permissions.
+- [ ] Mobile and desktop performance using real-user/Core Web Vitals evidence, not crawler response time alone.
+- [ ] Each supported language's complete booking path, translated metadata, canonical/hreflang and RTL behavior where applicable.
+
+Record actual date, tester, deployed commit, test data and outcome in the evidence log above. Never use real customer personal data. A failed or unverified check remains open; do not mark it complete based only on source-code inspection.
+
+
+## Operator decisions required for recently published tours — 29 November 2026
+
+Before these tours can accept online reservations, confirm the supplier-approved departure dates/times, operating days, supplier/resource mode and capacity for:
+- Horse Riding in Hurghada – Sea & Desert Adventure
+- Luxor West Bank Private Tour: Kings, Queens & Hatshepsut Temple with Lunch
+- Valley of the Kings Full-Day Tour in Luxor
+
+The first two already have active pickup mappings; the Valley of the Kings tour is configured without pickup. Do not create confirmed departure slots or promise pickup until the operator provides the missing schedule and supplier facts. The existing 25-tour availability horizon and 100-capacity supplier departures were verified read-only; no production records were changed.
+
+
+## GA4 configuration follow-up — 29 November 2026
+
+In the confirmed Awesome Adventure GA4 property, change the web stream's default URL from the www host to the canonical non-www host, then register the event-scoped custom dimensions documented in ANALYTICS_GA4_ADMIN_SETUP.md. Confirm the property timezone/currency remain intentional. The connected reporting integration is read-only for these Admin settings, so this is an owner action; do not substitute a different property or measurement ID.
+
+
+## Localization approvals required — 29 November 2026
+
+Confirm the approved language scope before translation generation. The current code allowlist is en, de, it, ro, ru, fr, nl, pl, cs, sv and es; Arabic was requested previously but is not in this current allowlist. Approve whether Arabic should be added. Approve the translation provider/API budget for generating the missing drafts, then assign human reviewers for public content, customer UI, transactional templates, SEO titles/descriptions and slugs. No locale should be published until all required records are reviewed and the database publication gate passes.
+
+
+## Performance and authenticated-admin acceptance — 29 November 2026
+
+Arrange a measured mobile/desktop Lighthouse or CrUX run when valid credits/tool access are available, and review the 78-object tour-media library (35.55 MiB total; largest object 1.85 MiB) for responsive variants and compression without overwriting originals. Provide an isolated staging admin test fixture or approve a controlled test account so the team can verify all 63 admin tabs and high-risk workflows without using production credentials. No live Storage object or admin account was changed in this audit.
+
+ 
+## Pickup mapping sign-off required — 29 November 2026
+
+Review the complete 27-tour register in PICKUP_ZONE_APPROVAL_MATRIX.md. For each tour, confirm the exact pickup zones, hotel/area boundaries, per-person or flat fee, amount/currency and customer-facing promise. Specifically review the 11 system-generated mappings and the newer operator-created mappings; none has an explicit approval record in the current database schema. Confirm whether Valley of the Kings should have pickup disabled or whether its existing luxor-city mapping is intended. Do not treat this checklist or an active mapping as approval; provide explicit sign-off before any migration marks a mapping approved or the booking flow exposes it as approved.

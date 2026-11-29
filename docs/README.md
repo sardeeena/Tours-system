@@ -26,3 +26,12 @@ Reports are point-in-time records. The current code, migrations, production envi
 ## Operational checklists
 
 - [Owner action checklist](./operations/OWNER_ACTION_CHECKLIST.md)
+
+
+## Current release evidence — 29 November 2026
+
+- [PR #312](https://github.com/sardeeena/Tours-system/pull/312) is the active draft remediation PR. It is not merged and has not been deployed.
+- Current branch checks must be read against the latest PR head SHA. Do not reuse a prior commit's green checks as evidence for a newer commit.
+- The PR's public-route smoke tests are a limited route-level gate, not a full acceptance test of bookings, guest reviews, payments, admin permissions, SEO indexing, translations or performance.
+- Production database changes and migration application remain separately gated; documentation or CI success does not authorize production data changes.
+- Preserve older audit and phase reports as historical evidence. Append dated findings and corrections rather than overwriting their original conclusions.

@@ -22,3 +22,8 @@ This document records the controls reviewed alongside the booking-admin implemen
 ## Production safety
 
 This pull request contains migrations and code only. It does not run booking/payment/refund RPCs against production, alter existing booking records, or change Auth dashboard settings. Production migration application and deployment require the normal release approval.
+
+
+## Production remediation addendum — 29 November 2026
+
+Revalidate the complete booking-to-admin workflow on the current release candidate: guest checkout without account, atomic capacity protection, booking reference format, email routing, admin visibility, status transitions, cancellation/refund permissions and audit trail. Verify staff-only data is not exposed to guests and guest actions do not require administrator privileges. Use controlled test records only; do not alter live customer bookings to exercise tests.

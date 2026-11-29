@@ -7,11 +7,36 @@ test('homepage loads and exposes meaningful content', async ({ page }) => {
   await expect(page).toHaveTitle(/Awesome Adventure Tours|Adventure Tours/i);
 });
 
-test('public routes render without server errors', async ({ page }) => {
-  for (const route of ['/excursions', '/about', '/contact']) {
+test('core public pages render visible content instead of blank shells', async ({ page }) => {
+  const routes = [
+    '/excursions',
+    '/destinations',
+    '/experiences',
+    '/blog',
+    '/about',
+    '/contact',
+    '/why-us',
+    '/marine-safety',
+    '/booking-conditions',
+    '/terms',
+    '/privacy',
+    '/cookie-policy',
+    '/cancellation-policy',
+    '/exclusive',
+    '/support',
+  ];
+
+  for (const staticRoute of ['/about', '/contact', '/why-us', '/marine-safety', '/booking-conditions', '/terms', '/privacy', '/cookie-policy', '/cancellation-policy']) {
+    expect(routes, `static route ${staticRoute} is covered by the public smoke suite`).toContain(staticRoute);
+  }
+  expect(new Set(routes).size, 'public smoke route list contains no duplicates').toBe(routes.length);
+  expect(routes.length, 'public smoke suite covers the documented public route set').toBe(15);
+
+  for (const route of routes) {
     const response = await page.goto(route);
-    expect(response?.status(), route).toBeLessThan(500);
-    await expect(page.locator('body')).not.toBeEmpty();
+    expect(response?.status(), route).toBeLessThan(400);
+    await expect(page.locator('main').first(), route).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 }).first(), route).toBeVisible();
   }
 });
 
@@ -26,6 +51,7 @@ test('not-found route has a rendered page', async ({ page }) => {
   const response = await page.goto('/this-route-should-not-exist-playwright');
   expect(response?.status()).toBeLessThan(500);
   await expect(page.locator('body')).not.toBeEmpty();
+  await expect(page.getByRole('heading', { name: "We Couldn't Find That Page" })).toBeVisible();
 });
 
 
@@ -97,4 +123,14 @@ test('tour detail routes remain no-store with or without trailing slashes, inclu
     expect(response?.headers()['cdn-cache-control']).toBe('no-store');
     expect(response?.headers()['surrogate-control']).toBe('no-store');
   }
+});
+
+
+test('header Book Now action opens the excursions catalogue before booking', async ({ page }) => {
+  await page.goto('/');
+  const bookButton = page.getByRole('button', { name: 'Book Now' }).first();
+  await expect(bookButton).toBeVisible();
+  await bookButton.click();
+  await expect(page).toHaveURL(/\/excursions\/?$/);
+  await expect(page.getByRole('heading', { name: /excursions/i }).first()).toBeVisible();
 });

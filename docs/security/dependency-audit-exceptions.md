@@ -18,3 +18,13 @@ The audit policy allows only this exact advisory and only the five known develop
 ## Review trigger
 
 Remove this exception as soon as the upstream `picomatch` package publishes a release outside the affected range and the Vite dependency chain resolves to it. Re-run the full dependency audit, clean install, type-check, production build, and Hostinger lifecycle verification before removing this document and the CI allowlist.
+
+
+## Dependency exception governance — 29 November 2026
+
+Exceptions are not permanent approvals. Revalidate each listed package and advisory against the current dependency tree, exploitability, production reachability and available patched version. Every exception must have a named owner, rationale, mitigation and review/expiry date. Remove obsolete exceptions only after confirming they are no longer needed; do not weaken the policy to obtain a green check.
+
+
+## Dependency exception governance — 29 November 2026
+
+Exceptions are not permanent approvals. Revalidate each listed package and advisory against the current dependency tree, exploitability, production reachability and available patched version. Every exception must have a named owner, rationale, mitigation and review/expiry date. Remove obsolete exceptions only after confirming they are no longer needed; do not weaken the policy to obtain a green check.

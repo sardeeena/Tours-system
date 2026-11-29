@@ -108,3 +108,13 @@ $$\text{Constraint:} \quad R_{new} \le Balance_{refundable}$$
 2. Refund 1 requested for €60.00: Committed = €60.00. Remaining = €40.00. **ACCEPTED.**
 3. Refund 2 requested for €50.00: $50.00 > 40.00$. **REJECTED.** Error: *"Cannot request €50.00. Maximum refundable balance is €40.00 (€100.00 paid minus €60.00 committed/processed refunds)."*
 4. Duplicate identical refund request (€60.00, same reason): **REJECTED.** Error: *"A duplicate refund request... is already pending approval."*
+
+
+## Current financial reconciliation addendum — 29 November 2026
+
+Repeat reconciliation with controlled fixtures and a read-only production review where appropriate. Verify booking totals, currency conversion boundaries, discounts, extras, deposits, payment transactions, refunds, invoices and ledger balances. Preserve immutable transaction history and do not repair discrepancies by overwriting financial records. Any production correction requires a documented, approved, auditable procedure.
+
+
+## Current financial reconciliation addendum — 29 November 2026
+
+Repeat reconciliation with controlled fixtures and a read-only production review where appropriate. Verify booking totals, currency conversion boundaries, discounts, extras, deposits, payment transactions, refunds, invoices and ledger balances. Preserve immutable transaction history and do not repair discrepancies by overwriting financial records. Any production correction requires a documented, approved, auditable procedure.

@@ -260,3 +260,8 @@ Counts were re-computed directly from `src/data/toursData.ts` and verified by `s
 - **Test Commands**: All 8 test commands exist in `package.json` and pass completely.
 - **Build & Types**: Zero TypeScript compiler errors; production Vite bundle compiles cleanly.
 - **Security**: Administrator escalation boundaries and recovery auth flows fully verified.
+
+
+## Historical consistency report clarification — 29 November 2026
+
+The consistency results above are tied to the code and data state at the time of that phase. Re-run relevant parity, route, catalogue and security checks against the current PR head before relying on them. Preserve any known limitations and unresolved operator decisions; append current results rather than changing the historical record.

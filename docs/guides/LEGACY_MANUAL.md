@@ -361,3 +361,8 @@ Run through this final checklist prior to announcing the website:
 - [ ] **Check PWA & Mobile Responsiveness**:
   - Test on iOS Safari and Android Chrome
   - Confirm mobile navbar, touch gestures, and service worker registration.
+
+
+## Historical-document warning and production scope — 29 November 2026
+
+This manual is retained for historical reference and is not an authoritative current deployment or operations procedure. It contains legacy platform, repository, domain, branding and setup references that may not match Awesome Adventure Tours production. For current work, use the active repository README, Hostinger deployment guide, database migration safety runbook, backup/restore runbook and production remediation tracker. Do not execute commands, import data, create accounts, change DNS or apply SQL from this historical manual against production without independently validating every target and obtaining explicit approval. The authoritative current project is Awesome Adventure Tours; do not mix KemetSpirit or any other project's credentials, database, hosting or assets.

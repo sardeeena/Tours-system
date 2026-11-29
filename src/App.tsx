@@ -45,6 +45,7 @@ import { sanitizeRedirectUrl } from './lib/security';
 import { TourDetailSkeleton } from './components/tours/TourDetailSkeleton';
 import { BookingPageSkeleton } from './components/booking/BookingPageSkeleton';
 import { Compass } from 'lucide-react';
+import { AppErrorBoundary } from './components/common/AppErrorBoundary';
 
 const DeferredHomeSection: React.FC<{ children: React.ReactNode; minHeight: string; onEnter?: () => void }> = ({ children, minHeight, onEnter }) => {
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -1828,7 +1829,6 @@ function MainApp() {
         onOpenMyBooking={() => navigate('/my-booking')}
         onNavigateHome={() => navigate('/')}
         onNavigateExcursions={() => navigate('/excursions')}
-        onNavigateBooking={() => navigate('/booking')}
         onNavigateLogin={() => navigate('/login')}
         onNavigateRegister={() => navigate('/register')}
         onNavigateAccount={() => navigate('/account')}
@@ -1927,18 +1927,20 @@ function MainApp() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <ToastProvider>
-          <WishlistProvider>
-            <ComparisonProvider>
-              <AuthProvider>
-                <MainApp />
-              </AuthProvider>
-            </ComparisonProvider>
-          </WishlistProvider>
-        </ToastProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+    <AppErrorBoundary>
+      <ThemeProvider>
+        <LanguageProvider>
+          <ToastProvider>
+            <WishlistProvider>
+              <ComparisonProvider>
+                <AuthProvider>
+                  <MainApp />
+                </AuthProvider>
+              </ComparisonProvider>
+            </WishlistProvider>
+          </ToastProvider>
+        </LanguageProvider>
+      </ThemeProvider>
+    </AppErrorBoundary>
   );
 }

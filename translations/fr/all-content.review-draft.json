@@ -4190,7 +4190,6 @@
         "private.text.e1efc9a9": "Rédiger un avis",
         "private.text.e28cbf9c": "Photo suivante",
         "private.text.e2d91d9b": "Effacer et redémarrer la conversation",
-        "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. ",
         "private.text.e3917a3a": "Consultation : ",
         "private.text.e3990a9c": "avis de voyageurs",
         "private.text.e3f3a4a0": "Une erreur s’est produite lors de la confirmation de votre réservation. Veuillez réessayer.",
@@ -4357,7 +4356,8 @@
         "private.text.3aa5a03d": "Parcourir toutes les destinations",
         "private.text.92ec4649": "Parcourir toutes les excursions",
         "private.text.94152500": "Excursions privées exclusives",
-        "private.text.f7e926a6": "Découvrir toutes les expériences"
+        "private.text.f7e926a6": "Découvrir toutes les expériences",
+        "private.text.4f30a077": "Une interruption a empêché l’affichage de cette page. Rechargez-la pour réessayer. Si vous étiez en train de réserver, vérifiez l’état de votre réservation avant de la soumettre à nouveau."
       },
       "private_ui_message_count": 1094
     },

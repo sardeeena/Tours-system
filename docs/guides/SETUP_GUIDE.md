@@ -191,3 +191,8 @@ npm run preview
 - [x] Input sanitization, password strength validation, and rate limiters active.
 - [x] SEO meta tags, OpenGraph images, and canonical URL structure synced.
 - [x] Mobile responsiveness and PWA icons verified across devices.
+
+
+## Production remediation addendum — 29 November 2026
+
+Treat all setup commands and environment examples above as illustrative until checked against the current repository and Hostinger application. Production configuration must use the Awesome Adventure Tours project only, keep server secrets server-side, and avoid copying placeholder values or old provider/domain references. Do not run a fresh-install procedure against the populated production database. Use current migration parity and release checks before any future deployment.

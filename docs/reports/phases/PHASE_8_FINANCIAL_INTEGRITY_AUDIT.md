@@ -88,3 +88,8 @@ $$\text{Net Total} = \max(0, \text{Subtotal} - \min(\text{Discount}, \text{Subto
 - EUR, USD, GBP rounded to 2 decimal places (`toFixed(2)`).
 - EGP rounded to whole integers (`Math.round()`) to match Egyptian commercial banking conventions.
 - Zero negative balance protection: Discounts or adjustments cannot reduce the total below zero.
+
+
+## Financial integrity release gate — 29 November 2026
+
+Financial acceptance requires reconciliation of booking totals, currency, discounts, extras, payment allocations, refunds, invoices and ledger entries using controlled test fixtures. Do not infer payment receipt from booking confirmation, and do not treat a refund request as a completed refund. Protect financial records with least-privilege authorization and immutable audit evidence. No live financial data is altered by this addendum.

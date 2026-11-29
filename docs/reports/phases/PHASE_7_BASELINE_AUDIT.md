@@ -95,3 +95,8 @@ The administrative dashboard comprises over 40 distinct functional views grouped
 
 ## 4. Next Steps
 All identified gaps are resolved in Phase 7 via dynamic data retrieval, defensive offline fallbacks, comprehensive automated verification, and strict RLS protection.
+
+
+## Historical baseline clarification — 29 November 2026
+
+This baseline is a historical snapshot. Before release, rerun the applicable checks on the exact current commit and record environment and evidence. Preserve original baseline findings and do not mark them resolved without a reproducible current test. Include blank-page recovery, direct route loads, booking and review guest journeys, mobile rendering and performance.

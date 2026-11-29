@@ -50,3 +50,8 @@ Execute each test below in the staging or production preview environment. Record
 - [x] TypeScript compiler passes (`tsc --noEmit`).
 - [x] Database RLS policies verified to prevent unauthorized public write access.
 - [x] Ready for deployment preview on Vercel staging.
+
+
+## Current staging test addendum — 29 November 2026
+
+Before marking this checklist complete, execute it against the current release candidate and record the commit SHA, environment, test data strategy, results and defects. Cover public pages, guest booking, reviews, private trips, admin roles, support, email, language routes, mobile layouts, performance and SEO output. Keep production data untouched; staging must use isolated credentials and non-customer test records.

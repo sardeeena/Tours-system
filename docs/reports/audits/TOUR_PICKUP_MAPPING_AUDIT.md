@@ -87,3 +87,8 @@ The strict-policy PR changes these paths to require tour-specific active mapping
 Until an operator adds approved mappings or explicitly disables pickup for a tour, the 11 currently unmapped tours remain visible but their booking checkout will stop at the pickup step and direct customers to contact the booking team. This is intentional fail-closed behavior under Option A; it avoids promising unapproved transfers.
 
 No production mappings or fees have been added, deleted, or edited by this audit.
+
+
+## Production pickup approval addendum — 29 November 2026
+
+This audit is an approval record, not a source from which to infer current pickup eligibility. Reconcile every published tour against an explicit, active, operator-approved mapping and current supplement. Do not create mappings from descriptive copy or assume zero-fee pickup. Where approval is missing or conflicting, block the affected pickup promise and keep the item in the operator queue. No operational mapping is changed here.

@@ -136,3 +136,8 @@ A dedicated automated test suite was constructed at `scripts/test_phase6_2_dynam
 ## 8. Final Verdict
 
 `DYNAMIC CONVERSION COMPLETE — AUTOMATED TESTS PASSED`
+
+
+## Current verification addendum — 29 November 2026
+
+Treat this public-site audit as a historical baseline. Current acceptance must cover every registered public route, empty/error states, direct deep links, SSR and client hydration, mobile/tablet layouts, visible content, console/runtime errors, canonical and robots metadata, internal links and performance. The current PR's 12-route smoke suite is a baseline subset, not evidence that every public page and feature is covered.
