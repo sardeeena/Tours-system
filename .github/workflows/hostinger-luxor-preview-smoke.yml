@@ -1,0 +1,37 @@
+name: Hostinger Luxor booking preview smoke
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-luxor-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  luxor-booking-preview:
+    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PREVIEW_URL: https://spry-bisque-panther-15.hostingersite.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install project dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock @playwright/test
+          npx playwright install --with-deps chromium
+      - name: Allow Hostinger preview deployment to finish
+        run: sleep 45
+      - name: Test Luxor booking flow on the live Hostinger preview
+        run: npx playwright test tests/e2e-production/hostinger-preview-luxor.spec.ts --reporter=line --workers=1
