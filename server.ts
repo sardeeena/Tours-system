@@ -6546,7 +6546,7 @@ async function startServer() {
           res.setHeader('Surrogate-Control', 'no-store');
         } else {
           res.setHeader('Cache-Control', rendered.statusCode === 200
-            ? 'public, max-age=30, s-maxage=60, stale-while-revalidate=30'
+            ? 'public, max-age=30, s-maxage=60, stale-while-revalidate=300'
             : 'no-store');
         }
         return res.send(rendered.html);
