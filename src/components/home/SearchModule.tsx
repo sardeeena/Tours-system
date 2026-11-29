@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
   MapPin, 
   Compass, 
@@ -139,14 +138,10 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
               <ChevronDown className={`w-3.5 h-3.5 text-stone-400 shrink-0 ml-1 transition-transform duration-200 ${destOpen ? 'rotate-180 text-[#0A6C74]' : ''}`} />
             </button>
 
-            <AnimatePresence>
+            
               {destOpen && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute top-full left-0 mt-1.5 w-full bg-white border border-[#E8E3DA] rounded-xl shadow-2xl py-1.5 z-30 max-h-64 overflow-y-auto"
+                <div 
+                  className="absolute top-full left-0 mt-1.5 w-full bg-white border border-[#E8E3DA] rounded-xl shadow-2xl py-1.5 z-30 max-h-64 overflow-y-auto search-dropdown-enter"
                 >
                   <button
                     type="button"
@@ -173,9 +168,9 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
                       {destination === d.name && <Check className="w-3.5 h-3.5 text-[#0A6C74]" />}
                     </button>
                   ))}
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            
           </div>
 
           {/* Activity / Category Selector */}
@@ -200,13 +195,9 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
               <ChevronDown className={`w-3.5 h-3.5 text-stone-400 shrink-0 ml-1 transition-transform duration-200 ${catOpen ? 'rotate-180 text-[#0A6C74]' : ''}`} />
             </button>
 
-            <AnimatePresence>
+            
               {catOpen && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                <div 
                   className="absolute top-full left-0 mt-1.5 w-full bg-white border border-[#E8E3DA] rounded-xl shadow-2xl py-1.5 z-30 max-h-64 overflow-y-auto"
                 >
                   <button
@@ -234,9 +225,9 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
                       {category === c.name && <Check className="w-3.5 h-3.5 text-[#0A6C74]" />}
                     </button>
                   ))}
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            
           </div>
 
           {/* Date Selector */}
@@ -279,14 +270,10 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
               <ChevronDown className={`w-3.5 h-3.5 text-stone-400 shrink-0 transition-transform duration-200 ${guestsOpen ? 'rotate-180 text-[#0A6C74]' : ''}`} />
             </button>
 
-            <AnimatePresence>
+            
               {guestsOpen && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                  transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="absolute top-full right-0 mt-1.5 w-64 bg-white border border-[#E8E3DA] rounded-xl shadow-2xl p-3.5 z-30"
+                <div 
+                  className="absolute top-full right-0 mt-1.5 w-64 bg-white border border-[#E8E3DA] rounded-xl shadow-2xl p-3.5 z-30 search-dropdown-enter"
                 >
                   <div className="flex items-center justify-between py-2 border-b border-stone-100">
                     <div>
@@ -294,25 +281,23 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
                       <span className="text-[11px] text-stone-400">{t('search.ageAdult')}</span>
                     </div>
                     <div className="flex items-center space-x-2.5">
-                      <motion.button
-                        whileTap={{ scale: 0.9 }}
+                      <button
                         type="button"
                         disabled={adults <= 1}
                         onClick={() => setAdults(Math.max(1, adults - 1))}
-                        className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 disabled:opacity-30 hover:bg-stone-100 cursor-pointer"
+                        className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 disabled:opacity-30 hover:bg-stone-100 cursor-pointer transition-transform motion-safe:active:scale-[0.9]"
                       >
                         <Minus className="w-3.5 h-3.5" />
-                      </motion.button>
+                      </button>
                       <span className="w-5 text-center text-xs font-bold text-stone-800 font-mono">{adults}</span>
-                      <motion.button
-                        whileTap={{ scale: 0.9 }}
+                      <button
                         type="button"
                         disabled={adults >= 20}
                         onClick={() => setAdults(adults + 1)}
-                        className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-100 cursor-pointer"
+                        className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-100 cursor-pointer transition-transform motion-safe:active:scale-[0.9]"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                      </motion.button>
+                      </button>
                     </div>
                   </div>
 
@@ -322,25 +307,23 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
                       <span className="text-[11px] text-stone-400">{t('search.ageChild')}</span>
                     </div>
                     <div className="flex items-center space-x-2.5">
-                      <motion.button
-                        whileTap={{ scale: 0.9 }}
+                      <button
                         type="button"
                         disabled={children <= 0}
                         onClick={() => setChildren(Math.max(0, children - 1))}
                         className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 disabled:opacity-30 hover:bg-stone-100 cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
-                      </motion.button>
+                      </button>
                       <span className="w-5 text-center text-xs font-bold text-stone-800 font-mono">{children}</span>
-                      <motion.button
-                        whileTap={{ scale: 0.9 }}
+                      <button
                         type="button"
                         disabled={children >= 10}
                         onClick={() => setChildren(children + 1)}
                         className="w-7 h-7 rounded-lg border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-stone-100 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
-                      </motion.button>
+                      </button>
                     </div>
                   </div>
 
@@ -353,25 +336,23 @@ export const SearchModule: React.FC<SearchModuleProps> = ({
                       Done
                     </button>
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
+            
           </div>
 
           {/* Submit Action Button */}
           <div className="lg:col-span-1 flex flex-col justify-end pt-2 lg:pt-0">
             <span className="hidden lg:block text-[11px] font-bold uppercase tracking-wider text-transparent mb-1 select-none pointer-events-none" aria-hidden="true">&nbsp;</span>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
+            <button
               type="submit"
               id="search-submit-btn"
-              className="w-full h-[42px] bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] text-white font-medium rounded-xl flex items-center justify-center shadow-md transition-all group cursor-pointer"
+              className="w-full h-[42px] bg-gradient-to-r from-[#0A6C74] to-[#0D838C] hover:from-[#08565C] hover:to-[#0A6C74] text-white font-medium rounded-xl flex items-center justify-center shadow-md transition-all group cursor-pointer motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.96]"
               title={t('search.submit')}
             >
-              <Search className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              <Search className="w-4 h-4 motion-safe:group-hover:scale-110 transition-transform" />
               <span className="lg:hidden ml-2 text-sm font-semibold">{t('search.submit')}</span>
-            </motion.button>
+            </button>
           </div>
 
         </div>
