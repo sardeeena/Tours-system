@@ -4,6 +4,11 @@ const previewUrl = process.env.PREVIEW_URL || 'https://spry-bisque-panther-15.ho
 const luxorSlug = 'from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings';
 const luxorPath = `/excursions/${luxorSlug}`;
 
+test.beforeEach(async ({ page }) => {
+  // Keep this live-preview check read-only: do not write visitor analytics or consent records.
+  await page.route('**/api/visitor/**', (route) => route.fulfill({ status: 204, body: '' }));
+});
+
 test('Luxor booking route renders directly on the Hostinger preview', async ({ page }) => {
   const response = await page.goto(new URL(`/booking?tour=${luxorSlug}`, previewUrl).toString(), {
     waitUntil: 'domcontentloaded',
