@@ -11,8 +11,8 @@
     "communication_template": 18,
     "ui_catalog": 1,
     "public_ui_messages": 81,
-    "private_ui_messages": 1094,
-    "ui_catalog_messages": 1175,
+    "private_ui_messages": 1097,
+    "ui_catalog_messages": 1178,
     "source_records": 114
   },
   "records": [
@@ -5306,9 +5306,12 @@
         "private.text.92ec4649": "Alle excursies bekijken",
         "private.text.94152500": "Exclusieve privétrips",
         "private.text.f7e926a6": "Alle ervaringen ontdekken",
-        "private.text.4f30a077": "Er is een onderbreking opgetreden waardoor deze pagina niet kon worden weergegeven. Laad de pagina opnieuw. Als u een boeking aan het maken was, controleer dan eerst de boekingsstatus voordat u opnieuw indient."
+        "private.text.4f30a077": "Er is een onderbreking opgetreden waardoor deze pagina niet kon worden weergegeven. Laad de pagina opnieuw. Als u een boeking aan het maken was, controleer dan eerst de boekingsstatus voordat u opnieuw indient.",
+        "private.text.4708a42c": "Alle excursies bekijken ",
+        "private.text.b0661084": "We konden de geselecteerde excursie niet vinden. Mogelijk is deze niet meer gepubliceerd of is de boekingslink verouderd. Ga terug naar de excursiecatalogus en kies een beschikbare excursie. ",
+        "private.text.cd41b3d5": "Deze excursie is niet beschikbaar om te boeken"
       },
-      "private_ui_message_count": 1094,
+      "private_ui_message_count": 1097,
       "legacy_content": {
         "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
       }

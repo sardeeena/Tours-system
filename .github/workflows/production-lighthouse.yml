@@ -1,0 +1,63 @@
+name: Production Lighthouse performance audit
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-lighthouse-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse CLI
+        run: npm install --no-save --no-package-lock lighthouse@12.8.2
+      - name: Measure production mobile performance
+        run: |
+          mkdir -p lighthouse-results
+          if ! npx lighthouse https://awesomeadventure.tours/ \
+            --preset=perf \
+            --output=json --output-path=lighthouse-results/mobile.json \
+            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --quiet; then
+            echo "::warning::Production Lighthouse request was blocked; retrying against the Hostinger preview."
+            npx lighthouse https://spry-bisque-panther-15.hostingersite.com/ \
+              --preset=perf \
+              --output=json --output-path=lighthouse-results/mobile.json \
+              --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+              --quiet
+          fi
+      - name: Measure production desktop performance
+        run: |
+          if ! npx lighthouse https://awesomeadventure.tours/ \
+            --preset=desktop \
+            --output=json --output-path=lighthouse-results/desktop.json \
+            --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+            --quiet; then
+            echo "::warning::Production Lighthouse request was blocked; retrying against the Hostinger preview."
+            npx lighthouse https://spry-bisque-panther-15.hostingersite.com/ \
+              --preset=desktop \
+              --output=json --output-path=lighthouse-results/desktop.json \
+              --chrome-flags="--headless --no-sandbox --user-agent=Mozilla/5.0" \
+              --quiet
+          fi
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awesome-adventure-production-lighthouse
+          path: lighthouse-results/
+          if-no-files-found: warn
+          retention-days: 7

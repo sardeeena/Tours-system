@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test';
+
+const previewUrl = process.env.HOSTINGER_PREVIEW_URL ?? 'https://spry-bisque-panther-15.hostingersite.com';
+
+function extractSitemapLocations(xml: string): string[] {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((match) => match[1].trim());
+}
+
+test('every sitemap URL returns complete server-rendered HTML', async ({ request }) => {
+  test.setTimeout(240_000);
+  const sitemapResponse = await request.get(new URL('/sitemap.xml', previewUrl).toString(), { timeout: 30_000 });
+  expect(sitemapResponse.status(), 'sitemap should be reachable').toBe(200);
+
+  const locations = extractSitemapLocations(await sitemapResponse.text());
+  expect(locations.length, 'sitemap should contain public pages').toBeGreaterThan(10);
+
+  const failures: string[] = [];
+  const concurrency = 3;
+  for (let offset = 0; offset < locations.length; offset += concurrency) {
+    const batch = locations.slice(offset, offset + concurrency);
+    const batchResults = await Promise.all(batch.map(async (location) => {
+      const path = new URL(location).pathname;
+      const url = new URL(path, previewUrl).toString();
+      let response = await request.get(url, { timeout: 30_000 });
+
+      // Retry a throttled preview request once; keep concurrency low to avoid crawler bursts.
+      if (response.status() === 429) {
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        response = await request.get(url, { timeout: 30_000 });
+      }
+
+      const html = await response.text();
+      const hasTitle = /<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i.test(html);
+      const hasH1 = /<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i.test(html);
+      const hasRootContent = html.length > 1_000 && /<body(?:\s[^>]*)?>/i.test(html);
+
+      if (response.status() !== 200 || !hasTitle || !hasH1 || !hasRootContent) {
+        return `${path}: status=${response.status()}, title=${hasTitle}, h1=${hasH1}, htmlBytes=${html.length}`;
+      }
+      return null;
+    }));
+    failures.push(...batchResults.filter((failure): failure is string => failure !== null));
+    if (offset + concurrency < locations.length) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  }
+
+  expect(failures, 'sitemap routes must not return blank, missing-title or missing-H1 pages').toEqual([]);
+});
+
+test('key public routes hydrate to non-empty visible content', async ({ page }) => {
+  const paths = ['/', '/excursions', '/destinations', '/destinations/luxor', '/exclusive', '/blog', '/contact'];
+
+  for (const path of paths) {
+    await page.goto(new URL(path, previewUrl).toString(), { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    await expect(page.locator('body')).not.toBeEmpty();
+    const visibleText = (await page.locator('body').innerText()).trim();
+    expect(visibleText.length, `${path} should hydrate to visible page content`).toBeGreaterThan(150);
+  }
+});
