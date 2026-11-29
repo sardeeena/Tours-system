@@ -44,3 +44,8 @@ Vessels and guides remain available for future internal resource management; thi
 ## Reconciliation
 
 Use `booking_lifecycle_events` as the source of truth for operational booking/payment transitions. Use `visitor_events` for consented browsing funnel activity. Use the finance ledger (`payment_transactions` and `refund_records`) for money. Do not reconcile these by comparing raw event counts without aligning date ranges, event semantics, consent coverage, and idempotency.
+
+
+## Production remediation addendum — 29 November 2026
+
+Preserve the separation between consent-gated visitor analytics and restricted operational lifecycle events. Do not add booking references, customer contact details, passenger data, support text or staff-console activity to visitor analytics. Any proposed attribution between a visitor session and a booking requires a separate privacy/legal review. Regression tests should confirm consent gating, event payload minimization and database access restrictions.
