@@ -1651,39 +1651,6 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
   animation: aat-compare-bar-enter 360ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-@keyframes aat-hero-fade-in {
-  from { opacity: 0; }
-  to { opacity: var(--aat-hero-opacity, 1); }
-}
-@keyframes aat-hero-ken-burns {
-  from { transform: scale(1.08); }
-  to { transform: scale(1.015); }
-}
-@keyframes aat-hero-fade-out {
-  from { opacity: var(--aat-hero-opacity, 1); }
-  to { opacity: 0; }
-}
-@keyframes aat-hero-zoom-out {
-  from { transform: scale(1.015); }
-  to { transform: scale(1.06); }
-}
-.hero-background-enter {
-  animation: aat-hero-fade-in 1.35s ease-in-out both, aat-hero-ken-burns 6.5s ease-out both;
-}
-.hero-background-exit {
-  animation: aat-hero-fade-out 1.35s ease-in-out both, aat-hero-zoom-out 1.35s ease-in-out both;
-}
-.hero-background-static {
-  opacity: var(--aat-hero-opacity, 1);
-  transform: scale(1.015);
-}
-@keyframes aat-hero-content-enter {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero-content-enter {
-  animation: aat-hero-content-enter 550ms ease-out both;
-}
 @keyframes aat-hero-search-enter {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1700,13 +1667,7 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
   .animate-compare-bar-enter,
   .animate-toast-message-enter,
   .search-dropdown-enter,
-  .hero-background-enter,
-  .hero-background-exit,
-  .hero-content-enter,
   .hero-search-enter {
     animation: none !important;
-  }
-  .hero-background-static {
-    transform: none !important;
   }
 }
