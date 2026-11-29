@@ -1350,8 +1350,8 @@ app.post('/api/webhooks/whatsapp', rateLimit(180, 60_000), async (req: Request, 
 app.get('/api/config', rateLimit(120, 60_000), (_req: Request, res: Response) => {
   res.json({
     brandName: 'Awesome Adventure Tours',
-    hotline: '+20 151 5212741',
-    whatsappUrl: 'https://wa.me/201515212741',
+    hotline: APP_CONFIG.SUPPORT_PHONE,
+    whatsappUrl: `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '')}`, 
     operatingHours: '06:00 - 22:00 EET (Daily)',
     currencyDefault: 'EUR',
     supportedCurrencies: ['EUR', 'USD', 'GBP', 'EGP'],
@@ -4831,7 +4831,7 @@ app.get('/llms.txt', cachePublicResponse(300_000, 'public, max-age=300, stale-wh
     '',
     '## Business identity',
     '- Operator: Awesome Adventure Tours',
-    '- Telephone: +20 151 5212741',
+    `- Telephone: ${APP_CONFIG.SUPPORT_PHONE}`, 
     '- Office: 2nd floor, Bostan Cafe, Madres, Hurghada, Red Sea Governorate, Egypt',
     '- Service area: Hurghada, Egypt’s Red Sea coast and selected destinations across Egypt',
     '- Customer-service languages: Multilingual support for international travellers; contact us in your preferred language',
@@ -5841,7 +5841,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
       <h2>Explore published excursions</h2><p><a href="/excursions">Browse all excursions</a></p>
       <div class="seo-grid">${cards || '<p>Explore the excursions catalogue for currently published experiences and details.</p>'}</div>
       <h2>About Awesome Adventure Tours</h2><p>Explore our <a href="/about">about page</a>, learn about <a href="/booking-conditions">booking terms and conditions</a>, or <a href="/contact">contact our Hurghada team</a>.</p>
-      <p>Phone: <a href="tel:+201515212741">+20 151 5212741</a></p></main>`;
+      <p>Phone: <a href="tel:${APP_CONFIG.SUPPORT_PHONE.replace(/\s/g, '')}">${seoHtmlEscape(APP_CONFIG.SUPPORT_PHONE)}</a></p></main>`;
   } else if (path === '/destinations') {
     pageKind = 'destinations';
     seoIdentifier = 'destinations';
@@ -6493,7 +6493,7 @@ async function startServer() {
         '- Full agent index: https://awesomeadventure.tours/llms.txt',
         '',
         '## Contact',
-        '- Phone: +20 151 5212741',
+        `- Phone: ${APP_CONFIG.SUPPORT_PHONE}`, 
         '- Office: 2nd floor, Bostan Cafe, Madres, Hurghada, Red Sea Governorate, Egypt',
         '',
         '## Published excursions',
