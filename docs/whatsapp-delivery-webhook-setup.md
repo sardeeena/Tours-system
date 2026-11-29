@@ -17,3 +17,8 @@ In the Meta developer dashboard, configure the callback URL above, enter the ver
 The endpoint returns the Meta verification challenge only when the verify token matches. For POST events it validates the HMAC-SHA256 signature over the original raw request body using the App Secret. Missing configuration or invalid signatures fail closed. Delivery events are deduplicated and applied in provider-timestamp order; callbacks received before the browser saves the outbound message are retained and reconciled when its provider message ID is stored.
 
 No messages are sent by webhook setup. Test with Meta's test tooling and confirm the callback in the Meta dashboard before relying on production delivery reporting.
+
+
+## Production WhatsApp readiness addendum — 29 November 2026
+
+This setup guide does not imply that WhatsApp delivery is currently configured or approved. Before activation, verify the provider account, webhook signature validation, idempotency, retries, opt-in/consent, message templates, language selection and delivery-failure handling. Keep secrets server-side and never expose webhook tokens in logs. Test with controlled numbers and obtain owner approval before enabling production sends.
