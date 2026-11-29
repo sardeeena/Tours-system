@@ -95,3 +95,8 @@ These are restrained working drafts based only on the category names and current
 - Confirm whether the business wants dedicated category landing pages or prefers the existing filter experience.
 - Approve all SEO text before it is added to production metadata.
 
+
+
+## Production remediation addendum — 29 November 2026
+
+This remains an unpublished editorial draft. No category page should be made indexable solely to increase URL count. Revalidate current inventory and operator-approved category membership first; then require unique server-rendered content, self-canonical, hreflang consistency, internal links, sitemap eligibility and automated route assertions. Existing filter states must not accidentally become duplicate indexable URLs. No SEO copy in this draft is approved for production by this addendum.
