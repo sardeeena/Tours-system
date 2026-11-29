@@ -79,3 +79,8 @@ For every tour and zone decision, record the operator name, decision date, exact
 ## Release note
 
 PR #172 enforces the strict policy in application code and the booking RPC. The current production data remains unchanged: 11 pickup-enabled tours have no active mapping and therefore cannot complete pickup checkout until an operator makes the decisions above. This is intentional fail-closed behavior.
+
+
+## Production remediation addendum — 29 November 2026
+
+Pickup mappings are operator-approved operational data. Do not infer or auto-create mappings from tour descriptions, hotel names, destination proximity or historic records. A published tour must have explicit approved pickup coverage as required by the current business rule. Resolve each row through an operator decision, preserve the approval evidence, and test booking eligibility and any supplement before publication. No pickup mapping or price is changed by this document update.
