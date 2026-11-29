@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const server = readFileSync(new URL('../server.ts', import.meta.url), 'utf8');
+const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const robots = readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8');
 const footer = readFileSync(new URL('../src/components/common/Footer.tsx', import.meta.url), 'utf8');
 const staticPages = readFileSync(new URL('../src/data/staticPages.ts', import.meta.url), 'utf8');
@@ -43,6 +44,11 @@ const llmsStart = server.indexOf("app.get('/llms.txt'");
 const schemaStart = server.indexOf("const organization: Record<string, any>");
 const schemaEnd = server.indexOf("const schema = JSON.stringify", schemaStart);
 assert.ok(sitemapStart >= 0 && llmsStart > sitemapStart && schemaStart > llmsStart, 'Sitemap, llms.txt and JSON-LD generation are registered in order');
+assert.match(indexHtml, /rel="preload" as="font" type="font\/woff2"[^>]*playfairdisplay/i, 'The brand heading font is preloaded to prevent late font-swap layout shifts');
+assert.match(indexHtml, /rel="preload" as="font" type="font\/woff2"[^>]*plusjakartasans/i, 'The brand body font is preloaded for first paint');
+assert.match(indexHtml, /rel="stylesheet" media="print" onload="this\.media='all'"/, 'Google Fonts CSS is loaded without blocking initial rendering');
+assert.match(indexHtml, /<noscript><link[^>]+fonts\.googleapis\.com[^>]+rel="stylesheet"/, 'Font stylesheet remains available when JavaScript is disabled');
+assert.match(app, /rootMargin: '200px 0px'/, 'Below-fold homepage sections are deferred until closer to the viewport to limit early work');
 
 const sitemap = server.slice(sitemapStart, llmsStart);
 const llms = server.slice(llmsStart, schemaStart);
