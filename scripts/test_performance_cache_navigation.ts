@@ -21,6 +21,8 @@ const html = read('../index.html');
 const heroMedia = read('../src/config/media.ts');
 const heroAssetBytes = statSync(new URL('../public/images/hero-white-island.webp', import.meta.url)).size;
 const logoAssetBytes = statSync(new URL('../public/images/logo.webp', import.meta.url)).size;
+const logoPngBytes = statSync(new URL('../public/logo.png', import.meta.url)).size;
+const emailTemplate = read('../src/utils/emailTemplate.ts');
 const destinationAssetBytes = ['sharm-el-sheikh', 'hurghada', 'luxor', 'cairo'].map((slug) => statSync(new URL(`../public/images/destinations/${slug}.webp`, import.meta.url)).size);
 const destinationsSection = read('../src/components/home/DestinationsSection.tsx');
 const mediaConfig = read('../src/config/media.ts');
@@ -38,7 +40,9 @@ assert.match(heroMedia, /HERO_IMAGE_URL = '\/images\/hero-white-island\.webp'/, 
 assert.ok(heroAssetBytes <= 100_000, `Optimized homepage hero must remain at or below 100 KB (got ${heroAssetBytes} bytes)`);
 assert.match(html, /rel="preload" as="image" href="\/images\/hero-white-island\.webp"/, 'Initial HTML preloads the optimized local hero asset');
 assert.match(html, /og:image" content="https:\/\/awesomeadventure\.tours\/images\/hero-white-island\.webp"/, 'Social metadata points at the production-hosted optimized hero');
-assert.ok(logoAssetBytes <= 30_000, `Optimized logo must remain at or below 30 KB (got ${logoAssetBytes} bytes)`);
+assert.ok(logoAssetBytes <= 30_000, `Optimized WebP logo must remain at or below 30 KB (got ${logoAssetBytes} bytes)`);
+assert.ok(logoPngBytes <= 80_000, `Email-compatible PNG logo must remain at or below 80 KB (got ${logoPngBytes} bytes)`);
+assert.ok(emailTemplate.includes('/logo.png'), 'Email templates retain a compact PNG logo for broad email-client compatibility');
 assert.match(footer, /src="\/images\/logo\.webp"[^>]*loading="lazy"[^>]*decoding="async"/, 'Footer uses the small lazy-loaded WebP logo');
 assert.ok(seoConfig.includes("url: `${origin}/images/logo.webp`"), 'Organization schema uses the optimized first-party logo');
 assert.ok(destinationAssetBytes.every((size) => size <= 150_000), 'All four heavy destination card images remain below 150 KB each');
@@ -145,8 +149,8 @@ const sourceFiles = (directory: string): string[] => readdirSync(directory, { wi
   return /\.(?:tsx?|jsx?|css|html)$/.test(entry.name) ? [path] : [];
 });
 const legacyLogoReferences = sourceFiles(sourceRoot)
-   .filter((path) => /logo\.(?:png|jpg)/i.test(readFileSync(path, 'utf8')))
+  .filter((path) => /logo\.jpg/i.test(readFileSync(path, 'utf8')))
   .map((path) => relative(sourceRoot, path));
-assert.deepEqual(legacyLogoReferences, [], 'active source components do not reference oversized legacy PNG/JPG logo variants');
+assert.deepEqual(legacyLogoReferences, [], 'active source components do not reference legacy JPEG logo variants');
 
 console.log('Public caching boundaries, deferred loading, mobile navigation and canonical logo checks passed.');
