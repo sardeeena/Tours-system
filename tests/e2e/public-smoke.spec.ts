@@ -23,6 +23,9 @@ test('core public pages render visible content instead of blank shells', async (
     '/support',
   ];
 
+  expect(new Set(routes).size, 'public smoke route list contains no duplicates').toBe(routes.length);
+  expect(routes.length, 'public smoke suite covers the documented public route set').toBe(12);
+
   for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status(), route).toBeLessThan(400);
