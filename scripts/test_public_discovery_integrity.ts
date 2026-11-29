@@ -12,7 +12,12 @@ const adminLayout = read('../src/components/admin/AdminLayout.tsx');
 const tourService = read('../src/services/tourService.ts');
 const server = read('../server.ts');
 const routes = read('../scripts/test_routes.ts');
+const bookingPage = read('../src/pages/BookingPage.tsx');
 
+assert.match(bookingPage, /if \(!selectedTourSlug\) return tours\[0\]/, 'booking selects the first tour only when no tour was requested');
+assert.match(bookingPage, /if \(!currentTour\) return null/, 'booking pricing never receives an undefined tour');
+assert.match(bookingPage, /if \(!currentTour \|\| !pricing\)/, 'booking confirmation is blocked without a resolved tour and price');
+assert.match(bookingPage, /This excursion is unavailable for booking[\s\S]*?Browse excursions/, 'unknown or unpublished booking slugs render a recovery state instead of a blank page');
 assert.match(app, /currentPath === '\/excursions'/, 'the public excursions directory has an explicit client route');
 assert.match(app, /currentPath === '\/exclusive'/, 'Exclusive products use a separate public route');
 assert.match(tourService, /eq\('is_exclusive', false\)/, 'ordinary excursion discovery excludes Exclusive products');
