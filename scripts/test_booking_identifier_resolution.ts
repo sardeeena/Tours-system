@@ -10,18 +10,19 @@ import {
 
 const databaseId = '8f8c4f5a-1d21-4f1d-a2b8-9e1f4c6a2d10';
 
-assert.equal(formatBookingReference('2026-11-18', 123456), 'AA-123456');
-assert.equal(formatBookingReference('2026-11-18', 123456).length, 9);
-assert.equal(isValidBookingReference('AA-123456'), true);
+assert.equal(formatBookingReference('2026-11-18', 123456), 'AWE-20261118-123456');
+assert.equal(formatBookingReference('2026-11-18', 123456).length, 19);
+assert.equal(isValidBookingReference('AWE-20261118-123456'), true);
+assert.equal(isValidBookingReference('AA-123456'), true, 'previously issued six-digit references remain valid');
 assert.equal(isValidBookingReference('AA0002N9C'), true, 'previously issued base-36 compact references remain valid');
 assert.equal(isValidBookingReference('aa-123456'), true);
 assert.equal(isValidBookingReference('AA123456'), false);
 assert.equal(isValidBookingReference('AA-12345'), false);
-assert.equal(isValidBookingReference('AWE-20261118-123456'), true);
 assert.equal(isValidBookingReference('RST-2026-AB1234'), true);
 assert.equal(isValidBookingReference('RSE-12345'), true);
 assert.equal(isValidBookingReference('not-a-reference'), false);
-assert.equal(isValidSecureBookingReference('AA-123456'), true);
+assert.equal(isValidSecureBookingReference('AWE-20261118-123456'), true);
+assert.equal(isValidSecureBookingReference('AA-123456'), true, 'secure lookup keeps previously issued six-digit references valid');
 assert.equal(isValidSecureBookingReference('AA0002N9C'), true, 'secure lookup accepts previously issued base-36 compact references');
 assert.equal(isValidSecureBookingReference('AA123456'), false);
 assert.equal(isValidSecureBookingReference('AWE-20261118-123456'), true);
