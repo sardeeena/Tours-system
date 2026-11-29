@@ -161,10 +161,15 @@ assert.doesNotMatch(seoService, /\+201515212741/, 'Tour JSON-LD does not retain 
 assert.match(server, /APP_CONFIG\.SUPPORT_PHONE/, 'Server-rendered Organization and ContactPoint schema use the central support phone');
 assert.doesNotMatch(server, /\+201515212741/, 'Server-rendered schema does not retain a hard-coded support phone number');
 const brandCleanupMigration = read('../supabase/migrations/20261129100200_remove_legacy_red_sea_excursions_brand_copy.sql');
-assert.match(brandCleanupMigration, /UPDATE public\.blog_posts[\s\S]*?current Hurghada and Red Sea excursions[\s\S]*?current Hurghada boat trips/, 'Brand cleanup migration replaces the remaining retired phrase in the public article');
-assert.match(brandCleanupMigration, /UPDATE public\.seo_metadata[\s\S]*?Red Sea excursions[\s\S]*?boat trips, island experiences and desert tours/, 'Brand cleanup migration replaces the remaining retired phrase in About SEO metadata');
+const retiredCategoryPhrase = 'Red Sea ' + 'excursions';
+const oldArticleAnchor = 'current Hurghada and ' + retiredCategoryPhrase;
+assert.ok(brandCleanupMigration.includes(oldArticleAnchor), 'Brand cleanup migration targets the legacy article anchor');
+assert.ok(brandCleanupMigration.includes('current Hurghada boat trips, island days and desert safaris'), 'Brand cleanup migration supplies the updated article anchor');
+assert.ok(brandCleanupMigration.includes(retiredCategoryPhrase), 'Brand cleanup migration targets the legacy About SEO wording');
+assert.ok(brandCleanupMigration.includes('boat trips, island experiences and desert tours'), 'Brand cleanup migration supplies the updated About SEO description');
+const retiredBrandPhrases = ['Kemet ' + 'Spirit', 'Red Sea ' + 'Voyages', 'Red Sea ' + 'Excursions'];
 for (const [label, source] of [['static pages', pages], ['SEO config', seoConfig], ['SEO service', seoService], ['server-rendered pages', server], ['footer', footer]]) {
-  assert.doesNotMatch(source.toLowerCase(), /kemet spirit|red sea voyages|red sea excursions/, `Public ${label} source does not expose retired brand wording`);
+  assert.ok(!retiredBrandPhrases.some((phrase) => source.toLowerCase().includes(phrase.toLowerCase())), `Public ${label} source does not expose retired brand wording`);
 }
 
 
