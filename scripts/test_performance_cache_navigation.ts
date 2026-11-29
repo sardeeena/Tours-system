@@ -74,6 +74,10 @@ assert.match(hero, /connection\?\.saveData \|\| effectiveType === 'slow-2g' \|\|
 assert.match(hero, /image\.fetchPriority = 'low'/, 'next hero slide preloading yields priority to critical page content');
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
+assert.ok(app.includes("confirmationLookupStatus") && app.includes("setConfirmationLookupStatus('not-found')") && app.includes("setConfirmationLookupStatus('error')"), 'direct booking confirmations resolve missing and failed lookups instead of spinning forever');
+assert.ok(app.includes("confirmedBooking?.bookingReference === confirmationReference"), 'confirmation routes render only the booking matching the requested reference');
+assert.ok(app.includes("Look up my booking") && app.includes("Contact our team"), 'unresolved booking confirmations provide recovery paths');
+
 
 assert.match(searchModule, /if \(!destOpen \|\| propDestinations \|\| destinationsLoadState !== 'idle'\)/, 'destination options load only when the destination selector opens');
 assert.match(searchModule, /if \(!catOpen \|\| propCategories \|\| categoriesLoadState !== 'idle'\)/, 'category options load only when the activity selector opens');
