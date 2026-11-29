@@ -19,6 +19,7 @@ import { EXPECTED_AWESOME_ADVENTURE_TOURS_SUPABASE_PROJECT_REF, isExpectedAwesom
 import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting';
 import { getTourAdultRateEur } from './src/services/pricingService';
 import { HERO_IMAGE_URL } from './src/config/media';
+import { APP_CONFIG } from './src/config/appConfig';
 import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
 import { PRIVATE_UI_SOURCE_CATALOG } from './src/i18n/privateUiCatalog.generated';
@@ -6272,7 +6273,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     url: origin,
     logo: `${origin}/logo.png`,
     description: 'Excursions and experiences along Egypt’s Red Sea coast, based in Hurghada, Egypt.',
-    telephone: '+201515212741',
+    telephone: APP_CONFIG.SUPPORT_PHONE,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '2nd floor, Bostan Cafe, Madres',
@@ -6288,7 +6289,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     knowsAbout: ['Red Sea coastal experiences', 'Boat trips', 'Island day trips', 'Snorkeling', 'Scuba diving', 'Desert safaris', 'Hurghada travel experiences'],
     contactPoint: [{
       '@type': 'ContactPoint',
-      telephone: '+201515212741',
+      telephone: APP_CONFIG.SUPPORT_PHONE,
       contactType: 'customer service',
       availableLanguage: 'Multilingual',
       url: `${origin}/contact`,
