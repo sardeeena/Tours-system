@@ -10,6 +10,7 @@ const publicTourList = tours.slice(tours.indexOf('export async function getPubli
 const publicTourDetail = tours.slice(tours.indexOf('export async function getTourBySlug'));
 const availability = read('../src/services/availabilityService.ts');
 const searchModule = read('../src/components/home/SearchModule.tsx');
+const toastContext = read('../src/contexts/ToastContext.tsx');
 const seoAdmin = read('../src/components/admin/AdminSeoManager.tsx');
 const settings = read('../src/services/siteSettingsService.ts');
 const adminPagesManager = read('../src/components/admin/AdminPagesManager.tsx');
@@ -73,8 +74,8 @@ const compareBar = read('../src/components/common/CompareFloatingBar.tsx');
 const notFound = read('../src/components/common/NotFoundPage.tsx');
 const css = read('../src/index.css');
 const builtHtml = read('../dist/index.html');
-assert.ok(!app.includes("from 'motion/react'") && !hero.includes("from 'motion/react'") && !searchModule.includes("from 'motion/react'") && !header.includes("from 'motion/react'") && !compareBar.includes("from 'motion/react'") && !notFound.includes("from 'motion/react'"), 'initial public shell components do not eagerly import the motion runtime');
-assert.ok(css.includes('.hero-background-enter') && css.includes('.animate-header-drawer-enter') && css.includes('.page-transition-enter') && css.includes('.search-dropdown-enter'), 'CSS replacements preserve public shell and hero entrance transitions');
+assert.ok(!app.includes("from 'motion/react'") && !hero.includes("from 'motion/react'") && !searchModule.includes("from 'motion/react'") && !toastContext.includes("from 'motion/react'") && !header.includes("from 'motion/react'") && !compareBar.includes("from 'motion/react'") && !notFound.includes("from 'motion/react'"), 'initial public shell components do not eagerly import the motion runtime');
+assert.ok(css.includes('.hero-background-enter') && css.includes('.animate-header-drawer-enter') && css.includes('.page-transition-enter') && css.includes('.search-dropdown-enter') && css.includes('.animate-toast-message-enter'), 'CSS replacements preserve public shell and hero entrance transitions');
 assert.ok(!builtHtml.includes('vendor-motion-'), 'initial production HTML does not preload the motion runtime; it remains available only to lazy content');
 assert.match(app, /resolvedTourDetailSlug !== tourDetailSlug/, 'tour detail routes remain in a loading state until their own detail request resolves, rather than trusting catalogue loading');
 assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fetched when the unrelated catalogue list changes');
