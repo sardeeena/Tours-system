@@ -34,19 +34,22 @@ assert.equal(buildLocalizedPath('fr', '/excursions/ras-mohammed', ['de']), null,
 assert.deepEqual(buildHreflangAlternates('/excursions/ras-mohammed', ['de']).map((item) => item.hreflang), ['en', 'x-default', 'de']);
 assert.match(app, /key=\{tourDetailSlug\}/, 'Tour detail component state is reset when the route slug changes');
 
-for (const locale of ['fr', 'nl', 'pl', 'cs', 'sv', 'es']) {
+for (const locale of ['fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar']) {
   assert.match(locales, new RegExp(`code: '${locale}'`), `Locale registry includes ${locale}`);
 }
 assert.match(locales, /rollout: 'planned'/, 'New languages are explicitly planned rather than falsely marked translated');
 assert.match(locales, /code: 'cs'/, 'Czech is in the approved language catalogue');
 assert.match(locales, /code: 'sv'/, 'Swedish is in the approved language catalogue');
 assert.match(locales, /code: 'es'/, 'Spanish is in the approved language catalogue');
-assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr|ar)'/, 'Unapproved locales are excluded from the catalogue');
-assert.match(languageContext, /document\.documentElement\.dir = 'ltr'/, 'All approved public locales use left-to-right layout.');
+assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr)'/, 'Unapproved locales are excluded from the catalogue');
+assert.match(locales, /code: 'ar'.*region: 'middle-east'.*direction: 'rtl'/, 'Arabic is configured as a right-to-left locale.');
+assert.match(languageContext, /document\.documentElement\.dir = language === 'ar' \? 'rtl' : 'ltr'/, 'The browser direction follows the selected locale.');
+assert.match(server, /localePath\.locale === 'ar' \? 'rtl' : 'ltr'/, 'Server-rendered localized pages set the correct Arabic direction.');
+assert.deepEqual(parseLocalePath('/ar/excursions/ras-mohammed'), { locale: 'ar', pathname: '/excursions/ras-mohammed' });
 assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.content_translations/, 'Translation content schema exists');
 assert.match(server, /app\.get\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation listing API requires Super Admin AAL2');
 assert.match(server, /app\.post\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation writes require Super Admin AAL2');
-assert.match(server, /const rolloutLocales = Object\.keys\(BULK_TRANSLATION_LOCALES\)/, 'Translation workspace counts cover all ten approved non-English locales');
+assert.match(server, /const rolloutLocales = Object\.keys\(BULK_TRANSLATION_LOCALES\)/, 'Translation workspace counts cover all eleven configured non-English locales');
 assert.match(server, /app\.get\('\/api\/admin\/translations\/source'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Authoritative source checksum endpoint requires Super Admin AAL2');
 assert.match(server, /app\.get\('\/api\/content-translations\/resolve'[\s\S]*translation_state', 'published'[\s\S]*current\.checksum === data\.source_checksum/, 'Public resolver requires published state and a current source checksum');
 assert.match(server, /app\.get\('\/api\/content-translations\/ui'[\s\S]*complete = englishKeys\.every/, 'Public UI catalog is delivered only when every source message is translated');
