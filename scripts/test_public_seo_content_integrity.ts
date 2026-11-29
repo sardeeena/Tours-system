@@ -88,14 +88,14 @@ assert.match(hero, /Giftun Island/, 'hero retains the approved Giftun Island hea
 assert.match(hero, /Visit Orange Bay and Paradise Island/, 'hero describes stable excursion experiences instead of unsupported live-condition claims');
 assert.ok(media.includes('HERO_IMAGE_URL') && hero.includes('src={HERO_IMAGE_URL}'), 'hero uses the single shared image constant');
 assert.equal((hero.match(/<img\b/g) || []).length, 1, 'homepage hero renders exactly one image element');
-assert.ok(seoConfig.includes('DEFAULT_OG_IMAGE: HERO_IMAGE_URL'), 'homepage SEO and structured data reuse the first-party hero image');
+assert.ok(seoConfig.includes('DEFAULT_OG_IMAGE: `${getAppOrigin()}${HERO_IMAGE_URL}`'), 'homepage SEO and structured data reuse the first-party hero image with an absolute production URL');
 assert.ok(!seoConfig.includes('images.unsplash.com'), 'SEO defaults do not reference the retired third-party hero image');
 assert.ok(hero.includes('loading="eager"') && hero.includes('fetchPriority="high"'), 'the single hero image is loaded with high priority');
 assert.doesNotMatch(hero, /CINEMATIC_SLIDES|currentSlideIndex|previousSlideIndex|setInterval|new Image\(/, 'hero has no rotating slides or speculative image downloads');
 assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-content-enter/, 'hero does not retain removed slideshow animation classes');
-assert.ok(read('../index.html').includes('href="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'HTML preloads the same single hero image used by the component');
-assert.ok(read('../index.html').includes('property="og:image" content="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'static Open Graph metadata reuses the first-party hero image');
-assert.ok(server.includes('let pageImage = HERO_IMAGE_URL'), 'server-rendered metadata defaults to the first-party hero image');
+assert.ok(read('../index.html').includes('href="/images/hero-white-island.webp"'), 'HTML preloads the locally optimized hero image used by the component');
+assert.ok(read('../index.html').includes('property="og:image" content="https://awesomeadventure.tours/images/hero-white-island.webp"'), 'static Open Graph metadata points to the first-party optimized hero image');
+assert.match(server, /let pageImage = HERO_IMAGE_URL\.startsWith\('http'\)/, 'server-rendered structured data resolves the local hero image to an absolute URL');
 
 assert.match(tourService, /if \(toursError\)[\s\S]*?throw new Error\(`Unable to calculate published excursion counts:/, 'destination count failures are surfaced instead of silently showing zero');
 
