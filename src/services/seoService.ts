@@ -194,7 +194,10 @@ export const seoService = {
     setCanonicalUrl(canonical);
 
     // 5. Robots directives
-    const robots = `${meta.robotsIndex === false ? 'noindex' : 'index'}, ${meta.robotsFollow === false ? 'nofollow' : 'follow'}`;
+    const isProductionHost = ['awesomeadventure.tours', 'www.awesomeadventure.tours'].includes(window.location.hostname.toLowerCase());
+    const robots = !isProductionHost || meta.robotsIndex === false
+      ? `noindex, ${!isProductionHost || meta.robotsFollow === false ? 'nofollow' : 'follow'}`
+      : `index, ${meta.robotsFollow === false ? 'nofollow' : 'follow'}`;
     setMetaTag('name', 'robots', robots);
 
     // 6. OpenGraph Tags
