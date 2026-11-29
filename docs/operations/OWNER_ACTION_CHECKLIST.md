@@ -229,3 +229,8 @@ Confirm the approved language scope before translation generation. The current c
 ## Performance and authenticated-admin acceptance — 29 November 2026
 
 Arrange a measured mobile/desktop Lighthouse or CrUX run when valid credits/tool access are available, and review the 78-object tour-media library (35.55 MiB total; largest object 1.85 MiB) for responsive variants and compression without overwriting originals. Provide an isolated staging admin test fixture or approve a controlled test account so the team can verify all 63 admin tabs and high-risk workflows without using production credentials. No live Storage object or admin account was changed in this audit.
+
+ 
+## Pickup mapping sign-off required — 29 November 2026
+
+Review the complete 27-tour register in PICKUP_ZONE_APPROVAL_MATRIX.md. For each tour, confirm the exact pickup zones, hotel/area boundaries, per-person or flat fee, amount/currency and customer-facing promise. Specifically review the 11 system-generated mappings and the newer operator-created mappings; none has an explicit approval record in the current database schema. Confirm whether Valley of the Kings should have pickup disabled or whether its existing luxor-city mapping is intended. Do not treat this checklist or an active mapping as approval; provide explicit sign-off before any migration marks a mapping approved or the booking flow exposes it as approved.
