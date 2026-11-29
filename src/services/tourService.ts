@@ -27,6 +27,7 @@ import {
 } from '../types/database';
 import { PickupLocation, BookingExtra } from '../types/booking';
 import { ALL_TOURS } from '../data/toursData';
+import { getOptimizedDestinationImage } from '../config/media';
 import { clearPublicDataCache, readPublicDataCache, writePublicDataCache, PUBLIC_CATALOGUE_CACHE_TTL_MS } from './publicDataCache';
 
 /**
@@ -1372,7 +1373,7 @@ export async function getPublishedDestinations(forceRefresh = false): Promise<De
     id: d.id,
     name: d.name,
     slug: d.slug,
-    image: d.main_image || NEUTRAL_DESTINATION_PLACEHOLDER,
+    image: getOptimizedDestinationImage(d.main_image) || NEUTRAL_DESTINATION_PLACEHOLDER,
     tagline: d.tagline || '',
     tourCount: countMap[d.id] || 0,
     description: d.description || '',
