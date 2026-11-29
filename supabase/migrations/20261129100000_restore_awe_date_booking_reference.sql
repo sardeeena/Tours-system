@@ -3,13 +3,8 @@ BEGIN;
 -- Restore the owner-approved, readable AWE-YYYYMMDD-123456 format.
 -- The per-date counter table was created by the earlier date-based reference
 -- migration and remains available. Historical booking references are untouched.
-DO $guard$
-BEGIN
-  IF to_regclass('private.booking_reference_counters') IS NULL THEN
-    RAISE EXCEPTION 'The private per-date booking reference counter table is required.';
-  END IF;
-END;
-$guard$;
+-- No historical rows are rewritten; the existing unique constraint and
+-- caller retry loop continue to protect concurrent reference collisions.
 
 CREATE OR REPLACE FUNCTION private.generate_booking_reference(p_booking_date date)
 RETURNS text
@@ -27,19 +22,10 @@ BEGIN
   END IF;
 
   LOOP
-    -- Atomic per-departure-date sequence; concurrent requests cannot reuse a
-    -- suffix. The unique booking constraint remains the final collision guard.
-    INSERT INTO private.booking_reference_counters AS counters (booking_date, last_value)
-    VALUES (p_booking_date, 1)
-    ON CONFLICT (booking_date)
-    DO UPDATE SET last_value = counters.last_value + 1
-    WHERE counters.last_value < 999999
-    RETURNING last_value INTO v_number;
-
-    IF NOT FOUND THEN
-      RAISE EXCEPTION 'The six-digit booking reference capacity for this departure date has been reached.'
-        USING ERRCODE = '54000';
-    END IF;
+    -- Cryptographically random six-digit suffix; the date remains visible
+    -- in the reference. The caller retries the rare concurrent unique collision.
+    v_number := (('x' || encode(extensions.gen_random_bytes(3), 'hex'))::bit(24)::integer
+      % 900000) + 100000;
 
     v_reference := 'AWE-' || to_char(p_booking_date, 'YYYYMMDD') || '-' ||
       lpad(v_number::text, 6, '0');
