@@ -17,3 +17,8 @@ The existing anonymous read policy is intentionally preserved for the small appr
 `supabase/tests/normalized_rbac_authority.test.sql` verifies legacy-profile-only denial, normalized Admin and Super Admin behavior, AAL2-sensitive access, and the Site Settings boundary.
 
 The migration changes database function definitions and removes the obsolete `settings.manage` assignment from the ordinary Admin role. It does not change user role assignments, customer records, booking records, or historical audit evidence.
+
+
+## Production remediation addendum — 29 November 2026
+
+The current release gate continues to require server-side authorization for privileged actions and RLS coverage for exposed tables. Public guest booking and guest review submission must use their intended server-mediated workflows; do not grant anonymous direct write access to protected tables as a workaround for an authorization error. Review submission should enter moderation through the trusted endpoint, while admin moderation remains permission-gated. Validate both allowed and denied cases with pgTAP and browser/API tests before release. No production policy change is made here.
