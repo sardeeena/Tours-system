@@ -48,6 +48,7 @@ test('not-found route has a rendered page', async ({ page }) => {
   const response = await page.goto('/this-route-should-not-exist-playwright');
   expect(response?.status()).toBeLessThan(500);
   await expect(page.locator('body')).not.toBeEmpty();
+  await expect(page.getByRole('heading', { name: "We Couldn't Find That Page" })).toBeVisible();
 });
 
 
