@@ -18,7 +18,7 @@ for (const [locale, assembler] of [['French', frenchAssembler], ['Dutch', dutchA
     locale + ' reports stale drafts instead of silently importing them');
 }
 
-assert.match(script,/LOCALES = new Set<Locale>(['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar'])/,'Draft imports are limited to the ten agreed non-English rollout locales');
+assert.match(script,/LOCALES = new Set<Locale>\\(\\['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar'\\]\\)/,'Draft imports are limited to the eleven configured non-English locales');
 assert.match(script,/ENTITY_TYPES = new Set\(\['tour','destination','blog_post','static_page','communication_template','ui_catalog'\]\)/);
 assert.match(script,/translation_state:'draft'/);
 assert.match(script,/reviewed_at:null, published_at:null/);
@@ -65,7 +65,7 @@ assert.match(editor,/targetLocale\.toUpperCase\(\) \+ ' translation draft genera
 assert.doesNotMatch(editor,/French only/,'Progress never mislabels Dutch or Polish batches as French');
 
 assert.match(editor,/const generateAllLocales = async \(\)/,'The workspace offers a single all-language generation workflow');
-assert.match(editor,/for \(const target of ROLLOUT_LOCALES\)/,'All ten approved locales are processed from the fixed registry');
+assert.match(editor,/for \(const target of ROLLOUT_LOCALES\)/,'All eleven configured non-English locales are processed from the fixed registry');
 assert.match(editor,/Generate all 10 languages/,'The all-language action is visible in the workspace');
 assert.match(editor,/const \[generatingAll, setGeneratingAll\] = useState\(false\)/,'The UI tracks all-language generation separately from one-locale generation');
 assert.match(editor,/generatingAll \? 'Generating all languages/,'The progress label accurately distinguishes an all-language run');
