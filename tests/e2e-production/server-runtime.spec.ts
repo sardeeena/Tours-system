@@ -23,6 +23,17 @@ test('unknown API endpoints return JSON 404 rather than the SPA shell', async ({
   await expect(response.json()).resolves.toMatchObject({ success: false, error: 'API route not found' });
 });
 
+test('guest review endpoint is publicly reachable without admin authorization', async ({ request }) => {
+  // Honeypot requests are intentionally acknowledged without persistence. This
+  // verifies that the guest endpoint is not behind an administrator-only gate
+  // while avoiding any real review row or production data mutation.
+  const response = await request.post('/api/reviews/submit', {
+    data: { website_url_hp: 'automated-test-bot' },
+  });
+  expect(response.status()).toBe(201);
+  await expect(response.json()).resolves.toMatchObject({ success: true, status: 'pending' });
+});
+
 test('production PWA manifest and service worker assets are served', async ({ request }) => {
   const manifestResponse = await request.get('/manifest.webmanifest');
   expect(manifestResponse.status()).toBe(200);
@@ -34,7 +45,6 @@ test('production PWA manifest and service worker assets are served', async ({ re
   expect(workerResponse.status()).toBe(200);
   expect(workerResponse.headers()['content-type']).toContain('javascript');
 });
-
 
 test('legacy privacy-policy URL permanently redirects to the canonical privacy page and preserves query parameters', async ({ request }) => {
   const response = await request.get('/privacy-policy?source=legacy', { maxRedirects: 0 });
