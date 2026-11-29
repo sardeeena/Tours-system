@@ -51,3 +51,19 @@ test('legacy privacy-policy URL permanently redirects to the canonical privacy p
   expect(response.status()).toBe(301);
   expect(response.headers().location).toBe('/privacy?source=legacy');
 });
+
+test('public destination SSR responses can be cached briefly at the CDN edge', async ({ request }) => {
+  const response = await request.get('/destinations/luxor');
+  expect(response.status()).toBe(200);
+  const cacheControl = response.headers()['cache-control'] || '';
+  expect(cacheControl).toContain('public');
+  expect(cacheControl).toContain('s-maxage=60');
+});
+
+test('tour detail HTML is never cached by shared intermediaries', async ({ request }) => {
+  const response = await request.get('/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['cache-control']).toContain('private, no-store');
+  expect(response.headers()['cdn-cache-control']).toBe('no-store');
+  expect(response.headers()['surrogate-control']).toBe('no-store');
+});
