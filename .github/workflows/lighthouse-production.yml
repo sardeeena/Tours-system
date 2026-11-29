@@ -1,6 +1,9 @@
 name: Production Lighthouse
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   push:
     branches:
       - main
@@ -19,12 +22,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-lighthouse
+  group: production-lighthouse-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   lighthouse:
     name: Lighthouse mobile and desktop
+    if: github.event_name == 'push' || github.head_ref == 'test/guest-review-persistence-and-release-gates'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -33,7 +37,7 @@ jobs:
 
       # The build stamps robots.txt with this exact commit SHA; a previous release can never satisfy this gate.
       - name: Wait for the Hostinger deployment marker for this release
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
