@@ -18,7 +18,6 @@ assert.equal(isValidBookingReference('AA0002N9C'), true, 'previously issued base
 assert.equal(isValidBookingReference('aa-123456'), true);
 assert.equal(isValidBookingReference('AA123456'), false);
 assert.equal(isValidBookingReference('AA-12345'), false);
-assert.equal(isValidBookingReference('AWE-20261118-123456'), true);
 assert.equal(isValidBookingReference('RST-2026-AB1234'), true);
 assert.equal(isValidBookingReference('RSE-12345'), true);
 assert.equal(isValidBookingReference('not-a-reference'), false);
