@@ -91,3 +91,8 @@
 - No production secrets may be committed or requested in chat.
 - No fabricated operational or legal details may be published.
 - Merge only after CI, local migration/RLS tests, production build and scoped review pass. Deploy and verify separately; a merged PR is not proof of live production readiness.
+
+
+## Booking-reference format blocker — 29 November 2026
+
+A read-only production inspection confirmed that the current database function still generated AA- plus six digits, while the owner-approved format is AWE-YYYYMMDD-123456. Draft PR #314 updates the generator migration, front-end formatter, secure lookup validators and lookup examples. It preserves existing references and does not update production records. Keep this blocker open until migration replay, pgTAP, TypeScript/build, guest booking, notification templates and lookup/cancellation regression tests pass on the same candidate. Do not apply the migration until separately approved.
