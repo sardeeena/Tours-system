@@ -68,3 +68,8 @@ This checklist defines the criteria required for sign-off prior to production pr
 ## Current staging acceptance addendum — 29 November 2026
 
 Re-run this checklist on an isolated staging environment using the current release candidate. Cover guest and authenticated journeys, all public routes, private trips, review moderation, admin roles, finance, support, email and translation routes. Confirm staging credentials and data are not shared with production. Record commit SHA and test evidence; do not check off historical results as current.
+
+
+## Current staging acceptance addendum — 29 November 2026
+
+Re-run this checklist on an isolated staging environment using the current release candidate. Cover guest and authenticated journeys, all public routes, private trips, review moderation, admin roles, finance, support, email and translation routes. Confirm staging credentials and data are not shared with production. Record commit SHA and test evidence; do not check off historical results as current.
