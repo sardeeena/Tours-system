@@ -90,3 +90,8 @@ The live audit found 76 public tables with RLS enabled and no public table missi
 ## Current API authorization addendum — 29 November 2026
 
 Treat this matrix as a contract to test, not proof of implementation. For every endpoint, verify anonymous, authenticated customer, support staff, admin and superadmin allow/deny behavior; ensure service-role operations remain server-only and validate input, ownership and rate limits. Guest booking and review submission must work through intended public server endpoints without granting broad direct database writes. Update the matrix when routes change and add regression tests for every discovered gap.
+
+
+## Current API authorization addendum — 29 November 2026
+
+Treat this matrix as a contract to test, not proof of implementation. For every endpoint, verify anonymous, authenticated customer, support staff, admin and superadmin allow/deny behavior; ensure service-role operations remain server-only and validate input, ownership and rate limits. Guest booking and review submission must work through intended public server endpoints without granting broad direct database writes. Update the matrix when routes change and add regression tests for every discovered gap.
