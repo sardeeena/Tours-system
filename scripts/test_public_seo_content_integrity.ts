@@ -154,6 +154,13 @@ const llmsDestinationBlock = server.slice(llmsDestinationStart, server.indexOf("
 assert.match(sitemapDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'Sitemap excludes unnamed, thin and explicitly noindex destinations consistently');
 assert.match(llmsDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'llms.txt excludes the same destinations as the sitemap');
 assert.match(server, /app\.get\('\/sitemap\.xml'/, 'Public XML sitemap endpoint remains registered');
+const sitemapCoreStart = server.indexOf("app.get('/sitemap.xml'");
+const sitemapCoreEnd = server.indexOf('if (publicSupabase)', sitemapCoreStart);
+const sitemapCoreBlock = server.slice(sitemapCoreStart, sitemapCoreEnd);
+assert.match(sitemapCoreBlock, /const staticPages = await loadAwesomeAdventureToursPages\(\)/, 'Sitemap uses the current static-page records when generating core public URLs');
+assert.match(sitemapCoreBlock, /staticPage\?\.seoIndexable === false/, 'Core sitemap URLs respect explicit static-page noindex settings');
+assert.match(sitemapCoreBlock, /toSitemapDate\(staticPage\?\.updated_at \|\| staticPage\?\.lastUpdated\)/, 'Core static-page sitemap entries expose their real last-modified date');
+
 assert.match(server, /app\.get\('\/llms\.txt'/, 'AI discovery llms.txt endpoint remains registered');
 const tourRendererStart = server.indexOf("} else if (path.startsWith('/excursions/'))");
 const tourRendererEnd = server.indexOf("} else if (path === '/blog')", tourRendererStart);
