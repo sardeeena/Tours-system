@@ -40,3 +40,10 @@ This crawler audits the URLs exposed through the site's sitemap and internal lin
 ## Production remediation addendum — 29 November 2026
 
 Crawler output is a diagnostic signal, not a substitute for Google Search Console indexing evidence or field Core Web Vitals. Track crawl status, canonical selection, robots directives, hreflang reciprocity, structured-data validity, internal-link discovery and performance separately. Do not weaken rate limits or access controls to accommodate a crawler returning 429. Investigate wrong canonicals and noindex directives at the page/template level, and preserve accurate last-modified dates rather than manufacturing freshness.
+
+
+## Indexing and performance evidence addendum — 29 November 2026
+
+The 29 November Search Console inspection batch covered all 50 published blog posts and all 28 published excursion pages. The majority of duplicate-canonical decisions and discovered-not-indexed states are based on Google crawls dated 12–15 November, while every inspected blog post and published tour has a database updated_at later than those crawls (19–28 November). Preserve this as a stale-index snapshot and recheck after Google recrawls; do not force sitemap lastmod values to today's date. Blog and tour sitemap entries already use their real updated_at values. The static-page lastmod gap is addressed separately in draft PR #313.
+
+The latest OpenSEO crawl budget was 50 pages per run and left additional URLs unvisited (73 from the excursions start and 66 from the blog start). Intermittent 429 responses occurred for /privacy and one El Gouna excursion URL; successful fetches in other runs show these are not proven persistent page failures. Keep rate limiting intact. Crawler response time is not a Core Web Vitals measurement. Lighthouse returned INSUFFICIENT_CREDITS for all sampled pages, so obtain a valid mobile/desktop Lighthouse or field CrUX measurement before making performance claims.
