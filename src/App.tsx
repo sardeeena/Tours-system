@@ -323,7 +323,6 @@ function MainApp() {
 
   // Active confirmed booking object for immediate view
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
-  const [confirmationLookupStatus, setConfirmationLookupStatus] = useState<'idle' | 'loading' | 'not-found' | 'error' | 'found'>('idle');
 
   // Search & Filter state passed from homepage search
   const [initialSearchFilter, setInitialSearchFilter] = useState<{
@@ -591,40 +590,10 @@ function MainApp() {
     return searchParams.get('tour') || undefined;
   }, [currentPath, searchParams]);
 
-  // Resolve direct confirmation URLs into explicit loading, found, not-found or error states.
-  useEffect(() => {
-    if (!confirmationReference) {
-      setConfirmationLookupStatus('idle');
-      return;
-    }
+  // Direct confirmation URLs never read private booking rows without verification.
+  // The booking created in the current session can be shown from state; a refreshed
+  // or shared link must go through the email/phone-verified My Booking lookup.
 
-    if (confirmedBooking?.bookingReference === confirmationReference) {
-      setConfirmationLookupStatus('found');
-      return;
-    }
-
-    let isCurrent = true;
-    setConfirmationLookupStatus('loading');
-    bookingRepository.getBooking(confirmationReference)
-      .then((found) => {
-        if (!isCurrent) return;
-        if (found?.bookingReference === confirmationReference) {
-          setConfirmedBooking(found);
-          setConfirmationLookupStatus('found');
-        } else {
-          setConfirmationLookupStatus('not-found');
-        }
-      })
-      .catch((error) => {
-        if (!isCurrent) return;
-        console.warn('Could not retrieve booking confirmation:', error);
-        setConfirmationLookupStatus('error');
-      });
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [confirmationReference, confirmedBooking?.bookingReference]);
 
   // Dynamic Tour for TourDetailPage (fetched from Supabase or fallback)
   const [currentTourDetail, setCurrentTourDetail] = useState<Tour | null>(null);
@@ -1566,29 +1535,16 @@ function MainApp() {
         );
       }
 
-      if (confirmationLookupStatus === 'loading' || confirmationLookupStatus === 'idle') {
-        return (
-          <div role="status" aria-label="Loading booking confirmation" className="min-h-screen bg-[#FAF8F5] py-20 px-4 text-center">
-            <div className="w-8 h-8 border-2 border-[#0A6C74] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-            <h2 className="font-display text-lg font-bold text-stone-900">Loading Voucher Details...</h2>
-            <p className="text-xs text-stone-500 mt-1">Retrieving reference: {confirmationReference}</p>
-          </div>
-        );
-      }
-
-      const lookupFailed = confirmationLookupStatus === 'error';
       return (
         <main role="alert" className="min-h-[60vh] bg-[#FAF8F5] px-4 py-20 text-center">
-          <h1 className="font-display text-2xl font-bold text-stone-900">{lookupFailed ? 'We could not retrieve your booking' : 'Booking not found'}</h1>
+          <h1 className="font-display text-2xl font-bold text-stone-900">Verify your booking to view the voucher</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-stone-600">
-            {lookupFailed
-              ? 'The booking service could not retrieve this confirmation right now. Please try looking up your booking again or contact our team.'
-              : 'We could not find a booking with this reference. Check the reference in your confirmation email or look up your booking using your email address or phone number.'}
+            For your security, booking details cannot be displayed from a reference alone. Enter the booking reference and the email address or phone number used when you reserved.
           </p>
           <p className="mt-2 text-xs text-stone-500">Reference: {confirmationReference}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <button type="button" onClick={() => navigate('/my-booking')} className="rounded-xl bg-[#0A6C74] px-5 py-3 text-sm font-semibold text-white">Look up my booking</button>
-            <button type="button" onClick={() => navigate('/contact')} className="rounded-xl border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-800">Contact our team</button>
+            <a href={`/my-booking?ref=${encodeURIComponent(confirmationReference)}`} className="rounded-xl bg-[#0A6C74] px-5 py-3 text-sm font-semibold text-white">Verify and view my voucher</a>
+            <a href="/contact" className="rounded-xl border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-800">Contact our team</a>
           </div>
         </main>
       );
