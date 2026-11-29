@@ -102,3 +102,14 @@ test('guest can complete the review form without administrator privileges', asyn
 
   await expect(page.getByText('Thank You for Your Feedback!')).toBeVisible({ timeout: 15_000 });
 });
+
+test('live preview guest review endpoint is reachable without administrator authorization', async ({ request }) => {
+  // Honeypot submissions are acknowledged before persistence, so this proves
+  // the deployed guest route is reachable without writing any review row.
+  const response = await request.post(new URL('/api/reviews/submit', previewUrl).toString(), {
+    data: { website_url_hp: 'preview-automated-test-bot' },
+    timeout: 30_000,
+  });
+  expect(response.status()).toBe(201);
+  await expect(response.json()).resolves.toMatchObject({ success: true, status: 'pending' });
+});
