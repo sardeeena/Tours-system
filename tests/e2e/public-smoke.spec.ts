@@ -123,9 +123,9 @@ test('tour detail routes remain no-store with or without trailing slashes, inclu
 });
 
 
-test('header Book Excursion action opens the excursions catalogue before booking', async ({ page }) => {
+test('header Book Now action opens the excursions catalogue before booking', async ({ page }) => {
   await page.goto('/');
-  const bookButton = page.getByRole('button', { name: 'Book Excursion' }).first();
+  const bookButton = page.getByRole('button', { name: 'Book Now' }).first();
   await expect(bookButton).toBeVisible();
   await bookButton.click();
   await expect(page).toHaveURL(/\/excursions\/?$/);
