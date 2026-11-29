@@ -155,6 +155,10 @@ assert.match(sitemapDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\
 assert.match(llmsDestinationBlock, /if \(!name \|\| seoExclusions\.entityIds\.has\('destination:' \+ String\(destination\.id\)\) \|\| \(tourCount < 2 && descriptionLength < 650\)\) continue/, 'llms.txt excludes the same destinations as the sitemap');
 assert.match(server, /app\.get\('\/sitemap\.xml'/, 'Public XML sitemap endpoint remains registered');
 assert.match(server, /normalizedPath\.toLowerCase\(\) !== '\/privacy-policy'[\s\S]*?res\.redirect\(301, `\/privacy\$\{query\}`\)/, 'Legacy privacy-policy URLs permanently redirect to the current canonical privacy route');
+const seoService = read('src/services/seoService.ts');
+assert.match(seoService, /APP_CONFIG\.SUPPORT_PHONE/, 'Tour JSON-LD uses the central support phone configuration');
+assert.doesNotMatch(seoService, /\+201515212741/, 'Tour JSON-LD does not retain a hard-coded support phone number');
+
 
 const sitemapCoreStart = server.indexOf("app.get('/sitemap.xml'");
 const sitemapCoreEnd = server.indexOf('if (publicSupabase)', sitemapCoreStart);
