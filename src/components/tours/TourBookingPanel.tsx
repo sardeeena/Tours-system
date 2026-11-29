@@ -164,7 +164,6 @@ export const TourBookingPanel: React.FC<TourBookingPanelProps> = ({
           </label>
           <input
             type="text"
-            required
             value={pickupLocation}
             onChange={(e) => setPickupLocation(e.target.value)}
             placeholder="e.g. Sunrise Crystal Bay, Hurghada"
