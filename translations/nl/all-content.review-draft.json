@@ -5139,7 +5139,6 @@
         "private.text.e1efc9a9": "Rédiger un avis",
         "private.text.e28cbf9c": "Volgende foto",
         "private.text.e2d91d9b": "Effacer et redémarrer la conversation",
-        "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. ",
         "private.text.e3917a3a": "Consultation : ",
         "private.text.e3990a9c": "avis de voyageurs",
         "private.text.e3f3a4a0": "Une erreur s’est produite lors de la confirmation de votre réservation. Veuillez réessayer.",
@@ -5306,9 +5305,13 @@
         "private.text.3aa5a03d": "Alle bestemmingen bekijken",
         "private.text.92ec4649": "Alle excursies bekijken",
         "private.text.94152500": "Exclusieve privétrips",
-        "private.text.f7e926a6": "Alle ervaringen ontdekken"
+        "private.text.f7e926a6": "Alle ervaringen ontdekken",
+        "private.text.4f30a077": "Er is een onderbreking opgetreden waardoor deze pagina niet kon worden weergegeven. Laad de pagina opnieuw. Als u een boeking aan het maken was, controleer dan eerst de boekingsstatus voordat u opnieuw indient."
       },
-      "private_ui_message_count": 1094
+      "private_ui_message_count": 1094,
+      "legacy_content": {
+        "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
+      }
     },
     {
       "entity_type": "tour",
