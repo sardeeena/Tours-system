@@ -43,7 +43,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // Keep the former legal-page URL as a permanent redirect so old links and
 // indexed references consolidate on the current canonical Privacy route.
 app.use((req: Request, res: Response, next: NextFunction) => {
-  const normalizedPath = req.path.replace(/\\/+$/, '') || '/';
+  const normalizedPath = req.path.replace(/\/+$/, '') || '/';
   if (normalizedPath.toLowerCase() !== '/privacy-policy') return next();
   const queryIndex = req.originalUrl.indexOf('?');
   const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
