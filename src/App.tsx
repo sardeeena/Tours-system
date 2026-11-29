@@ -603,12 +603,16 @@ function MainApp() {
 
   // Dynamic Tour for TourDetailPage (fetched from Supabase or fallback)
   const [currentTourDetail, setCurrentTourDetail] = useState<Tour | null>(null);
+  const [resolvedTourDetailSlug, setResolvedTourDetailSlug] = useState<string | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
 
-    // Never keep displaying a previous excursion while the new route is loading.
-    setCurrentTourDetail((current) => current?.slug === tourDetailSlug ? current : null);
+    // Resolve each detail route independently from the catalogue list. The
+    // catalogue may finish first (or be served from cache), so it must not be
+    // used as a signal that the full detail request has completed.
+    setCurrentTourDetail(null);
+    setResolvedTourDetailSlug(null);
 
     if (!tourDetailSlug) {
       return () => {
@@ -616,26 +620,24 @@ function MainApp() {
       };
     }
 
-    // Check the in-memory list first, but only use a record for this exact slug.
-    const quickFind = liveTours.find((t) => t.slug === tourDetailSlug);
-    if (quickFind) {
-      setCurrentTourDetail(quickFind);
-    }
-
-    // Ignore late responses from an excursion route that is no longer active.
-    getTourBySlug(tourDetailSlug, isAdmin).then((fullTour) => {
-      if (!isCurrent) return;
-      if (fullTour?.slug === tourDetailSlug) {
-        setCurrentTourDetail(fullTour);
-      } else if (!quickFind) {
+    getTourBySlug(tourDetailSlug, isAdmin)
+      .then((fullTour) => {
+        if (!isCurrent) return;
+        setCurrentTourDetail(fullTour?.slug === tourDetailSlug ? fullTour : null);
+      })
+      .catch((error) => {
+        if (!isCurrent) return;
+        console.warn('Could not load this excursion detail:', error);
         setCurrentTourDetail(null);
-      }
-    });
+      })
+      .finally(() => {
+        if (isCurrent) setResolvedTourDetailSlug(tourDetailSlug);
+      });
 
     return () => {
       isCurrent = false;
     };
-  }, [tourDetailSlug, liveTours, isAdmin]);
+  }, [tourDetailSlug, isAdmin]);
 
   // Synchronize document title, OpenGraph tags, and Schema.org for all routes
   useEffect(() => {
@@ -1651,8 +1653,11 @@ function MainApp() {
         );
       }
 
-      if (!loadingTours) {
-        return (
+      if (resolvedTourDetailSlug !== tourDetailSlug) {
+        return <TourDetailSkeleton />;
+      }
+
+      return (
           <div className="min-h-[60vh] max-w-xl mx-auto px-4 py-20 text-center">
             <div className="w-14 h-14 rounded-full bg-stone-100 text-[#0A6C74] flex items-center justify-center mx-auto mb-4 border border-stone-200">
               <Compass className="w-7 h-7" />
@@ -1679,9 +1684,6 @@ function MainApp() {
             </div>
           </div>
         );
-      }
-
-      return <TourDetailSkeleton />;
     }
 
     // 5. Excursions Discovery Page: /excursions
