@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { CookieConsent } from './components/common/CookieConsent';
@@ -1843,19 +1842,10 @@ function MainApp() {
         }}
       />
 
-      {/* Main View Flow with Smooth Page Entrance */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentPath}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="flex-1 flex flex-col"
-        >
-          <Suspense fallback={<PublicPageLoadingFallback />}>{renderCurrentView()}</Suspense>
-        </motion.div>
-      </AnimatePresence>
+      {/* Keep the subtle page transition in CSS so the motion runtime is not required at startup. */}
+      <div key={currentPath} className="page-transition-enter flex-1 flex flex-col">
+        <Suspense fallback={<PublicPageLoadingFallback />}>{renderCurrentView()}</Suspense>
+      </div>
 
       {/* Global Commercial Footer */}
       <Footer
