@@ -106,8 +106,6 @@ export const Footer: React.FC<FooterProps> = ({
                 alt="Awesome Adventure Tours Logo" loading="lazy" decoding="async" fetchPriority="low" 
                 width="160"
                 height="160"
-                loading="lazy"
-                decoding="async"
                 className="h-16 w-16 object-contain shrink-0 drop-shadow-xs"
               />
             </div>
