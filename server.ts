@@ -6021,7 +6021,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
         const { data, error } = await publicSupabase.from('blog_posts')
           .select('title,slug,excerpt,cover_image_url,published_at,blog_categories(name)')
           .in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString())
-          .order('published_at', { ascending: false }).limit(30);
+          .order('published_at', { ascending: false }).limit(60);
         if (error) console.warn('[SEO render] Blog index query failed:', error.message);
         const posts = data || [];
         const cards = posts.map((post: any) => {
