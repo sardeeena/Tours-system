@@ -1598,3 +1598,97 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
 .public-site:not(.public-site-admin-route) .aa-tour-summary {
   box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
 }
+
+
+/* Lightweight CSS equivalents for the small public-shell transitions. Keeping
+   these effects in CSS avoids loading the animation runtime before it is needed. */
+@keyframes aat-page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-transition-enter,
+.animate-page-transition-enter {
+  animation: aat-page-enter 200ms ease-out both;
+}
+
+@keyframes aat-header-dropdown-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-header-dropdown-enter {
+  animation: aat-header-dropdown-enter 150ms ease-out both;
+}
+
+@keyframes aat-header-drawer-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-header-drawer-enter {
+  animation: aat-header-drawer-enter 160ms ease-out both;
+}
+
+@keyframes aat-compare-bar-enter {
+  from { opacity: 0; transform: translate(-50%, 80px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.animate-compare-bar-enter {
+  animation: aat-compare-bar-enter 360ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes aat-hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: var(--aat-hero-opacity, 1); }
+}
+@keyframes aat-hero-ken-burns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.015); }
+}
+@keyframes aat-hero-fade-out {
+  from { opacity: var(--aat-hero-opacity, 1); }
+  to { opacity: 0; }
+}
+@keyframes aat-hero-zoom-out {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.06); }
+}
+.hero-background-enter {
+  animation: aat-hero-fade-in 1.35s ease-in-out both, aat-hero-ken-burns 6.5s ease-out both;
+}
+.hero-background-exit {
+  animation: aat-hero-fade-out 1.35s ease-in-out both, aat-hero-zoom-out 1.35s ease-in-out both;
+}
+.hero-background-static {
+  opacity: var(--aat-hero-opacity, 1);
+  transform: scale(1.015);
+}
+@keyframes aat-hero-content-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-content-enter {
+  animation: aat-hero-content-enter 550ms ease-out both;
+}
+@keyframes aat-hero-search-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-search-enter {
+  animation: aat-hero-search-enter 600ms 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter,
+  .animate-page-transition-enter,
+  .animate-header-dropdown-enter,
+  .animate-header-drawer-enter,
+  .animate-compare-bar-enter,
+  .hero-background-enter,
+  .hero-background-exit,
+  .hero-content-enter,
+  .hero-search-enter {
+    animation: none !important;
+  }
+  .hero-background-static {
+    transform: none !important;
+  }
+}
