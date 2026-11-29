@@ -1,6 +1,6 @@
 export type EuropeanLocaleCode =
   | 'en' | 'de' | 'it' | 'ro' | 'ru'
-  | 'fr' | 'nl' | 'pl' | 'cs' | 'sv' | 'es';
+  | 'fr' | 'nl' | 'pl' | 'cs' | 'sv' | 'es' | 'ar';
 
 export type LanguageCode = EuropeanLocaleCode;
 
@@ -24,15 +24,16 @@ export const SUPPORTED_LANGUAGES: Record<LanguageCode, LanguageConfig> = {
   cs: { code: 'cs', name: 'Czech', localName: 'Čeština', flag: '🇨🇿' },
   sv: { code: 'sv', name: 'Swedish', localName: 'Svenska', flag: '🇸🇪' },
   es: { code: 'es', name: 'Spanish', localName: 'Español', flag: '🇪🇸' },
+  ar: { code: 'ar', name: 'Arabic', localName: 'العربية', flag: '🇪🇬' },
 };
 
 export interface LocaleRolloutConfig {
   code: EuropeanLocaleCode;
   englishName: string;
   nativeName: string;
-  region: 'europe';
+  region: 'europe' | 'middle-east';
   rollout: 'active' | 'planned';
-  direction: 'ltr';
+  direction: 'ltr' | 'rtl';
 }
 
 /**
@@ -52,6 +53,7 @@ export const EUROPEAN_LOCALE_ROLLOUT: readonly LocaleRolloutConfig[] = [
   { code: 'cs', englishName: 'Czech', nativeName: 'Čeština', region: 'europe', rollout: 'planned', direction: 'ltr' },
   { code: 'sv', englishName: 'Swedish', nativeName: 'Svenska', region: 'europe', rollout: 'planned', direction: 'ltr' },
   { code: 'es', englishName: 'Spanish', nativeName: 'Español', region: 'europe', rollout: 'planned', direction: 'ltr' },
+  { code: 'ar', englishName: 'Arabic', nativeName: 'العربية', region: 'middle-east', rollout: 'planned', direction: 'rtl' },
 ] as const;
 
 export const isEuropeanLocaleCode = (value: string): value is EuropeanLocaleCode =>
