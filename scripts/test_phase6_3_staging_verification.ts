@@ -337,7 +337,7 @@ async function runPhase63VerificationSuite() {
   console.log('\n--- Test Group 4: Reservation Validation & Capacity Integrity ---');
 
   const ref = generateBookingReference();
-  assert(/^AA-\d{6}$/.test(ref) && ref.length === 9, `Generated reference uses AA- plus six digits (9 characters): ${ref}`);
+  assert(/^AWE-\d{8}-\d{6}$/.test(ref) && ref.length === 19, `Generated reference uses AWE- plus date and six digits (19 characters): ${ref}`);
 
   const validBookingPayload: Booking = {
     bookingId: 'test-booking-id-1',
