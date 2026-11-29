@@ -63,6 +63,8 @@ assert.ok(tourDataMigration.includes("duration = 'Half Day (approx. 5 hours)'"),
 assert.match(app, /currentPath === '\/destinations'/, 'Client router explicitly handles the public destinations directory');
 assert.match(server, /path === '\/destinations'/, 'Server-side SEO renderer explicitly handles the public destinations directory');
 assert.match(server, /path === '\/exclusive'[\s\S]*?Fixed price for the entire trip/, 'Server-rendered Exclusive catalogue explains its fixed trip pricing');
+assert.match(server, /seo-exclusive-empty-state[\s\S]*?Private charters by request[\s\S]*?href="\/contact"/, 'Server-rendered Exclusive empty state offers the same direct contact path as the hydrated page');
+assert.doesNotMatch(server, /Exclusive experiences are being prepared\. Please check back soon\./, 'Server-rendered Exclusive page does not retain its stale empty-state message');
 assert.match(server, /  '\/destinations',/, 'Public XML sitemap includes the destinations directory');
 assert.match(server, /  '\/exclusive',/, 'Public XML sitemap includes the dedicated Exclusive catalogue');
 assert.match(server, /aria-label="Site information and policies"[\s\S]*?href="\/excursions"[\s\S]*?href="\/destinations"[\s\S]*?href="\/experiences"[\s\S]*?href="\/blog"[\s\S]*?href="\/privacy"[\s\S]*?href="\/terms"[\s\S]*?href="\/cancellation-policy"[\s\S]*?href="\/cookie-policy"/, 'Server-rendered public pages expose crawlable links to key catalogues and every legal policy');
