@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { SearchModule } from './SearchModule';
 import { Destination, Category } from '../../types';
-import { useTheme } from '../../contexts/ThemeContext';
 
 interface HeroProps {
   onSearch: (filters: { destination: string; category: string; date: string; guests: number }) => void;
@@ -10,209 +9,44 @@ interface HeroProps {
   categories?: Category[];
 }
 
-interface TourSlide {
-  id: string;
-  title1: string;
-  title2: string;
-  subtitle: string;
-  imageUrl: string;
-  accentGradient: string;
-}
+const HERO_IMAGE = 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp';
 
-const CINEMATIC_SLIDES: TourSlide[] = [
-  {
-    id: 'snorkeling-orange-bay',
-    title1: 'Orange Bay &',
-    title2: 'Giftun Island',
-    subtitle: 'Visit Orange Bay and Paradise Island, swim in clear water and snorkel over Red Sea reefs. Dolphins live here too, but sightings are never guaranteed.',
-    imageUrl: 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp',
-    accentGradient: 'from-[#0A6C74] via-[#0D838C] to-[#0A6C74] dark:from-[#60C3CC] dark:via-[#91E4EB] dark:to-[#A3E8ED]',
-  },
-  {
-    id: 'desert-safari-quad',
-    title1: 'Ride through the',
-    title2: 'Eastern Desert',
-    subtitle: 'Try a quad bike ride through desert trails, stop for Bedouin tea and enjoy the mountain views.',
-    imageUrl: 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794702525466-0in0mt-Red_Canyon0987.webp',
-    accentGradient: 'from-[#B45309] via-[#D97706] to-[#B45309] dark:from-[#F59E0B] dark:via-[#FBBF24] dark:to-[#FDE68A]',
-  },
-  {
-    id: 'padi-scuba-diving',
-    title1: 'Explore the Red Sea',
-    title2: 'Underwater',
-    subtitle: 'See the Red Sea from below with a guided dive. Options are available for beginners and certified divers.',
-    imageUrl: 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794762504613-q13f8l-Nationalpark.webp',
-    accentGradient: 'from-[#0F766E] via-[#0D9488] to-[#0F766E] dark:from-[#2DD4BF] dark:via-[#5EEAD4] dark:to-[#99F6E4]',
-  },
-  {
-    id: 'luxury-private-yacht',
-    title1: 'Your Own',
-    title2: 'Private Yacht',
-    subtitle: 'Take a private boat trip with your own captain. Choose where to stop, swim, snorkel and enjoy lunch on board.',
-    imageUrl: 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701566922-pl0sd2-Yachuttour.webp',
-    accentGradient: 'from-[#047857] via-[#059669] to-[#047857] dark:from-[#34D399] dark:via-[#6EE7B7] dark:to-[#A7F3D0]',
-  },
-  {
-    id: 'water-sports-semi-submarine',
-    title1: 'Spend a Day at',
-    title2: 'the Beach',
-    subtitle: 'Head out by boat, relax on the beach and enjoy the clear water around Giftun Island.',
-    imageUrl: 'https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794698761078-i17pcl-Orange_Beach.webp',
-    accentGradient: 'from-[#0369A1] via-[#0284C7] to-[#0369A1] dark:from-[#38BDF8] dark:via-[#7DD3FC] dark:to-[#BAE6FD]',
-  }
-];
+export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations, categories }) => (
+  <section className="relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#E2F1F3] via-[#EFF7F8] to-[#FAF8F5] text-stone-900 dark:bg-[#0E1B2A] dark:text-white">
+    {/* One optimized hero image: no rotating slides, hidden preloads or background image swaps. */}
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <img
+        src={HERO_IMAGE}
+        alt=""
+        aria-hidden="true"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="h-full w-full object-cover object-center"
+      />
+    </div>
 
-export const Hero: React.FC<HeroProps> = ({ onSearch, resultCount, destinations, categories }) => {
-  const { isDark } = useTheme();
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [previousSlideIndex, setPreviousSlideIndex] = useState<number | null>(null);
-  const [isPointerOver, setIsPointerOver] = useState(false);
-  const [isDocumentVisible, setIsDocumentVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
-  const [isInViewport, setIsInViewport] = useState(true);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isConstrainedNetwork, setIsConstrainedNetwork] = useState(false);
-  const heroSectionRef = useRef<HTMLElement | null>(null);
+    <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0E1B2A]/10 via-[#0E1B2A]/[0.04] to-[#FAF8F5]/45 dark:from-[#0E1B2A]/35 dark:via-[#0E1B2A]/20 dark:to-[#0E1B2A]/75" />
+    <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#FAF8F5]/10 via-transparent to-[#FAF8F5]/10 dark:from-black/10 dark:via-transparent dark:to-black/10" />
 
-  // Avoid downloading successive background slides while the page is hidden
-  // or the hero is outside the viewport. Respect the visitor's motion setting.
-  useEffect(() => {
-    const updateVisibility = () => setIsDocumentVisible(!document.hidden);
-    document.addEventListener('visibilitychange', updateVisibility);
-    updateVisibility();
-    return () => document.removeEventListener('visibilitychange', updateVisibility);
-  }, []);
-
-  useEffect(() => {
-    const connection = (navigator as Navigator & {
-      connection?: {
-        saveData?: boolean;
-        effectiveType?: string;
-        addEventListener?: (type: 'change', listener: () => void) => void;
-        removeEventListener?: (type: 'change', listener: () => void) => void;
-      };
-    }).connection;
-    const updateConnectionPreference = () => {
-      const effectiveType = connection?.effectiveType || '';
-      setIsConstrainedNetwork(Boolean(connection?.saveData || effectiveType === 'slow-2g' || effectiveType === '2g'));
-    };
-    updateConnectionPreference();
-    connection?.addEventListener?.('change', updateConnectionPreference);
-    return () => connection?.removeEventListener?.('change', updateConnectionPreference);
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-    updatePreference();
-    mediaQuery.addEventListener?.('change', updatePreference);
-    return () => mediaQuery.removeEventListener?.('change', updatePreference);
-  }, []);
-
-  useEffect(() => {
-    const element = heroSectionRef.current;
-    if (!element || typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsInViewport(entry.isIntersecting);
-    }, { threshold: 0.01 });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  // Auto-advance cinematic background & matching content every 6.5 seconds
-  useEffect(() => {
-    if (isPointerOver || !isDocumentVisible || !isInViewport || prefersReducedMotion || isConstrainedNetwork) return;
-    const interval = setInterval(() => {
-      setPreviousSlideIndex(currentSlideIndex);
-      setCurrentSlideIndex((prev) => (prev + 1) % CINEMATIC_SLIDES.length);
-    }, 6500);
-
-    return () => clearInterval(interval);
-  }, [currentSlideIndex, isPointerOver, isDocumentVisible, isInViewport, prefersReducedMotion, isConstrainedNetwork]);
-
-  const slide = CINEMATIC_SLIDES[currentSlideIndex];
-  const previousSlide = previousSlideIndex === null ? null : CINEMATIC_SLIDES[previousSlideIndex];
-  const nextSlide = CINEMATIC_SLIDES[(currentSlideIndex + 1) % CINEMATIC_SLIDES.length];
-
-  useEffect(() => {
-    if (previousSlideIndex === null) return;
-    const timeout = window.setTimeout(() => setPreviousSlideIndex(null), 1350);
-    return () => window.clearTimeout(timeout);
-  }, [previousSlideIndex]);
-
-  // Warm the next hero image while the current slide is visible to avoid a blank frame.
-  useEffect(() => {
-    if (!isDocumentVisible || !isInViewport || prefersReducedMotion || isConstrainedNetwork) return;
-    const image = new Image();
-    image.decoding = 'async';
-    image.fetchPriority = 'low';
-    image.src = nextSlide.imageUrl;
-  }, [nextSlide.imageUrl, isDocumentVisible, isInViewport, prefersReducedMotion, isConstrainedNetwork]);
-
-
-  return (
-    <section
-      ref={heroSectionRef}
-      className="relative z-10 w-full bg-gradient-to-b from-[#E2F1F3] via-[#EFF7F8] to-[#FAF8F5] dark:bg-[#0E1B2A] text-stone-900 dark:text-white overflow-hidden transition-colors duration-300"
-      onMouseEnter={() => setIsPointerOver(true)}
-      onMouseLeave={() => setIsPointerOver(false)}
-    >
-      {/* CSS-driven cross-fade and Ken Burns effect keep the motion library out of the initial bundle. */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        {previousSlide && !prefersReducedMotion && (
-          <div
-            key={`previous-${previousSlide.id}`}
-            className="absolute inset-0 bg-cover bg-center will-change-transform hero-background-exit"
-            style={{
-              backgroundImage: `url('${previousSlide.imageUrl}')`,
-              '--aat-hero-opacity': isDark ? 0.9 : 1,
-            } as React.CSSProperties}
-          />
-        )}
-        <div
-          key={slide.id}
-          className={`absolute inset-0 bg-cover bg-center will-change-transform ${prefersReducedMotion ? 'hero-background-static' : 'hero-background-enter'}`}
-          style={{
-            backgroundImage: `url('${slide.imageUrl}')`,
-            '--aat-hero-opacity': isDark ? 0.9 : 1,
-          } as React.CSSProperties}
-        />
+    <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-12">
+      <div className="mb-5 ml-0 mr-auto min-h-[100px] max-w-3xl rounded-2xl border border-white/35 bg-white/30 px-4 py-4 text-left shadow-lg shadow-black/10 backdrop-blur-sm sm:mb-6 sm:rounded-3xl sm:px-6 sm:py-5 [direction:ltr] dark:bg-[#0E1B2A]/40">
+        <h1 className="mb-3 text-left font-display text-3xl font-normal leading-[1.12] tracking-tight text-stone-900 drop-shadow-[0_1px_1px_rgba(255,255,255,0.12)] sm:text-5xl lg:text-6xl dark:text-white [text-wrap:balance]">
+          Orange Bay &amp;{' '}
+          <span className="bg-gradient-to-r from-[#0A6C74] via-[#0D838C] to-[#0A6C74] bg-clip-text font-serif italic text-transparent dark:from-[#60C3CC] dark:via-[#91E4EB] dark:to-[#A3E8ED]">
+            Giftun Island
+          </span>
+        </h1>
+        <p className="ml-0 mr-auto max-w-2xl text-left text-sm font-medium leading-relaxed text-stone-800 drop-shadow-sm sm:text-base lg:text-lg dark:text-white">
+          Visit Orange Bay and Paradise Island, swim in clear water and snorkel over Red Sea reefs. Dolphins live here too, but sightings are never guaranteed.
+        </p>
       </div>
 
-      {/* Subtle tonal treatment: preserve photo detail, protect headline contrast, and avoid a washed-out white veil. */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0E1B2A]/10 via-[#0E1B2A]/[0.04] to-[#FAF8F5]/45 dark:from-[#0E1B2A]/35 dark:via-[#0E1B2A]/20 dark:to-[#0E1B2A]/75" />
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#FAF8F5]/10 via-transparent to-[#FAF8F5]/10 dark:from-black/10 dark:via-transparent dark:to-black/10" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-8 sm:pb-10">
-        
-        {/* Dynamic Synchronized Headline & Narrative based on active cinematic tour */}
-        <div className="max-w-3xl mr-auto ml-0 mb-5 sm:mb-6 min-h-[100px] sm:min-h-[120px] rounded-2xl sm:rounded-3xl border border-white/35 bg-white/30 dark:bg-[#0E1B2A]/40 backdrop-blur-sm shadow-lg shadow-black/10 px-4 py-4 sm:px-6 sm:py-5 text-left [direction:ltr]">
-          <div key={slide.id} className={prefersReducedMotion ? '' : 'hero-content-enter'}>
-              {/* Dynamic Headline */}
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-stone-900 dark:text-white leading-[1.12] mb-3 text-left [text-wrap:balance] drop-shadow-[0_1px_1px_rgba(255,255,255,0.12)]">
-                {slide.title1}{' '}
-                <span className={`italic font-serif text-transparent bg-clip-text bg-gradient-to-r ${slide.accentGradient}`}>
-                  {slide.title2}
-                </span>
-              </h1>
-
-              {/* Dynamic Subtitle */}
-              <p className="text-sm sm:text-base lg:text-lg text-stone-800 dark:text-white font-medium leading-relaxed max-w-2xl drop-shadow-sm ml-0 mr-auto text-left">
-                {slide.subtitle}
-              </p>
-          </div>
-        </div>
-
-
-        {/* Booking / Search Module */}
-        <div className={`relative z-20 mt-6 sm:mt-8 w-full max-w-5xl ml-0 mr-auto pb-1 ${prefersReducedMotion ? '' : 'hero-search-enter'}`}>
-          <SearchModule onSearch={onSearch} resultCount={resultCount} destinations={destinations} categories={categories} />
-        </div>
-
-
-
+      <div className="relative z-20 ml-0 mr-auto mt-6 w-full max-w-5xl pb-1 sm:mt-8">
+        <SearchModule onSearch={onSearch} resultCount={resultCount} destinations={destinations} categories={categories} />
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);
