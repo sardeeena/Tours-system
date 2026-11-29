@@ -30,15 +30,15 @@ export function shouldUseLocalBookingCache(
 }
 
 
-const COMPACT_BOOKING_REFERENCE_PATTERN = /^AA-\d{6}$/;
-const LEGACY_COMPACT_BOOKING_REFERENCE_PATTERN = /^AA[A-Z0-9]{7}$/;
+const CURRENT_BOOKING_REFERENCE_PATTERN = /^AWE-\d{8}-\d{6}$/;
 const LEGACY_BOOKING_REFERENCE_PATTERNS = [
-  /^AWE-\d{8}-\d{6}$/,
+  /^AA-\d{6}$/,
+  /^AA[A-Z0-9]{7}$/,
   /^RST-\d{4}-[A-Z0-9]{4,32}$/,
   /^RSE-\d{4,8}$/,
 ];
 
-/** Format the customer-facing nine-character booking reference. */
+/** Format the customer-facing AWE-YYYYMMDD-123456 booking reference. */
 export function formatBookingReference(bookingDate: string | Date, sequence: number): string {
   const dateText = bookingDate instanceof Date
     ? bookingDate.toISOString().slice(0, 10)
@@ -51,21 +51,20 @@ export function formatBookingReference(bookingDate: string | Date, sequence: num
   if (!Number.isSafeInteger(sequence) || sequence < 1 || sequence > maxSequence) {
     throw new Error(`Booking reference sequence must be between 1 and ${maxSequence}.`);
   }
-  return `AA-${String(sequence).padStart(6, '0')}`;
+  return `AWE-${dateText.replace(/-/g, '')}-${String(sequence).padStart(6, '0')}`;
 }
 
 /** Accept new references and all previously issued formats for existing bookings. */
 export function isValidBookingReference(reference: string | null | undefined): boolean {
   if (typeof reference !== 'string') return false;
   const clean = reference.trim().toUpperCase();
-  return COMPACT_BOOKING_REFERENCE_PATTERN.test(clean) ||
-    LEGACY_COMPACT_BOOKING_REFERENCE_PATTERN.test(clean) ||
+  return CURRENT_BOOKING_REFERENCE_PATTERN.test(clean) ||
     LEGACY_BOOKING_REFERENCE_PATTERNS.some((pattern) => pattern.test(clean));
 }
 
 /**
  * Browser-side placeholder used for idempotency and local development only.
- * Production replaces it with the collision-safe database sequence value.
+ * Production replaces it with the collision-safe database-generated value.
  */
 export function generateLocalBookingReference(bookingDate: string | Date = new Date()): string {
   const random = new Uint32Array(1);
