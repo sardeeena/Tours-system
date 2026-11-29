@@ -76,9 +76,9 @@ assert.match(hero, /image\.fetchPriority = 'low'/, 'next hero slide preloading y
 const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
 assert.ok(html.includes('https://awesomeadventure.tours/logo.png') && !html.includes('preconnect" href="https://images.unsplash.com'), 'static social image fallback is first-party and does not open an unused third-party connection');
-assert.ok(app.includes("confirmationLookupStatus") && app.includes("setConfirmationLookupStatus('not-found')") && app.includes("setConfirmationLookupStatus('error')"), 'direct booking confirmations resolve missing and failed lookups instead of spinning forever');
 assert.ok(app.includes("confirmedBooking?.bookingReference === confirmationReference"), 'confirmation routes render only the booking matching the requested reference');
-assert.ok(app.includes("Look up my booking") && app.includes("Contact our team"), 'unresolved booking confirmations provide recovery paths');
+assert.ok(app.includes('/my-booking?ref=') && app.includes('Verify and view my voucher'), 'refreshed confirmation URLs route customers to email/phone-verified booking lookup');
+assert.ok(!app.includes('bookingRepository.getBooking(confirmationReference)'), 'direct confirmation URLs never query private booking rows without verification');
 
 
 assert.match(searchModule, /if \(!destOpen \|\| propDestinations \|\| destinationsLoadState !== 'idle'\)/, 'destination options load only when the destination selector opens');
