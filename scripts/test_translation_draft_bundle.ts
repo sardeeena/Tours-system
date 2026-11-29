@@ -18,7 +18,7 @@ for (const [locale, assembler] of [['French', frenchAssembler], ['Dutch', dutchA
     locale + ' reports stale drafts instead of silently importing them');
 }
 
-assert.match(script,/LOCALES = new Set<Locale>\(\['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'\]\)/,'Draft imports are limited to the ten agreed non-English rollout locales');
+assert.match(script,/LOCALES = new Set<Locale>(['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar'])/,'Draft imports are limited to the ten agreed non-English rollout locales');
 assert.match(script,/ENTITY_TYPES = new Set\(\['tour','destination','blog_post','static_page','communication_template','ui_catalog'\]\)/);
 assert.match(script,/translation_state:'draft'/);
 assert.match(script,/reviewed_at:null, published_at:null/);
@@ -50,7 +50,7 @@ assert.match(editor,/onClick=\{\(\) => setConfirmGenerate\(true\)\}/, 'The Gener
 assert.match(editor,/disabled=\{saving \|\| !entityKey\.trim\(\) \|\| !sourceChecksum\.trim\(\)\}/, 'Save actions stay disabled until a verified source key and checksum are loaded');
 assert.match(editor,/To save, select an existing translation or enter its source record key/, 'The editor explains how to enable saving');
 assert.match(editor,/const generateSelectedLocale = async \(targetLocale: string = singleLanguageLocale\)/,'Single-language generation accepts an explicit selected locale');
-assert.match(editor,/aria-label="Language to translate"[\s\S]*ROLLOUT_LOCALES\.map/,'The single-language action offers a dropdown containing only the ten agreed locales');
+assert.match(editor,/aria-label="Language to translate"[\s\S]*ROLLOUT_LOCALES\.map/,'The single-language action offers a dropdown containing only the eleven configured locales');
 assert.match(editor,/Generate selected language/,'The workspace exposes a separate one-language action');
 assert.match(editor,/generateSelectedLocale\(singleLanguageLocale\)/,'The single-language action passes only the chosen locale to the existing draft endpoint');
 assert.match(editor,/Other languages are not started or changed/,'Single-language confirmation makes clear that other locales are untouched');
