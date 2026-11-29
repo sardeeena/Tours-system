@@ -78,7 +78,6 @@ assert.match(app, /resolvedTourDetailSlug !== tourDetailSlug/, 'tour detail rout
 assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fetched when the unrelated catalogue list changes');
 assert.match(hero, /connection\?\.saveData \|\| effectiveType === 'slow-2g' \|\| effectiveType === '2g'/, 'hero carousel avoids background downloads on constrained or data-saving networks');
 assert.match(hero, /image\.fetchPriority = 'low'/, 'next hero slide preloading yields priority to critical page content');
-const exclusivePage = read('../src/pages/ExclusiveTripsPage.tsx');
 assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
 assert.ok(html.includes('https://awesomeadventure.tours/logo.png') && !html.includes('preconnect" href="https://images.unsplash.com'), 'static social image fallback is first-party and does not open an unused third-party connection');
 assert.ok(app.includes("confirmedBooking?.bookingReference === confirmationReference"), 'confirmation routes render only the booking matching the requested reference');
