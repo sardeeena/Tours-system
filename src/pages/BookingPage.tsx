@@ -62,11 +62,9 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   );
 
   const currentTour = useMemo(() => {
-    return (
-      tours.find((t) => t.slug === selectedTourSlug) ||
-      tours.find((t) => t.id === selectedTourSlug) ||
-      tours[0]
-    );
+    if (!selectedTourSlug) return tours[0];
+    return tours.find((t) => t.slug === selectedTourSlug)
+      || tours.find((t) => t.id === selectedTourSlug);
   }, [tours, selectedTourSlug]);
 
   // Load persisted draft
@@ -281,15 +279,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
 
   // Pricing calculation via dedicated engine
   const pricing = useMemo(() => {
-    if (!currentTour) {
-      return calculateBookingPrice({
-        tour: tours[0],
-        guests,
-        pickupLocation: selectedPickup,
-        selectedExtras: [],
-        currency,
-      });
-    }
+    if (!currentTour) return null;
     return calculateBookingPrice({
       tour: currentTour,
       guests,
@@ -430,6 +420,27 @@ export const BookingPage: React.FC<BookingPageProps> = ({
       setIsSubmitting(false);
     }
   };
+
+  if (!currentTour) {
+    return (
+      <div className="bg-[#FAF8F5] min-h-screen flex items-center justify-center px-4 py-16">
+        <section className="w-full max-w-xl rounded-sm border border-[#E8E3DA] bg-white p-6 sm:p-8 text-center">
+          <h1 className="font-display text-2xl font-bold text-[#0E1B2A]">This excursion is unavailable for booking</h1>
+          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+            We could not find the selected excursion. It may have been unpublished or its booking link may be outdated.
+            Please return to the excursions catalogue and choose an available trip.
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('excursions')}
+            className="mt-6 inline-flex items-center justify-center rounded-sm bg-[#0A6C74] px-5 py-3 text-sm font-semibold text-white hover:bg-[#08565C]"
+          >
+            Browse excursions
+          </button>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen">
