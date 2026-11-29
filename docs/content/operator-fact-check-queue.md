@@ -66,3 +66,8 @@ Also confirm activity-specific safety details for quad/ATV, horse riding, parasa
 - Do not change pricing, booking availability, inclusions, departure times or refund logic as part of this copy review.
 - After approval, update each tour as a complete product record and run booking, display, SEO and regression tests.
 - Record who confirmed each fact and when, so the business can review it when supplier terms change.
+
+
+## Production remediation addendum — 29 November 2026
+
+This queue remains an operator-owned fact-check gate. Do not resolve an item from generated translation, SEO copy, a category label or a prior snapshot alone. Record the authoritative operator answer and date for every safety, age, pickup, timing, inclusion, exclusion, cancellation and price question. Until confirmed, preserve the source value and avoid publishing stronger claims. No production data changes are authorized by this addendum.
