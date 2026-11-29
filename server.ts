@@ -5802,7 +5802,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let currentInclusions: any[] = [];
   let currentExclusions: any[] = [];
   let currentItinerary: any[] = [];
-  let pageImage = HERO_IMAGE_URL;
+  let pageImage = HERO_IMAGE_URL.startsWith('http') ? HERO_IMAGE_URL : `${origin}${HERO_IMAGE_URL.startsWith('/') ? '' : '/'}${HERO_IMAGE_URL}`;
   let visibleDestinations: any[] = [];
   let seoEntityType = 'page';
   let seoIdentifier = 'home';
