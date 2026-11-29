@@ -25,7 +25,7 @@ test('Luxor detail page is self-canonical and its booking CTA opens the selected
   await expect(page.locator('h1').first()).toContainText(/Luxor/i, { timeout: 30_000 });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    new URL(luxorPath, previewUrl).toString()
+    `https://awesomeadventure.tours${luxorPath}`
   );
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
 
