@@ -48,6 +48,23 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
   expect(failures, 'sitemap routes must not return blank, missing-title or missing-H1 pages').toEqual([]);
 });
 
+test('optimized homepage and destination image assets are served locally', async ({ request }) => {
+  const assets = [
+    '/images/hero-white-island.webp',
+    '/images/logo.webp',
+    '/images/destinations/sharm-el-sheikh.webp',
+    '/images/destinations/hurghada.webp',
+    '/images/destinations/luxor.webp',
+    '/images/destinations/cairo.webp',
+  ];
+  for (const asset of assets) {
+    const response = await request.get(new URL(asset, previewUrl).toString(), { timeout: 30_000 });
+    expect(response.status(), asset + ' should be served by the Hostinger preview').toBe(200);
+    expect(response.headers()['content-type']).toContain('image/webp');
+    expect(Number(response.headers()['content-length'] || 0), asset + ' should remain compact').toBeLessThan(180_000);
+  }
+});
+
 test('server-rendered blog index links every published article in the sitemap', async ({ request }) => {
   const sitemapResponse = await request.get(new URL('/sitemap.xml', previewUrl).toString(), { timeout: 30_000 });
   expect(sitemapResponse.status()).toBe(200);
