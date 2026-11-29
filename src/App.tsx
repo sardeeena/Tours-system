@@ -537,7 +537,8 @@ function MainApp() {
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
 
-    if (currentLocale !== 'en' && !(/^\/admin(?:\/|$)/i.test(normalizedRequestedPath) || normalizedRequestedPath === '/exclusive')) {
+    const isLocaleIndependentPath = /^\/(?:admin|booking|my-booking|login|register|account|profile|reset-password|support)(?:\/|$)/i.test(normalizedRequestedPath) || normalizedRequestedPath === '/exclusive';
+    if (currentLocale !== 'en' && !isLocaleIndependentPath) {
       const params = new URLSearchParams({ locale: currentLocale, pathname: normalizedRequestedPath });
       fetch('/api/content-translations/target?' + params.toString(), {
         headers: { Accept: 'application/json' },
@@ -874,8 +875,12 @@ function MainApp() {
     navigate(`/excursions/${tour.slug}`);
   };
 
+  const getBookingLocaleQuery = () => currentLocale !== 'en'
+    ? `&customer_locale=${encodeURIComponent(currentLocale)}`
+    : '';
+
   const handleStartBooking = (tour: Tour) => {
-    navigate(`/booking?tour=${tour.slug}`);
+    navigate(`/booking?tour=${encodeURIComponent(tour.slug)}${getBookingLocaleQuery()}`);
   };
 
   const handleBookFromPanel = (bookingState: {
@@ -904,7 +909,7 @@ function MainApp() {
       currentStep: 1,
     });
 
-    navigate(`/booking?tour=${bookingState.tour.slug}`);
+    navigate(`/booking?tour=${encodeURIComponent(bookingState.tour.slug)}${getBookingLocaleQuery()}`);
   };
 
   const handleBookingSuccess = (newBooking: Booking) => {
