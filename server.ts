@@ -6069,7 +6069,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
         if (heading) {
           flushParagraph(); flushList();
           const headingLevel = heading[0].match(/^#+/)?.[0].length || 1;
-          const headingTag = headingLevel === 1 ? 'h2' : 'h3';
+          const headingTag = headingLevel <= 2 ? 'h2' : 'h3';
           blocks.push(`<${headingTag}>${seoRenderInline(heading[1], 180)}</${headingTag}>`);
         } else if (bullet) {
           flushParagraph();
