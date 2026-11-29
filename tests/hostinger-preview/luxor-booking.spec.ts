@@ -49,7 +49,7 @@ test('Sitemap includes the published Luxor tour and public destination landing p
   expect(sitemap).toContain('https://awesomeadventure.tours/exclusive');
 });
 
-test('Luxor destination page is self-canonical and indexable', async ({ page }) => {
+test('Luxor destination preview keeps the production canonical and stays noindex', async ({ page }) => {
   const destinationPath = '/destinations/luxor';
   const response = await page.goto(new URL(destinationPath, previewUrl).toString(), {
     waitUntil: 'domcontentloaded',
@@ -64,7 +64,7 @@ test('Luxor destination page is self-canonical and indexable', async ({ page }) 
     'href',
     `https://awesomeadventure.tours${destinationPath}`
   );
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /index, follow/i);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/i);
 });
 
 test('guest can complete the review form without administrator privileges', async ({ page }) => {
