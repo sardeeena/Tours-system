@@ -7,7 +7,7 @@ SELECT matches(
 );
 SELECT is(
   length(private.generate_booking_reference('2026-11-18')),
-  20,
+  19,
   'new booking references use the AWE prefix, eight-digit date and six-digit suffix'
 );
 SELECT isnt(
