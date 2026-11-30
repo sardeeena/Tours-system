@@ -7103,7 +7103,7 @@
         ],
         "included": [
           {
-            "item": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+            "item": "Prise en charge et retour gratuits à l’hôtel à Louxor.",
             "sort_order": 1
           },
           {
@@ -7115,24 +7115,20 @@
             "sort_order": 3
           },
           {
-            "item": "Billets d’entrée aux sites touristiques prévus au programme.",
+            "item": "Frais d’entrée aux sites touristiques inclus au programme.",
             "sort_order": 4
           },
           {
-            "item": "Billets d’entrée aux sites touristiques prévus au programme.",
+            "item": "Déjeuner dans un restaurant local à Louxor.",
             "sort_order": 5
           },
           {
-            "item": "Déjeuner dans un restaurant local à Louxor.",
+            "item": "Eau ou boissons sans alcool à bord.",
             "sort_order": 6
           },
           {
-            "item": "Eau ou boissons sans alcool à bord.",
-            "sort_order": 7
-          },
-          {
             "item": "Visite guidée des sites de Louxor.",
-            "sort_order": 8
+            "sort_order": 7
           }
         ],
         "excluded": [
