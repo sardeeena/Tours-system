@@ -29,6 +29,12 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
 
   const keys = bundle.records.map((record) => record.entity_type + ':' + record.entity_key);
   assert.equal(new Set(keys).size, keys.length, `${locale} duplicate entity records`);
+  const localizedSlugs = bundle.records.filter((record) => record.entity_type !== 'ui_catalog');
+  for (const record of localizedSlugs) {
+    assert.ok(/^[a-z0-9-]+$/.test(record.translated_slug || ''), `${locale} ${record.entity_type} ${record.entity_key} needs a canonical translated slug`);
+  }
+  const slugKeys = localizedSlugs.map((record) => record.entity_type + ':' + record.translated_slug);
+  assert.equal(new Set(slugKeys).size, slugKeys.length, `${locale} duplicate translated slugs`);
 
   const uiCatalog = bundle.records.find((record) => record.entity_type === 'ui_catalog');
   assert.ok(uiCatalog, `${locale} UI catalogue missing`);
@@ -40,6 +46,17 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   assert.equal(bundle.coverage.ui_catalog_messages, expected.ui, `${locale} UI coverage total`);
   assert.equal(bundle.coverage.private_ui_messages, expected.privateUi, `${locale} private UI coverage`);
   assert.equal(bundle.coverage.public_ui_messages, expected.publicUi, `${locale} public UI coverage`);
+  if (locale === 'fr') {
+    assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'French category UI translations');
+    for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
+      const variables = template.content.variables || [];
+      const text = (template.content.subject || '') + '\\n' + (template.content.body_text || '');
+      const placeholders = [...text.matchAll(/\\{\\{([a-zA-Z0-9_]+)\\}\\}/g)].map((match) => match[1]);
+      for (const placeholder of new Set(placeholders)) {
+        assert.ok(variables.includes(placeholder), `French template ${template.content.template_key} is missing variable ${placeholder}`);
+      }
+    }
+  }
 
   if (locale === 'fr') {
     const tours = bundle.records.filter((record) => record.entity_type === 'tour');
