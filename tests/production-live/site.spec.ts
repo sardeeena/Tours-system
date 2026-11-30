@@ -52,6 +52,22 @@ test('live Luxor detail URL renders the published tour rather than a blank or fa
   await expect(page.getByRole('heading', { name: /Valley of the Kings Full-Day Tour in Luxor/i }).first()).toBeVisible();
   await expect(page.getByText(/This excursion is unavailable/i)).toHaveCount(0);
 });
+
+test('live guest can open the review form without an admin session or submitting test data', async ({ page }) => {
+  const response = await page.goto('/excursions/' + LUXOR_SLUG, { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+
+  const writeReview = page.getByRole('button', { name: 'Write a Review', exact: true });
+  await expect(writeReview).toBeVisible();
+  await writeReview.click();
+
+  await expect(page.getByRole('heading', { name: 'Review ' + LUXOR_TITLE })).toBeVisible();
+  await expect(page.getByPlaceholder('e.g. Thomas K.')).toBeVisible();
+  await expect(page.getByPlaceholder(/Tell us about the boat/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit Review', exact: true })).toBeVisible();
+  // Intentionally do not submit: this is a read-only production verification.
+});
+
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;
