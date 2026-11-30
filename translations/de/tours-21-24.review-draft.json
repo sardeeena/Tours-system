@@ -12,14 +12,152 @@
       "summary": "Entdecken Sie die beeindruckende Unterwasserwelt des Roten Meeres auf einem ganztägigen Bootsausflug zum Ras-Mohammed-Nationalpark und nach White Island. Freuen Sie sich auf zwei Schnorchelstopps, entspannen Sie auf White Island und wählen Sie zwischen einem Einführungstauchgang oder einem Tauchgang für zertifizierte Taucher. An Bord werden ein Mittagsbuffet und erfrischende Getränke serviert.",
       "content": {
         "short_description": "Entdecken Sie die Unterwasserwelt des Roten Meeres auf einem ganztägigen Bootsausflug zum Ras-Mohammed-Nationalpark und nach White Island. Genießen Sie zwei Schnorchelstopps, Zeit auf der Insel und optional einen Einführungstauchgang oder einen Tauchgang für zertifizierte Taucher. Mittagessen und Getränke an Bord.",
-        "description": "Starten Sie von Scharm El-Scheich zu einem unvergesslichen Meeresabenteuer und entdecken Sie zwei der spektakulärsten Ziele des Roten Meeres: den Ras-Mohammed-Nationalpark und White Island.\n\nIhr Tag beginnt mit der Abholung am Hotel und dem Transfer zum Yachthafen. Dort gehen Sie an Bord eines geräumigen Boots mit mehreren Decks, bequemen Sitzplätzen und schattigen Bereichen.\n\nSie fahren zum Ras-Mohammed-Nationalpark, einem der bekanntesten Meeresgebiete der Region. Er ist berühmt für sein kristallklares Wasser, farbenprächtige Korallenriffe und eine vielfältige Unterwasserwelt.\n\nWährend des Ausflugs erwarten Sie zwei Schnorchelstopps. Dabei können Sie zwischen bunten Fischen schwimmen und die wunderschönen Korallenriffe des Roten Meeres erkunden.\n\nAußerdem besuchen Sie White Island, eine beeindruckende Sandinsel, die von türkisfarbenem Wasser umgeben ist. Nutzen Sie die Zeit zum Schwimmen, Entspannen, Genießen der Landschaft und Fotografieren.\n\nWenn Sie sich für das Tauchen interessieren, können Anfänger ohne vorherige Taucherfahrung einen Einführungstauchgang wählen. Nach einer Sicherheitseinweisung tauchen Sie unter der Aufsicht eines professionellen Tauchlehrers und erleben die Unterwasserwelt des Roten Meeres.\n\nZertifizierte Taucher können ebenfalls die Option für erfahrene Taucher auswählen. Der Tauchgang richtet sich nach ihrer Zertifizierung und ihrem Erfahrungsstand.\n\nWährend des Tages genießen Sie ein köstliches Mittagsbuffet an Bord sowie Wasser, Softdrinks, Tee und Kaffee.\n\nNach einem erlebnisreichen Tag mit Schwimmen, Schnorcheln, Tauchen und Entspannung auf dem Meer fahren Sie zurück zum Yachthafen und anschließend zu Ihrem Hotel."
+        "description": "Starten Sie von Scharm El-Scheich zu einem unvergesslichen Meeresabenteuer und entdecken Sie zwei der spektakulärsten Ziele des Roten Meeres: den Ras-Mohammed-Nationalpark und White Island.\n\nIhr Tag beginnt mit der Abholung am Hotel und dem Transfer zum Yachthafen. Dort gehen Sie an Bord eines geräumigen Boots mit mehreren Decks, bequemen Sitzplätzen und schattigen Bereichen.\n\nSie fahren zum Ras-Mohammed-Nationalpark, einem der bekanntesten Meeresgebiete der Region. Er ist berühmt für sein kristallklares Wasser, farbenprächtige Korallenriffe und eine vielfältige Unterwasserwelt.\n\nWährend des Ausflugs erwarten Sie zwei Schnorchelstopps. Dabei können Sie zwischen bunten Fischen schwimmen und die wunderschönen Korallenriffe des Roten Meeres erkunden.\n\nAußerdem besuchen Sie White Island, eine beeindruckende Sandinsel, die von türkisfarbenem Wasser umgeben ist. Nutzen Sie die Zeit zum Schwimmen, Entspannen, Genießen der Landschaft und Fotografieren.\n\nWenn Sie sich für das Tauchen interessieren, können Anfänger ohne vorherige Taucherfahrung einen Einführungstauchgang wählen. Nach einer Sicherheitseinweisung tauchen Sie unter der Aufsicht eines professionellen Tauchlehrers und erleben die Unterwasserwelt des Roten Meeres.\n\nZertifizierte Taucher können ebenfalls die Option für erfahrene Taucher auswählen. Der Tauchgang richtet sich nach ihrer Zertifizierung und ihrem Erfahrungsstand.\n\nWährend des Tages genießen Sie ein köstliches Mittagsbuffet an Bord sowie Wasser, Softdrinks, Tee und Kaffee.\n\nNach einem erlebnisreichen Tag mit Schwimmen, Schnorcheln, Tauchen und Entspannung auf dem Meer fahren Sie zurück zum Yachthafen und anschließend zu Ihrem Hotel.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erkunden Sie den Ras-Mohammed-Nationalpark.",
+            "sort_order": 1
+          },
+          {
+            "item": "Besuchen Sie die spektakuläre White Island.",
+            "sort_order": 2
+          },
+          {
+            "item": "Genießen Sie zwei Schnorchelstopps.",
+            "sort_order": 3
+          },
+          {
+            "item": "Entdecken Sie die farbenprächtige Meereswelt des Roten Meeres.",
+            "sort_order": 4
+          },
+          {
+            "item": "Probieren Sie einen Einführungstauchgang mit einem professionellen Tauchlehrer.",
+            "sort_order": 5
+          },
+          {
+            "item": "Wählen Sie einen professionellen Tauchgang, wenn Sie zertifizierter Taucher sind.",
+            "sort_order": 6
+          },
+          {
+            "item": "Entspannen Sie auf einem geräumigen Boot mit mehreren Decks.",
+            "sort_order": 7
+          },
+          {
+            "item": "Genießen Sie ein köstliches Mittagsbuffet an Bord.",
+            "sort_order": 8
+          },
+          {
+            "item": "Erfrischen Sie sich mit unbegrenzt Getränken.",
+            "sort_order": 9
+          },
+          {
+            "item": "Machen Sie unvergessliche Fotos von Ihrem Abenteuer am Roten Meer.",
+            "sort_order": 10
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Ganztägige Bootsfahrt.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuch des Ras-Mohammed-Nationalparks.",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuch von White Island.",
+            "sort_order": 4
+          },
+          {
+            "item": "Zwei Schnorchelstopps.",
+            "sort_order": 5
+          },
+          {
+            "item": "Mittagsbuffet an Bord.",
+            "sort_order": 6
+          },
+          {
+            "item": "Wasser.",
+            "sort_order": 7
+          },
+          {
+            "item": "Softdrinks.",
+            "sort_order": 8
+          },
+          {
+            "item": "Tee und Kaffee.",
+            "sort_order": 9
+          },
+          {
+            "item": "Professionelle Crew.",
+            "sort_order": 10
+          },
+          {
+            "item": "Professioneller Tauchlehrer für ausgewählte Tauchoptionen.",
+            "sort_order": 11
+          },
+          {
+            "item": "Schnorchelausrüstung gemäß der gewählten Option.",
+            "sort_order": 12
+          },
+          {
+            "item": "Ein Einführungstauchgang.",
+            "sort_order": 13
+          },
+          {
+            "item": "Professionelles Tauchen gemäß der gewählten Option.",
+            "sort_order": 14
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 1
+          },
+          {
+            "item": "Handtücher.",
+            "sort_order": 2
+          },
+          {
+            "item": "Sonnenschutzmittel.",
+            "sort_order": 3
+          },
+          {
+            "item": "Alle Leistungen oder Extras, die nicht ausdrücklich in der gewählten Buchungsoption aufgeführt sind.",
+            "sort_order": 4
+          },
+          {
+            "item": "Eintrittsgebühr für Ras Mohamed: 5 Euro pro Person.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wird Schnorchelausrüstung bereitgestellt oder sollte ich meine eigene mitbringen?",
+            "answer": "Desinfizierte Masken, Schnorchel und Flossen in Erwachsenen- und Kindergrößen werden an Bord kostenlos bereitgestellt.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Können Nichtschwimmer sicher teilnehmen?",
+            "answer": "Ja. Von der Küstenwache zugelassene Schwimmwesten werden bereitgestellt, und zertifizierte Tauchlehrer begleiten die Gäste im Wasser.",
+            "section": "faq",
+            "sort_order": 2
+          }
+        ]
       },
       "duration": "7 Stunden",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
       "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Ausflug zu bestätigen.",
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Ras Mohammed und White Island: Schnorcheln und Tauchen ab Scharm El-Scheich",
-      "seo_description": "Bootsausflug zum Ras-Mohammed-Nationalpark und nach White Island mit zwei Schnorchelstopps, optionalem Tauchen, Mittagsbuffet und Getränken."
+      "seo_description": "Bootsausflug zum Ras-Mohammed-Nationalpark und nach White Island mit zwei Schnorchelstopps, optionalem Tauchen, Mittagsbuffet und Getränken.",
+      "review_note": "Abholleistungen wurden an die während der Buchung bestätigten Abholorte und Zuschläge gebunden."
     },
     {
       "entity_type": "tour",
@@ -30,7 +168,119 @@
       "summary": "Entdecken Sie eine andere Seite von Scharm El-Scheich auf einer privaten Stadtrundfahrt mit lokaler Kultur, schöner Architektur und lebhaften Einkaufsstraßen. Besuchen Sie die beeindruckende Al-Sahaba-Moschee, bewundern Sie die farbenfrohen Wandmalereien der Himmelskathedrale, genießen Sie Panoramablicke auf das Rote Meer und erkunden Sie den berühmten Alten Markt. Sie reisen bequem mit privatem Guide und klimatisiertem Fahrzeug; optionale Stopps sind im Farsha Café, am SOHO Square oder im Museum von Scharm El-Scheich möglich.",
       "content": {
         "short_description": "Entdecken Sie Kultur und Architektur von Scharm El-Scheich: Besuchen Sie die Al-Sahaba-Moschee, die Himmelskathedrale, Aussichtspunkte am Roten Meer und den Alten Markt. Optional sind Stopps im Farsha Café, am SOHO Square oder im Museum möglich.",
-        "description": "### Entdecken Sie den lokalen Charakter von Scharm El-Scheich jenseits der Resorts\n\nScharm El-Scheich ist für seine schönen Strände und das kristallklare Wasser bekannt. Doch die Stadt hat noch eine andere Seite, die es zu entdecken lohnt.\n\nLassen Sie für einige Stunden die Resort-Atmosphäre hinter sich und erkunden Sie die Orte, die Scharm El-Scheich seinen eigenen Charakter verleihen. Von beeindruckenden religiösen Bauwerken und schöner Architektur bis zu Aussichtspunkten und traditionellen Einkaufsstraßen bietet diese private Stadtrundfahrt eine entspannte Möglichkeit, die Stadt jenseits Ihres Hotels kennenzulernen.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDie wunderschöne Al-Sahaba-Moschee erhebt sich stolz in der Altstadt. Ihre eindrucksvollen Kuppeln, eleganten Minarette und detailreiche islamische Architektur machen sie zu einem besonderen Anblick. Nehmen Sie sich Zeit, das Gebäude zu bewundern, Fotos zu machen und mehr über seine Bedeutung für die lokale Gemeinschaft zu erfahren. Sofern es erlaubt ist und außerhalb der Gebetszeiten, können Sie auch den ruhigen Innenraum erkunden.\n\nAnschließend entdecken Sie die Himmelskathedrale, ein schönes und oft übersehenes Wahrzeichen, das für seine farbenfrohen handgemalten Wandbilder und beeindruckenden religiösen Kunstwerke bekannt ist. Die Atmosphäre im Inneren unterscheidet sich deutlich von den belebten Straßen draußen und bietet Gelegenheit, einen weiteren Teil der kulturellen Identität der Stadt kennenzulernen.\n\nDanach führt Sie Ihr Guide zu ausgewählten Aussichtspunkten mit Blick auf Scharm El-Scheich. Genießen Sie die Aussicht auf das Rote Meer, den Yachthafen und die umliegenden Sinai-Berge. Diese Stopps eignen sich hervorragend für Fotos und einen neuen Blick auf die Stadt.\n\nNun geht es zu einem der lebhaftesten Orte von Scharm El-Scheich: dem Alten Markt. Schlendern Sie durch enge Gassen mit bunten Gewürzen, Parfüms, traditionellen Laternen, Souvenirs und handgefertigtem Kunsthandwerk. Sie haben freie Zeit zum Stöbern, um die lokale Atmosphäre zu genießen und vielleicht etwas Besonderes mit nach Hause zu nehmen. Ein Kauf ist selbstverständlich nicht erforderlich – erkunden Sie den Markt ganz in Ihrem eigenen Tempo.\n\nMöchten Sie Ihren Ausflug etwas verlängern? Optional können Sie das berühmte Farsha Café besuchen, das hoch über dem Roten Meer liegt, oder Zeit am SOHO Square mit seinen Restaurants, Geschäften und seiner Abendatmosphäre verbringen. Alternativ können Sie das Museum von Scharm El-Scheich besuchen und mehr über die faszinierende Geschichte Ägyptens erfahren.\n\nWährend des gesamten Erlebnisses genießen Sie den Komfort und die Flexibilität Ihres privaten Fahrzeugs und Guides. So können Sie jeden Halt ohne Eile erleben.\n\nGanz gleich, ob Sie Scharm El-Scheich zum ersten Mal besuchen oder bereits mehrere Tage am Strand verbracht haben – diese Stadtrundfahrt bietet Ihnen eine schöne Gelegenheit, mehr vom Reiseziel zu sehen und seinen lokalen Charakter kennenzulernen."
+        "description": "### Entdecken Sie den lokalen Charakter von Scharm El-Scheich jenseits der Resorts\n\nScharm El-Scheich ist für seine schönen Strände und das kristallklare Wasser bekannt. Doch die Stadt hat noch eine andere Seite, die es zu entdecken lohnt.\n\nLassen Sie für einige Stunden die Resort-Atmosphäre hinter sich und erkunden Sie die Orte, die Scharm El-Scheich seinen eigenen Charakter verleihen. Von beeindruckenden religiösen Bauwerken und schöner Architektur bis zu Aussichtspunkten und traditionellen Einkaufsstraßen bietet diese private Stadtrundfahrt eine entspannte Möglichkeit, die Stadt jenseits Ihres Hotels kennenzulernen.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDie wunderschöne Al-Sahaba-Moschee erhebt sich stolz in der Altstadt. Ihre eindrucksvollen Kuppeln, eleganten Minarette und detailreiche islamische Architektur machen sie zu einem besonderen Anblick. Nehmen Sie sich Zeit, das Gebäude zu bewundern, Fotos zu machen und mehr über seine Bedeutung für die lokale Gemeinschaft zu erfahren. Sofern es erlaubt ist und außerhalb der Gebetszeiten, können Sie auch den ruhigen Innenraum erkunden.\n\nAnschließend entdecken Sie die Himmelskathedrale, ein schönes und oft übersehenes Wahrzeichen, das für seine farbenfrohen handgemalten Wandbilder und beeindruckenden religiösen Kunstwerke bekannt ist. Die Atmosphäre im Inneren unterscheidet sich deutlich von den belebten Straßen draußen und bietet Gelegenheit, einen weiteren Teil der kulturellen Identität der Stadt kennenzulernen.\n\nDanach führt Sie Ihr Guide zu ausgewählten Aussichtspunkten mit Blick auf Scharm El-Scheich. Genießen Sie die Aussicht auf das Rote Meer, den Yachthafen und die umliegenden Sinai-Berge. Diese Stopps eignen sich hervorragend für Fotos und einen neuen Blick auf die Stadt.\n\nNun geht es zu einem der lebhaftesten Orte von Scharm El-Scheich: dem Alten Markt. Schlendern Sie durch enge Gassen mit bunten Gewürzen, Parfüms, traditionellen Laternen, Souvenirs und handgefertigtem Kunsthandwerk. Sie haben freie Zeit zum Stöbern, um die lokale Atmosphäre zu genießen und vielleicht etwas Besonderes mit nach Hause zu nehmen. Ein Kauf ist selbstverständlich nicht erforderlich – erkunden Sie den Markt ganz in Ihrem eigenen Tempo.\n\nMöchten Sie Ihren Ausflug etwas verlängern? Optional können Sie das berühmte Farsha Café besuchen, das hoch über dem Roten Meer liegt, oder Zeit am SOHO Square mit seinen Restaurants, Geschäften und seiner Abendatmosphäre verbringen. Alternativ können Sie das Museum von Scharm El-Scheich besuchen und mehr über die faszinierende Geschichte Ägyptens erfahren.\n\nWährend des gesamten Erlebnisses genießen Sie den Komfort und die Flexibilität Ihres privaten Fahrzeugs und Guides. So können Sie jeden Halt ohne Eile erleben.\n\nGanz gleich, ob Sie Scharm El-Scheich zum ersten Mal besuchen oder bereits mehrere Tage am Strand verbracht haben – diese Stadtrundfahrt bietet Ihnen eine schöne Gelegenheit, mehr vom Reiseziel zu sehen und seinen lokalen Charakter kennenzulernen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erkunden Sie die Stadt Sharm El Sheikh bei einer komfortablen privaten Besichtigungstour.",
+            "sort_order": 1
+          },
+          {
+            "item": "Besuchen Sie die beeindruckende Al-Sahaba-Moschee und bewundern Sie ihre schönen Kuppeln und hohen Minarette.",
+            "sort_order": 2
+          },
+          {
+            "item": "Entdecken Sie die Heavenly Cathedral und ihre eindrucksvollen handgemalten biblischen Wandmalereien.",
+            "sort_order": 3
+          },
+          {
+            "item": "Genießen Sie Panoramablicke auf das Rote Meer, die Marina und die umliegenden Sinai-Berge.",
+            "sort_order": 4
+          },
+          {
+            "item": "Schlendern Sie durch den berühmten Alten Markt mit Gewürzen, Parfüms, Souvenirs und traditionellem ägyptischem Kunsthandwerk.",
+            "sort_order": 5
+          },
+          {
+            "item": "Nutzen Sie die freie Zeit zum Einkaufen – ganz ohne Kaufdruck.",
+            "sort_order": 6
+          },
+          {
+            "item": "Unterwegs sind Sie mit Ihrem privaten lokalen Guide und einem klimatisierten Fahrzeug.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erweitern Sie Ihren Ausflug optional um Besuche im Farsha Café, am SOHO Square oder im Museum von Sharm El Sheikh.",
+            "sort_order": 8
+          },
+          {
+            "item": "Hotelabholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "sort_order": 9
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "Privates, klimatisiertes Fahrzeug während der gesamten Tour.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller privater Guide vor Ort.",
+            "sort_order": 3
+          },
+          {
+            "item": "Private Stadtrundfahrt durch Sharm El Sheikh.",
+            "sort_order": 4
+          },
+          {
+            "item": "Besuch der Al-Sahaba-Moschee.",
+            "sort_order": 5
+          },
+          {
+            "item": "Besuch der Heavenly Cathedral.",
+            "sort_order": 6
+          },
+          {
+            "item": "Freizeit am Alten Markt zum Einkaufen und Erkunden.",
+            "sort_order": 7
+          },
+          {
+            "item": "Stopps an landschaftlich reizvollen Aussichtspunkten der Stadt.",
+            "sort_order": 8
+          },
+          {
+            "item": "Alle anfallenden Steuern und Servicegebühren.",
+            "sort_order": 9
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Speisen, Snacks und Getränke.",
+            "sort_order": 1
+          },
+          {
+            "item": "Besuch des Farsha Cafés (optionales Transfer-Upgrade).",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuch des SOHO Square (optionales Transfer-Upgrade).",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuch des Museums von Sharm El Sheikh (optionales Zusatzangebot).",
+            "sort_order": 4
+          },
+          {
+            "item": "Mittag- oder Abendessen in einem orientalischen Restaurant (optionales Extra).",
+            "sort_order": 5
+          },
+          {
+            "item": "Persönliche Einkäufe und Souvenirs.",
+            "sort_order": 6
+          },
+          {
+            "item": "Trinkgelder für Guide und Fahrer.",
+            "sort_order": 7
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 8
+          }
+        ],
+        "faqs": []
       },
       "duration": "Halbtägig (ca. 3 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
