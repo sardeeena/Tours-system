@@ -12,6 +12,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { Category } from '../../types';
+import { getResponsiveImageSource } from '../../utils/responsiveImage';
 import { getPublishedCategories, NEUTRAL_CATEGORY_PLACEHOLDER } from '../../services/tourService';
 
 interface ExperienceCategoriesProps {
@@ -172,7 +173,9 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
         {/* Database-Driven Categories Grid */}
         {!isLoading && !error && categories.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="experience-grid">
-            {categories.map((cat, index) => (
+            {categories.map((cat, index) => {
+              const imageSource = getResponsiveImageSource(cat.image || NEUTRAL_CATEGORY_PLACEHOLDER, 800);
+              return (
               <motion.button
                 type="button"
                 aria-label={`Browse ${cat.name} excursions`}
@@ -186,9 +189,17 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
                 className="group relative w-full text-left rounded-2xl overflow-hidden border border-[#E8E3DA] dark:border-slate-700/80 bg-stone-100 dark:bg-stone-900 cursor-pointer h-80 flex flex-col justify-end p-6 hover:border-[#0A6C74]/70 hover:shadow-2xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C74] focus-visible:ring-offset-2"
               >
                 {/* Background Photography with smooth slow zoom */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
-                  style={{ backgroundImage: `url(${cat.image || NEUTRAL_CATEGORY_PLACEHOLDER})` }}
+                <img
+                  src={imageSource.src || NEUTRAL_CATEGORY_PLACEHOLDER}
+                  srcSet={imageSource.srcSet}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  alt=""
+                  aria-hidden="true"
+                  width={1600}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                 />
                 
                 {/* Refined gradient overlay for text readability */}
@@ -219,7 +230,8 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
                   )}
                 </div>
               </motion.button>
-            ))}
+              );
+            })}
           </div>
         )}
 
