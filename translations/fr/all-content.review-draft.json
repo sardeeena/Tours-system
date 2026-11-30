@@ -7120,15 +7120,15 @@
           },
           {
             "item": "Déjeuner dans un restaurant local à Louxor.",
-            "sort_order": 5
-          },
-          {
-            "item": "Eau ou boissons sans alcool à bord.",
             "sort_order": 6
           },
           {
-            "item": "Visite guidée des sites de Louxor.",
+            "item": "Eau ou boissons sans alcool à bord.",
             "sort_order": 7
+          },
+          {
+            "item": "Visite guidée des sites de Louxor.",
+            "sort_order": 8
           }
         ],
         "excluded": [
