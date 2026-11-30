@@ -75,7 +75,7 @@ Do not publish German until these source-content issues have been corrected or e
 - Tour `b4ef01ac-9971-441f-a8af-fcea73e4a0cb` has conflicting pickup data (`pickup_available=false` but source copy advertises hotel pickup) and conflicting cancellation statements. The German draft does not promise pickup or free cancellation.
 - Tour `c343a962-c9b3-4789-8a2d-a260e1d4c2ce` has an age/pricing inconsistency: minimum riding age is 4, while child pricing is listed for ages 6–11.
 - Tour `d55aaf3f-582c-4207-b7dc-ee67f92a3677` has an unanswered FAQ about the Orange Bay entrance fee.
-- The English private UI source catalogue contains universal free-24-hour-cancellation and 100%-weather-refund statements, plus fixed visibility/weather claims. German and French drafts use policy-neutral wording, but the originating English component copy must be corrected before any locale is released.
+- The English private UI source catalogue contains universal free-24-hour-cancellation and 100%-weather-refund statements, fixed visibility/weather claims, an offline-voucher-access claim despite the online-only PWA requirement, and a hotel-pickup payment statement that needs booking-context qualification. German and French drafts use policy-neutral wording, but the originating English component copy must be corrected before any locale is released.
 
 The German drafts remain review-only. No production translation rows have been written. GitHub currently reports no workflow runs or combined status checks for the latest PR head, so automated CI is not verified green.
 
