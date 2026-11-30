@@ -49,14 +49,119 @@
       "summary": "Erleben Sie eine aufregende fünfstündige Wüstensafari in Scharm El-Scheich mit Quadfahren, einem traditionellen Kamelritt, Beduinenkultur, einem köstlichen BBQ-Abendessen und orientalischer Unterhaltung mitten in der Sinai-Wüste.",
       "content": {
         "short_description": "Fünfstündige Safari in der Sinai-Wüste mit Quadfahrt, traditioneller Beduinengastfreundschaft, Kamelritt, BBQ-Abendessen und orientalischen Shows.",
-        "description": "Entfliehen Sie der Stadt und entdecken Sie auf einem unvergesslichen Safari-Abenteuer ab Scharm El-Scheich die Schönheit der Sinai-Wüste.\n\nFreuen Sie sich auf eine aufregende Quadfahrt durch die Wüste, erleben Sie die traditionelle Gastfreundschaft der Beduinen, unternehmen Sie einen Kamelritt und verbringen Sie den Abend in einem Beduinencamp. Dort erwarten Sie ein köstliches BBQ-Abendessen und unterhaltsame orientalische Shows.\n\nMit bequemer Abholung und Rückfahrt zu Ihrem Hotel, professioneller Betreuung und einer gelungenen Kombination aus Abenteuer und kulturellen Erlebnissen ist diese Safari eine wunderbare Möglichkeit, die Wüste auf einem abwechslungsreichen Ausflug kennenzulernen."
+        "description": "Entfliehen Sie der Stadt und entdecken Sie auf einem unvergesslichen Safari-Abenteuer ab Scharm El-Scheich die Schönheit der Sinai-Wüste.\n\nFreuen Sie sich auf eine aufregende Quadfahrt durch die Wüste, erleben Sie die traditionelle Gastfreundschaft der Beduinen, unternehmen Sie einen Kamelritt und verbringen Sie den Abend in einem Beduinencamp. Dort erwarten Sie ein köstliches BBQ-Abendessen und unterhaltsame orientalische Shows.\n\nMit bequemer Abholung und Rückfahrt zu Ihrem Hotel, professioneller Betreuung und einer gelungenen Kombination aus Abenteuer und kulturellen Erlebnissen ist diese Safari eine wunderbare Möglichkeit, die Wüste auf einem abwechslungsreichen Ausflug kennenzulernen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Quadfahren in der Sinai-Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Kamelreiten.",
+            "sort_order": 2
+          },
+          {
+            "item": "Erlebnis in einem Beduinencamp.",
+            "sort_order": 3
+          },
+          {
+            "item": "Traditioneller Beduinentee.",
+            "sort_order": 4
+          },
+          {
+            "item": "Echo-Tal.",
+            "sort_order": 5
+          },
+          {
+            "item": "BBQ-Abendessen.",
+            "sort_order": 6
+          },
+          {
+            "item": "Orientalische Unterhaltung und Live-Shows.",
+            "sort_order": 7
+          },
+          {
+            "item": "Abholoptionen für Ihr Hotel werden während der Buchung angezeigt.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Klimatisierter Transport gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller Safariguide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Schutzhelm und Schutzbrille.",
+            "sort_order": 4
+          },
+          {
+            "item": "Quadfahrt.",
+            "sort_order": 5
+          },
+          {
+            "item": "Kamelritt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Beduinentee und traditionelles Brot.",
+            "sort_order": 7
+          },
+          {
+            "item": "BBQ-Abendessen / offenes Buffet.",
+            "sort_order": 8
+          },
+          {
+            "item": "Eine Flasche Mineralwasser.",
+            "sort_order": 9
+          },
+          {
+            "item": "Orientalische Unterhaltungsshows.",
+            "sort_order": 10
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Shisha.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fotodienstleistungen.",
+            "sort_order": 2
+          },
+          {
+            "item": "Öle.",
+            "sort_order": 3
+          },
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 4
+          },
+          {
+            "item": "Optionaler privater Rücktransfer.",
+            "sort_order": 5
+          },
+          {
+            "item": "Optionale private Fahrt auf der Strecke.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
       },
       "duration": "5 Stunden",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
       "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Ausflug zu bestätigen.",
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Sinai-Wüstensafari mit Quad, Kamelritt und BBQ-Abendessen",
-      "seo_description": "Erleben Sie Quadfahren, Kamelritt, Beduinencamp, BBQ-Abendessen und orientalische Unterhaltung auf einer Wüstensafari ab Scharm El-Scheich."
+      "seo_description": "Erleben Sie Quadfahren, Kamelritt, Beduinencamp, BBQ-Abendessen und orientalische Unterhaltung auf einer Wüstensafari ab Scharm El-Scheich.",
+      "review_note": "Tour-Unterinhalte (Ablauf, Highlights, Inklusiv-/Exklusivleistungen und FAQs) aus der aktuellen englischen Quelle ergänzt; Abholleistungen bei generischen Abholangaben ausdrücklich an Buchungsbestätigung gebunden."
     },
     {
       "entity_type": "tour",
