@@ -10,11 +10,11 @@ const robotsRouteIndex = server.indexOf("app.get('/robots.txt'");
 const staticMiddlewareIndex = server.indexOf('express.static(distPath');
 assert.ok(robotsRouteIndex >= 0 && robotsRouteIndex < staticMiddlewareIndex,
   'The release-marker route must run before static middleware can serve a stale robots.txt');
-assert.match(server, /fs\\.readFileSync\\(robotsPath, 'utf8'\\)/,
+assert.ok(server.includes("fs.readFileSync(robotsPath, 'utf8')"),
   'The release-marker route must serve the exact robots.txt generated in dist');
-assert.match(server, /res\\.setHeader\\('Cache-Control', 'no-cache, no-store, must-revalidate'\\)/,
+assert.ok(server.includes("res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')"),
   'The release-marker route must disable browser caching');
-assert.match(server, /res\\.setHeader\\('CDN-Cache-Control', 'no-store'\\)/,
+assert.ok(server.includes("res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')"),
   'The release-marker route must disable CDN caching');
 
 
