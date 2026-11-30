@@ -60,6 +60,18 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
   }
   if (locale === 'pl') {
+    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
+    for (const slug of correctedTourSlugs) {
+      const tour = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === slug);
+      assert.ok(tour, 'Polish source-remediated tour exists: ' + slug);
+      assert.ok(tour.content.itinerary.every((row: any) => row.time !== '00' && row.time !== '00:00'), 'Polish draft does not retain placeholder itinerary times: ' + slug);
+    }
+    const cairo = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh');
+    assert.equal(cairo.content.itinerary.length, 9, 'Polish Cairo itinerary excludes the removed placeholder stop');
+    const valley = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+    const cancellation = valley.content.faqs.find((row: any) => row.question === 'Jakie są zasady anulowania?');
+    for (const token of ['24', '12', '50', '6']) assert.ok(cancellation.answer.includes(token), 'Polish cancellation policy preserves source fact ' + token);
+  }
     const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
     assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
     for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
