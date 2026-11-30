@@ -18,6 +18,7 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
     sourceByKey.set(source.entity_type + ':' + source.entity_key, source);
   }
   const seen = new Set<string>();
+  const seenSlugs = new Set<string>();
   const records: any[] = [];
   const blockers: string[] = [];
   const categoryDrafts: ReviewRecord[] = [];
@@ -50,6 +51,39 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
       if (!source || !/^[a-f0-9]{64}$/i.test(source.source_checksum || '')) {
         blockers.push(key + ' is absent from the current source export or has no valid SHA-256 checksum');
         continue;
+      }
+      if (!draft.translated_slug || !/^[a-z0-9-]+$/.test(draft.translated_slug)) {
+        blockers.push(key + ' has a missing or non-canonical translated slug');
+      } else {
+        const slugKey = draft.entity_type + ':' + draft.translated_slug;
+        if (seenSlugs.has(slugKey)) blockers.push('duplicate translated slug: ' + slugKey);
+        seenSlugs.add(slugKey);
+      }
+      if (draft.entity_type === 'tour') {
+        const sourceContent = source.source as Record<string, unknown>;
+        for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
+          const sourceItems = Array.isArray(sourceContent[field]) ? sourceContent[field] as any[] : [];
+          const translatedItems = Array.isArray(draft.content[field]) ? draft.content[field] as any[] : null;
+          if (!translatedItems) {
+            blockers.push(key + ' is missing its translated ' + field + ' array');
+            continue;
+          }
+          if (translatedItems.length !== sourceItems.length) {
+            blockers.push(key + ' ' + field + ' count mismatch: source ' + sourceItems.length + ', translation ' + translatedItems.length);
+            continue;
+          }
+          const requiredFields = field === 'itinerary' ? ['time', 'title', 'description']
+            : field === 'faqs' ? ['question', 'answer', 'section']
+            : ['item'];
+          translatedItems.forEach((item, index) => {
+            for (const required of requiredFields) {
+              if (typeof item?.[required] !== 'string' || !item[required].trim()) {
+                blockers.push(key + ' ' + field + '[' + index + '] is missing translated ' + required);
+              }
+            }
+            if (typeof item?.sort_order !== 'number') blockers.push(key + ' ' + field + '[' + index + '] is missing sort_order');
+          });
+        }
       }
       records.push({
         entity_type: draft.entity_type,
