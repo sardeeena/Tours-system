@@ -192,7 +192,8 @@ async function importDrafts(path: string, apply: boolean, strict: boolean = fals
     if (!LOCALES.has(item.locale) || !ENTITY_TYPES.has(item.entity_type) || !item.entity_key || !/^[a-f0-9]{64}$/i.test(item.source_checksum||'') || !item.content || typeof item.content !== 'object' || Array.isArray(item.content)) {
       skipped++; console.warn('Skipped invalid record', item?.entity_type, item?.entity_key, item?.locale); continue;
     }
-    const source = await currentSource(item.entity_type,item.entity_key);
+    const rawSource = await currentSource(item.entity_type,item.entity_key);
+    const source = rawSource && item.entity_type === 'tour' ? applyPlannedSourceRemediation(rawSource) : rawSource;
     if (!source || checksum(source)!==item.source_checksum) {
       skipped++; console.warn('Skipped missing or changed source (re-export and retranslate):',item.entity_type,item.entity_key,item.locale); continue;
     }
