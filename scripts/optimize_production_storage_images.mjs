@@ -86,7 +86,7 @@ async function readAndOptimize(storage, source) {
   const input = Buffer.from(await data.arrayBuffer());
   let metadata;
   try {
-    metadata = await sharp(input, { failOn: 'error', limitInputPixels: 100000000 }).metadata();
+    metadata = await sharp(input, { failOn: 'warning', limitInputPixels: 100000000 }).metadata();
   } catch (error) {
     if (String(error?.message || error).toLowerCase().includes('pixel limit')) {
       return { skipped: true, reason: 'image exceeds the 100-megapixel safety limit', sourceBytes: input.length };
