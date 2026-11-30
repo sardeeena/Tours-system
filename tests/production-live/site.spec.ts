@@ -52,3 +52,89 @@ test('live Luxor detail URL renders the published tour rather than a blank or fa
   await expect(page.getByRole('heading', { name: /Valley of the Kings Full-Day Tour in Luxor/i }).first()).toBeVisible();
   await expect(page.getByText(/This excursion is unavailable/i)).toHaveCount(0);
 });
+test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
+  await page.addInitScript(() => {
+    const target = window as typeof window & {
+      __productionVitals?: { lcp: number; cls: number; blockingMs: number };
+    };
+    target.__productionVitals = { lcp: 0, cls: 0, blockingMs: 0 };
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          target.__productionVitals!.lcp = entry.startTime;
+        }
+      }).observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch {}
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
+          if (!shift.hadRecentInput) target.__productionVitals!.cls += shift.value || 0;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {}
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          target.__productionVitals!.blockingMs += Math.max(0, entry.duration - 50);
+        }
+      }).observe({ type: 'longtask', buffered: true });
+    } catch {}
+  });
+
+  const imageResponses: Array<{ url: string; status: number; bytes: number }> = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() !== 'image') return;
+    const headers = response.headers();
+    imageResponses.push({
+      url: response.url(),
+      status: response.status(),
+      bytes: Number(headers['content-length'] || 0),
+    });
+  });
+
+  const response = await page.goto('/', { waitUntil: 'load' });
+  expect(response?.status()).toBe(200);
+  const hero = page.locator('section img[fetchpriority="high"]').first();
+  await expect.poll(
+    () => hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0),
+    { timeout: 35_000 },
+  ).toBe(true);
+  await page.waitForTimeout(1200);
+
+  const metrics = await page.evaluate(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    const vitals = (window as typeof window & {
+      __productionVitals?: { lcp: number; cls: number; blockingMs: number };
+    }).__productionVitals || { lcp: 0, cls: 0, blockingMs: 0 };
+    const heroImage = document.querySelector('section img[fetchpriority="high"]') as HTMLImageElement | null;
+    return {
+      ttfbMs: navigation?.responseStart || 0,
+      domContentLoadedMs: navigation?.domContentLoadedEventEnd || 0,
+      loadEventMs: navigation?.loadEventEnd || 0,
+      lcpMs: vitals.lcp,
+      cls: Number(vitals.cls.toFixed(4)),
+      totalBlockingTimeEstimateMs: Math.round(vitals.blockingMs),
+      heroCurrentSrc: heroImage?.currentSrc || '',
+      heroNaturalWidth: heroImage?.naturalWidth || 0,
+      resourceTransferBytes: performance.getEntriesByType('resource')
+        .reduce((total, entry) => total + ((entry as PerformanceResourceTiming).transferSize || 0), 0),
+    };
+  });
+
+  const heroResponse = imageResponses.find((item) => item.url === metrics.heroCurrentSrc);
+  const report = {
+    viewport: page.viewportSize(),
+    ...metrics,
+    heroImageBytes: heroResponse?.bytes || 0,
+    imageResponseCount: imageResponses.length,
+    failedImageResponses: imageResponses.filter((item) => item.status >= 400).map((item) => ({ url: item.url, status: item.status })),
+    totalImageBytesFromHeaders: imageResponses.reduce((total, item) => total + item.bytes, 0),
+  };
+  console.log('AWESOME_ADVENTURE_PRODUCTION_PERFORMANCE ' + JSON.stringify(report));
+  expect(metrics.ttfbMs).toBeGreaterThan(0);
+  expect(metrics.lcpMs).toBeGreaterThan(0);
+  expect(metrics.heroNaturalWidth).toBeGreaterThan(0);
+  expect(report.failedImageResponses).toEqual([]);
+});
+
