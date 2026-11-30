@@ -32,6 +32,14 @@ for (const record of importable) {
   assert.ok(!keys.has(key), 'Duplicate importable German draft: ' + key);
   keys.add(key);
   assert.ok(record.content && typeof record.content === 'object' && !Array.isArray(record.content), key + ' needs structured content.');
+  assert.ok(/^[a-z0-9-]+$/.test(record.translated_slug || ''), key + ' needs a canonical lowercase German slug.');
+}
+
+const tours = records.filter((record) => record.entity_type === 'tour');
+for (const tour of tours) {
+  for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
+    assert.ok(Array.isArray(tour.content[field]), 'German tour ' + tour.entity_key + ' is missing ' + field + ' sub-content.');
+  }
 }
 
 const uiRecord = records.find((record) => record.entity_type === 'ui_catalog');
