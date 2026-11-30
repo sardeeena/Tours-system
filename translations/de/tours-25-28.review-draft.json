@@ -484,14 +484,294 @@
       "summary": "Für diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.",
       "content": {
         "short_description": "Für diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.",
-        "description": "Verbringen Sie einen Tag mit der Erkundung der außergewöhnlichen Geschichte von Luxor, einer Stadt, die oft als größtes Freilichtmuseum der Welt bezeichnet wird. Von prächtigen Tempelanlagen bis zu antiken königlichen Begräbnisstätten führt Sie dieses Erlebnis näher an die Geschichten, Traditionen und Errungenschaften der Pharaonen heran, die das alte Ägypten geprägt haben.\n\nFür diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.\n\nBeginnen Sie Ihre Entdeckungstour am Karnak-Tempel, einer gewaltigen religiösen Anlage mit beeindruckenden Säulen, monumentalen Toren und wunderschön erhaltenen historischen Details. Während Sie durch die außergewöhnlichen Hallen gehen, erfahren Sie, wie Generationen ägyptischer Herrscher zum Bau und zur Erweiterung der Anlage beigetragen haben.\n\nNach dem Besuch von Karnak genießen Sie ein entspanntes Mittagessen in einem lokalen Restaurant in Luxor, bevor Sie Ihre Besichtigung fortsetzen.\n\nOptional können Sie außerdem eine traditionelle Felukenfahrt über den Nil unternehmen. Sie bietet einen ruhigen Blick auf den Fluss und die umliegende Landschaft.\n\nAnschließend fahren Sie zum Westufer und besuchen das legendäre Tal der Könige, in dem viele der mächtigsten Pharaonen des alten Ägypten bestattet wurden. Betreten Sie ausgewählte Königsgräber und bewundern Sie die farbenfrohen Dekorationen, detaillierten Hieroglyphen und faszinierenden Darstellungen, die den altägyptischen Glauben an das Leben nach dem Tod offenbaren.\n\nDanach erkunden Sie den beeindruckenden Tempel der Königin Hatschepsut in Deir el-Bahari. Das bemerkenswerte Bauwerk wurde vor einer dramatischen Kulisse aus Kalksteinbergen errichtet und ist für seine eleganten Terrassen und seine unverwechselbare Architektur bekannt.\n\nIhr letzter Besichtigungsstopp führt Sie zu den Memnonkolossen, zwei gewaltigen steinernen Statuen, die seit Jahrtausenden über die thebanische Landschaft wachen. Machen Sie Erinnerungsfotos und erfahren Sie mehr über die Geschichte dieser außergewöhnlichen Monumente.\n\nNach einem Tag voller Geschichte und Entdeckungen bringt Ihr Fahrer Sie entspannt zurück zu Ihrem Hotel in Luxor.\n\nOb Sie sich für antike Architektur, königliche Geschichte oder die kulturellen Schätze Ägyptens interessieren – dieser Ausflug bietet Ihnen eine wunderbare Möglichkeit, die Höhepunkte von Luxor an einem Tag kennenzulernen."
+        "description": "Verbringen Sie einen Tag mit der Erkundung der außergewöhnlichen Geschichte von Luxor, einer Stadt, die oft als größtes Freilichtmuseum der Welt bezeichnet wird. Von prächtigen Tempelanlagen bis zu antiken königlichen Begräbnisstätten führt Sie dieses Erlebnis näher an die Geschichten, Traditionen und Errungenschaften der Pharaonen heran, die das alte Ägypten geprägt haben.\n\nFür diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.\n\nBeginnen Sie Ihre Entdeckungstour am Karnak-Tempel, einer gewaltigen religiösen Anlage mit beeindruckenden Säulen, monumentalen Toren und wunderschön erhaltenen historischen Details. Während Sie durch die außergewöhnlichen Hallen gehen, erfahren Sie, wie Generationen ägyptischer Herrscher zum Bau und zur Erweiterung der Anlage beigetragen haben.\n\nNach dem Besuch von Karnak genießen Sie ein entspanntes Mittagessen in einem lokalen Restaurant in Luxor, bevor Sie Ihre Besichtigung fortsetzen.\n\nOptional können Sie außerdem eine traditionelle Felukenfahrt über den Nil unternehmen. Sie bietet einen ruhigen Blick auf den Fluss und die umliegende Landschaft.\n\nAnschließend fahren Sie zum Westufer und besuchen das legendäre Tal der Könige, in dem viele der mächtigsten Pharaonen des alten Ägypten bestattet wurden. Betreten Sie ausgewählte Königsgräber und bewundern Sie die farbenfrohen Dekorationen, detaillierten Hieroglyphen und faszinierenden Darstellungen, die den altägyptischen Glauben an das Leben nach dem Tod offenbaren.\n\nDanach erkunden Sie den beeindruckenden Tempel der Königin Hatschepsut in Deir el-Bahari. Das bemerkenswerte Bauwerk wurde vor einer dramatischen Kulisse aus Kalksteinbergen errichtet und ist für seine eleganten Terrassen und seine unverwechselbare Architektur bekannt.\n\nIhr letzter Besichtigungsstopp führt Sie zu den Memnonkolossen, zwei gewaltigen steinernen Statuen, die seit Jahrtausenden über die thebanische Landschaft wachen. Machen Sie Erinnerungsfotos und erfahren Sie mehr über die Geschichte dieser außergewöhnlichen Monumente.\n\nNach einem Tag voller Geschichte und Entdeckungen bringt Ihr Fahrer Sie entspannt zurück zu Ihrem Hotel in Luxor.\n\nOb Sie sich für antike Architektur, königliche Geschichte oder die kulturellen Schätze Ägyptens interessieren – dieser Ausflug bietet Ihnen eine wunderbare Möglichkeit, die Höhepunkte von Luxor an einem Tag kennenzulernen.",
+        "itinerary": [
+          {
+            "time": "00:00",
+            "title": "Treffpunkt in Luxor – Abholung derzeit nicht freigegeben",
+            "description": "Die Quelldaten enthalten widersprüchliche Angaben zur Abholung. Laut aktuellem Verfügbarkeitsstatus ist keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.",
+            "sort_order": 1
+          },
+          {
+            "time": "00:00",
+            "title": "Erster Stopp – Karnak-Tempel",
+            "description": "Besuchen Sie eine der beeindruckendsten antiken religiösen Anlagen Ägyptens. Erkunden Sie die monumentalen Säulen, historischen Innenhöfe und faszinierenden architektonischen Details und erfahren Sie mehr über ihre Bedeutung in der altägyptischen Zivilisation.",
+            "sort_order": 2
+          },
+          {
+            "time": "00:00",
+            "title": "Mittagspause",
+            "description": "Legen Sie in einem lokalen Restaurant in Luxor eine Pause ein und genießen Sie Ihr Mittagessen, bevor Sie den Ausflug fortsetzen.",
+            "sort_order": 3
+          },
+          {
+            "time": "00:00",
+            "title": "Optionale Nil-Felukenfahrt",
+            "description": "Entscheiden Sie sich für eine traditionelle Felukenfahrt über den Nil. Entspannen Sie auf dem Wasser und genießen Sie die schöne Umgebung von Luxor.",
+            "sort_order": 4
+          },
+          {
+            "time": "00:00",
+            "title": "Tal der Könige",
+            "description": "Entdecken Sie die antike Begräbnisstätte der ägyptischen Pharaonen. Besuchen Sie die ausgewählten Gräber und bewundern Sie ihre farbenfrohen Wandmalereien und detaillierten Hieroglyphen.",
+            "sort_order": 5
+          },
+          {
+            "time": "00:00",
+            "title": "Tempel der Königin Hatschepsut",
+            "description": "Erkunden Sie diesen außergewöhnlichen Tempel in den Felsen von Deir el-Bahari. Entdecken Sie sein einzigartiges Design und erfahren Sie mehr über die bemerkenswerte Herrscherin, die ihn in Auftrag gab.",
+            "sort_order": 6
+          },
+          {
+            "time": "00:00",
+            "title": "Memnonkolosse",
+            "description": "Halten Sie an, um die beiden gewaltigen Statuen von Amenophis III. zu sehen. Ihr Guide erklärt ihre Geschichte und ihre frühere Rolle als Wächter des königlichen Komplexes.",
+            "sort_order": 7
+          },
+          {
+            "time": "00:00",
+            "title": "Rückkehr zu Ihrem Hotel",
+            "description": "Nach Abschluss des Besichtigungsprogramms erfolgt der Rücktransfer zu Ihrem Hotel in Luxor gemäß den vorab bestätigten Treffpunkt- und Transferangaben.",
+            "sort_order": 8
+          },
+          {
+            "time": "00:00",
+            "title": "Bitte beachten",
+            "description": "Die Reihenfolge der Reiseroute kann sich je nach örtlichen Bedingungen und betrieblichen Abläufen ändern. Die Nil-Felukenfahrt ist optional und nicht im Tourpreis enthalten.",
+            "sort_order": 9
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Erkunden Sie den prächtigen Karnak-Tempel und seine beeindruckenden antiken Bauwerke.",
+            "sort_order": 1
+          },
+          {
+            "item": "Entdecken Sie die faszinierenden Königsgräber im Tal der Könige.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie den außergewöhnlichen Tempel der Königin Hatschepsut in Deir el-Bahari.",
+            "sort_order": 3
+          },
+          {
+            "item": "Sehen Sie die berühmten Memnonkolosse am Westufer von Luxor.",
+            "sort_order": 4
+          },
+          {
+            "item": "Erfahren Sie mit einem professionellen Ägyptologen mehr über die faszinierende Welt der Pharaonen.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie ein Mittagessen in einem lokalen Restaurant in Luxor.",
+            "sort_order": 6
+          },
+          {
+            "item": "Erleben Sie optional eine traditionelle Felukenfahrt auf dem Nil.",
+            "sort_order": 7
+          },
+          {
+            "item": "Derzeit ist keine Abholung freigegeben; Treffpunkt und Transferdetails müssen vor der Buchung bestätigt werden.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Die Quelle nennt eine kostenlose Abholung und Rückfahrt in Luxor; laut aktuellem Verfügbarkeitsstatus ist jedoch keine Abholung freigegeben. Bitte vor der Buchung klären.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransfer in einem komfortablen, klimatisierten Fahrzeug, sofern separat bestätigt.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller Ägyptologen-Tourguide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Eintrittsgebühren für die im Programm enthaltenen Besichtigungsstätten.",
+            "sort_order": 4
+          },
+          {
+            "item": "Eintrittsgebühren für die im Programm enthaltenen Besichtigungsstätten (in der Quelle doppelt aufgeführt).",
+            "sort_order": 5
+          },
+          {
+            "item": "Mittagessen in einem lokalen Restaurant in Luxor.",
+            "sort_order": 6
+          },
+          {
+            "item": "Wasser oder Softdrinks an Bord.",
+            "sort_order": 7
+          },
+          {
+            "item": "Geführte Besichtigungstour durch Luxor.",
+            "sort_order": 8
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Getränke im Restaurant.",
+            "sort_order": 1
+          },
+          {
+            "item": "Optionale Nil-Felukenfahrt.",
+            "sort_order": 2
+          },
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 3
+          },
+          {
+            "item": "Zusätzliche Eintrittsgebühren für Attraktionen oder Gräber, die nicht im Standardticket enthalten sind.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Befolgen Sie während des gesamten Ausflugs die Anweisungen Ihres Tourguides.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Gültiger Reisepass oder eine gut lesbare Passkopie.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Wie kann ich die Tour zum Tal der Könige buchen?",
+            "answer": "Sie können Ihren Platz direkt über unsere Website reservieren. Wählen Sie Ihr gewünschtes Datum, die Anzahl der Teilnehmer, geben Sie Ihre Angaben ein und schließen Sie die Buchung ab.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Wanderschuhe.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Welche Stornierungsbedingungen gelten?",
+            "answer": "Die für Ihre Buchung geltenden Stornierungs- und Rückerstattungsbedingungen werden während der Buchung angezeigt. Bitte kontaktieren Sie unser Team, um diese vor der Reservierung zu bestätigen.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Tragen Sie bequeme Schuhe, da einige archäologische Bereiche unebene Oberflächen und Stufen haben.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Achten Sie besonders bei heißem Wetter auf ausreichende Flüssigkeitszufuhr.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Leichte und bequeme Kleidung.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Kann ich das Datum meiner Buchung ändern?",
+            "answer": "Änderungen des Datums hängen von den Bedingungen Ihrer Buchung und der Verfügbarkeit ab. Bitte bestätigen Sie die Möglichkeiten vorab mit unserem Team.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille und Sonnenhut.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Wo beginnt die Tour?",
+            "answer": "Der Ausflug beginnt in Luxor. Da derzeit keine Abholung freigegeben ist, müssen Treffpunkt und Transferdetails vor der Buchung bestätigt werden.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Verwenden Sie Sonnenschutzmittel und tragen Sie einen Hut, um sich vor direkter Sonneneinstrahlung zu schützen.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenschutzmittel.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Seien Sie beim Gehen in antiken Gräbern und Tempelanlagen vorsichtig.",
+            "section": "important_information",
+            "sort_order": 5
+          },
+          {
+            "question": "Wann beginnt die Tour?",
+            "answer": "Die angegebene Startzeit beträgt ungefähr 04:00 Uhr. Bestätigen Sie Treffpunkt und genauen Zeitplan vor dem Ausflug.",
+            "section": "faq",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Smartphone.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Berühren Sie keine antiken Wandmalereien, Inschriften oder historischen Bauwerke.",
+            "section": "important_information",
+            "sort_order": 6
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Beachten Sie alle Hinweisschilder und gesperrten Bereiche an archäologischen Stätten.",
+            "section": "important_information",
+            "sort_order": 7
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für persönliche Ausgaben.",
+            "section": "what_to_bring",
+            "sort_order": 7
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Bewahren Sie Ihre persönlichen Gegenstände und Wertsachen sicher auf.",
+            "section": "important_information",
+            "sort_order": 8
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Einen kleinen Rucksack für persönliche Gegenstände.",
+            "section": "what_to_bring",
+            "sort_order": 8
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Wenn Sie die optionale Nil-Felukenfahrt wählen, befolgen Sie die Sicherheitshinweise der Bootscrew.",
+            "section": "important_information",
+            "sort_order": 9
+          }
+        ]
       },
       "duration": "Ganztägig",
       "pickup_info": "Für diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.",
       "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Beginn des Ausflugs. Bei einer Stornierung 12 Stunden vorher werden 50 % erstattet. Bei einer Stornierung 6 Stunden vorher erfolgt keine Erstattung; gegen Gebühr kann jedoch das Datum geändert werden.",
       "age_restrictions": null,
       "source_pickup_available": false,
-      "review_note": "Die Quelldatensätze enthalten pickup_available=false, während pickup_info ausdrücklich Hotelabholung und Rücktransfer in Luxor nennt. Vor Veröffentlichung muss dieser Widerspruch im Produktionsdatensatz geklärt werden; die Übersetzung übernimmt den vorhandenen pickup_info-Text unverändert inhaltlich. Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt.",
+      "review_note": "Die Quelldatensätze enthalten pickup_available=false, während pickup_info ausdrücklich Hotelabholung und Rücktransfer in Luxor nennt. Vor Veröffentlichung muss dieser Widerspruch im Produktionsdatensatz geklärt werden; die Übersetzung übernimmt den vorhandenen pickup_info-Text unverändert inhaltlich. Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Quelle widerspricht sich: pickup_available=false, während Beschreibung und FAQs kostenlose Abholung sowie 12-Stunden-Stornierung behaupten. Deutsche Fassung gibt keine Abholung frei und verwendet neutrale Stornierungshinweise. Alle Quellzeiten sind 00:00; Anbieterbestätigung erforderlich.",
       "seo_title": "Tal der Könige in Luxor: Ganztagestour mit Ägyptologen",
       "seo_description": "Besuchen Sie Karnak-Tempel, Tal der Könige, Hatschepsut-Tempel und Memnonkolosse auf einer geführten Luxor-Tour mit Mittagessen."
     }
