@@ -35,8 +35,8 @@ for (const record of importable) {
 }
 
 const uiRecord = records.find((record) => record.entity_type === 'ui_catalog');
-assert.equal(uiRecord.entity_key, 'site-ui');
 assert.ok(uiRecord, 'A single complete site-ui catalogue record is required.');
+assert.equal(uiRecord.entity_key, 'site-ui');
 const ui = uiRecord.content as Record<string, string>;
 const privateKeys = Object.keys(ui).filter((key) => key.startsWith('private.text.'));
 assert.equal(privateKeys.length, 1079, 'Every extracted private customer UI message must be translated.');
