@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 type SourceRecord = { entity_type: string; entity_key: string; source_checksum: string; source: Record<string, unknown> };
 type ReviewRecord = {
-  entity_type: string; entity_key: string; locale?: string; translated_slug?: string;
+  entity_type: string; entity_key: string; locale?: string; source_slug?: string; translated_slug?: string;
   title?: string; summary?: string; seo_title?: string; seo_description?: string;
   content: Record<string, unknown>;
 };
@@ -20,6 +20,7 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
   const seen = new Set<string>();
   const records: any[] = [];
   const blockers: string[] = [];
+  const categoryDrafts: ReviewRecord[] = [];
   for (const bundle of draftBundles) {
     if (bundle?.status !== 'translation-review-draft' || bundle?.source_project !== 'uvtbtpxtrrmaublrztgv' || !Array.isArray(bundle.records)) {
       throw new Error('A review draft has an unexpected schema or source project.');
@@ -27,6 +28,14 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
     if (bundle.locale !== locale) throw new Error('Mixed locale draft file: expected ' + locale + ', received ' + bundle.locale);
     for (const draft of bundle.records as ReviewRecord[]) {
       const key = draft.entity_type + ':' + draft.entity_key;
+      if (draft.entity_type === 'category') {
+        if (!draft.source_slug || !draft.content || typeof draft.content !== 'object' || Array.isArray(draft.content)) {
+          blockers.push(key + ' has no source slug or structured category content');
+        } else {
+          categoryDrafts.push(draft);
+        }
+        continue;
+      }
       if (!IMPORTABLE_TYPES.has(draft.entity_type)) {
         blockers.push(key + ' uses an entity type not supported by the production importer');
         continue;
@@ -54,6 +63,15 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
         content: draft.content,
         source_checksum: source.source_checksum,
       });
+    }
+  }
+  const uiCatalog = records.find((record) => record.entity_type === 'ui_catalog' && record.entity_key === 'site-ui');
+  for (const category of categoryDrafts) {
+    const prefix = 'category.' + String(category.source_slug) + '.';
+    for (const field of ['name', 'description', 'aria']) {
+      if (typeof uiCatalog?.content?.[prefix + field] !== 'string' || !String(uiCatalog.content[prefix + field]).trim()) {
+        blockers.push('category:' + category.entity_key + ' is missing its ' + field + ' translation in the site-ui catalog');
+      }
     }
   }
   if (blockers.length) throw new Error('Translation bundle assembly blocked:\\n- ' + blockers.join('\\n- '));
