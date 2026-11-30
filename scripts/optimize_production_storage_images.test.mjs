@@ -6,11 +6,13 @@ import {
   rewriteJsonImageUrls,
   EXPECTED_PROJECT_REF,
   BUCKET,
+  REFERENCE_WIDTH,
 } from './optimize_production_storage_images.mjs';
 
 test('production image task is pinned to the Awesome Adventure Tours project and bucket', () => {
   assert.equal(EXPECTED_PROJECT_REF, 'uvtbtpxtrrmaublrztgv');
   assert.equal(BUCKET, 'tour-media');
+  assert.equal(REFERENCE_WIDTH, 1600);
 });
 
 test('extracts only public URLs from the approved tour-media bucket', () => {
