@@ -62,11 +62,29 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
         }
   
       }
+      const translatedContent: Record<string, any> = { ...draft.content };
       if (draft.entity_type === 'tour') {
         const sourceContent = source.source as Record<string, unknown>;
+        for (const [sourceField, contentField] of [
+          ['pickup_info', 'pickupInfo'],
+          ['cancellation_policy', 'cancellationPolicy'],
+          ['age_restrictions', 'ageRestrictions'],
+        ]) {
+          const sourceValue = sourceContent[sourceField];
+          const translatedValue = translatedContent[contentField] ?? draft[sourceField];
+          if (sourceValue !== null && sourceValue !== undefined && String(sourceValue).trim()) {
+            if (typeof translatedValue !== 'string' || !translatedValue.trim()) {
+              blockers.push(key + ' is missing its translated ' + contentField + ' field');
+            } else {
+              translatedContent[contentField] = translatedValue;
+            }
+          } else if (typeof translatedValue === 'string' && translatedValue.trim()) {
+            translatedContent[contentField] = translatedValue;
+          }
+        }
         for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
           const sourceItems = Array.isArray(sourceContent[field]) ? sourceContent[field] as any[] : [];
-          const translatedItems = Array.isArray(draft.content[field]) ? draft.content[field] as any[] : null;
+          const translatedItems = Array.isArray(translatedContent[field]) ? translatedContent[field] as any[] : null;
           if (!translatedItems) {
             blockers.push(key + ' is missing its translated ' + field + ' array');
             continue;
@@ -97,7 +115,7 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
         summary: draft.summary,
         seo_title: draft.seo_title,
         seo_description: draft.seo_description,
-        content: draft.content,
+        content: translatedContent,
         source_checksum: source.source_checksum,
       });
     }
