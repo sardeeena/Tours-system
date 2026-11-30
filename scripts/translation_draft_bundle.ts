@@ -129,7 +129,7 @@ function applyPlannedSourceRemediation(source: any) {
   if (slug === 'orange-bay-island-boat-trip-from-hurghada') {
     normalized.faqs = faqs.map((row: any) =>
       row.question === 'Q: Is the Orange Bay Island entrance fee included?' &&
-      row.answer === row.question + '\\n'
+      row.answer === row.question + '\n'
         ? { ...row, answer: 'The current listing does not confirm whether the entrance fee is included. Please contact our team before booking so we can confirm the latest details.' }
         : row);
   }
