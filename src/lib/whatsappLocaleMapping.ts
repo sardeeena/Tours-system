@@ -4,7 +4,6 @@ export const DEFAULT_WHATSAPP_LOCALE_LANGUAGE_MAP: Readonly<Record<string, strin
   en: 'en',
   de: 'de',
   it: 'it',
-  ro: 'ro',
   ru: 'ru',
 };
 
