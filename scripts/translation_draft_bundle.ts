@@ -133,7 +133,7 @@ function applyPlannedSourceRemediation(source: any) {
         ? { ...row, answer: 'The current listing does not confirm whether the entrance fee is included. Please contact our team before booking so we can confirm the latest details.' }
         : row);
   }
-  if (slug === 'horse-riding-in-hurghada-sea-desert-adventure' && !normalized.age_restrictions) {
+  if (slug === 'horse-riding-in-hurghada-sea-desert-adventure' && normalized.age_restrictions == null) {
     normalized.age_restrictions = 'Supplier minimum riding age: 4 years; infants are not permitted. Child pricing is listed for ages 6–11. Please confirm the applicable price for ages 4–5 before booking.';
   }
   const timesAreBeingCorrected = new Set([
