@@ -63,7 +63,7 @@
             "sort_order": 8
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Wichtiger Hinweis",
             "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
             "sort_order": 9
@@ -336,16 +336,10 @@
             "sort_order": 8
           },
           {
-            "time": "Hinweis",
+            "time": "",
             "title": "Wichtiger Hinweis",
             "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
             "sort_order": 9
-          },
-          {
-            "time": "Zu bestätigen",
-            "title": "Programmpunkt noch zu bestätigen",
-            "description": "Die Quelle enthält einen vorläufigen Platzhalter ohne konkrete Aktivitätsbeschreibung. Der genaue Programmpunkt muss vor Veröffentlichung bestätigt werden.",
-            "sort_order": 10
           }
         ],
         "highlights": [
