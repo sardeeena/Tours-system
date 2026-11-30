@@ -1,0 +1,201 @@
+{
+  "locale": "it",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "static_page",
+      "entity_key": "home",
+      "source_slug": "home",
+      "translated_slug": "home",
+      "title": "Scopri la costa egiziana del Mar Rosso",
+      "summary": "Escursioni in barca, visite alle isole, snorkeling, immersioni e safari nel deserto lungo la costa egiziana del Mar Rosso.",
+      "seo_title": "Escursioni sul Mar Rosso in Egitto | Awesome Adventure Tours",
+      "seo_description": "Scopri il Mar Rosso egiziano con gite in barca, visite alle isole, snorkeling, immersioni e safari nel deserto da Hurghada.",
+      "content": {
+        "heroHeadline": "Scopri la costa egiziana del Mar Rosso",
+        "heroSubtitle": "Escursioni in barca, visite alle isole, snorkeling, immersioni e safari nel deserto lungo la costa egiziana del Mar Rosso.",
+        "sections": [],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri Tutti i Tour",
+          "bookNow": "Prenota Ora"
+        }
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "about",
+      "locale": "it",
+      "source_slug": "about",
+      "translated_slug": "chi-siamo",
+      "title": "Chi siamo – Awesome Adventure Tours",
+      "summary": "Awesome Adventure Tours ti aiuta a scoprire escursioni in barca, isole, snorkeling, immersioni, safari nel deserto ed esperienze culturali in Egitto. Consulta le esperienze pubblicate, confronta le informazioni pratiche e contatta il nostro team a Hurghada prima di prenotare.",
+      "seo_title": "Chi siamo – Awesome Adventure Tours",
+      "seo_description": "Scopri Awesome Adventure Tours a Hurghada, in Egitto. Esplora escursioni sul Mar Rosso, isole, snorkeling, immersioni, safari nel deserto e visite culturali.",
+      "content": {
+        "heroHeadline": "Esplora la costa egiziana del Mar Rosso con Awesome Adventure Tours",
+        "heroSubtitle": "Awesome Adventure Tours ti aiuta a scoprire escursioni in barca, isole, snorkeling, immersioni, safari nel deserto ed esperienze culturali in Egitto. Consulta le esperienze pubblicate, confronta le informazioni pratiche e contatta il nostro team a Hurghada prima di prenotare.",
+        "sections": [
+          {
+            "title": "Esperienze in tutta l'Egitto",
+            "content": "Il nostro catalogo pubblicato raccoglie esperienze in diverse destinazioni, tra cui Hurghada, El Gouna, Sharm el-Sheikh e altre località egiziane. A seconda dell'escursione, puoi confrontare gite in barca e alle isole, attività di snorkeling e immersioni, safari nel deserto, trasferimenti e visite culturali."
+          },
+          {
+            "title": "Informazioni chiare prima della prenotazione",
+            "content": "Ogni escursione può avere orari di partenza, prezzi, durata, servizi inclusi, limiti di età e condizioni di cancellazione specifici. Leggi attentamente la pagina dell'escursione e il riepilogo della prenotazione per capire cosa è incluso e in quali zone è disponibile il prelievo."
+          },
+          {
+            "title": "Assistenza locale a Hurghada",
+            "content": "Awesome Adventure Tours ha sede a Hurghada, sul Mar Rosso, in Egitto. Il nostro team può rispondere alle domande sulle escursioni pubblicate, sulle informazioni relative al prelievo in hotel e sulle prenotazioni. Se hai bisogno di chiarimenti su una specifica escursione, contattaci prima di prenotare."
+          },
+          {
+            "title": "Come scegliere la tua escursione",
+            "content": "Inizia selezionando la destinazione o l'attività che ti interessa. Confronta itinerario, durata, prezzo, servizi inclusi e condizioni pratiche nella pagina di ogni escursione. La disponibilità e le condizioni operative possono cambiare, soprattutto per le attività in mare: conferma quindi i dettagli per la data scelta prima della partenza."
+          }
+        ],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più",
+          "bookNow": "Prenota"
+        }
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "contact",
+      "locale": "it",
+      "source_slug": "contact",
+      "translated_slug": "contatti",
+      "title": "Contatta Awesome Adventure Tours",
+      "summary": "Contatta Awesome Adventure Tours per confrontare le escursioni pubblicate, comprendere le modalità di prelievo, verificare i dettagli di una prenotazione e preparare il tuo soggiorno in Egitto.",
+      "seo_title": "Contatta Awesome Adventure Tours | Hurghada, Egitto",
+      "seo_description": "Contatta Awesome Adventure Tours a Hurghada per domande su escursioni, prenotazioni, prelievi e assistenza ai viaggiatori nella lingua che preferisci.",
+      "content": {
+        "heroHeadline": "Contatta il nostro team di escursioni a Hurghada",
+        "heroSubtitle": "Contatta Awesome Adventure Tours per confrontare le escursioni pubblicate, comprendere le modalità di prelievo, verificare i dettagli di una prenotazione e preparare il tuo soggiorno in Egitto.",
+        "sections": [
+          {
+            "title": "Parla con il nostro team",
+            "content": "Chiama il numero +20 102 2124589 per domande sulle escursioni pubblicate, sulle prenotazioni e sulle informazioni pratiche di viaggio. Se la tua richiesta riguarda un'escursione specifica, indicaci il nome o inviaci la relativa pagina, la data di viaggio desiderata e il numero di partecipanti. Queste informazioni aiuteranno il nostro team a capire di cosa hai bisogno. Per una prenotazione già effettuata, tieni a portata di mano il codice di riferimento così potremo individuare la pratica corretta."
+          },
+          {
+            "title": "Vieni a trovarci a Hurghada",
+            "content": "Il nostro ufficio si trova al 2° piano del Bostan Cafe, Madres, Hurghada, Governatorato del Mar Rosso, Egitto. Se desideri venirci a trovare di persona, contattaci prima per parlarci della tua richiesta e concordare le modalità più adatte."
+          },
+          {
+            "title": "Aiuto nella scelta e nella preparazione dell'escursione",
+            "content": "Prima di prenotare, consulta la pagina dell'escursione per verificare il prezzo di partenza aggiornato, la durata, l'itinerario, i servizi inclusi, le esclusioni, i limiti di età, le informazioni sul prelievo e le condizioni di cancellazione. Questi dettagli possono variare da un'escursione all'altra e cambiare in base alle condizioni operative. Se qualcosa non è chiaro, chiedici informazioni sull'escursione specifica prima di prenotare. Per domande sul prelievo, indicaci il tuo hotel o il punto d'incontro desiderato e la destinazione dell'escursione."
+          },
+          {
+            "title": "Assistenza per i viaggiatori internazionali",
+            "content": "Assistiamo viaggiatori internazionali e possiamo comunicare con i clienti nella lingua che preferiscono. Quando ci contatti, indicaci la lingua che desideri utilizzare. La disponibilità di una guida che parli una determinata lingua dipende dalla singola escursione e dalla partenza: verifica le opzioni indicate per il tuo viaggio e non dare per scontato che tutte le escursioni siano disponibili in ogni lingua."
+          },
+          {
+            "title": "Sicurezza di prenotazioni e pagamenti",
+            "content": "Per i dettagli di pagamento, utilizza il modulo di prenotazione e le istruzioni fornite con la conferma. Non inviare password, numeri completi di carte di pagamento o codici di sicurezza tramite messaggi ordinari. Prima di confermare la prenotazione, controlla sempre il riepilogo finale, la data, i dati dei partecipanti e il prezzo."
+          }
+        ],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più",
+          "bookNow": "Prenota"
+        }
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "why-us",
+      "locale": "it",
+      "source_slug": "why-us",
+      "translated_slug": "perche-scegliere-noi",
+      "title": "Perché scegliere Awesome Adventure Tours",
+      "summary": "Usa le informazioni pubblicate sulle escursioni per confrontare le esperienze disponibili e scegliere quella più adatta ai tuoi programmi.",
+      "seo_title": "Perché scegliere Awesome Adventure Tours",
+      "seo_description": "Confronta le escursioni sul Mar Rosso in base a prezzi, durata, itinerari, servizi inclusi e condizioni di prelievo prima di prenotare.",
+      "content": {
+        "heroHeadline": "Organizza la tua esperienza sul Mar Rosso",
+        "heroSubtitle": "Usa le informazioni pubblicate sulle escursioni per confrontare le esperienze disponibili e scegliere quella più adatta ai tuoi programmi.",
+        "sections": [
+          {
+            "title": "Informazioni sulle escursioni in un unico posto",
+            "content": "Consulta la descrizione, il prezzo, la durata, l'itinerario e i servizi inclusi di ogni escursione prima di effettuare una prenotazione."
+          },
+          {
+            "title": "Verifica i dettagli importanti",
+            "content": "Le opzioni di prelievo, i limiti di età, la disponibilità e le condizioni di cancellazione possono variare a seconda dell'escursione. Consulta la pagina corrispondente e i dettagli della prenotazione prima di confermare."
+          }
+        ],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più",
+          "bookNow": "Prenota"
+        }
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "marine-safety",
+      "locale": "it",
+      "source_slug": "marine-safety",
+      "translated_slug": "sicurezza-marittima-e-partenze",
+      "title": "Sicurezza in mare e informazioni sulle partenze",
+      "summary": "Le escursioni in mare possono essere influenzate dal meteo, dalle condizioni del mare e da restrizioni operative. Consulta le informazioni fornite per l'escursione scelta.",
+      "seo_title": "Sicurezza in mare e partenze | Awesome Adventure Tours",
+      "seo_description": "Consulta le indicazioni di sicurezza, le informazioni sulle partenze e le condizioni meteo che possono modificare le escursioni sul Mar Rosso.",
+      "content": {
+        "heroHeadline": "Sicurezza e informazioni sulle partenze",
+        "heroSubtitle": "Le escursioni in mare possono essere influenzate dal meteo, dalle condizioni del mare e da restrizioni operative. Consulta le informazioni fornite per l'escursione scelta.",
+        "sections": [
+          {
+            "title": "Prima della partenza",
+            "content": "Leggi le istruzioni di partenza, i requisiti di partecipazione e le informazioni sull'attrezzatura prevista per l'escursione scelta. Durante l'attività, segui le indicazioni dell'equipaggio e del personale responsabile."
+          },
+          {
+            "title": "Meteo e cambiamenti operativi",
+            "content": "Le attività in mare possono essere modificate, ritardate o annullate quando le condizioni non consentono una partenza sicura. Consulta le condizioni di prenotazione fornite per la tua escursione per conoscere le regole applicabili."
+          }
+        ],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più",
+          "bookNow": "Prenota"
+        }
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "booking-conditions",
+      "locale": "it",
+      "source_slug": "booking-conditions",
+      "translated_slug": "condizioni-di-prenotazione",
+      "title": "Condizioni di prenotazione",
+      "summary": "Consulta le informazioni e le condizioni applicabili all'escursione scelta prima di completare la prenotazione.",
+      "seo_title": "Condizioni di prenotazione | Awesome Adventure Tours",
+      "seo_description": "Verifica conferme, prelievi, orari di partenza, modifiche e cancellazioni prima di prenotare la tua escursione sul Mar Rosso.",
+      "content": {
+        "heroHeadline": "Informazioni sulle prenotazioni",
+        "heroSubtitle": "Consulta le informazioni e le condizioni applicabili all'escursione scelta prima di completare la prenotazione.",
+        "sections": [
+          {
+            "title": "Prenotazioni e conferma",
+            "content": "Prima di inviare la richiesta, verifica la data scelta, il numero di partecipanti, il prezzo, le informazioni sul prelievo e gli altri dettagli della prenotazione. Conserva le informazioni di conferma ricevute dopo la prenotazione."
+          },
+          {
+            "title": "Prelievo e partenza",
+            "content": "La disponibilità del prelievo, i punti d'incontro, gli eventuali supplementi e gli orari di partenza possono variare in base all'escursione e alla destinazione. Consulta i dettagli indicati per il tuo viaggio prima di confermare."
+          },
+          {
+            "title": "Modifiche e cancellazioni",
+            "content": "I termini di cancellazione, le modalità di rimborso e le condizioni per modificare la data dipendono dalle condizioni di prenotazione indicate per l'escursione scelta. Consultale prima di completare la prenotazione."
+          }
+        ],
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più",
+          "bookNow": "Prenota"
+        }
+      }
+    }
+  ]
+}
