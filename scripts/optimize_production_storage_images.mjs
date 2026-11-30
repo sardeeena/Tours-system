@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 export const EXPECTED_PROJECT_REF = 'uvtbtpxtrrmaublrztgv';
 export const BUCKET = 'tour-media';
 export const WIDTHS = [800, 1600];
+export const REFERENCE_WIDTH = 1600;
 const PUBLIC_OBJECT_PREFIX = '/storage/v1/object/public/' + BUCKET + '/';
 
 export function parsePublicObjectPath(value) {
@@ -134,14 +135,14 @@ async function verifyPublicImage(url) {
 
 function resolveMappedUrl(value, mapping) {
   const sourcePath = parsePublicObjectPath(value);
-  return sourcePath ? mapping.get(sourcePath)?.urls[800] || null : null;
+  return sourcePath ? mapping.get(sourcePath)?.urls[REFERENCE_WIDTH] || null : null;
 }
 
 function rewriteEmbeddedStorageUrls(value, mapping) {
   if (typeof value !== 'string' || !value.includes(PUBLIC_OBJECT_PREFIX)) return value;
   let next = value;
   for (const entry of mapping.values()) {
-    if (entry.sourceUrl && entry.urls[800]) next = next.replaceAll(entry.sourceUrl, entry.urls[800]);
+    if (entry.sourceUrl && entry.urls[REFERENCE_WIDTH]) next = next.replaceAll(entry.sourceUrl, entry.urls[800]);
   }
   return next;
 }
@@ -167,14 +168,14 @@ async function updateRows(supabase, table, primaryKey, columns, mapping) {
     if (table === 'media_assets' && typeof row.storage_path === 'string') {
       const replacement = mapping.get(row.storage_path);
       if (replacement) {
-        patch.storage_path = replacement.paths[800];
-        patch.file_size_bytes = replacement.bytes[800];
+        patch.storage_path = replacement.paths[REFERENCE_WIDTH];
+        patch.file_size_bytes = replacement.bytes[REFERENCE_WIDTH];
         patch.mime_type = 'image/webp';
       }
     }
     if (table === 'tour_images' && typeof row.storage_path === 'string') {
       const replacement = mapping.get(row.storage_path);
-      if (replacement) patch.storage_path = replacement.paths[800];
+      if (replacement) patch.storage_path = replacement.paths[REFERENCE_WIDTH];
     }
     if (Object.keys(patch).length === 0) continue;
     const result = await supabase.from(table).update(patch).eq(primaryKey, row[primaryKey]);
@@ -189,7 +190,7 @@ async function updateSiteSettings(supabase, mapping) {
   if (error) throw new Error('Unable to read site_settings image references: ' + error.message);
   const resolveUrl = (value) => {
     const sourcePath = parsePublicObjectPath(value);
-    return sourcePath ? mapping.get(sourcePath)?.urls[800] || null : null;
+    return sourcePath ? mapping.get(sourcePath)?.urls[REFERENCE_WIDTH] || null : null;
   };
   let changed = 0;
   for (const row of data || []) {
@@ -222,6 +223,7 @@ export async function runOptimization({ apply = false, env = process.env } = {})
   const report = {
     project_ref: EXPECTED_PROJECT_REF,
     bucket: BUCKET,
+    reference_width: REFERENCE_WIDTH,
     mode: apply ? 'apply' : 'dry-run',
     created_at: new Date().toISOString(),
     source_objects: objects.length,
@@ -297,7 +299,10 @@ export async function runOptimization({ apply = false, env = process.env } = {})
   const optimizedSavings = report.original_bytes - report.optimized_800_bytes;
   report.estimated_800_savings_bytes = optimizedSavings;
   report.estimated_800_savings_percent = report.original_bytes > 0
-    ? Number((optimizedSavings / report.original_bytes * 100).toFixed(1))
+    ? Number(((report.original_bytes - report.optimized_800_bytes) / report.original_bytes * 100).toFixed(1))
+    : 0;
+  report.estimated_1600_savings_percent = report.original_bytes > 0
+    ? Number(((report.original_bytes - report.optimized_1600_bytes) / report.original_bytes * 100).toFixed(1))
     : 0;
   await mkdir('artifacts', { recursive: true });
   await writeFile(path.resolve('artifacts/production-image-optimization.json'), JSON.stringify(report, null, 2) + '\n');
@@ -310,7 +315,10 @@ export async function runOptimization({ apply = false, env = process.env } = {})
     skipped_objects: report.skipped_objects,
     original_mb: Number((report.original_bytes / 1024 / 1024).toFixed(2)),
     optimized_800_mb: Number((report.optimized_800_bytes / 1024 / 1024).toFixed(2)),
-    estimated_savings_percent: report.estimated_800_savings_percent,
+    reference_width: report.reference_width,
+    optimized_reference_mb: Number((report.optimized_1600_bytes / 1024 / 1024).toFixed(2)),
+    estimated_800_savings_percent: report.estimated_800_savings_percent,
+    estimated_1600_savings_percent: report.estimated_1600_savings_percent,
     updated_rows: report.updated_rows || 'not changed (dry-run)',
     report: 'artifacts/production-image-optimization.json',
   }, null, 2));
