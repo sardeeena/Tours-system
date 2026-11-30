@@ -158,6 +158,6 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
 }
 
-if (path.basename(process.argv[1] || '') === 'migrate_legacy_public_images.mjs') {
+if (process.env.RUN_LEGACY_IMAGE_MIGRATION === '1') {
   main().catch(error => { console.error(error); process.exitCode = 1; });
 }

@@ -49,6 +49,8 @@ jobs:
           test "$SUPABASE_URL" = "https://uvtbtpxtrrmaublrztgv.supabase.co"
           test -n "$SUPABASE_SECRET_KEY"
       - name: Download public legacy assets and prepare current-project copies
+        env:
+          RUN_LEGACY_IMAGE_MIGRATION: '1'
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             node scripts/migrate_legacy_public_images.mjs \${{ inputs.apply == true && '--apply' || '' }}
