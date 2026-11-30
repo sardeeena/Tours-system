@@ -4,7 +4,8 @@
   "status": "translation-review-draft",
   "source_project": "uvtbtpxtrrmaublrztgv",
   "coverage": {
-    "public_ui_messages": 81
+    "public_ui_messages": 105,
+    "ui_catalog_messages": 105
   },
   "records": [
     {
@@ -94,7 +95,31 @@
         "footer.allRights": "Wszelkie prawa zastrzeżone.",
         "pwa.installApp": "Zainstaluj aplikację",
         "pwa.saveToPhone": "Zapisz w telefonie",
-        "pwa.installSubtitle": "Szybki dostęp do voucherów i rezerwacji"
+        "pwa.installSubtitle": "Szybki dostęp do voucherów i rezerwacji",
+        "category.boat-trips-island-tours.name": "Wycieczki łodzią i wyprawy na wyspy",
+        "category.boat-trips-island-tours.description": "Odkryj piękno Morza Czerwonego podczas rejsów, wycieczek na wyspy, rejsów jachtem i relaksu na plaży.",
+        "category.boat-trips-island-tours.aria": "Zobacz wycieczki łodzią i wyprawy na wyspy",
+        "category.snorkeling-diving.name": "Snorkeling i nurkowanie",
+        "category.snorkeling-diving.description": "Odkrywaj podwodny świat Morza Czerwonego, podziwiaj kolorowe rafy koralowe, pływaj wśród tropikalnych ryb i przeżyj niezapomniane chwile podczas snorkelingu i nurkowania.",
+        "category.snorkeling-diving.aria": "Zobacz wycieczki snorkelingowe i nurkowe",
+        "category.water-sports.name": "Sporty wodne",
+        "category.water-sports.description": "Dodaj swoim wakacjom dawkę emocji dzięki sportom wodnym, takim jak parasailing, przejażdżki na bananie, holowane atrakcje dmuchane i inne rozrywki na Morzu Czerwonym.",
+        "category.water-sports.aria": "Zobacz atrakcje i sporty wodne",
+        "category.desert-safaris.name": "Safari na pustyni",
+        "category.desert-safaris.description": "Poznaj pustynne krajobrazy Egiptu podczas safari, wizyt w wioskach beduińskich, przejażdżek na wielbłądach, wycieczek o zachodzie słońca i tradycyjnych kolacji pod gwiazdami.",
+        "category.desert-safaris.aria": "Zobacz safari na pustyni",
+        "category.quad-biking-buggy-tours.name": "Wycieczki quadami i buggy",
+        "category.quad-biking-buggy-tours.description": "Poczuj dreszczyk emocji, prowadząc quada lub buggy po pustyni. Odkrywaj malownicze trasy, podziwiaj górskie widoki i przeżyj przygodę w terenie.",
+        "category.quad-biking-buggy-tours.aria": "Zobacz wycieczki quadami i buggy",
+        "category.city-tours-sightseeing.name": "Wycieczki po miastach i zwiedzanie",
+        "category.city-tours-sightseeing.description": "Poznaj egipskie miasta, lokalną kulturę, słynne zabytki, tradycyjne targi i mniej znane miejsca podczas wycieczek z przewodnikiem.",
+        "category.city-tours-sightseeing.aria": "Zobacz wycieczki po miastach i atrakcje turystyczne",
+        "category.cultural-historical-tours.name": "Wycieczki kulturalne i historyczne",
+        "category.cultural-historical-tours.description": "Odkryj bogatą historię i dziedzictwo Egiptu, odwiedzając starożytne świątynie, klasztory, muzea, stanowiska archeologiczne i miejsca związane z kulturą.",
+        "category.cultural-historical-tours.aria": "Zobacz wycieczki kulturalne i historyczne",
+        "category.private-tours.name": "Wycieczki prywatne",
+        "category.private-tours.description": "Odkrywaj Egipt we własnym tempie podczas prywatnych wycieczek. Zwiedzaj zabytki, Morze Czerwone lub pustynię, korzystając z indywidualnych tras, prywatnego transportu i dedykowanej obsługi dopasowanej do Twoich preferencji.",
+        "category.private-tours.aria": "Zobacz wycieczki prywatne"
       }
     }
   ]
