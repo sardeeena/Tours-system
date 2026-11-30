@@ -14,6 +14,7 @@ assert.match(script,/New Stop[\s\S]*Brief description of activity/, 'The source 
 assert.match(script,/Safety briefing and quad-bike instructio[\s\S]*Safety briefing and quad-bike instructions/, 'The source projection applies the exact truncated-highlight correction from the migration');
 assert.match(script,/The current listing does not confirm whether the entrance fee is included/, 'The source projection applies the exact neutral Orange Bay FAQ correction');
 assert.match(script,/Supplier minimum riding age: 4 years; infants are not permitted/, 'The source projection includes the confirmed horse-riding age restriction correction');
+assert.match(script,/normalized\.age_restrictions == null/, 'The source projection mirrors the migration null-only condition exactly');
 assert.match(script,/row\.time === '00' \|\| row\.time === '00:00'/, 'The source projection blanks only the placeholder itinerary times corrected by the migration');
 for (const [locale, assembler] of [['French', frenchAssembler], ['Dutch', dutchAssembler], ['Polish', polishAssembler]] as const) {
   assert.match(assembler, /if \(!sourceRecord\)[\s\S]*skippedUnavailableSources\+\+[\s\S]*continue;/,
