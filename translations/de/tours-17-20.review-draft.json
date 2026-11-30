@@ -12,14 +12,221 @@
       "summary": "Entdecken Sie die Höhepunkte des Westufers von Luxor auf einer privaten geführten Tour. Besuchen Sie die königlichen Gräber im Tal der Könige und im Tal der Königinnen, den Hatschepsut-Tempel und die Memnonkolosse. Ein Mittagessen ist inbegriffen.",
       "content": {
         "short_description": "Entdecken Sie die Höhepunkte des Westufers von Luxor auf einer privaten geführten Tour. Besuchen Sie die königlichen Gräber im Tal der Könige und im Tal der Königinnen, den Hatschepsut-Tempel und die Memnonkolosse. Ein Mittagessen ist inbegriffen.",
-        "description": "Tauchen Sie auf einer privaten Reise durch das Westufer von Luxor in die faszinierende Welt des alten Ägypten ein. In Begleitung eines professionellen Ägyptologen erkunden Sie einige der bedeutendsten archäologischen Stätten der Region und erfahren mehr über die Könige, Königinnen und Herrscher des antiken Theben.\n\nIhr Tag beginnt mit der Abholung an Ihrem Hotel in Luxor in einem privaten, klimatisierten Fahrzeug. Sie fahren zum Tal der Könige, der legendären Begräbnisstätte der Pharaonen, und entdecken dort kunstvoll verzierte königliche Gräber.\n\nAnschließend besuchen Sie das Tal der Königinnen, die letzte Ruhestätte königlicher Gemahlinnen und weiterer Mitglieder der Königsfamilie. Hier befindet sich auch das berühmte Grab der Nefertari, das für seine außergewöhnliche Dekoration bekannt ist.\n\nDanach steht der beeindruckende Hatschepsut-Tempel auf dem Programm. Das markante Bauwerk wurde in die Felsen von Deir el-Bahari hineingebaut. Ihr Guide erzählt Ihnen von der außergewöhnlichen Herrscherin, deren Vermächtnis sie zu einer der faszinierendsten Persönlichkeiten des alten Ägypten macht.\n\nBevor Sie das Westufer verlassen, halten Sie an den Memnonkolossen – zwei gewaltigen antiken Statuen, die seit Jahrtausenden auf der thebanischen Ebene stehen.\n\nNach der Besichtigung dieser historischen Sehenswürdigkeiten genießen Sie ein traditionelles ägyptisches Mittagessen in einem lokalen Restaurant. Anschließend werden Sie bequem zu Ihrem Hotel zurückgebracht."
+        "description": "Tauchen Sie auf einer privaten Reise durch das Westufer von Luxor in die faszinierende Welt des alten Ägypten ein. In Begleitung eines professionellen Ägyptologen erkunden Sie einige der bedeutendsten archäologischen Stätten der Region und erfahren mehr über die Könige, Königinnen und Herrscher des antiken Theben.\n\nIhr Tag beginnt mit der Abholung an Ihrem Hotel in Luxor in einem privaten, klimatisierten Fahrzeug. Sie fahren zum Tal der Könige, der legendären Begräbnisstätte der Pharaonen, und entdecken dort kunstvoll verzierte königliche Gräber.\n\nAnschließend besuchen Sie das Tal der Königinnen, die letzte Ruhestätte königlicher Gemahlinnen und weiterer Mitglieder der Königsfamilie. Hier befindet sich auch das berühmte Grab der Nefertari, das für seine außergewöhnliche Dekoration bekannt ist.\n\nDanach steht der beeindruckende Hatschepsut-Tempel auf dem Programm. Das markante Bauwerk wurde in die Felsen von Deir el-Bahari hineingebaut. Ihr Guide erzählt Ihnen von der außergewöhnlichen Herrscherin, deren Vermächtnis sie zu einer der faszinierendsten Persönlichkeiten des alten Ägypten macht.\n\nBevor Sie das Westufer verlassen, halten Sie an den Memnonkolossen – zwei gewaltigen antiken Statuen, die seit Jahrtausenden auf der thebanischen Ebene stehen.\n\nNach der Besichtigung dieser historischen Sehenswürdigkeiten genießen Sie ein traditionelles ägyptisches Mittagessen in einem lokalen Restaurant. Anschließend werden Sie bequem zu Ihrem Hotel zurückgebracht.",
+        "itinerary": [
+          {
+            "time": "00:00",
+            "title": "Abholung am Hotel",
+            "description": "Treffen Sie Ihren privaten Guide und Fahrer an Ihrem Hotel in Luxor. Anschließend fahren Sie in einem klimatisierten Fahrzeug zum Westufer.",
+            "sort_order": 1
+          },
+          {
+            "time": "00:00",
+            "title": "Tal der Könige",
+            "description": "Erkunden Sie die königliche Nekropole und entdecken Sie die dekorierten Gräber altägyptischer Pharaonen.",
+            "sort_order": 2
+          },
+          {
+            "time": "00:00",
+            "title": "Tal der Königinnen",
+            "description": "Besuchen Sie die Begräbnisstätte der Königinnen und entdecken Sie das berühmte Grab der Nefertari.",
+            "sort_order": 3
+          },
+          {
+            "time": "00:00",
+            "title": "Tempel der Hatschepsut",
+            "description": "Bewundern Sie die beeindruckenden Terrassen des Tempels und erfahren Sie mehr über das Leben und Vermächtnis von Königin Hatschepsut.",
+            "sort_order": 4
+          },
+          {
+            "time": "00:00",
+            "title": "Memnonkolosse",
+            "description": "Halten Sie an, um die beiden monumentalen Statuen zu sehen und Erinnerungsfotos zu machen.",
+            "sort_order": 5
+          },
+          {
+            "time": "00:00",
+            "title": "Mittagessen und Rückfahrt",
+            "description": "Genießen Sie ein ägyptisches Mittagessen in einem lokalen Restaurant, bevor Sie privat zu Ihrem Hotel zurückgebracht werden.",
+            "sort_order": 6
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Erkunden Sie das berühmte Tal der Könige.",
+            "sort_order": 1
+          },
+          {
+            "item": "Entdecken Sie die königlichen Grabstätten im Tal der Königinnen.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie den prächtigen Tempel der Hatschepsut.",
+            "sort_order": 3
+          },
+          {
+            "item": "Sehen Sie die beeindruckenden Memnonkolosse.",
+            "sort_order": 4
+          },
+          {
+            "item": "Erfahren Sie mehr über die altägyptische Geschichte mit einem privaten Ägyptologen-Guide.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie ein traditionelles ägyptisches Mittagessen in einem lokalen Restaurant.",
+            "sort_order": 6
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von Hotels in Luxor.",
+            "sort_order": 1
+          },
+          {
+            "item": "Privater, klimatisierter Transport.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller Ägyptologen-Guide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Mittagessen in einem lokalen Restaurant.",
+            "sort_order": 4
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Eintrittskarten für archäologische Stätten und Tempel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Zusätzliche Gebühren für den Eintritt in weitere Gräber.",
+            "sort_order": 2
+          },
+          {
+            "item": "Trinkgelder und persönliche Ausgaben.",
+            "sort_order": 3
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wie lange dauert die Tour zum Westufer von Luxor?",
+            "answer": "Die Tour dauert einschließlich Abholung und Rücktransfer am Hotel, Besuchen der wichtigsten archäologischen Stätten und Mittagessen in einem lokalen Restaurant etwa 6 Stunden.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Befolgen Sie während der gesamten Tour die Anweisungen Ihres Guides.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Wanderschuhe.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Welche historischen Stätten besuchen wir während der Tour?",
+            "answer": "Sie erkunden das Tal der Könige, das Tal der Königinnen, den beeindruckenden Tempel der Hatschepsut und die berühmten Memnonkolosse.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Bleiben Sie an allen archäologischen Stätten innerhalb der ausgewiesenen Besucherbereiche.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille und Hut.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Tragen Sie geeignetes Schuhwerk, wenn Sie sich auf antiken Stätten und unebenen Wegen bewegen.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Handelt es sich um eine private Tour oder eine Gruppentour?",
+            "answer": "Es handelt sich um ein privates Erlebnis: Sie unternehmen die Tour mit Ihrer eigenen Gruppe, privatem Transport und einem persönlichen Guide.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenschutzmittel.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Achten Sie besonders bei heißem Wetter auf ausreichende Flüssigkeitszufuhr.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Eine Flasche Wasser.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Wird uns ein Ägyptologen-Guide begleiten?",
+            "answer": "Ja. Ein professioneller Ägyptologen-Guide begleitet Sie während der gesamten Tour und erzählt faszinierende Geschichten und historische Hintergründe zur altägyptischen Zivilisation.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Smartphone.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Berühren oder besteigen Sie keine antiken Monumente und Artefakte.",
+            "section": "important_information",
+            "sort_order": 5
+          },
+          {
+            "question": "Ist das Mittagessen im Tourpreis enthalten?",
+            "answer": "Ja. Das Mittagessen in einem lokalen ägyptischen Restaurant ist enthalten und bietet Ihnen die Gelegenheit, während des Ausflugs traditionelle ägyptische Küche zu genießen.",
+            "section": "faq",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für persönliche Ausgaben und optionale Eintrittskarten.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Bewahren Sie Ihre persönlichen Gegenstände jederzeit sicher auf.",
+            "section": "important_information",
+            "sort_order": 6
+          },
+          {
+            "question": "Sind Eintrittskarten im Buchungspreis enthalten?",
+            "answer": "Nein. Eintrittsgebühren für archäologische Stätten und Tempel sind nicht enthalten. Diese Tickets können separat direkt an den Stätten gekauft werden.",
+            "section": "faq",
+            "sort_order": 6
+          }
+        ]
       },
       "duration": "6 Stunden",
       "pickup_info": "Kostenlose Abholung von allen Hotels innerhalb der Stadt Luxor. Für Hotels außerhalb der Stadt Luxor kann ein Aufpreis anfallen. Bitte teilen Sie uns bei der Buchung den Namen Ihres Hotels mit, damit wir Ihre Abholzeit bestätigen können.",
       "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Beginn des Ausflugs. Bei einer Stornierung 12 Stunden vorher werden 50 % erstattet. Bei einer Stornierung 6 Stunden vorher erfolgt keine Erstattung; gegen Gebühr kann jedoch das Datum geändert werden.",
       "age_restrictions": null,
       "seo_title": "Private Tour am Westufer von Luxor mit Tal der Könige und Hatschepsut-Tempel",
-      "seo_description": "Erkunden Sie das Tal der Könige und Königinnen, den Hatschepsut-Tempel und die Memnonkolosse auf einer privaten Tour ab Luxor – inklusive Mittagessen und Hotelabholung."
+      "seo_description": "Erkunden Sie das Tal der Könige und Königinnen, den Hatschepsut-Tempel und die Memnonkolosse auf einer privaten Tour ab Luxor – inklusive Mittagessen und Hotelabholung.",
+      "review_note": "Alle Quellzeiten der Reiseroute sind mit 00:00 angegeben; tatsächlichen Zeitplan vor Veröffentlichung bestätigen."
     },
     {
       "entity_type": "tour",
