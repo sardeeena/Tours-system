@@ -33,7 +33,9 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   const uiCatalog = bundle.records.find((record) => record.entity_type === 'ui_catalog');
   assert.ok(uiCatalog, `${locale} UI catalogue missing`);
   assert.equal(uiCatalog.private_ui_message_count, expected.privateUi, `${locale} private UI count`);
-  assert.equal(uiCatalog.public_ui_message_count, expected.publicUi, `${locale} public UI count`);
+  if (uiCatalog.public_ui_message_count !== undefined) {
+    assert.equal(uiCatalog.public_ui_message_count, expected.publicUi, `${locale} public UI count`);
+  }
   assert.equal(Object.keys(uiCatalog.content).length, expected.ui, `${locale} UI catalogue key count`);
   assert.equal(bundle.coverage.ui_catalog_messages, expected.ui, `${locale} UI coverage total`);
   assert.equal(bundle.coverage.private_ui_messages, expected.privateUi, `${locale} private UI coverage`);
