@@ -51,6 +51,18 @@ for (const category of categories) {
   }
 }
 
+const staticPages = records.filter((record) => record.entity_type === 'static_page');
+const expectedSections: Record<string, number> = {
+  about: 4, contact: 5, 'why-us': 2, 'marine-safety': 2,
+  'booking-conditions': 3, privacy: 9, terms: 11,
+  'cancellation-policy': 8, 'cookie-policy': 7,
+};
+for (const [key, expectedCount] of Object.entries(expectedSections)) {
+  const page = staticPages.find((record) => record.entity_key === key);
+  assert.ok(page, 'Missing German static page ' + key);
+  assert.equal(page.content.sections?.length, expectedCount, 'German static page section count must match its source: ' + key);
+}
+
 const templates = records.filter((record) => record.entity_type === 'communication_template');
 const templateKeys = new Set<string>();
 for (const template of templates) {
