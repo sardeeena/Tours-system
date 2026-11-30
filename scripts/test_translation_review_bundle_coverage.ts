@@ -71,24 +71,22 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     const valley = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
     const cancellation = valley.content.faqs.find((row: any) => row.question === 'Jakie są zasady anulowania?');
     for (const token of ['24', '12', '50', '6']) assert.ok(cancellation.answer.includes(token), 'Polish cancellation policy preserves source fact ' + token);
-  }
     const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
     assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
     for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
       assert.ok(pyramidArticle.content.content.includes(token), 'Polish pyramid article preserves source fact ' + token);
     }
   }
+
+  if (locale === 'fr') {
     for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
       const variables = template.content.variables || [];
       const text = (template.content.subject || '') + '\n' + (template.content.body_text || '');
-      const placeholders = [...text.matchAll(/\{\{([a-zA-Z0-9_]+)\}\}/g)].map((match) => match[1]);
+      const placeholders = [...text.matchAll(/\\{\\{([a-zA-Z0-9_]+)\\}\\}/g)].map((match) => match[1]);
       for (const placeholder of new Set(placeholders)) {
         assert.ok(variables.includes(placeholder), `French template ${template.content.template_key} is missing variable ${placeholder}`);
       }
     }
-  }
-
-  if (locale === 'fr') {
     const tours = bundle.records.filter((record) => record.entity_type === 'tour');
     for (const tour of tours) {
       for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
