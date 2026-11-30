@@ -141,7 +141,7 @@ for (const source of staticSources) {
 }
 assert.equal(staticSources.length, 10, 'Home plus all nine fallback static pages are covered');
 assert.equal(records.length, 113, 'The full French review bundle contains every current source candidate');
-assert.equal(bundle.source_data_warnings?.length, 4, 'The Valley of the Kings source-data conflicts are explicitly documented for review');
+assert.equal(bundle.source_data_warnings?.length, 2, 'Only unresolved Valley of the Kings duration and pickup conflicts remain documented');
 assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'), 'Pickup flag and public pickup copy conflict is documented');
 assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'duration_type'), 'Duration category conflict is documented');
 const correctedQuad = records.find((record) => record.entity_type === 'tour' && record.entity_key === '18375e31-b866-4f07-b3a8-c13b2a5c243b');
