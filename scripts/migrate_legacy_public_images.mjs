@@ -31,7 +31,7 @@ export function optimizedPath(width, sourcePath) {
 }
 
 function publicUrl(storage, objectPath) {
-  return storage.from(BUCKET).getPublicUrl(objectPath).data.publicUrl;
+  return storage.getPublicUrl(objectPath).data.publicUrl;
 }
 
 async function downloadAndPrepare(sourceUrl) {
