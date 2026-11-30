@@ -57,7 +57,13 @@ test('live guest can open the review form without an admin session or submitting
   const response = await page.goto('/excursions/' + LUXOR_SLUG, { waitUntil: 'domcontentloaded' });
   expect(response?.status()).toBe(200);
 
-  const writeReview = page.getByRole('button', { name: 'Write a Review', exact: true });
+  const rejectOptional = page.getByRole('button', { name: 'Reject optional', exact: true });
+  if (await rejectOptional.isVisible().catch(() => false)) {
+    await rejectOptional.click();
+  }
+
+  await page.getByText('No customer reviews yet', { exact: true }).scrollIntoViewIfNeeded();
+  const writeReview = page.getByRole('button', { name: /Write a Review|Write the First Review/i }).first();
   await expect(writeReview).toBeVisible();
   await writeReview.click();
 
