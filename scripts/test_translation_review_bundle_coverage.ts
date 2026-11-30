@@ -82,7 +82,7 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
       const variables = template.content.variables || [];
       const text = (template.content.subject || '') + '\n' + (template.content.body_text || '');
-      const placeholders = [...text.matchAll(/\\{\\{([a-zA-Z0-9_]+)\\}\\}/g)].map((match) => match[1]);
+      const placeholders = [...text.matchAll(/\{\{([a-zA-Z0-9_]+)\}\}/g)].map((match) => match[1]);
       for (const placeholder of new Set(placeholders)) {
         assert.ok(variables.includes(placeholder), `French template ${template.content.template_key} is missing variable ${placeholder}`);
       }
