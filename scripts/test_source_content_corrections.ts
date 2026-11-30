@@ -12,6 +12,7 @@ const migrationRelease = readText('../supabase/migrations/20261117213711_correct
 const quadFaqCleanup = readText('../supabase/migrations/20261117213225_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const quadFaqCleanupRetry = readText('../supabase/migrations/20261117213227_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const nonMarineFaqCleanup = readText('../supabase/migrations/20261117213351_remove_unrelated_snorkeling_faqs_from_non_marine_tours.sql');
+const sourcePlaceholderRemediation = readText('../supabase/migrations/20261130200000_fix_published_tour_source_placeholders.sql');
 
 for (const name of ['vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'esbuild', 'tsx']) {
   assert.ok(pkg.devDependencies?.[name], name + ' must remain a development/build dependency');
@@ -62,6 +63,18 @@ assert.match(nonMarineFaqCleanup, /hurghada-desert-quad-safari-atv-adventure-cam
 assert.match(nonMarineFaqCleanup, /st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh/);
 assert.match(nonMarineFaqCleanup, /refusing to delete changed FAQ content/);
 assert.match(nonMarineFaqCleanup, /DELETE FROM public\.tour_faqs/);
+
+
+assert.match(sourcePlaceholderRemediation, /cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh/);
+assert.match(sourcePlaceholderRemediation, /itinerary\\.title = 'New Stop'[\\s\\S]*itinerary\\.description = 'Brief description of activity'/,
+  'Only the exact known Cairo placeholder stop is removed');
+assert.match(sourcePlaceholderRemediation, /Safety briefing and quad-bike instructions/);
+assert.match(sourcePlaceholderRemediation, /The current listing does not confirm whether the entrance fee is included/);
+assert.match(sourcePlaceholderRemediation, /Supplier minimum riding age: 4 years[\\s\\S]*ages 6–11[\\s\\S]*ages 4–5/);
+assert.match(sourcePlaceholderRemediation, /itinerary\\.time IN \\('00', '00:00'\\)/);
+assert.match(sourcePlaceholderRemediation, /v_rows <> 17/,
+  'All 17 verified placeholder itinerary times are cleared without inventing replacements');
+assert.match(sourcePlaceholderRemediation, /Placeholder itinerary times remain after remediation/);
 
 
 const tourChunkFiles = ['tours-01-02','tours-03-04','tours-05-06','tours-07-08','tours-09-10','tours-11-12','tours-13-14','tours-15-16','tours-17-18','tours-19-20','tours-21-22','tours-23-25'];
