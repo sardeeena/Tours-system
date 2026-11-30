@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const expectedByLocale = {
   fr: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
   nl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
-  pl: { total: 112, tour: 28, blog_post: 50, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
+  pl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
 };
 
 for (const [locale, expected] of Object.entries(expectedByLocale)) {
@@ -58,6 +58,13 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   if (locale === 'pl') {
     assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'Polish category UI translations');
     assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
+  }
+  if (locale === 'pl') {
+    const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
+    assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
+    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
+      assert.ok(pyramidArticle.content.content.includes(token), 'Polish pyramid article preserves source fact ' + token);
+    }
   }
     for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
       const variables = template.content.variables || [];
