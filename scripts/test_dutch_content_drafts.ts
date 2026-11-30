@@ -16,17 +16,17 @@ const counts = (type: string) => records.filter((record) => record.entity_type =
 assert.equal(nl.locale, 'nl');
 assert.equal(nl.source_project, 'uvtbtpxtrrmaublrztgv');
 assert.equal(counts('tour'), 28);
-assert.equal(counts('blog_post'), 50);
-assert.equal(counts('destination'), 7);
+assert.equal(counts('blog_post'), 51);
+assert.equal(counts('destination'), 5);
 assert.equal(counts('static_page'), 10);
 assert.equal(counts('communication_template'), 18);
 assert.equal(counts('ui_catalog'), 1);
-assert.equal(records.length, 114);
+assert.equal(records.length, 113);
 assert.deepEqual(nl.coverage, {
-  tour: 28, blog_post: 50, destination: 7, static_page: 10,
+  tour: 28, blog_post: 51, destination: 5, static_page: 10,
   communication_template: 18, ui_catalog: 1,
-  public_ui_messages: 81, private_ui_messages: 1097,
-  ui_catalog_messages: 1178, source_records: 114,
+  public_ui_messages: 105, private_ui_messages: 1097,
+  ui_catalog_messages: 1202, source_records: 113,
 });
 
 const sourceKeys = new Set(refRecords.map(key));
@@ -91,7 +91,8 @@ for (const [k, v] of Object.entries(privateUi)) {
   const placeholders = (s: string) => (s.match(/\{\{[^{}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|\$\{[^}]+\}/g) || []).sort();
   assert.deepEqual(placeholders(v as string), placeholders(privateContent[k]), 'Private UI placeholders are preserved: ' + k);
 }
-assert.equal(Object.keys(ui.content).length, 1178);
+assert.equal(Object.keys(ui.content).length, 1202);
+assert.equal(Object.keys(ui.content).filter((k) => k.startsWith('category.')).length, 24);
 assert.equal(EUROPEAN_LOCALE_ROLLOUT.find((locale) => locale.code === 'nl')?.rollout, 'planned');
 assert.ok(SUPPORTED_LANGUAGES.nl, 'Dutch runtime dictionary is registered but remains hidden until published');
 
@@ -111,4 +112,4 @@ assert.ok(nl.source_data_warnings.some((warning: any) => warning.entity_key === 
 assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:30 AM'));
 assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:00 PM'));
 
-console.log('Dutch review bundle checks passed: 114 content records, 1,178 UI messages, complete IDs and schema, unique slugs, and preserved placeholders.');
+console.log('Dutch review bundle checks passed: 113 content records, 1,202 UI messages, complete IDs and schema, unique slugs, and preserved placeholders.');
