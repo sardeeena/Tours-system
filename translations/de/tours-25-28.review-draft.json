@@ -12,7 +12,235 @@
       "summary": "Erleben Sie einen abwechslungsreichen Tag voller Naturwunder, lokaler Atmosphäre und unvergesslicher Eindrücke – von den gewundenen Wüstenschluchten bis zum kristallklaren Wasser von Dahab.",
       "content": {
         "short_description": "Entdecken Sie die farbenprächtige Landschaft des Colored Canyon, die Küste von Dahab und die faszinierende Unterwasserwelt des Roten Meeres an einem erlebnisreichen Tag auf dem Sinai.",
-        "description": "Manche Orte entdeckt man am besten ganz in Ruhe, mit einer Portion Abenteuer und genügend Zeit, die Umgebung auf sich wirken zu lassen. Diese Reise durch den Sinai verbindet die eindrucksvolle Schönheit des Colored Canyon, die friedliche Küste von Dahab und die faszinierende Unterwasserwelt des Roten Meeres.\n\nLassen Sie die belebten Straßen von Scharm El-Scheich hinter sich und fahren Sie in die Wüste. Dort formen Schichten aus natürlich gefärbtem Sandstein eine Landschaft, die ihresgleichen sucht. Spazieren Sie zwischen den Canyonwänden, entdecken Sie die wechselnden Farbtöne des Gesteins und genießen Sie das Gefühl, von unberührter Natur umgeben zu sein.\n\nDas Abenteuer geht am Blue Hole in Dahab weiter, wo das Meer eine ganz andere Schönheit offenbart. Verbringen Sie etwas Zeit am Wasser, gehen Sie nach Wunsch schnorcheln und entspannen Sie bei einem Mittagessen mit Blick auf die Küstenlandschaft.\n\nSie haben außerdem Zeit, die entspannte Seite von Dahab kennenzulernen. Unternehmen Sie einen traditionellen Kamelritt entlang der Küste, stöbern Sie in den lokalen Geschäften und genießen Sie die gelassene Atmosphäre, für die dieser Ort bekannt ist. Je nach gewähltem Paket können Sie zusätzlich eine Quadfahrt unternehmen.\n\nOb als Paar, mit Freunden oder mit der Familie – nutzen Sie die Gelegenheit, dem gewohnten Urlaubsprogramm zu entfliehen und eine andere Seite Ägyptens kennenzulernen: weite Landschaften, Meeresluft und Erinnerungen, die Sie gerne mit nach Hause nehmen."
+        "description": "Manche Orte entdeckt man am besten ganz in Ruhe, mit einer Portion Abenteuer und genügend Zeit, die Umgebung auf sich wirken zu lassen. Diese Reise durch den Sinai verbindet die eindrucksvolle Schönheit des Colored Canyon, die friedliche Küste von Dahab und die faszinierende Unterwasserwelt des Roten Meeres.\n\nLassen Sie die belebten Straßen von Scharm El-Scheich hinter sich und fahren Sie in die Wüste. Dort formen Schichten aus natürlich gefärbtem Sandstein eine Landschaft, die ihresgleichen sucht. Spazieren Sie zwischen den Canyonwänden, entdecken Sie die wechselnden Farbtöne des Gesteins und genießen Sie das Gefühl, von unberührter Natur umgeben zu sein.\n\nDas Abenteuer geht am Blue Hole in Dahab weiter, wo das Meer eine ganz andere Schönheit offenbart. Verbringen Sie etwas Zeit am Wasser, gehen Sie nach Wunsch schnorcheln und entspannen Sie bei einem Mittagessen mit Blick auf die Küstenlandschaft.\n\nSie haben außerdem Zeit, die entspannte Seite von Dahab kennenzulernen. Unternehmen Sie einen traditionellen Kamelritt entlang der Küste, stöbern Sie in den lokalen Geschäften und genießen Sie die gelassene Atmosphäre, für die dieser Ort bekannt ist. Je nach gewähltem Paket können Sie zusätzlich eine Quadfahrt unternehmen.\n\nOb als Paar, mit Freunden oder mit der Familie – nutzen Sie die Gelegenheit, dem gewohnten Urlaubsprogramm zu entfliehen und eine andere Seite Ägyptens kennenzulernen: weite Landschaften, Meeresluft und Erinnerungen, die Sie gerne mit nach Hause nehmen.",
+        "itinerary": [
+          {
+            "time": "8:00 AM",
+            "title": "Abholung am Hotel",
+            "description": "Treffen Sie Ihren Guide an Ihrem Hotel und starten Sie früh in den Tag.",
+            "sort_order": 1
+          },
+          {
+            "time": "09:00 AM",
+            "title": "Fahrt ins Landesinnere des Sinai",
+            "description": "Durchqueren Sie das Landesinnere des Sinai auf der Straße und genießen Sie die Berglandschaft.",
+            "sort_order": 2
+          },
+          {
+            "time": "9:45 AM",
+            "title": "Wanderung durch den Colored Canyon",
+            "description": "Wandern Sie durch den 800 Meter langen Canyon mit goldenen und violetten Felswänden.",
+            "sort_order": 3
+          },
+          {
+            "time": "11:15 AM",
+            "title": "Schnorcheln am Blue Hole",
+            "description": "Schnorcheln Sie über den Korallenriffen des Blue-Hole-Schutzgebiets.",
+            "sort_order": 4
+          },
+          {
+            "time": "12:45 PM",
+            "title": "Kamelritt",
+            "description": "Ein Kamelritt entlang der Küste ist inbegriffen.",
+            "sort_order": 5
+          },
+          {
+            "time": "1:00 PM",
+            "title": "Mittagessen",
+            "description": "Eine Stunde für ein Grillmittagessen in einem Beduinen-Strandzelt oder einem lokalen Restaurant in Dahab, je nach Verfügbarkeit.",
+            "sort_order": 6
+          },
+          {
+            "time": "2:00 PM",
+            "title": "Stopp in Dahab",
+            "description": "Freizeit in Dahab für Minztee und Souvenirs.",
+            "sort_order": 7
+          },
+          {
+            "time": "4:30 PM",
+            "title": "Rückfahrt nach Sharm El Sheikh",
+            "description": "Entspannen Sie sich auf der Rückfahrt zu Ihrem Hotel.",
+            "sort_order": 8
+          },
+          {
+            "time": "6:00 PM",
+            "title": "Ankunft in Sharm El Sheikh",
+            "description": "Rücktransfer zu Ihrem Hotel.",
+            "sort_order": 9
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Wandern Sie durch den vom Wind geformten Sandsteincanyon des Sinai.",
+            "sort_order": 1
+          },
+          {
+            "item": "Erleben Sie ein Offroad-Abenteuer durch die Wüstenlandschaft.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie das berühmte Blue Hole an der Küste des Roten Meeres.",
+            "sort_order": 3
+          },
+          {
+            "item": "Entdecken Sie die entspannte Atmosphäre am Meer in Dahab.",
+            "sort_order": 4
+          },
+          {
+            "item": "Legen Sie eine Mittagspause mit lokalen Spezialitäten ein.",
+            "sort_order": 5
+          },
+          {
+            "item": "Erleben Sie einen traditionellen Kamelritt am Meer.",
+            "sort_order": 6
+          },
+          {
+            "item": "Stöbern Sie in den kleinen Geschäften und Marktständen von Dahab.",
+            "sort_order": 7
+          },
+          {
+            "item": "Ergänzen Sie Ihren Ausflug, sofern verfügbar, um eine Quadfahrt.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von Hotels in Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "Geführter Besuch des Colored Canyon.",
+            "sort_order": 2
+          },
+          {
+            "item": "Jeep-Safari durch die Wüste des Sinai.",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuch des Blue Hole, abhängig vom gewählten Paket.",
+            "sort_order": 4
+          },
+          {
+            "item": "Kamelritt, sofern in der gewählten Option enthalten.",
+            "sort_order": 5
+          },
+          {
+            "item": "Freizeit zur Erkundung von Dahab.",
+            "sort_order": 6
+          },
+          {
+            "item": "Unterstützung durch einen Tourguide während des gesamten Ausflugs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Mittagessen in einem lokalen Restaurant.",
+            "sort_order": 8
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Miete von Schnorchelausrüstung.",
+            "sort_order": 1
+          },
+          {
+            "item": "Eintrittsgebühren für das Blue Hole, sofern sie nicht im Paket enthalten sind.",
+            "sort_order": 2
+          },
+          {
+            "item": "Quadfahrt, sofern sie nicht ausgewählt und bezahlt wurde.",
+            "sort_order": 3
+          },
+          {
+            "item": "Getränke und zusätzliche Speisen.",
+            "sort_order": 4
+          },
+          {
+            "item": "Persönliche Einkäufe und Souvenirs.",
+            "sort_order": 5
+          },
+          {
+            "item": "Trinkgelder.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter den Inklusivleistungen Ihrer Buchung aufgeführt sind.",
+            "sort_order": 7
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Nicht für Schwangere geeignet.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Was sollte ich auf die Reise mitbringen?",
+            "answer": "Bequeme Kleidung, geschlossene Schuhe, Sonnenbrille, Sonnenschutz, einen Schal oder ein leichtes Tuch gegen Staub, eine Kamera oder ein Smartphone, etwas Bargeld für Extras sowie Trinkwasser und Snacks.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Kleidung.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Geschlossene Schuhe.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Welchen Canyon besuchen wir?",
+            "answer": "Wir besuchen den Colored Canyon, der auch als Red Canyon bekannt ist, in der Wüste des Sinai.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Für Gäste über 70 Jahre mit Rückenproblemen wird der Ausflug nicht empfohlen.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Ist der Ausflug für ältere Gäste und Schwangere geeignet?",
+            "answer": "Wir empfehlen diesen Ausflug älteren Gästen oder Schwangeren nicht, da er eine lange Fahrt und eine Wanderung durch den Canyon umfasst.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenschutz.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Schal oder leichtes Tuch gegen Staub.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Smartphone.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für Extras.",
+            "section": "what_to_bring",
+            "sort_order": 7
+          }
+        ]
       },
       "duration": "8 Stunden",
       "pickup_info": "Die Abholung am Hotel ist von allen Hotels innerhalb der Stadt Scharm El-Scheich inbegriffen.",
