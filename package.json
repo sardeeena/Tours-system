@@ -58,7 +58,7 @@
     "test:localization-foundation": "tsx scripts/generate_private_ui_catalog.ts && tsx scripts/test_localization_foundation.ts",
     "translations:export": "tsx scripts/translation_draft_bundle.ts export",
     "translations:import": "tsx scripts/translation_draft_bundle.ts import",
-    "test:translation-drafts": "tsx scripts/test_translation_review_bundle_coverage.ts && tsx scripts/test_translation_draft_bundle.ts && tsx scripts/test_gemini_translation_failover.ts && tsx scripts/test_translation_batch_response.ts",
+    "test:translation-drafts": "tsx scripts/test_translation_review_bundle_coverage.ts && tsx scripts/test_translation_draft_bundle.ts && tsx scripts/test_gemini_translation_failover.ts && tsx scripts/test_translation_batch_response.ts && npm run test:translation-review-assembler",
     "test:private-ui-localization": "tsx scripts/test_private_ui_translation.ts",
     "test:french-rollout": "tsx scripts/test_french_rollout.ts",
     "test:whatsapp-locale-mapping": "tsx scripts/test_whatsapp_locale_mapping.ts",
@@ -83,7 +83,9 @@
     "test:performance-cache": "tsx scripts/test_performance_cache_navigation.ts && tsx scripts/test_responsive_image_source.ts",
     "test:supplier-managed-departures": "tsx scripts/test_supplier_managed_departure_notifications.ts",
     "test:root-error-boundary": "tsx scripts/test_root_error_boundary.ts",
-    "test:public-review-submission": "tsx scripts/test_public_review_submission.ts"
+    "test:public-review-submission": "tsx scripts/test_public_review_submission.ts",
+    "translations:assemble-review": "tsx scripts/assemble_translation_review_bundle.ts",
+    "test:translation-review-assembler": "tsx scripts/test_translation_review_bundle_assembler.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
