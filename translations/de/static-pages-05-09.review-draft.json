@@ -8,57 +8,25 @@
       "entity_key": "booking-conditions",
       "source_slug": "booking-conditions",
       "translated_slug": "buchungsbedingungen",
-      "title": "Buchungsbedingungen",
-      "summary": "Lesen Sie die Bedingungen, die für die Nutzung der Website und die Übermittlung einer Ausflugsreservierung gelten, bevor Sie eine Buchungsanfrage senden.",
-      "seo_title": "Buchungsbedingungen | Awesome Adventure Tours",
-      "seo_description": "Informieren Sie sich über die Nutzung der Website, Ausflugsreservierungen, Preise, Zuständigkeiten der Anbieter, Sicherheit, Änderungen und geltende Bedingungen bei Awesome Adventure Tours.",
+      "title": "Buchungsinformationen",
+      "summary": "Prüfen Sie die Einzelheiten und Bedingungen, die für Ihren ausgewählten Ausflug gelten, bevor Sie eine Reservierung abschließen.",
+      "seo_title": "Buchungsinformationen | Awesome Adventure Tours",
+      "seo_description": "Prüfen Sie die Einzelheiten und Bedingungen, die für Ihren ausgewählten Ausflug gelten, bevor Sie eine Reservierung abschließen.",
       "content": {
-        "heroHeadline": "Informationen zur Buchung",
-        "heroSubtitle": "Bitte lesen Sie diese Bedingungen, bevor Sie die Website nutzen oder eine Ausflugsreservierung übermitteln.",
+        "heroHeadline": "Buchungsinformationen",
+        "heroSubtitle": "Prüfen Sie die Einzelheiten und Bedingungen, die für Ihren ausgewählten Ausflug gelten, bevor Sie eine Reservierung abschließen.",
         "sections": [
           {
-            "title": "1. Geltungsbereich dieser Bedingungen",
-            "content": "Diese Bedingungen gelten für Ihre Nutzung von awesomeadventure.tours und für Reservierungsanfragen, die über die Website übermittelt werden. Die Website wird unter dem Namen Awesome Adventure Tours von Hurghada in Ägypten aus betrieben. Einzelne Ausflüge können von unabhängigen Boots-, Transport-, Aktivitäts- oder Zielgebietsanbietern durchgeführt werden. Die für einen Ausflug angezeigten Angaben zum jeweiligen Anbieter und zur Leistung gehören zu den Informationen, die Sie vor der Buchung prüfen sollten."
+            "title": "Reservierungen und Bestätigung",
+            "content": "Prüfen Sie das ausgewählte Datum, die Anzahl der Gäste, den Preis, die Abholinformationen und weitere Buchungsdetails, bevor Sie Ihre Reservierung übermitteln. Bewahren Sie die nach der Buchung bereitgestellten Bestätigungsinformationen auf."
           },
           {
-            "title": "2. Website-Informationen und Verfügbarkeit",
-            "content": "Wir bemühen uns in angemessenem Umfang, Ausflugsbeschreibungen, Bilder, Zeitpläne, Preise, enthaltene Leistungen, Abholinformationen und Verfügbarkeitsangaben nützlich und aktuell zu halten. Einzelheiten können sich aufgrund des Betriebs der Anbieter, des Wetters, saisonaler Zeitpläne oder der Verfügbarkeit ändern. Ein Eintrag garantiert nicht, dass eine Abfahrt stattfindet, bevor Ihre Reservierung bestätigt wurde. Wenn eine wichtige Angabe Ihrer Ansicht nach falsch ist, kontaktieren Sie uns, bevor Sie sich darauf verlassen."
+            "title": "Abholung und Abfahrt",
+            "content": "Die Verfügbarkeit einer Abholung, Treffpunkte, Zuschläge und Abfahrtszeiten können je nach Ausflug und Standort variieren. Prüfen Sie die für Ihre ausgewählte Tour angezeigten Einzelheiten, bevor Sie bestätigen."
           },
           {
-            "title": "3. Reservierungen und Bestätigung",
-            "content": "Wenn Sie ein Buchungsformular übermitteln, bitten Sie uns, den ausgewählten Ausflug anhand Ihrer Angaben zu organisieren. Eine Anfrage ist erst dann eine bestätigte Reservierung, wenn die Website oder unser Team eine Buchungsbestätigung oder einen Voucher ausstellt. Sie sind dafür verantwortlich, Datum, Ausflug, Anzahl und Alter der Gäste, Toursprache, Abholinformationen, Kontaktdaten, Preis und besondere Bedingungen zu prüfen. Bewahren Sie Ihre Buchungsreferenz und Bestätigung auf."
-          },
-          {
-            "title": "4. Preise, Währung und Zahlung",
-            "content": "Der Preis und die Währung, die während des Buchungsvorgangs für den ausgewählten Ausflug angezeigt werden, sind die maßgeblichen Angebotsbeträge. Dies gilt vorbehaltlich klar ausgewiesener Zuschläge oder Änderungen, die vor Annahme der Buchung bestätigt werden. Angezeigte Währungsumrechnungen dienen nur zur Orientierung; Ihre Bank oder Ihr Zahlungsdienstleister kann eigene Wechselkurse oder Gebühren anwenden. Zahlungsregelungen können je nach Ausflug variieren und werden während der Buchung oder in Ihrer Bestätigung angezeigt. Senden Sie niemals Kartennummern, Sicherheitscodes oder Passwörter über gewöhnliche E-Mails, Chats oder Buchungsnotizen."
-          },
-          {
-            "title": "5. Toursprache, Teilnehmende und Abholung",
-            "content": "Sprachen der Reiseleitung, erforderliche Vorlaufzeiten, Altersgrenzen, Abholgebiete, Treffpunkte und Transferzuschläge unterscheiden sich je nach Ausflug und Datum. Eine Sprachauswahl ist eine Anfrage für den ausgewählten Ausflug und hängt von der für diese Abfahrt angegebenen Verfügbarkeit ab. Geben Sie korrekte Teilnehmer- und Abholdaten an und kontaktieren Sie uns umgehend, wenn sich diese ändern. Erscheinen Sie rechtzeitig am bestätigten Treffpunkt und befolgen Sie die Anweisungen des Anbieters."
-          },
-          {
-            "title": "6. Sicherheit und Verhalten",
-            "content": "Sie müssen angemessene Sicherheitsanweisungen der Crew, des Guides, des Fahrers und des Aktivitätspersonals befolgen, örtliche Gesetze einhalten und andere Teilnehmende sowie die Umwelt respektieren. Informieren Sie den zuständigen Anbieter im Voraus über gesundheitliche oder mobilitätsbezogene Umstände, die eine sichere Teilnahme beeinflussen könnten. Der Anbieter kann die Teilnahme verweigern oder beenden, wenn das Verhalten oder der Zustand einer Person ein Sicherheitsrisiko darstellt, vorbehaltlich des anwendbaren Rechts und der jeweiligen Umstände."
-          },
-          {
-            "title": "7. Änderungen, Wetter und Betrieb der Anbieter",
-            "content": "Ausflüge können aufgrund von Wetter, Seegang, Hafen- oder Behördenbeschränkungen, Sicherheitsbedenken, Verfügbarkeit des Anbieters oder Ereignissen außerhalb angemessener Kontrolle verschoben, umgeleitet, ersetzt oder abgesagt werden. Wir oder der zuständige Anbieter informieren betroffene Gäste, soweit dies praktikabel ist, über wesentliche Änderungen. Wenn der Anbieter eine Abfahrt absagt, werden die für diese Buchung verfügbaren Umbuchungs- oder Rückerstattungsmöglichkeiten erläutert. Weitere Einzelheiten finden Sie in der Stornierungs- und Rückerstattungsrichtlinie."
-          },
-          {
-            "title": "8. Stornierungen und Rückerstattungen",
-            "content": "Stornierungsfristen und Rückerstattungsansprüche sind nicht bei jedem Ausflug identisch. Es gelten die Stornierungsbedingungen, die auf der Seite des ausgewählten Ausflugs, beim Bezahlvorgang und in Ihrer Bestätigung angezeigt werden, soweit sie von allgemeinen Beispielen auf der Website abweichen. Lesen Sie vor der Buchung https://awesomeadventure.tours/cancellation-policy."
-          },
-          {
-            "title": "9. Haftung und zwingende Rechte",
-            "content": "Nichts in diesen Bedingungen schließt eine Haftung aus oder beschränkt sie, wenn ein solcher Ausschluss oder eine solche Beschränkung rechtswidrig wäre. Dies umfasst Rechte und Rechtsbehelfe, auf die nach anwendbarem Verbraucherschutzrecht nicht verzichtet werden kann. Soweit gesetzlich zulässig, liegt die Verantwortung für den tatsächlichen Betrieb und die Durchführung eines Ausflugs am jeweiligen Tag beim Anbieter, der diese Leistung erbringt. Wir bleiben für unsere eigenen Verpflichtungen verantwortlich, soweit dies nach anwendbarem Recht erforderlich ist."
-          },
-          {
-            "title": "10. Website-Nutzung, geistiges Eigentum und Sicherheit",
-            "content": "Sie dürfen die Website für rechtmäßige persönliche Reiseplanung und Reservierungen nutzen. Missbrauchen Sie die Website nicht, beeinträchtigen Sie nicht ihre Sicherheit, versuchen Sie keinen unbefugten Zugriff, übermitteln Sie keine falschen Angaben, kopieren oder extrahieren Sie Inhalte nicht in großem Umfang und laden Sie kein schädliches Material hoch. Website-Texte, Markenauftritt, Design und Medien sind, sofern nicht anders angegeben, durch anwendbare Gesetze zum geistigen Eigentum geschützt."
-          },
-          {
-            "title": "11. Anwendbares Recht und Kontakt",
-            "content": "Diese Bedingungen sollen nach ägyptischem Recht ausgelegt werden, ohne zwingende Verbraucherschutzrechte zu beseitigen, die nach dem Recht Ihres Wohnsitzlandes für Sie gelten. Streitigkeiten werden von einem zuständigen Gericht oder einer zuständigen Stelle behandelt, soweit dies nach anwendbarem Recht erforderlich ist. Kontaktieren Sie uns über https://awesomeadventure.tours/contact oder unter +20 151 5212741. Sollte eine Bestimmung nicht durchsetzbar sein, bleiben die übrigen Bestimmungen im gesetzlich zulässigen Umfang wirksam."
+            "title": "Änderungen und Stornierungen",
+            "content": "Stornierungsfristen, Rückerstattungsregelungen und Umbuchungsbedingungen richten sich nach den Buchungsbedingungen, die für den ausgewählten Ausflug angezeigt werden. Prüfen Sie diese Bedingungen, bevor Sie Ihre Reservierung abschließen."
           }
         ]
       }
@@ -154,7 +122,7 @@
           },
           {
             "title": "7. Änderungen, Wetter und Betrieb der Anbieter",
-            "content": "Ausflüge können aufgrund von Wetter, Seegang, Hafen- oder Behördenbeschränkungen, Sicherheitsbedenken, Verfügbarkeit des Anbieters oder Ereignissen außerhalb angemessener Kontrolle verschoben, umgeleitet, ersetzt oder abgesagt werden. Wir oder der zuständige Anbieter informieren betroffene Gäste, soweit dies praktikabel ist, über wesentliche Änderungen. Wenn der Anbieter eine Abfahrt absagt, werden die für diese Buchung verfügbaren Umbuchungs- oder Rückerstattungsmöglichkeiten erläutert. Wir werden Gäste nicht auffordern, an einer Aktivität teilzunehmen, die der zuständige Anbieter als unsicher einstuft. Weitere Einzelheiten finden Sie in der Stornierungs- und Rückerstattungsrichtlinie."
+            "content": "Ausflüge können aufgrund von Wetter, Seegang, Hafen- oder Behördenbeschränkungen, Sicherheitsbedenken, Verfügbarkeit des Anbieters oder Ereignissen außerhalb angemessener Kontrolle verschoben, umgeleitet, ersetzt oder abgesagt werden. Wir oder der zuständige Anbieter informieren betroffene Gäste, soweit dies praktikabel ist, über wesentliche Änderungen. Wenn der Anbieter eine Abfahrt absagt, werden die für diese Buchung verfügbaren Umbuchungs- oder Rückerstattungsmöglichkeiten erläutert. Weitere Einzelheiten finden Sie in der Stornierungs- und Rückerstattungsrichtlinie."
           },
           {
             "title": "8. Stornierungen und Rückerstattungen",
