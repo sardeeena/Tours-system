@@ -63,6 +63,7 @@ async function listBucketObjects(storage, folder = '') {
     const entries = data || [];
     for (const entry of entries) {
       const itemPath = folder ? folder + '/' + entry.name : entry.name;
+      if (itemPath === 'optimized' || itemPath.startsWith('optimized/')) continue;
       if (entry.id) {
         if (!itemPath.startsWith('optimized/')) files.push({ path: itemPath, metadata: entry.metadata || {} });
       } else {
