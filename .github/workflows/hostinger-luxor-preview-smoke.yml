@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -26,6 +28,23 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
+
+      - name: Wait for Hostinger to serve the exact pushed production commit
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 40); do
+            body="$(curl --location --silent --show-error --max-time 15 https://awesomeadventure.tours/robots.txt || true)"
+            if printf '%s' "$body" | grep -Fq "Hostinger-Release-Marker: $GITHUB_SHA"; then
+              echo "Production is serving the exact pushed commit $GITHUB_SHA."
+              exit 0
+            fi
+            echo "Waiting for Hostinger deployment of $GITHUB_SHA ($attempt/40)."
+            sleep 15
+          done
+          echo "::error::Production did not serve the exact commit marker. Browser verification is blocked; no preview will be substituted."
+          exit 1
 
       - name: Install project dependencies
         run: npm ci --include=dev --no-audit --no-fund
