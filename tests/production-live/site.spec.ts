@@ -62,9 +62,11 @@ test('live guest can open the review form without an admin session or submitting
     await rejectOptional.click();
   }
 
+  const reviewsTab = page.getByRole('tab', { name: 'Reviews', exact: true });
+  await expect(reviewsTab).toBeVisible();
+  await reviewsTab.click();
   const reviewsSection = page.locator('#tour-reviews-container');
   await expect(reviewsSection).toBeVisible();
-  await reviewsSection.scrollIntoViewIfNeeded();
   const writeReview = reviewsSection.getByRole('button', { name: 'Write a Review', exact: true });
   await expect(writeReview).toBeVisible();
   await writeReview.click();
