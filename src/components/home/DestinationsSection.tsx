@@ -166,14 +166,20 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   {/* Photo container */}
                   <div className="relative aspect-[16/9] overflow-hidden bg-stone-100 dark:bg-slate-800">
                     <img
-                      src={dest.image || NEUTRAL_DESTINATION_PLACEHOLDER}
+                      src={imageSource.src || NEUTRAL_DESTINATION_PLACEHOLDER}
+                      srcSet={imageSource.srcSet}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       alt={dest.name}
+                      width={1600}
+                      height={900}
                       onError={(e) => {
-                        // Switch gracefully to neutral placeholder if remote photo fails to load
-                        (e.target as HTMLImageElement).src = NEUTRAL_DESTINATION_PLACEHOLDER;
+                        const image = e.currentTarget;
+                        image.src = NEUTRAL_DESTINATION_PLACEHOLDER;
+                        image.srcset = '';
                       }}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
