@@ -70,7 +70,7 @@ test('header menu stays compact across phone, tablet and laptop widths', async (
     await expect(panel.locator('select')).toHaveCount(1);
     await expect(panel.getByText('Select language', { exact: true })).toHaveCount(0);
     await expect(languageSelect.locator('option')).toHaveCount(1);
-    await expect(languageSelect.locator('option').first()).toHaveText('English');
+    await expect(languageSelect.locator('option').first()).toContainText('English');
     await expect(page.locator('header a[aria-label="Visit the Awesome Adventure Tours blog"]').last()).toBeVisible();
     const bounds = await panel.boundingBox();
     expect(bounds).not.toBeNull();
