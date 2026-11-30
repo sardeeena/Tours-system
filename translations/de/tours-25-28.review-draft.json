@@ -30,7 +30,91 @@
       "summary": "Entdecken Sie die Geschichte und friedliche Atmosphäre des Katharinenklosters inmitten der beeindruckenden Berge des Sinai. Anschließend fahren Sie an die Küste des Roten Meeres und verbringen einen entspannten Nachmittag in Dahab. Freuen Sie sich auf eine geführte Klosterbesichtigung, ein köstliches Mittagessen und freie Zeit, um den charmanten Küstenort zu erkunden.",
       "content": {
         "short_description": "Besuchen Sie das historische Katharinenkloster am Fuß der Sinai-Berge und verbringen Sie anschließend einen entspannten Nachmittag in Dahab am Roten Meer – inklusive geführtem Besuch und Mittagessen.",
-        "description": "Lassen Sie die geschäftige Resort-Atmosphäre von Scharm El-Scheich hinter sich und entdecken Sie auf einem unvergesslichen Ganztagesausflug zwei der faszinierendsten Reiseziele des Sinai.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDas Kloster liegt am Fuß des Berges Sinai und ist ein bemerkenswerter Ort voller Geschichte, Glauben und Architektur. Gemeinsam mit einem qualifizierten Ägyptologen entdecken Sie sein faszinierendes Erbe, bewundern jahrhundertealte religiöse Ikonen und Manuskripte und besuchen die Kapelle, die traditionell mit dem Brennenden Dornbusch in Verbindung gebracht wird.\n\nNach der Besichtigung fahren Sie weiter zur Küste des Roten Meeres und in den entspannten Ort Dahab. Hier weicht die Ruhe der Berge dem besonderen Charme des Meeres. Genießen Sie Ihr Mittagessen, bewundern Sie die Küstenlandschaft und nutzen Sie die freie Zeit, um Dahab in Ihrem eigenen Tempo zu erkunden.\n\nDie Kombination aus kulturellen Entdeckungen, beeindruckender Berglandschaft und entspannter Auszeit am Meer bietet Ihnen eine andere Perspektive auf den Sinai – jenseits der Strände von Scharm El-Scheich."
+        "description": "Lassen Sie die geschäftige Resort-Atmosphäre von Scharm El-Scheich hinter sich und entdecken Sie auf einem unvergesslichen Ganztagesausflug zwei der faszinierendsten Reiseziele des Sinai.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDas Kloster liegt am Fuß des Berges Sinai und ist ein bemerkenswerter Ort voller Geschichte, Glauben und Architektur. Gemeinsam mit einem qualifizierten Ägyptologen entdecken Sie sein faszinierendes Erbe, bewundern jahrhundertealte religiöse Ikonen und Manuskripte und besuchen die Kapelle, die traditionell mit dem Brennenden Dornbusch in Verbindung gebracht wird.\n\nNach der Besichtigung fahren Sie weiter zur Küste des Roten Meeres und in den entspannten Ort Dahab. Hier weicht die Ruhe der Berge dem besonderen Charme des Meeres. Genießen Sie Ihr Mittagessen, bewundern Sie die Küstenlandschaft und nutzen Sie die freie Zeit, um Dahab in Ihrem eigenen Tempo zu erkunden.\n\nDie Kombination aus kulturellen Entdeckungen, beeindruckender Berglandschaft und entspannter Auszeit am Meer bietet Ihnen eine andere Perspektive auf den Sinai – jenseits der Strände von Scharm El-Scheich.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erkunden Sie das Katharinenkloster, eine UNESCO-Welterbestätte.",
+            "sort_order": 1
+          },
+          {
+            "item": "Entdecken Sie die bemerkenswerte Geschichte des Klosters mit einem qualifizierten Ägyptologen-Guide.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie die Kapelle, die traditionell mit dem Brennenden Dornbusch verbunden wird.",
+            "sort_order": 3
+          },
+          {
+            "item": "Bewundern Sie alte religiöse Ikonen, historische Architektur und die friedliche Berglandschaft.",
+            "sort_order": 4
+          },
+          {
+            "item": "Genießen Sie eine landschaftlich reizvolle Fahrt durch die spektakuläre Wüste und die Berge des Sinai.",
+            "sort_order": 5
+          },
+          {
+            "item": "Fahren Sie nach Dahab zum Mittagessen und zu entspannter Freizeit am Roten Meer.",
+            "sort_order": 6
+          },
+          {
+            "item": "Die Abholoptionen für Sharm El Sheikh werden während der Buchung angezeigt.",
+            "sort_order": 7
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer in Sharm El Sheikh sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransport in einem modernen, klimatisierten Fahrzeug gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Qualifizierter Ägyptologen-Guide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Geführter Besuch des Katharinenklosters.",
+            "sort_order": 4
+          },
+          {
+            "item": "Mittagessen in Dahab.",
+            "sort_order": 5
+          },
+          {
+            "item": "Freizeit zur Erkundung von Dahab.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Steuern und Servicegebühren.",
+            "sort_order": 7
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Eintritt in das Klostermuseum (Heilige Sakristei), als optionales Extra verfügbar.",
+            "sort_order": 1
+          },
+          {
+            "item": "Getränke während des Mittagessens.",
+            "sort_order": 2
+          },
+          {
+            "item": "Persönliche Ausgaben und Einkäufe.",
+            "sort_order": 3
+          },
+          {
+            "item": "Trinkgelder.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": []
       },
       "duration": "Ganztägig (ca. 9 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -38,7 +122,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Katharinenkloster und Dahab: Tagesausflug ab Scharm El-Scheich",
       "seo_description": "Besichtigen Sie das Katharinenkloster mit einem Ägyptologen und genießen Sie anschließend Mittagessen und freie Zeit in Dahab.",
-      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Vollständige deutsche Tour-Unterinhalte aus der aktuellen englischen Quelle ergänzt; Abholangaben an die Buchungsbestätigung gebunden. Bei Delfinbeobachtungen wird keine Sichtung garantiert."
     },
     {
       "entity_type": "tour",
