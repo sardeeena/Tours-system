@@ -1187,7 +1187,31 @@
         "private.text.ff4b2739": "Max.:",
         "private.text.ff4def07": "Rote-Meer-App installieren",
         "private.text.ff566677": "Passwort aktualisiert",
-        "private.text.ff566f40": "Nachname "
+        "private.text.ff566f40": "Nachname ",
+        "category.boat-trips-island-tours.name": "Bootsausflüge und Insel-Touren",
+        "category.boat-trips-island-tours.description": "Entdecken Sie die Schönheit des Roten Meeres bei unvergesslichen Bootsausflügen, Insel-Erlebnissen, Yachtfahrten und entspannten Strandaufenthalten.",
+        "category.boat-trips-island-tours.aria": "Bootsausflüge und Insel-Touren ansehen",
+        "category.snorkeling-diving.name": "Schnorcheln und Tauchen",
+        "category.snorkeling-diving.description": "Erkunden Sie die Unterwasserwelt des Roten Meeres, entdecken Sie farbenprächtige Korallenriffe, schwimmen Sie zwischen tropischen Fischen und erleben Sie unvergessliche Schnorchel- und Tauchausflüge.",
+        "category.snorkeling-diving.aria": "Schnorchel- und Tauchausflüge ansehen",
+        "category.water-sports.name": "Wassersport",
+        "category.water-sports.description": "Bringen Sie mehr Action in Ihren Urlaub mit aufregenden Wassersportarten wie Parasailing, Bananenboot- und Tube-Fahrten sowie weiteren Aktivitäten auf dem Roten Meer.",
+        "category.water-sports.aria": "Wassersport-Ausflüge ansehen",
+        "category.desert-safaris.name": "Wüstensafaris",
+        "category.desert-safaris.description": "Entdecken Sie Ägyptens Wüstenlandschaften bei aufregenden Safaris, Besuchen in Beduinendörfern, Kamelritten, Sonnenuntergangserlebnissen und traditionellen Abendessen unter dem Sternenhimmel.",
+        "category.desert-safaris.aria": "Wüstensafaris ansehen",
+        "category.quad-biking-buggy-tours.name": "Quad- und Buggy-Touren",
+        "category.quad-biking-buggy-tours.description": "Spüren Sie den Nervenkitzel einer Fahrt mit dem Quad oder Strandbuggy durch die Wüste. Genießen Sie malerische Routen, Bergblicke und aufregende Offroad-Abenteuer.",
+        "category.quad-biking-buggy-tours.aria": "Quad- und Buggy-Touren ansehen",
+        "category.city-tours-sightseeing.name": "Stadtrundfahrten und Sightseeing",
+        "category.city-tours-sightseeing.description": "Entdecken Sie Ägyptens Städte, lokale Kultur, berühmte Sehenswürdigkeiten, traditionelle Märkte und verborgene Schätze bei abwechslungsreichen geführten Besichtigungen.",
+        "category.city-tours-sightseeing.aria": "Stadtrundfahrten und Sightseeing ansehen",
+        "category.cultural-historical-tours.name": "Kultur- und Geschichtstouren",
+        "category.cultural-historical-tours.description": "Entdecken Sie Ägyptens reiches Erbe und seine Geschichte anhand antiker Tempel, Klöster, Museen, archäologischer Stätten und unvergesslicher kultureller Erlebnisse.",
+        "category.cultural-historical-tours.aria": "Kultur- und Geschichtstouren ansehen",
+        "category.private-tours.name": "Private Touren",
+        "category.private-tours.description": "Entdecken Sie Ägypten in Ihrem eigenen Tempo mit exklusiven privaten Touren. Ob historische Sehenswürdigkeiten, das Rote Meer oder Wüstenabenteuer – genießen Sie individuelle Reiseverläufe, privaten Transport und persönlichen Service, abgestimmt auf Ihre Wünsche.",
+        "category.private-tours.aria": "Private Touren ansehen"
       }
     }
   ]
