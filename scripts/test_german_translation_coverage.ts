@@ -57,6 +57,8 @@ const ui = uiRecord.content as Record<string, string>;
 const privateKeys = Object.keys(ui).filter((key) => key.startsWith('private.text.'));
 const missingPrivateKeys = Object.keys(PRIVATE_UI_SOURCE_CATALOG).filter((key) => !(key in ui));
 console.log('GERMAN_PRIVATE_UI_SOURCE_MISSING=' + JSON.stringify(missingPrivateKeys.map((key) => ({ key, source: PRIVATE_UI_SOURCE_CATALOG[key] }))));
+const stalePrivateKeys = privateKeys.filter((key) => !(key in PRIVATE_UI_SOURCE_CATALOG));
+console.log('GERMAN_PRIVATE_UI_STALE=' + JSON.stringify(stalePrivateKeys));
 assert.equal(privateKeys.length, 1079, 'Every extracted private customer UI message must be translated.');
 assert.equal(Object.keys(ui).length, 1184, 'Public, category and private UI message coverage must reconcile.');
 assert.ok(Object.values(ui).every((value) => typeof value === 'string' && value.trim()), 'No UI translation may be empty.');
