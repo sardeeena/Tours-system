@@ -29,7 +29,79 @@
       "summary": "Beginnen Sie Ihren Urlaub in Hurghada mit einer entspannten und unkomplizierten Abholung am Flughafen. Ihr privater Fahrer erwartet Sie in der Ankunftshalle mit einem Namensschild und bringt Sie in einem modernen, klimatisierten Fahrzeug direkt zu Ihrem Hotel. Der Service ist rund um die Uhr verfügbar – ohne weitere Fahrgäste und ohne Warteschlange am Taxi.",
       "content": {
         "short_description": "Beginnen Sie Ihren Urlaub in Hurghada mit einer entspannten Abholung am Flughafen. Ihr privater Fahrer erwartet Sie in der Ankunftshalle mit einem Namensschild und bringt Sie in einem modernen, klimatisierten Fahrzeug direkt zu Ihrem Hotel. Rund um die Uhr verfügbar, ohne weitere Fahrgäste oder Taxiwarteschlange.",
-        "description": "Gestalten Sie Ihre Ankunft in Hurghada einfach und angenehm mit einem vorab organisierten privaten Flughafentransfer.\n\nNachdem Sie Ihr Gepäck abgeholt und die Zollkontrolle passiert haben, wartet Ihr Fahrer in der Ankunftshalle des Flughafens auf Sie und hält ein Schild mit Ihrem Namen. Sie müssen weder nach einem Taxi suchen noch einen Fahrpreis verhandeln oder auf andere Fahrgäste warten.\n\nGenießen Sie die direkte Fahrt zu Ihrem Hotel in einem privaten, klimatisierten Fahrzeug. Ihr Fahrer hilft Ihnen mit dem Gepäck und bringt Sie direkt zu Ihrer Unterkunft, damit Ihr Urlaub entspannt beginnen kann.\n\nDer Transferservice ist rund um die Uhr verfügbar. Ganz gleich, ob Ihr Flug früh am Morgen, am Nachmittag oder spät in der Nacht landet – die Abholung kann auf Ihre Ankunftszeit abgestimmt werden.\n\nVor Ihrer Reise erhalten Sie außerdem einen WhatsApp-Kontakt. So können Sie sich bei Bedarf leichter mit Ihrem Fahrer abstimmen. Wenn Sie vor der Ankunft im Hotel kurz in einem Geschäft Wasser oder andere wichtige Dinge kaufen möchten, können Sie unterwegs um einen kurzen Halt bitten.\n\nBuchen Sie Ihren Ankunftstransfer im Voraus und genießen Sie eine bequeme private Fahrt vom Flughafen Hurghada zu Ihrem Hotel – ganz ohne unnötige Verzögerungen."
+        "description": "Gestalten Sie Ihre Ankunft in Hurghada einfach und angenehm mit einem vorab organisierten privaten Flughafentransfer.\n\nNachdem Sie Ihr Gepäck abgeholt und die Zollkontrolle passiert haben, wartet Ihr Fahrer in der Ankunftshalle des Flughafens auf Sie und hält ein Schild mit Ihrem Namen. Sie müssen weder nach einem Taxi suchen noch einen Fahrpreis verhandeln oder auf andere Fahrgäste warten.\n\nGenießen Sie die direkte Fahrt zu Ihrem Hotel in einem privaten, klimatisierten Fahrzeug. Ihr Fahrer hilft Ihnen mit dem Gepäck und bringt Sie direkt zu Ihrer Unterkunft, damit Ihr Urlaub entspannt beginnen kann.\n\nDer Transferservice ist rund um die Uhr verfügbar. Ganz gleich, ob Ihr Flug früh am Morgen, am Nachmittag oder spät in der Nacht landet – die Abholung kann auf Ihre Ankunftszeit abgestimmt werden.\n\nVor Ihrer Reise erhalten Sie außerdem einen WhatsApp-Kontakt. So können Sie sich bei Bedarf leichter mit Ihrem Fahrer abstimmen. Wenn Sie vor der Ankunft im Hotel kurz in einem Geschäft Wasser oder andere wichtige Dinge kaufen möchten, können Sie unterwegs um einen kurzen Halt bitten.\n\nBuchen Sie Ihren Ankunftstransfer im Voraus und genießen Sie eine bequeme private Fahrt vom Flughafen Hurghada zu Ihrem Hotel – ganz ohne unnötige Verzögerungen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Privater Transfer in eine Richtung vom Flughafen Hurghada zu Ihrem Hotel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Begrüßung und Abholung in der Ankunftshalle.",
+            "sort_order": 2
+          },
+          {
+            "item": "Modernes, klimatisiertes Fahrzeug, das ausschließlich Ihrer Gruppe zur Verfügung steht.",
+            "sort_order": 3
+          },
+          {
+            "item": "Unterstützung mit dem Gepäck durch Ihren Fahrer.",
+            "sort_order": 4
+          },
+          {
+            "item": "24-Stunden-Service, auch bei späten Nacht- und frühen Morgenankünften.",
+            "sort_order": 5
+          },
+          {
+            "item": "Keine Mitreisenden, Taxischlangen oder Preisverhandlungen.",
+            "sort_order": 6
+          }
+        ],
+        "included": [
+          {
+            "item": "Privater Transfer in eine Richtung vom Flughafen Hurghada zu Ihrem Hotel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Privates, klimatisiertes Fahrzeug ausschließlich für Ihre Gruppe.",
+            "sort_order": 2
+          },
+          {
+            "item": "Begrüßung in der Ankunftshalle des Flughafens.",
+            "sort_order": 3
+          },
+          {
+            "item": "Gepäckhilfe.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle anfallenden Servicegebühren.",
+            "sort_order": 5
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Rücktransfer von Ihrem Hotel zum Flughafen Hurghada.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transfers zu Resorts außerhalb der Stadt Hurghada.",
+            "sort_order": 2
+          },
+          {
+            "item": "Zusätzliche Stopps oder verlängerte Einkaufszeit.",
+            "sort_order": 3
+          },
+          {
+            "item": "Speisen, Getränke und persönliche Einkäufe.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": []
       },
       "duration": "30 Minuten",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
