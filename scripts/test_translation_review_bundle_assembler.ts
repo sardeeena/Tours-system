@@ -6,7 +6,7 @@ const uiChecksum = 'b'.repeat(64);
 const source = {
   schema_version: 1,
   records: [
-    { entity_type: 'tour', entity_key: 'tour-1', source_checksum: checksum, source: { id: 'tour-1', itinerary: [{ time: '10:00', title: 'Start', description: 'Source' }], highlights: [{ item: 'Source highlight' }], included: [], excluded: [], faqs: [] } },
+    { entity_type: 'tour', entity_key: 'tour-1', source_checksum: checksum, source: { id: 'tour-1', pickup_info: 'Source pickup', cancellation_policy: 'Source cancellation', age_restrictions: null, itinerary: [{ time: '10:00', title: 'Start', description: 'Source' }], highlights: [{ item: 'Source highlight' }], included: [], excluded: [], faqs: [] } },
     { entity_type: 'ui_catalog', entity_key: 'site-ui', source_checksum: uiChecksum, source: { id: 'site-ui' } },
   ],
 };
@@ -15,7 +15,7 @@ const draft = {
   status: 'translation-review-draft',
   source_project: 'uvtbtpxtrrmaublrztgv',
   records: [
-    { entity_type: 'tour', entity_key: 'tour-1', translated_slug: 'tour-eins', title: 'Tour', content: { description: 'Beschreibung', itinerary: [{ time: '10:00', title: 'Start', description: 'Beschreibung', sort_order: 1 }], highlights: [{ item: 'Höhepunkt', sort_order: 1 }], included: [], excluded: [], faqs: [] } },
+    { entity_type: 'tour', entity_key: 'tour-1', translated_slug: 'tour-eins', title: 'Tour', pickup_info: 'Prise en charge', cancellation_policy: 'Annulation', content: { description: 'Beschreibung', itinerary: [{ time: '10:00', title: 'Start', description: 'Beschreibung', sort_order: 1 }], highlights: [{ item: 'Höhepunkt', sort_order: 1 }], included: [], excluded: [], faqs: [] } },
     { entity_type: 'ui_catalog', entity_key: 'site-ui', title: 'Interface messages', content: {
       'category.boat-trips-island-tours.name': 'Bootsausflüge und Insel-Touren',
       'category.boat-trips-island-tours.description': 'Entdecken Sie das Rote Meer.',
@@ -27,6 +27,8 @@ const draft = {
 const result = assembleTranslationReviewBundle(source, [draft], 'de');
 assert.equal(result.records.length, 2, 'Category drafts are represented through the checksum-bound UI catalog, not imported as unsupported rows');
 assert.equal(result.records[0].source_checksum, checksum);
+assert.equal(result.records[0].content.pickupInfo, 'Prise en charge');
+assert.equal(result.records[0].content.cancellationPolicy, 'Annulation');
 assert.equal(result.records[1].source_checksum, uiChecksum);
 assert.equal(result.records[1].locale, 'de');
 assert.throws(() => assembleTranslationReviewBundle(source, [{ ...draft, records: [{ ...draft.records[1], content: {} }, draft.records[2]] }], 'de'), /missing its name translation/);
