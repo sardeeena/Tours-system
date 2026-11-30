@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const expectedByLocale = {
   fr: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
   nl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
-  pl: { total: 114, tour: 28, blog_post: 50, destination: 7, static_page: 10, communication_template: 18, ui: 1178, privateUi: 1097, publicUi: 81 },
+  pl: { total: 114, tour: 28, blog_post: 50, destination: 7, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
 };
 
 for (const [locale, expected] of Object.entries(expectedByLocale)) {
@@ -55,6 +55,10 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   assert.equal(bundle.coverage.public_ui_messages, expected.publicUi, `${locale} public UI coverage`);
   if (locale === 'fr') {
     assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'French category UI translations');
+  if (locale === 'pl') {
+    assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'Polish category UI translations');
+    assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
+  }
     for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
       const variables = template.content.variables || [];
       const text = (template.content.subject || '') + '\n' + (template.content.body_text || '');
