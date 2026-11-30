@@ -1225,7 +1225,8 @@
       "source_slug": "afternoon-desert-safari-with-echo-mountains-bedouin-village",
       "pickup_info": "La prise en charge à l’hôtel est incluse pour tous les hôtels situés dans la ville de Charm el-Cheikh.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+      "review_note": "Un texte source de la liste des points forts est tronqué à « instructio ». La version française restitue le sens identifiable, mais le texte anglais doit être corrigé avant publication."
     },
     {
       "entity_type": "tour",
@@ -1328,15 +1329,15 @@
             "sort_order": 8
           },
           {
-            "time": "00",
+            "time": "Note",
             "title": "Remarque très importante",
             "description": "Tous les horaires et toutes les activités sont indicatifs et peuvent varier selon le programme de l’excursion.",
             "sort_order": 9
           },
           {
-            "time": "11:00",
-            "title": "Nouvelle étape",
-            "description": "Brève description de l’activité.",
+            "time": "À confirmer",
+            "title": "Étape à confirmer",
+            "description": "La source contient un intitulé provisoire sans détail d’activité. Le contenu exact de cette étape doit être confirmé avant publication.",
             "sort_order": 10
           }
         ],
@@ -1520,7 +1521,8 @@
       "source_slug": "cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh",
       "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus depuis tous les hôtels de Charm el-Cheikh.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+      "review_note": "L’itinéraire source contient une étape provisoire (« New Stop » / « Brief description of activity »). Confirmer et remplacer cette étape avant publication."
     },
     {
       "entity_type": "tour",
@@ -3983,7 +3985,8 @@
       "source_slug": "orange-bay-island-boat-trip-from-hurghada",
       "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus pour tous les hôtels de la ville de Hurghada. Des frais de transfert supplémentaires s’appliquent pour les hôtels situés à El Gouna, Safaga, dans la baie de Makadi, à Sahl Hasheesh, à Marsa Alam et dans toute autre zone en dehors de la ville de Hurghada.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+      "review_note": "La FAQ source sur les frais d’entrée à Orange Bay ne contient pas de réponse. Confirmer si ces frais sont inclus dans l’option choisie avant publication."
     },
     {
       "entity_type": "tour",
@@ -7174,7 +7177,7 @@
       "seo_description": "Explorez Hurghada à cheval entre mer et désert. Balade d’une ou deux heures, moniteur professionnel et transferts depuis votre hôtel.",
       "content": {
         "title": "Balade à cheval à Hurghada : aventure entre mer et désert",
-        "description": "# Découvrez Hurghada à cheval, entre la mer Rouge et le désert\n\nEnvie de vivre une expérience différente pendant votre séjour à Hurghada ? Éloignez-vous de l’agitation des stations balnéaires et découvrez la beauté de la côte égyptienne de la mer Rouge sous un autre angle.\n\nCette aventure équestre associe la tranquillité du désert aux magnifiques paysages du littoral. Parcourez les étendues de sable, profitez des vues sur la mer et découvrez le lien unique entre le cheval et son cavalier.\n\n## Une expérience adaptée à tous les niveaux\n\nQue vous soyez cavalier expérimenté ou débutant, cette activité accueille différents niveaux. Un moniteur professionnel vous accompagne, vous explique les consignes de sécurité et vous aide à vous sentir à l’aise avant le départ.\n\n## Balade de 2 heures entre mer, désert et baignade à cheval\n\nProlongez l’aventure et terminez par une expérience particulière : entrer dans la mer Rouge avec votre cheval pour nager à ses côtés.\n\n## Transferts confortables depuis l’hôtel\n\nL’expérience comprend le transport aller-retour climatisé depuis les hôtels du centre de Hurghada. Après votre balade, détendez-vous pendant le trajet de retour.\n\nEn couple, entre amis ou en famille, cette balade à cheval est une belle façon de découvrir les paysages naturels de Hurghada.\n\nRéservez votre aventure avec Awesome Adventure Tours et créez un souvenir de vacances inoubliable !",
+        "description": "# Découvrez Hurghada à cheval, entre la mer Rouge et le désert\n\nEnvie de vivre une expérience différente pendant votre séjour à Hurghada ? Éloignez-vous de l’agitation des stations balnéaires et découvrez la beauté de la côte égyptienne de la mer Rouge sous un autre angle.\n\nCette aventure équestre associe la tranquillité du désert aux magnifiques paysages du littoral. Parcourez les étendues de sable, profitez des vues sur la mer et découvrez le lien unique entre le cheval et son cavalier.\n\n## Une expérience adaptée à tous les niveaux\n\nQue vous soyez cavalier expérimenté ou débutant, cette activité accueille différents niveaux. Un moniteur professionnel vous accompagne, vous explique les consignes de sécurité et vous aide à vous sentir à l’aise avant le départ.\n\n## Balade de 2 heures entre mer, désert et baignade à cheval\n\nProlongez l’aventure et terminez par une expérience particulière : entrer dans la mer Rouge avec votre cheval pour nager à ses côtés.\n\n## Options de transfert depuis l’hôtel\n\nLa prise en charge et le retour à l’hôtel sont inclus pour les hôtels du centre de Hurghada uniquement si cette option est confirmée lors de la réservation. Des frais supplémentaires peuvent s’appliquer dans les zones voisines. Après votre balade, détendez-vous pendant le trajet de retour si le transfert a été confirmé.\n\nEn couple, entre amis ou en famille, cette balade à cheval est une belle façon de découvrir les paysages naturels de Hurghada.\n\nRéservez votre aventure avec Awesome Adventure Tours et créez un souvenir de vacances inoubliable !",
         "durationLabel": "2 heures",
         "highlights": [
           {
@@ -7198,7 +7201,7 @@
             "sort_order": 5
           },
           {
-            "item": "Prise en charge et retour pratiques à votre hôtel.",
+            "item": "Les options de prise en charge et de retour sont indiquées lors de la réservation.",
             "sort_order": 6
           },
           {
@@ -7209,8 +7212,8 @@
         "itinerary": [
           {
             "time": "11:00",
-            "title": "Prise en charge à l’hôtel",
-            "description": "Profitez d’une prise en charge pratique à votre hôtel à Hurghada dans un véhicule climatisé.",
+            "title": "Détails du rendez-vous et du transfert",
+            "description": "La prise en charge et le retour à l’hôtel sont inclus pour les hôtels du centre de Hurghada uniquement si cette option est confirmée lors de la réservation. Des frais supplémentaires peuvent s’appliquer dans les zones voisines.",
             "sort_order": 1
           },
           {
@@ -7240,13 +7243,13 @@
           {
             "time": "14:00",
             "title": "Transfert de retour",
-            "description": "Après la balade, retournez au centre puis profitez d’un transport confortable jusqu’à votre hôtel.",
+            "description": "Après la balade, retournez au centre. Le transfert vers votre hôtel est effectué uniquement s’il a été confirmé lors de la réservation.",
             "sort_order": 6
           }
         ],
         "included": [
           {
-            "item": "Prise en charge et retour à l’hôtel dans le centre de Hurghada.",
+            "item": "La prise en charge et le retour à l’hôtel sont inclus pour les hôtels du centre de Hurghada uniquement si cette option est confirmée lors de la réservation. Des frais supplémentaires peuvent s’appliquer dans les zones voisines.",
             "sort_order": 1
           },
           {
@@ -7345,7 +7348,7 @@
           },
           {
             "question": "Le transport depuis l’hôtel est-il inclus ?",
-            "answer": "Oui. Le transport aller-retour climatisé est inclus pour les hôtels du centre de Hurghada. Des frais supplémentaires s’appliquent à certaines zones voisines.",
+            "answer": "La prise en charge et le retour à l’hôtel sont inclus pour les hôtels du centre de Hurghada uniquement si cette option est confirmée lors de la réservation. Des frais supplémentaires peuvent s’appliquer dans les zones voisines.",
             "section": "faq",
             "sort_order": 10
           },
@@ -7417,7 +7420,7 @@
           },
           {
             "question": "Quels sont les horaires de départ disponibles ?",
-            "answer": "Les horaires proposés sont notamment 11:00, 12:00 et 15:00. L’heure exacte de prise en charge à l’hôtel dépend de votre emplacement.",
+            "answer": "Les horaires proposés sont notamment 11:00, 12:00 et 15:00. L’heure exacte de prise en charge, si elle est confirmée pour votre hôtel, dépend de votre emplacement et sera indiquée lors de la réservation.",
             "section": "faq",
             "sort_order": 22
           }
@@ -7439,7 +7442,7 @@
       },
       "pickup_info": "Lieu de prise en charge : votre hôtel à Hurghada.\n\nZone de prise en charge incluse :\nCentre de Hurghada.\n\nZones de transfert avec supplément :\n- Baie de Makadi\n- Sahl Hasheesh\n- El Gouna\n- Baie de Soma\n- Safaga",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "review_note": "La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication. La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication."
+      "review_note": "La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication. La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication. La prise en charge et le retour sont limités aux hôtels du centre de Hurghada et doivent être confirmés lors de la réservation; les zones voisines peuvent entraîner un supplément."
     },
     {
       "entity_type": "tour",
@@ -7489,37 +7492,37 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Prise en charge à l’hôtel",
             "description": "Retrouvez votre guide privé et votre chauffeur à votre hôtel de Louxor, puis rejoignez la rive ouest dans un véhicule climatisé.",
             "sort_order": 1
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Vallée des Rois",
             "description": "Explorez la nécropole royale et découvrez les tombeaux décorés des pharaons de l’Égypte ancienne.",
             "sort_order": 2
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Vallée des Reines",
             "description": "Visitez le lieu de sépulture des reines royales et découvrez le célèbre tombeau de Néfertari.",
             "sort_order": 3
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Temple d’Hatchepsout",
             "description": "Admirez les impressionnantes terrasses du temple et découvrez la vie et l’héritage de la reine Hatchepsout.",
             "sort_order": 4
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Colosses de Memnon",
             "description": "Arrêtez-vous devant les deux statues monumentales et prenez des photos mémorables.",
             "sort_order": 5
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Déjeuner et retour",
             "description": "Savourez un déjeuner égyptien dans un restaurant local avant votre transfert privé de retour à l’hôtel.",
             "sort_order": 6
@@ -7681,7 +7684,8 @@
           "bookNow": "Réserver maintenant",
           "browseMore": "Voir d’autres excursions"
         }
-      }
+      },
+      "review_note": "Tous les horaires de l’itinéraire source sont indiqués à 00:00. Confirmer les horaires réels avant publication."
     },
     {
       "entity_type": "tour",
@@ -7739,55 +7743,55 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Point de rendez-vous à Louxor",
             "description": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
             "sort_order": 1
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Première étape – Temple de Karnak",
             "description": "Visitez l’un des complexes religieux antiques les plus impressionnants d’Égypte. Découvrez ses colonnes monumentales, ses cours historiques et son architecture remarquable tout en apprenant son importance dans la civilisation égyptienne ancienne.",
             "sort_order": 2
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Pause déjeuner",
             "description": "Faites une pause dans un restaurant local à Louxor et profitez d’un déjeuner avant de poursuivre votre excursion.",
             "sort_order": 3
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Promenade facultative en felouque sur le Nil",
             "description": "Choisissez une traversée traditionnelle en felouque sur le Nil. Détendez-vous sur l’eau et admirez les beaux paysages de Louxor.",
             "sort_order": 4
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Vallée des Rois",
             "description": "Découvrez l’ancienne nécropole des pharaons d’Égypte. Visitez les tombeaux sélectionnés et admirez leurs peintures murales colorées et leurs hiéroglyphes détaillés.",
             "sort_order": 5
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Temple de la reine Hatchepsout",
             "description": "Explorez cet extraordinaire temple construit dans les falaises de Deir el-Bahari. Découvrez son architecture unique et l’histoire de la remarquable souveraine qui l’a fait construire.",
             "sort_order": 6
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "Colosses de Memnon",
             "description": "Arrêtez-vous devant les deux immenses statues d’Amenhotep III. Votre guide vous expliquera leur histoire et leur rôle dans la protection de l’ancien complexe royal.",
             "sort_order": 7
           },
           {
-            "time": "00:00",
-            "title": "Point de rendez-vous à Louxor",
-            "description": "Après la visite, profitez d’un transfert confortable vers votre hôtel à Louxor.",
+            "time": "À confirmer",
+            "title": "Fin de l’excursion – retour à confirmer",
+            "description": "Aucun transfert de retour vers l’hôtel n’est actuellement confirmé. Veuillez vérifier les modalités du retour et le lieu de rendez-vous avant de réserver.",
             "sort_order": 8
           },
           {
-            "time": "00:00",
+            "time": "À confirmer",
             "title": "À noter",
             "description": "L’ordre de l’itinéraire peut changer selon les conditions locales et l’organisation de l’excursion. La promenade en felouque sur le Nil est facultative et n’est pas comprise dans le prix.",
             "sort_order": 9
