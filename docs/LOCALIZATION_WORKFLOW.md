@@ -62,3 +62,18 @@ This workflow is the governing publication gate for managed translations. Before
 ## Live publication-state addendum — 29 November 2026
 
 The German repository review bundle now contains complete draft coverage for the current published source counts: 28 tours, 5 destinations, 8 categories represented through the UI catalogue, 51 blog posts, 10 static pages, 18 communication templates and 1,184 UI messages. The German drafts remain unpublished and have not been written to production. Other language review bundles are drafts only and are not live translations. Do not expose a locale-prefixed page as translated until all public content, private customer UI, communication templates, SEO metadata and slugs have been reviewed, assembled against current source checksums, published and tested. Arabic remains blocked by the legacy locale allowlist and booking-locale database constraint until those are reconciled.
+
+## German review status and source blockers
+
+The German review drafts now include the full five related tour datasets for every published tour: itinerary, highlights, inclusions, exclusions and FAQs. Their per-tour array counts were compared with the current production source and match for all 28 tours. The 51 translated blog-post IDs also match the current published/scheduled source set exactly. The German coverage test checks record counts, category-to-UI mapping, placeholder preservation, static-page section coverage, canonical slugs and tour sub-content arrays.
+
+Do not publish German until these source-content issues have been corrected or explicitly approved:
+
+- Tour `17e6cedc-b281-4528-a42b-35faee49ac57` contains a placeholder itinerary stop ("New Stop" / "Brief description of activity").
+- Tour `b3524f6e-ef5a-4585-ae5a-d6569e3a1468` has a truncated English highlight ending at "instructio".
+- Tour `9d5ffc61-a204-4fcc-9f8c-e10b3499dfa9` has every itinerary time stored as `00:00`.
+- Tour `b4ef01ac-9971-441f-a8af-fcea73e4a0cb` has conflicting pickup data (`pickup_available=false` but source copy advertises hotel pickup) and conflicting cancellation statements. The German draft does not promise pickup or free cancellation.
+- Tour `c343a962-c9b3-4789-8a2d-a260e1d4c2ce` has an age/pricing inconsistency: minimum riding age is 4, while child pricing is listed for ages 6–11.
+- Tour `d55aaf3f-582c-4207-b7dc-ee67f92a3677` has an unanswered FAQ about the Orange Bay entrance fee.
+
+The German drafts remain review-only. No production translation rows have been written. GitHub currently reports no workflow runs or combined status checks for the latest PR head, so automated CI is not verified green.
