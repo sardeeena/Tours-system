@@ -6462,8 +6462,11 @@ async function startServer() {
         index: false,
         maxAge: '1h',
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+          if (filePath.endsWith('/robots.txt') || filePath.endsWith('robots.txt') || filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+            // The robots.txt release marker is used by deployment verification. Never let a CDN/browser cache a prior build's placeholder or SHA.
             res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('CDN-Cache-Control', 'no-store');
+            res.setHeader('Surrogate-Control', 'no-store');
           } else if (filePath.includes('/assets/')) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           }
