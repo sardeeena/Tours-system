@@ -52,12 +52,15 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
         blockers.push(key + ' is absent from the current source export or has no valid SHA-256 checksum');
         continue;
       }
-      if (!draft.translated_slug || !/^[a-z0-9-]+$/.test(draft.translated_slug)) {
-        blockers.push(key + ' has a missing or non-canonical translated slug');
-      } else {
-        const slugKey = draft.entity_type + ':' + draft.translated_slug;
-        if (seenSlugs.has(slugKey)) blockers.push('duplicate translated slug: ' + slugKey);
-        seenSlugs.add(slugKey);
+      if (draft.entity_type !== 'ui_catalog') {
+        if (!draft.translated_slug || !/^[a-z0-9-]+$/.test(draft.translated_slug)) {
+          blockers.push(key + ' has a missing or non-canonical translated slug');
+        } else {
+          const slugKey = draft.entity_type + ':' + draft.translated_slug;
+          if (seenSlugs.has(slugKey)) blockers.push('duplicate translated slug: ' + slugKey);
+          seenSlugs.add(slugKey);
+        }
+  
       }
       if (draft.entity_type === 'tour') {
         const sourceContent = source.source as Record<string, unknown>;
