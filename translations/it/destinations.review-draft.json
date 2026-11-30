@@ -1,0 +1,102 @@
+{
+  "locale": "it",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "destination",
+      "entity_key": "689b5e4f-8168-4713-9181-9ebcbd884a7a",
+      "source_slug": "cairo",
+      "translated_slug": "il-cairo",
+      "title": "Il Cairo",
+      "summary": "Piramidi, storia antica e cultura egiziana",
+      "seo_title": "Il Cairo: piramidi, storia e cultura egiziana",
+      "seo_description": "Scopri Il Cairo, le piramidi di Giza, la Grande Sfinge, il Grande Museo Egizio, le moschee storiche e i vivaci souk.",
+      "content": {
+        "title": "Il Cairo",
+        "description": "Scopri Il Cairo, la vivace capitale dell’Egitto, dove le meraviglie dell’antichità incontrano la vita urbana moderna. Visita le celebri piramidi di Giza, la Grande Sfinge, il Grande Museo Egizio, le moschee storiche e i vivaci souk. Immergiti nella storia egiziana, nella cucina locale e in esperienze culturali indimenticabili.",
+        "tagline": "Piramidi, storia antica e cultura egiziana",
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più"
+        }
+      }
+    },
+    {
+      "entity_type": "destination",
+      "entity_key": "88d0f219-2819-4ff8-a6ce-01d7682296d0",
+      "source_slug": "el-gouna",
+      "translated_slug": "el-gouna",
+      "title": "El Gouna",
+      "summary": "Lagune turchesi, spiagge e vita in marina",
+      "seo_title": "El Gouna: lagune, spiagge e attività sul Mar Rosso",
+      "seo_description": "Scopri El Gouna, le sue lagune turchesi, le spiagge, il porto turistico, lo snorkeling, il kitesurf e le escursioni in barca.",
+      "content": {
+        "title": "El Gouna",
+        "description": "Scopri El Gouna, una splendida località balneare sulla costa egiziana del Mar Rosso, famosa per le lagune turchesi, le spiagge sabbiose, i resort di alto livello, il porto turistico, gli sport acquatici e i vivaci ristoranti. Goditi escursioni in barca, snorkeling, kitesurf e momenti di relax sul mare.",
+        "tagline": "Lagune turchesi, spiagge e vita in marina",
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più"
+        }
+      }
+    },
+    {
+      "entity_type": "destination",
+      "entity_key": "985fd0a3-6b7a-4e0f-b535-cff4aa4ac0be",
+      "source_slug": "hurghada",
+      "translated_slug": "hurghada",
+      "title": "Hurghada",
+      "summary": "Scopri le meraviglie del Mar Rosso",
+      "seo_title": "Hurghada: escursioni, spiagge e avventure sul Mar Rosso",
+      "seo_description": "Organizza il tuo soggiorno a Hurghada: snorkeling, immersioni, safari nel deserto, escursioni alle isole e crociere al tramonto.",
+      "content": {
+        "title": "Hurghada",
+        "description": "Scopri Hurghada, una delle destinazioni più amate dell’Egitto sul Mar Rosso, famosa per le acque cristalline, le colorate barriere coralline, le spiagge dorate e i resort di fama internazionale. Vivi indimenticabili esperienze di snorkeling e immersione, emozionanti safari nel deserto, escursioni alle isole e crociere al tramonto. Che tu cerchi relax, avventura o attività per tutta la famiglia, Hurghada ti offre una vacanza da ricordare.",
+        "tagline": "Scopri le meraviglie del Mar Rosso",
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più"
+        }
+      }
+    },
+    {
+      "entity_type": "destination",
+      "entity_key": "b58b8665-3870-4674-96ea-e3c22fed426e",
+      "source_slug": "luxor",
+      "translated_slug": "luxor",
+      "title": "Luxor",
+      "summary": "Alla scoperta dell’antico Egitto e delle sue meraviglie senza tempo",
+      "seo_title": "Luxor: templi antichi e Valle dei Re",
+      "seo_description": "Visita Luxor, il complesso di Karnak, il tempio di Hatshepsut e la Valle dei Re con escursioni guidate in Egitto.",
+      "content": {
+        "title": "Luxor",
+        "description": "Esplora Luxor, una delle destinazioni storiche più straordinarie dell’Egitto. Scopri il maestoso complesso di Karnak, il Tempio di Luxor, la Valle dei Re e il Tempio di Hatshepsut. Partecipa a visite guidate dedicate alla storia, a crociere sul Nilo e a indimenticabili voli in mongolfiera sopra gli antichi monumenti.",
+        "tagline": "Alla scoperta dell’antico Egitto e delle sue meraviglie senza tempo",
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più"
+        }
+      }
+    },
+    {
+      "entity_type": "destination",
+      "entity_key": "ffcc83a6-2dc4-4990-91bb-1d72450755c2",
+      "source_slug": "sharm-el-sheikh",
+      "translated_slug": "sharm-el-sheikh",
+      "title": "Sharm el-Sheikh",
+      "summary": "Scopri la magia del Mar Rosso",
+      "seo_title": "Sharm el-Sheikh: immersioni, spiagge e safari nel deserto",
+      "seo_description": "Esplora Sharm el-Sheikh: barriere coralline, snorkeling, immersioni, spiagge, safari nel deserto e tramonti sul Mar Rosso.",
+      "content": {
+        "title": "Sharm el-Sheikh",
+        "description": "Scopri Sharm el-Sheikh, una delle destinazioni più rinomate dell’Egitto sul Mar Rosso, famosa per le acque cristalline, le colorate barriere coralline, le spiagge dorate e i resort di lusso. Vivi indimenticabili esperienze di snorkeling e immersione, emozionanti safari nel deserto e spettacolari tramonti. Che tu cerchi avventura o relax, Sharm el-Sheikh è una meta ideale.",
+        "tagline": "Scopri la magia del Mar Rosso",
+        "paragraphs": [],
+        "labels": {
+          "browseMore": "Scopri di più"
+        }
+      }
+    }
+  ]
+}
