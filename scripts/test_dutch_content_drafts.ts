@@ -76,7 +76,7 @@ const ui = records.find((record) => record.entity_type === 'ui_catalog');
 const publicContent = publicDraft.records[0].content;
 const privateContent = privateReference.content;
 const privateUi = Object.fromEntries(Object.entries(ui.content).filter(([k]) => k.startsWith('private.text.')));
-assert.equal(Object.keys(publicContent).length, 81);
+assert.equal(Object.keys(publicContent).length, 105);
 assert.deepEqual(Object.keys(publicContent).sort(), Object.keys(TRANSLATIONS.en).sort());
 assert.deepEqual(Object.keys(TRANSLATIONS.nl).sort(), Object.keys(TRANSLATIONS.en).sort());
 for (const [k, v] of Object.entries(TRANSLATIONS.nl)) {
