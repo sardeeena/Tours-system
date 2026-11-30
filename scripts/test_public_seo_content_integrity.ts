@@ -93,7 +93,7 @@ assert.ok(!seoConfig.includes('images.unsplash.com'), 'SEO defaults do not refer
 assert.ok(hero.includes('loading="eager"') && hero.includes('fetchPriority="high"'), 'the single hero image is loaded with high priority');
 assert.doesNotMatch(hero, /CINEMATIC_SLIDES|currentSlideIndex|previousSlideIndex|setInterval|new Image\(/, 'hero has no rotating slides or speculative image downloads');
 assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-content-enter/, 'hero does not retain removed slideshow animation classes');
-const heroImageUrl = media.match(/HERO_IMAGE_URL\\s*=\\s*['"]([^'"]+)['"]/)?.[1];
+const heroImageUrl = media.match(/HERO_IMAGE_URL\s*=\s*['"]([^'"]+)['"]/)?.[1];
 const html = read('../index.html');
 assert.ok(
   heroImageUrl &&
