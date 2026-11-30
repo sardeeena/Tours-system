@@ -93,8 +93,17 @@ assert.ok(!seoConfig.includes('images.unsplash.com'), 'SEO defaults do not refer
 assert.ok(hero.includes('loading="eager"') && hero.includes('fetchPriority="high"'), 'the single hero image is loaded with high priority');
 assert.doesNotMatch(hero, /CINEMATIC_SLIDES|currentSlideIndex|previousSlideIndex|setInterval|new Image\(/, 'hero has no rotating slides or speculative image downloads');
 assert.doesNotMatch(hero, /hero-background-enter|hero-background-exit|hero-content-enter/, 'hero does not retain removed slideshow animation classes');
-assert.ok(read('../index.html').includes('href="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'HTML preloads the same single hero image used by the component');
-assert.ok(read('../index.html').includes('property="og:image" content="https://uvtbtpxtrrmaublrztgv.supabase.co/storage/v1/object/public/tour-media/tours/1794701564858-yfp2o4-White_island.webp"'), 'static Open Graph metadata reuses the first-party hero image');
+const heroImageUrl = media.match(/HERO_IMAGE_URL\\s*=\\s*['"]([^'"]+)['"]/)?.[1];
+const html = read('../index.html');
+assert.ok(
+  heroImageUrl &&
+  html.includes('href="' + heroImageUrl + '"') &&
+  html.includes('imagesrcset="' + heroImageUrl.replace('/optimized/1600/', '/optimized/800/') + ' 800w, ' + heroImageUrl + ' 1600w"') &&
+  html.includes('imagesizes="100vw"') &&
+  html.includes('fetchpriority="high"'),
+  'HTML preloads the same responsive hero image candidates used by the component'
+);
+assert.ok(heroImageUrl && html.includes('property="og:image" content="' + heroImageUrl + '"'), 'static Open Graph metadata reuses the first-party hero image');
 assert.ok(server.includes('let pageImage = HERO_IMAGE_URL'), 'server-rendered metadata defaults to the first-party hero image');
 
 assert.match(tourService, /if \(toursError\)[\s\S]*?throw new Error\(`Unable to calculate published excursion counts:/, 'destination count failures are surfaced instead of silently showing zero');
