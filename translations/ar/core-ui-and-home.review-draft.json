@@ -108,7 +108,31 @@
         "footer.allRights": "جميع الحقوق محفوظة.",
         "pwa.installApp": "تثبيت التطبيق",
         "pwa.saveToPhone": "حفظ على الهاتف",
-        "pwa.installSubtitle": "وصول سريع إلى قسائم الرحلات والحجوزات"
+        "pwa.installSubtitle": "وصول سريع إلى قسائم الرحلات والحجوزات",
+        "category.boat-trips-island-tours.name": "رحلات القوارب والجزر",
+        "category.boat-trips-island-tours.description": "اكتشف جمال البحر الأحمر من خلال الرحلات البحرية وزيارات الجزر ورحلات اليخوت وأوقات الاسترخاء على الشاطئ.",
+        "category.boat-trips-island-tours.aria": "استعرض رحلات القوارب وزيارات الجزر",
+        "category.snorkeling-diving.name": "السنوركلينج والغوص",
+        "category.snorkeling-diving.description": "استكشف عالم البحر الأحمر تحت الماء، وشاهد الشعاب المرجانية الملونة، واسبح بين الأسماك الاستوائية، واستمتع بتجارب لا تُنسى للسنوركلينج والغوص.",
+        "category.snorkeling-diving.aria": "استعرض رحلات السنوركلينج والغوص",
+        "category.water-sports.name": "الرياضات المائية",
+        "category.water-sports.description": "أضف المزيد من الحماس إلى عطلتك مع أنشطة مثل الباراسيلينج وركوب الموزة والألعاب المطاطية المسحوبة بالقارب وغيرها من الأنشطة الترفيهية في البحر الأحمر.",
+        "category.water-sports.aria": "استعرض الرياضات والأنشطة المائية",
+        "category.desert-safaris.name": "رحلات السفاري الصحراوية",
+        "category.desert-safaris.description": "اكتشف المناظر الصحراوية في مصر من خلال رحلات السفاري وزيارة القرى البدوية وركوب الجمال وتجارب الغروب والعشاء التقليدي تحت النجوم.",
+        "category.desert-safaris.aria": "استعرض رحلات السفاري الصحراوية",
+        "category.quad-biking-buggy-tours.name": "رحلات الدراجات الرباعية والباگي",
+        "category.quad-biking-buggy-tours.description": "عِش أجواء المغامرة بقيادة دراجة رباعية أو عربة باگي في الصحراء، واستمتع بالمسارات الخلابة وإطلالات الجبال وتجارب القيادة خارج الطرق الممهدة.",
+        "category.quad-biking-buggy-tours.aria": "استعرض رحلات الدراجات الرباعية والباگي",
+        "category.city-tours-sightseeing.name": "جولات المدن والمعالم السياحية",
+        "category.city-tours-sightseeing.description": "اكتشف المدن المصرية وثقافتها المحلية ومعالمها الشهيرة وأسواقها التقليدية والأماكن الأقل شهرة من خلال جولات بصحبة مرشد.",
+        "category.city-tours-sightseeing.aria": "استعرض جولات المدن وزيارات المعالم",
+        "category.cultural-historical-tours.name": "الجولات الثقافية والتاريخية",
+        "category.cultural-historical-tours.description": "تعرّف على تاريخ مصر وتراثها الغني من خلال المعابد القديمة والأديرة والمتاحف والمواقع الأثرية والتجارب الثقافية.",
+        "category.cultural-historical-tours.aria": "استعرض الجولات الثقافية والتاريخية",
+        "category.private-tours.name": "الجولات الخاصة",
+        "category.private-tours.description": "اكتشف مصر بالوتيرة التي تناسبك من خلال جولات خاصة إلى المواقع التاريخية أو البحر الأحمر أو الصحراء، مع مسارات مخصصة ونقل خاص وخدمة مخصصة وفق تفضيلاتك.",
+        "category.private-tours.aria": "استعرض الجولات الخاصة"
       }
     }
   ]
