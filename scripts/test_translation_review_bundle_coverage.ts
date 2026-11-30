@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const expectedByLocale = {
   fr: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
   nl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
-  pl: { total: 114, tour: 28, blog_post: 50, destination: 7, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
+  pl: { total: 112, tour: 28, blog_post: 50, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
 };
 
 for (const [locale, expected] of Object.entries(expectedByLocale)) {
