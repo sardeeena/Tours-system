@@ -151,7 +151,7 @@ const sinaiAdventure = records.find((record) => record.entity_type === 'tour' &&
 assert.equal(sinaiAdventure.content.itinerary.length, 9, 'Sinai Adventure preserves all source itinerary steps');
 assert.equal(sinaiAdventure.content.faqs.length, 12, 'Sinai Adventure preserves all source FAQ and information rows');
 const cairoDayTrip = records.find((record) => record.entity_type === 'tour' && record.entity_key === '17e6cedc-b281-4528-a42b-35faee49ac57');
-assert.equal(cairoDayTrip.content.itinerary.length, 10, 'Cairo day trip preserves all ten current source itinerary steps');
+assert.equal(cairoDayTrip.content.itinerary.length, 9, 'Cairo day trip excludes the removed placeholder itinerary stop');
 assert.equal(cairoDayTrip.content.faqs.length, 15, 'Cairo day trip preserves all current FAQ, important-information and what-to-bring rows');
 const desertSafari = records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b3524f6e-ef5a-4585-ae5a-d6569e3a1468');
 assert.equal(desertSafari.content.faqs.length, 15, 'Desert safari preserves all source FAQ and information rows');
