@@ -55,6 +55,7 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   assert.equal(bundle.coverage.public_ui_messages, expected.publicUi, `${locale} public UI coverage`);
   if (locale === 'fr') {
     assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'French category UI translations');
+  }
   if (locale === 'pl') {
     assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'Polish category UI translations');
     assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
