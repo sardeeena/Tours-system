@@ -487,55 +487,55 @@
         "description": "Verbringen Sie einen Tag mit der Erkundung der außergewöhnlichen Geschichte von Luxor, einer Stadt, die oft als größtes Freilichtmuseum der Welt bezeichnet wird. Von prächtigen Tempelanlagen bis zu antiken königlichen Begräbnisstätten führt Sie dieses Erlebnis näher an die Geschichten, Traditionen und Errungenschaften der Pharaonen heran, die das alte Ägypten geprägt haben.\n\nFür diesen Ausflug ist derzeit keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.\n\nBeginnen Sie Ihre Entdeckungstour am Karnak-Tempel, einer gewaltigen religiösen Anlage mit beeindruckenden Säulen, monumentalen Toren und wunderschön erhaltenen historischen Details. Während Sie durch die außergewöhnlichen Hallen gehen, erfahren Sie, wie Generationen ägyptischer Herrscher zum Bau und zur Erweiterung der Anlage beigetragen haben.\n\nNach dem Besuch von Karnak genießen Sie ein entspanntes Mittagessen in einem lokalen Restaurant in Luxor, bevor Sie Ihre Besichtigung fortsetzen.\n\nOptional können Sie außerdem eine traditionelle Felukenfahrt über den Nil unternehmen. Sie bietet einen ruhigen Blick auf den Fluss und die umliegende Landschaft.\n\nAnschließend fahren Sie zum Westufer und besuchen das legendäre Tal der Könige, in dem viele der mächtigsten Pharaonen des alten Ägypten bestattet wurden. Betreten Sie ausgewählte Königsgräber und bewundern Sie die farbenfrohen Dekorationen, detaillierten Hieroglyphen und faszinierenden Darstellungen, die den altägyptischen Glauben an das Leben nach dem Tod offenbaren.\n\nDanach erkunden Sie den beeindruckenden Tempel der Königin Hatschepsut in Deir el-Bahari. Das bemerkenswerte Bauwerk wurde vor einer dramatischen Kulisse aus Kalksteinbergen errichtet und ist für seine eleganten Terrassen und seine unverwechselbare Architektur bekannt.\n\nIhr letzter Besichtigungsstopp führt Sie zu den Memnonkolossen, zwei gewaltigen steinernen Statuen, die seit Jahrtausenden über die thebanische Landschaft wachen. Machen Sie Erinnerungsfotos und erfahren Sie mehr über die Geschichte dieser außergewöhnlichen Monumente.\n\nDer Ausflug endet in Luxor. Ein Rücktransfer zum Hotel ist derzeit nicht bestätigt; bitte klären Sie die Rückfahrt vor der Buchung.\n\nOb Sie sich für antike Architektur, königliche Geschichte oder die kulturellen Schätze Ägyptens interessieren – dieser Ausflug bietet Ihnen eine wunderbare Möglichkeit, die Höhepunkte von Luxor an einem Tag kennenzulernen.",
         "itinerary": [
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Treffpunkt in Luxor – Abholung derzeit nicht freigegeben",
             "description": "Die Quelldaten enthalten widersprüchliche Angaben zur Abholung. Laut aktuellem Verfügbarkeitsstatus ist keine Abholung freigegeben. Bitte bestätigen Sie den Treffpunkt vor der Buchung.",
             "sort_order": 1
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Erster Stopp – Karnak-Tempel",
             "description": "Besuchen Sie eine der beeindruckendsten antiken religiösen Anlagen Ägyptens. Erkunden Sie die monumentalen Säulen, historischen Innenhöfe und faszinierenden architektonischen Details und erfahren Sie mehr über ihre Bedeutung in der altägyptischen Zivilisation.",
             "sort_order": 2
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Mittagspause",
             "description": "Legen Sie in einem lokalen Restaurant in Luxor eine Pause ein und genießen Sie Ihr Mittagessen, bevor Sie den Ausflug fortsetzen.",
             "sort_order": 3
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Optionale Nil-Felukenfahrt",
             "description": "Entscheiden Sie sich für eine traditionelle Felukenfahrt über den Nil. Entspannen Sie auf dem Wasser und genießen Sie die schöne Umgebung von Luxor.",
             "sort_order": 4
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Tal der Könige",
             "description": "Entdecken Sie die antike Begräbnisstätte der ägyptischen Pharaonen. Besuchen Sie die ausgewählten Gräber und bewundern Sie ihre farbenfrohen Wandmalereien und detaillierten Hieroglyphen.",
             "sort_order": 5
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Tempel der Königin Hatschepsut",
             "description": "Erkunden Sie diesen außergewöhnlichen Tempel in den Felsen von Deir el-Bahari. Entdecken Sie sein einzigartiges Design und erfahren Sie mehr über die bemerkenswerte Herrscherin, die ihn in Auftrag gab.",
             "sort_order": 6
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Memnonkolosse",
             "description": "Halten Sie an, um die beiden gewaltigen Statuen von Amenophis III. zu sehen. Ihr Guide erklärt ihre Geschichte und ihre frühere Rolle als Wächter des königlichen Komplexes.",
             "sort_order": 7
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Ende des Ausflugs – Rückfahrt zu bestätigen",
             "description": "Ein Rücktransfer zum Hotel ist derzeit nicht bestätigt. Bitte klären Sie Rückfahrt und Treffpunkt vor der Buchung.",
             "sort_order": 8
           },
           {
-            "time": "Zu bestätigen",
+            "time": "",
             "title": "Bitte beachten",
             "description": "Die Reihenfolge der Reiseroute kann sich je nach örtlichen Bedingungen und betrieblichen Abläufen ändern. Die Nil-Felukenfahrt ist optional und nicht im Tourpreis enthalten.",
             "sort_order": 9
