@@ -17,6 +17,8 @@ const appNavigation = read('../src/App.tsx');
 const bookingNotificationWorker = read('../src/server/bookingNotificationWorker.ts');
 const languageContext = read('../src/contexts/LanguageContext.tsx');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
+const experienceCategories = read('../src/components/home/ExperienceCategories.tsx');
+const translationCatalog = read('../src/i18n/translations.ts');
 
 assert.match(server, /currentTour = data && data\.slug === slug \? data : null/, 'SSR refuses a tour record whose slug differs from the requested URL');
 assert.match(server, /CDN-Cache-Control', 'no-store'/, 'Tour detail HTML bypasses intermediary CDN caches');
@@ -33,6 +35,13 @@ assert.equal(buildLocalizedPath('de', '/excursions/ras-mohammed', ['de']), '/de/
 assert.equal(buildLocalizedPath('fr', '/excursions/ras-mohammed', ['de']), null, 'Unpublished locales never receive public URLs');
 assert.deepEqual(buildHreflangAlternates('/excursions/ras-mohammed', ['de']).map((item) => item.hreflang), ['en', 'x-default', 'de']);
 assert.match(app, /key=\{tourDetailSlug\}/, 'Tour detail component state is reset when the route slug changes');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.name`/, 'Database-driven category names use the active locale catalogue.');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.description`/, 'Database-driven category descriptions use the active locale catalogue.');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.aria`/, 'Category card accessible names use the active locale catalogue.');
+for (const categorySlug of ['boat-trips-island-tours', 'snorkeling-diving', 'water-sports', 'desert-safaris', 'quad-biking-buggy-tours', 'city-tours-sightseeing', 'cultural-historical-tours', 'private-tours']) {
+  assert.ok(translationCatalog.includes(`'category.${categorySlug}.name'`), 'English source catalogue includes category ' + categorySlug);
+  assert.ok(translationCatalog.includes(`'category.${categorySlug}.description'`), 'English source catalogue includes category description ' + categorySlug);
+}
 
 for (const locale of ['fr', 'nl', 'pl', 'cs', 'sv', 'es']) {
   assert.match(locales, new RegExp(`code: '${locale}'`), `Locale registry includes ${locale}`);
