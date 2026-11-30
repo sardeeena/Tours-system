@@ -6,6 +6,18 @@ const readText = (path: string) => readFileSync(new URL(path, import.meta.url), 
 const pkg = readJson('../package.json');
 const workflow = readText('../.github/workflows/ci.yml');
 const server = readText('../server.ts');
+const robotsRouteIndex = server.indexOf("app.get('/robots.txt'");
+const staticMiddlewareIndex = server.indexOf('express.static(distPath');
+assert.ok(robotsRouteIndex >= 0 && robotsRouteIndex < staticMiddlewareIndex,
+  'The release-marker route must run before static middleware can serve a stale robots.txt');
+assert.match(server, /fs\\.readFileSync\\(robotsPath, 'utf8'\\)/,
+  'The release-marker route must serve the exact robots.txt generated in dist');
+assert.match(server, /res\\.setHeader\\('Cache-Control', 'no-cache, no-store, must-revalidate'\\)/,
+  'The release-marker route must disable browser caching');
+assert.match(server, /res\\.setHeader\\('CDN-Cache-Control', 'no-store'\\)/,
+  'The release-marker route must disable CDN caching');
+
+
 const migration = readText('../supabase/migrations/20261117212644_correct_inconsistent_tour_itinerary_and_faq.sql');
 const migrationRetry = readText('../supabase/migrations/20261117212701_correct_inconsistent_tour_itinerary_and_faq.sql');
 const migrationRelease = readText('../supabase/migrations/20261117213711_correct_inconsistent_tour_itinerary_and_faq.sql');
