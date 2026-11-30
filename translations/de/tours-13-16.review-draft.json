@@ -12,7 +12,124 @@
       "summary": "Verbringen Sie einen Tag auf dem Roten Meer und halten Sie Ausschau nach freilebenden Delfinen. Erkunden Sie farbenfrohe Korallenriffe und genießen Sie ein frisch zubereitetes Mittagessen an Bord.",
       "content": {
         "short_description": "Verbringen Sie einen Tag auf dem Roten Meer und halten Sie Ausschau nach freilebenden Delfinen. Erkunden Sie farbenfrohe Korallenriffe und genießen Sie ein frisch zubereitetes Mittagessen an Bord.",
-        "description": "Es ist etwas ganz Besonderes, Delfine im offenen Meer zu beobachten. Während Sie die sanfte Bewegung des Boots genießen, kann plötzlich eine Gruppe Delfine in Ihrer Nähe durch das blaue Wasser schwimmen.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nBehalten Sie das Wasser im Blick und genießen Sie die Möglichkeit, diese wunderschönen Tiere in ihrem natürlichen Lebensraum zu beobachten. Delfinsichtungen sind häufig, können jedoch niemals garantiert werden. Die Crew hält sich an verantwortungsvolle Regeln zur Tierbeobachtung und lässt den Delfinen genügend Raum, sich frei zu bewegen.\n\nDas Abenteuer wird mit zwei Schnorchelstopps an Korallenriffen fortgesetzt. Dort entdecken Sie farbenfrohe Fische und eine faszinierende Unterwasserlandschaft. Ganz gleich, ob Sie bereits Erfahrung mit dem Schnorcheln haben oder es zum ersten Mal ausprobieren – die Guides helfen Ihnen, sich im Wasser wohlzufühlen.\n\nZwischen den Stopps genießen Sie ein Mittagsbuffet und erfrischende Getränke. Entspannen Sie auf dem sonnigen Deck oder im schattigen Sitzbereich des Boots.\n\nDieser Ausflug ist mehr als eine Bootsfahrt: Er bietet Ihnen die Gelegenheit, zur Ruhe zu kommen, das Meer zu genießen, die Unterwasserwelt kennenzulernen und mit Erinnerungen an einen besonderen Tag an Land zurückzukehren."
+        "description": "Es ist etwas ganz Besonderes, Delfine im offenen Meer zu beobachten. Während Sie die sanfte Bewegung des Boots genießen, kann plötzlich eine Gruppe Delfine in Ihrer Nähe durch das blaue Wasser schwimmen.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nBehalten Sie das Wasser im Blick und genießen Sie die Möglichkeit, diese wunderschönen Tiere in ihrem natürlichen Lebensraum zu beobachten. Delfinsichtungen sind häufig, können jedoch niemals garantiert werden. Die Crew hält sich an verantwortungsvolle Regeln zur Tierbeobachtung und lässt den Delfinen genügend Raum, sich frei zu bewegen.\n\nDas Abenteuer wird mit zwei Schnorchelstopps an Korallenriffen fortgesetzt. Dort entdecken Sie farbenfrohe Fische und eine faszinierende Unterwasserlandschaft. Ganz gleich, ob Sie bereits Erfahrung mit dem Schnorcheln haben oder es zum ersten Mal ausprobieren – die Guides helfen Ihnen, sich im Wasser wohlzufühlen.\n\nZwischen den Stopps genießen Sie ein Mittagsbuffet und erfrischende Getränke. Entspannen Sie auf dem sonnigen Deck oder im schattigen Sitzbereich des Boots.\n\nDieser Ausflug ist mehr als eine Bootsfahrt: Er bietet Ihnen die Gelegenheit, zur Ruhe zu kommen, das Meer zu genießen, die Unterwasserwelt kennenzulernen und mit Erinnerungen an einen besonderen Tag an Land zurückzukehren.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Halten Sie Ausschau nach wild lebenden Spinnerdelfinen in ihrem natürlichen Lebensraum.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fahren Sie durch die wunderschönen Gewässer des Roten Meeres.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie das bekannte Riffgebiet Dolphin House.",
+            "sort_order": 3
+          },
+          {
+            "item": "Erkunden Sie bei geführten Schnorchelstopps zwei Korallenriffe.",
+            "sort_order": 4
+          },
+          {
+            "item": "Entdecken Sie farbenprächtige tropische Fische und die vielfältige Meereswelt.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie ein Mittagsbuffet und erfrischende Getränke an Bord.",
+            "sort_order": 6
+          },
+          {
+            "item": "Entspannen Sie auf dem Sonnendeck oder in der schattigen Lounge der Yacht.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erleben Sie einen ganzen Tag voller Meeresabenteuer ab Hurghada.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer innerhalb Hurghadas sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Klimatisierter Hin- und Rücktransfer gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Yachtfahrt zum Dolphin House und zu nahe gelegenen Korallenriffen.",
+            "sort_order": 3
+          },
+          {
+            "item": "Möglichkeit zur Beobachtung wild lebender Delfine; Sichtungen können nicht garantiert werden.",
+            "sort_order": 4
+          },
+          {
+            "item": "Zwei Schnorchelstopps.",
+            "sort_order": 5
+          },
+          {
+            "item": "Professionelle Schnorchel-Guides.",
+            "sort_order": 6
+          },
+          {
+            "item": "Schnorchelausrüstung einschließlich Maske, Flossen und Schwimmweste.",
+            "sort_order": 7
+          },
+          {
+            "item": "Mittagsbuffet an Bord.",
+            "sort_order": 8
+          },
+          {
+            "item": "Snacks und saisonales Obst.",
+            "sort_order": 9
+          },
+          {
+            "item": "Softdrinks, Heißgetränke und Mineralwasser.",
+            "sort_order": 10
+          },
+          {
+            "item": "Toilette an Bord, Süßwasserdusche und schattiger Sitzbereich.",
+            "sort_order": 11
+          },
+          {
+            "item": "Anfallende Steuern und Servicegebühren.",
+            "sort_order": 12
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Hoteltransfers aus Makadi Bay, Sahl Hasheesh, El Gouna, Safaga oder Soma Bay, sofern sie nicht zur Buchung hinzugefügt wurden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Handtücher.",
+            "sort_order": 2
+          },
+          {
+            "item": "Persönliche Ausgaben und Trinkgelder.",
+            "sort_order": 3
+          },
+          {
+            "item": "Optionale Extras, die nicht im gewählten Paket aufgeführt sind.",
+            "sort_order": 4
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wird Schnorchelausrüstung bereitgestellt oder sollte ich meine eigene mitbringen?",
+            "answer": "Desinfizierte Masken, Schnorchel und Flossen in Erwachsenen- und Kindergrößen werden an Bord kostenlos bereitgestellt.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Können Nichtschwimmer sicher teilnehmen?",
+            "answer": "Ja. Von der Küstenwache zugelassene Schwimmwesten werden bereitgestellt, und zertifizierte Tauchlehrer begleiten die Gäste im Wasser.",
+            "section": "faq",
+            "sort_order": 2
+          }
+        ]
       },
       "duration": "Ganztägig (ca. 7 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -20,7 +137,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Delfinbeobachtung und Schnorcheln in Hurghada",
       "seo_description": "Beobachten Sie freilebende Delfine bei einer Bootstour ab Hurghada und genießen Sie zwei Schnorchelstopps, Mittagessen und Getränke. Sichtungen sind nicht garantiert.",
-      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Vollständige deutsche Tour-Unterinhalte aus der aktuellen englischen Quelle ergänzt; Abholangaben an die Buchungsbestätigung gebunden. Bei Delfinbeobachtungen wird keine Sichtung garantiert."
     },
     {
       "entity_type": "tour",
