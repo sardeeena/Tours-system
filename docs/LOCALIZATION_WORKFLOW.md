@@ -77,7 +77,7 @@ Do not publish any locale until these source-content items are verified:
 - The current production record for the Valley of the Kings full-day tour has pickup enabled and a consistent per-tour cancellation policy; the earlier report of a pickup/cancellation conflict was stale and is withdrawn.
 - The online-only PWA requirement is reflected in the English, German, Italian, Dutch and Polish install-subtitle copy; it no longer promises offline access to vouchers or bookings.
 
-The German drafts remain review-only. No production translation rows have been written. The latest PR head has active CI, security, Playwright and production-browser workflows; the latest completed attempt exposed a locale-scope test mismatch and is being corrected. Do not treat the PR as green until the current head completes every required check.
+The repository German and French bundles remain review-only. A read-only production audit found 20 pre-existing translation rows: 10 German tour drafts and 10 French tour drafts, all with source checksums; none are published. No translation rows were written or imported during this work. The latest PR head has active CI, security, Playwright and production-browser workflows; do not treat the PR as green until the current head completes every required check.
 
 ## French review status
 
