@@ -14,10 +14,10 @@ export const TourGallery: React.FC<TourGalleryProps> = ({
   tourTitle,
 }) => {
   const allImages = Array.from(new Set([primaryImage, ...galleryImages].filter(Boolean)));
-  const primaryImageSource = getResponsiveImageSource(allImages[0], 1600);
-  const lightboxImageSource = getResponsiveImageSource(allImages[activePhotoIndex], 1600);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const primaryImageSource = getResponsiveImageSource(allImages[0], 1600);
+  const lightboxImageSource = getResponsiveImageSource(allImages[activePhotoIndex], 1600);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleOpenLightbox = (index: number) => {
