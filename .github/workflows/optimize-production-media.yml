@@ -46,6 +46,9 @@ jobs:
       - name: Install pinned project dependencies
         run: npm ci --include=dev --no-audit --no-fund
 
+      - name: Install current Sharp image engine
+        run: npm install --no-save --package-lock=false sharp@0.35.6
+
       - name: Test production project guard and image URL mapping
         run: node --test scripts/optimize_production_storage_images.test.mjs
 
@@ -64,7 +67,7 @@ jobs:
 
       - name: Publish optimization report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: awesome-adventure-production-image-optimization
           path: artifacts/production-image-optimization.json
