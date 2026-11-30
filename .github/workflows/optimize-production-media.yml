@@ -1,0 +1,72 @@
+name: Production Storage Image Optimization
+
+on:
+  push:
+    branches:
+      - perf/production-media-optimization
+    paths:
+      - scripts/optimize_production_storage_images.mjs
+      - scripts/optimize_production_storage_images.test.mjs
+      - .github/workflows/optimize-production-media.yml
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply optimized image copies and update production references (original files are retained)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: awesome-adventure-production-media-optimization
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    name: Optimize existing production tour images
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NODE_ENV: production
+      SUPABASE_URL: https://uvtbtpxtrrmaublrztgv.supabase.co
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_SERVICE_KEY }}
+
+    steps:
+      - name: Check out the exact workflow revision
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install pinned project dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+
+      - name: Test production project guard and image URL mapping
+        run: node --test scripts/optimize_production_storage_images.test.mjs
+
+      - name: Validate production-only credentials without printing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$SUPABASE_URL" = "https://uvtbtpxtrrmaublrztgv.supabase.co"
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::No Supabase service secret is configured in GitHub Actions. No production objects or database rows were changed."
+            exit 1
+          fi
+
+      - name: Run read-only production image estimate or approved apply
+        run: node scripts/optimize_production_storage_images.mjs ${{ inputs.apply == true && '--apply' || '' }}
+
+      - name: Publish optimization report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awesome-adventure-production-image-optimization
+          path: artifacts/production-image-optimization.json
+          if-no-files-found: warn
+          retention-days: 30
