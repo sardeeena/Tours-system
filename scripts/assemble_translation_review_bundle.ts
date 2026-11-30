@@ -106,6 +106,13 @@ export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles:
           });
         }
       }
+      if (draft.entity_type === 'blog_post') {
+        for (const field of ['title', 'excerpt', 'content']) {
+          if (typeof translatedContent[field] !== 'string' || !translatedContent[field].trim()) {
+            blockers.push(key + ' is missing its translated blog ' + field);
+          }
+        }
+      }
       records.push({
         entity_type: draft.entity_type,
         entity_key: draft.entity_key,
