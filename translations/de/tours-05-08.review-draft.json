@@ -163,14 +163,148 @@
       "summary": "Erleben Sie eine beeindruckende Bootstour im Roten Meer zum Nationalpark Ras Mohammed und nach White Island. Freuen Sie sich auf zwei Schnorchelstopps, kristallklares Wasser und die Wahl zwischen einem Schnuppertauchgang und einem professionellen Taucherlebnis. An Bord genießen Sie ein leckeres Mittagsbuffet und erfrischende Getränke.",
       "content": {
         "short_description": "Erleben Sie eine beeindruckende Bootstour im Roten Meer von Sharm El Sheikh zum Nationalpark Ras Mohammed und nach White Island. Freuen Sie sich auf zwei Schnorchelstopps, kristallklares Wasser und die Wahl zwischen einem Schnuppertauchgang und einem professionellen Taucherlebnis. An Bord genießen Sie ein leckeres Mittagsbuffet und erfrischende Getränke.",
-        "description": "Entdecken Sie die Schönheit des Roten Meeres auf einer aufregenden Bootstour von Sharm El Sheikh zum Nationalpark Ras Mohammed und nach White Island.\n\nIhr Abenteuer beginnt mit einer bequemen Abholung am Hotel und dem Transfer zum Yachthafen. Dort gehen Sie an Bord eines geräumigen Boots mit mehreren Decks, bequemen Sitzplätzen und schattigen Ruhebereichen.\n\nSie fahren durch das beeindruckende Wasser des Roten Meeres zum Nationalpark Ras Mohammed, einem weltweit bekannten Gebiet mit spektakulären Korallenriffen, einer vielfältigen Unterwasserwelt und hervorragenden Schnorchelmöglichkeiten.\n\nFreuen Sie sich auf zwei Schnorchelgänge an sorgfältig ausgewählten Stellen. Bewundern Sie farbenfrohe Fische, erkunden Sie lebendige Unterwasserlandschaften und erleben Sie die Schönheit des Roten Meeres aus nächster Nähe.\n\nAußerdem besuchen Sie White Island, eine wunderschöne Sandinsel, die von klarem türkisfarbenem Wasser umgeben ist. Schwimmen Sie, entspannen Sie am Strand, machen Sie eindrucksvolle Fotos und genießen Sie die friedliche Natur.\n\nMöchten Sie die Unterwasserwelt noch intensiver erkunden? Anfänger können einen Schnuppertauchgang wählen, der eine Sicherheitseinweisung und die Betreuung durch einen professionellen Tauchlehrer umfasst. Erfahrene Taucher können sich für ein professionelles Taucherlebnis entscheiden, das ihrer Zertifizierung und ihrem Können entspricht.\n\nWenn es Zeit für eine Stärkung ist, erwartet Sie an Bord ein frisch serviertes Mittagsbuffet. Während der gesamten Tour stehen Wasser, alkoholfreie Getränke, Tee und Kaffee zur Verfügung.\n\nNach einem erlebnisreichen Tag mit Schnorcheln, Schwimmen, optionalem Tauchen und beeindruckenden Ausblicken auf das Meer entspannen Sie sich während der Rückfahrt zum Yachthafen, bevor Sie zu Ihrem Hotel gebracht werden."
+        "description": "Entdecken Sie die Schönheit des Roten Meeres auf einer aufregenden Bootstour von Sharm El Sheikh zum Nationalpark Ras Mohammed und nach White Island.\n\nIhr Abenteuer beginnt mit einer bequemen Abholung am Hotel und dem Transfer zum Yachthafen. Dort gehen Sie an Bord eines geräumigen Boots mit mehreren Decks, bequemen Sitzplätzen und schattigen Ruhebereichen.\n\nSie fahren durch das beeindruckende Wasser des Roten Meeres zum Nationalpark Ras Mohammed, einem weltweit bekannten Gebiet mit spektakulären Korallenriffen, einer vielfältigen Unterwasserwelt und hervorragenden Schnorchelmöglichkeiten.\n\nFreuen Sie sich auf zwei Schnorchelgänge an sorgfältig ausgewählten Stellen. Bewundern Sie farbenfrohe Fische, erkunden Sie lebendige Unterwasserlandschaften und erleben Sie die Schönheit des Roten Meeres aus nächster Nähe.\n\nAußerdem besuchen Sie White Island, eine wunderschöne Sandinsel, die von klarem türkisfarbenem Wasser umgeben ist. Schwimmen Sie, entspannen Sie am Strand, machen Sie eindrucksvolle Fotos und genießen Sie die friedliche Natur.\n\nMöchten Sie die Unterwasserwelt noch intensiver erkunden? Anfänger können einen Schnuppertauchgang wählen, der eine Sicherheitseinweisung und die Betreuung durch einen professionellen Tauchlehrer umfasst. Erfahrene Taucher können sich für ein professionelles Taucherlebnis entscheiden, das ihrer Zertifizierung und ihrem Können entspricht.\n\nWenn es Zeit für eine Stärkung ist, erwartet Sie an Bord ein frisch serviertes Mittagsbuffet. Während der gesamten Tour stehen Wasser, alkoholfreie Getränke, Tee und Kaffee zur Verfügung.\n\nNach einem erlebnisreichen Tag mit Schnorcheln, Schwimmen, optionalem Tauchen und beeindruckenden Ausblicken auf das Meer entspannen Sie sich während der Rückfahrt zum Yachthafen, bevor Sie zu Ihrem Hotel gebracht werden.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erkunden Sie den Ras-Mohammed-Nationalpark.",
+            "sort_order": 1
+          },
+          {
+            "item": "Besuchen Sie die spektakuläre White Island.",
+            "sort_order": 2
+          },
+          {
+            "item": "Genießen Sie zwei Schnorchelstopps.",
+            "sort_order": 3
+          },
+          {
+            "item": "Entdecken Sie die farbenprächtige Meereswelt des Roten Meeres.",
+            "sort_order": 4
+          },
+          {
+            "item": "Probieren Sie einen Einführungstauchgang mit einem professionellen Tauchlehrer.",
+            "sort_order": 5
+          },
+          {
+            "item": "Wählen Sie einen professionellen Tauchgang, wenn Sie zertifizierter Taucher sind.",
+            "sort_order": 6
+          },
+          {
+            "item": "Entspannen Sie auf einem geräumigen Boot mit mehreren Decks.",
+            "sort_order": 7
+          },
+          {
+            "item": "Genießen Sie ein köstliches Mittagsbuffet an Bord.",
+            "sort_order": 8
+          },
+          {
+            "item": "Erfrischen Sie sich mit unbegrenzt Getränken.",
+            "sort_order": 9
+          },
+          {
+            "item": "Machen Sie unvergessliche Fotos von Ihrem Abenteuer am Roten Meer.",
+            "sort_order": 10
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Ganztägige Bootsfahrt.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuch des Ras-Mohammed-Nationalparks.",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuch von White Island.",
+            "sort_order": 4
+          },
+          {
+            "item": "Zwei Schnorchelstopps.",
+            "sort_order": 5
+          },
+          {
+            "item": "Mittagsbuffet an Bord.",
+            "sort_order": 6
+          },
+          {
+            "item": "Wasser.",
+            "sort_order": 7
+          },
+          {
+            "item": "Softdrinks.",
+            "sort_order": 8
+          },
+          {
+            "item": "Tee und Kaffee.",
+            "sort_order": 9
+          },
+          {
+            "item": "Professioneller Tauchlehrer für ausgewählte Tauchoptionen.",
+            "sort_order": 10
+          },
+          {
+            "item": "Schnorchelausrüstung gemäß der gewählten Option.",
+            "sort_order": 11
+          },
+          {
+            "item": "Einführungstauchgang gemäß der gewählten Option.",
+            "sort_order": 12
+          },
+          {
+            "item": "Professionelles Tauchen gemäß der gewählten Option.",
+            "sort_order": 13
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 1
+          },
+          {
+            "item": "Handtücher.",
+            "sort_order": 2
+          },
+          {
+            "item": "Sonnenschutzmittel.",
+            "sort_order": 3
+          },
+          {
+            "item": "Alle Leistungen oder Extras, die nicht ausdrücklich in der gewählten Buchungsoption aufgeführt sind.",
+            "sort_order": 4
+          },
+          {
+            "item": "Eintrittsgebühr für Ras Mohamed: 5 Euro pro Person.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wird Schnorchelausrüstung bereitgestellt oder sollte ich meine eigene mitbringen?",
+            "answer": "Desinfizierte Masken, Schnorchel und Flossen in Erwachsenen- und Kindergrößen werden an Bord kostenlos bereitgestellt.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Können Nichtschwimmer sicher teilnehmen?",
+            "answer": "Ja. Von der Küstenwache zugelassene Schwimmwesten werden bereitgestellt, und zertifizierte Tauchlehrer begleiten die Gäste im Wasser.",
+            "section": "faq",
+            "sort_order": 2
+          }
+        ]
       },
       "duration": "7 Stunden",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
       "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Ausflug zu bestätigen.",
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "White Island und Ras Mohammed: Bootsausflug ab Sharm El Sheikh",
-      "seo_description": "Entdecken Sie Ras Mohammed und White Island bei einer Bootstour ab Sharm El Sheikh mit zwei Schnorchelstopps, Mittagessen und optionalem Tauchen."
+      "seo_description": "Entdecken Sie Ras Mohammed und White Island bei einer Bootstour ab Sharm El Sheikh mit zwei Schnorchelstopps, Mittagessen und optionalem Tauchen.",
+      "review_note": "Abhol- und Transferleistungen sind an die bestätigten Abholorte und Optionen der Buchung gebunden."
     },
     {
       "entity_type": "tour",
