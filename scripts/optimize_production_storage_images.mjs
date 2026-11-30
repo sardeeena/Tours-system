@@ -142,7 +142,7 @@ function rewriteEmbeddedStorageUrls(value, mapping) {
   if (typeof value !== 'string' || !value.includes(PUBLIC_OBJECT_PREFIX)) return value;
   let next = value;
   for (const entry of mapping.values()) {
-    if (entry.sourceUrl && entry.urls[REFERENCE_WIDTH]) next = next.replaceAll(entry.sourceUrl, entry.urls[800]);
+    if (entry.sourceUrl && entry.urls[REFERENCE_WIDTH]) next = next.replaceAll(entry.sourceUrl, entry.urls[REFERENCE_WIDTH]);
   }
   return next;
 }
