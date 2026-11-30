@@ -17,8 +17,9 @@ assert.equal(
 
 const desktop = getResponsiveImageSource(optimized, 1600);
 assert.ok(desktop.src.includes('/optimized/1600/'));
-assert.ok(desktop.srcSet?.includes(' 800w, '));
-assert.ok(desktop.srcSet?.includes(' 1600w,') === false);
+assert.equal(desktop.srcSet, responsive.srcSet);
+const storedAt1600 = optimized.replace('/optimized/800/', '/optimized/1600/');
+assert.equal(getResponsiveImageSource(storedAt1600).src, optimized);
 
 const external = 'https://images.example.test/tour.webp';
 assert.deepEqual(getResponsiveImageSource(external), { src: external });
