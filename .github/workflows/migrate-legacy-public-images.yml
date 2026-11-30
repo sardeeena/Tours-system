@@ -1,0 +1,64 @@
+name: Migrate legacy public images into AwesomeAdventure
+
+on:
+  push:
+    branches: [perf/production-media-optimization]
+    paths:
+      - 'scripts/migrate_legacy_public_images.mjs'
+      - 'scripts/migrate_legacy_public_images.test.mjs'
+      - '.github/workflows/migrate-legacy-public-images.yml'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Upload copied images and update AwesomeAdventure references'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-legacy-public-images-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NODE_ENV: production
+      SUPABASE_URL: https://uvtbtpxtrrmaublrztgv.supabase.co
+      SUPABASE_SECRET_KEY: \${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install pinned project dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Install current Sharp image engine
+        run: npm install --no-save --package-lock=false --include=dev sharp@0.35.6
+      - name: Test legacy host allowlist and target path mapping
+        run: node --test scripts/migrate_legacy_public_images.test.mjs
+      - name: Validate exact production target without printing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$SUPABASE_URL" = "https://uvtbtpxtrrmaublrztgv.supabase.co"
+          test -n "$SUPABASE_SECRET_KEY"
+      - name: Download public legacy assets and prepare current-project copies
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            node scripts/migrate_legacy_public_images.mjs \${{ inputs.apply == true && '--apply' || '' }}
+          else
+            node scripts/migrate_legacy_public_images.mjs
+          fi
+      - name: Publish migration report
+        uses: actions/upload-artifact@v7
+        with:
+          name: awesome-adventure-legacy-image-migration
+          path: artifacts/legacy-public-image-migration.json
+          if-no-files-found: error
+          retention-days: 30
