@@ -1333,12 +1333,6 @@
             "title": "Remarque très importante",
             "description": "Tous les horaires et toutes les activités sont indicatifs et peuvent varier selon le programme de l’excursion.",
             "sort_order": 9
-          },
-          {
-            "time": "",
-            "title": "Étape à confirmer",
-            "description": "La source contient un intitulé provisoire sans détail d’activité. Le contenu exact de cette étape doit être confirmé avant publication.",
-            "sort_order": 10
           }
         ],
         "included": [
