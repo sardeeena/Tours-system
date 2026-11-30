@@ -106,9 +106,9 @@ for (const record of records.filter((item) => item.entity_type === 'communicatio
     assert.deepEqual(placeholders(record.content[field] || ''), placeholders(source.content[field] || ''), key(record) + ' preserves ' + field + ' placeholders');
   }
 }
-assert.equal(nl.source_data_warnings.length, 8, 'Known source schedule and Valley of the Kings content defects are documented, not silently corrected');
+assert.equal(nl.source_data_warnings.length, 6, 'Remaining schedule and Valley of the Kings duration/pickup defects stay documented');
 assert.ok(nl.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'));
-assert.ok(nl.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'faqs.cancellation'));
+assert.ok(!nl.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'faqs.cancellation'), 'Resolved cancellation wording is no longer reported as a source conflict');
 assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:30 AM'));
 assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:00 PM'));
 
