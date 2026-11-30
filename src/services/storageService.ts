@@ -283,7 +283,7 @@ export async function deleteTourMedia(storagePath: string): Promise<{ success: b
   const sourcePath = storagePath.replace(/^optimized\/(?:800|1600)\//, '');
   const extension = sourcePath.match(/\.([^.\/]+)$/)?.[1]?.toLowerCase() || '';
   const imageExtensions = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'tif', 'tiff']);
-  const basePath = sourcePath.replace(/\\.[^.\\/]+$/, '');
+  const basePath = sourcePath.replace(/\.[^.\/]+$/, '');
   const pathsToRemove = new Set([storagePath]);
   if (imageExtensions.has(extension)) {
     pathsToRemove.add('optimized/800/' + basePath + '.webp');
