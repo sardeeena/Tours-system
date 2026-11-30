@@ -564,7 +564,154 @@
       "summary": "Ein professioneller Wüsten-Guide begleitet den Ausflug; die Abholoptionen werden während der Buchung angezeigt.",
       "content": {
         "short_description": "Die Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.",
-        "description": "### Tauschen Sie den Strand gegen ein Abenteuer in der ägyptischen Wüste\n\nLust auf einen Tapetenwechsel? Lassen Sie die Küste von El Gouna für einige Stunden hinter sich und fahren Sie hinaus in die offene Wüste. Dort erwarten Sie zerklüftete Berge, weite Sandlandschaften und eine Portion Abenteuer.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nSobald Sie bereit sind, beginnt die Fahrt. Folgen Sie Ihrem Guide über die Wüstenpfade und durch offene Sandflächen, während sich in der Ferne die beeindruckende Bergkette des Roten Meeres erhebt. Genießen Sie den Nervenkitzel auf den Wegen, die frische Wüstenluft und die Landschaft entlang der Strecke.\n\nNach etwa einer Stunde Fahrt erreichen Sie ein traditionelles Beduinendorf. Hier wird es ruhiger und Sie erhalten einen Einblick in eine andere Lebensweise. Nehmen Sie Platz, genießen Sie eine Tasse traditionellen Beduinentee und erfahren Sie mehr über die örtlichen Bräuche und den Alltag in der Wüste.\n\nZu einem Besuch gehört natürlich auch die Begegnung mit einem Kamel. Unternehmen Sie einen kurzen Kamelritt und machen Sie ein paar Erinnerungsfotos, bevor Sie sich auf die Rückfahrt vorbereiten.\n\nFür den Rückweg steigen Sie wieder auf Ihr Quad und folgen den Wüstenpfaden zum Ausgangspunkt. Anschließend bringt Sie Ihr Transfer bequem zurück zu Ihrem Hotel in El Gouna.\n\nOb Sie zu zweit, mit Freunden oder auf der Suche nach einem besonderen Urlaubserlebnis unterwegs sind: Diese Wüstensafari zeigt Ihnen die abenteuerliche Seite Ägyptens jenseits der Strände."
+        "description": "### Tauschen Sie den Strand gegen ein Abenteuer in der ägyptischen Wüste\n\nLust auf einen Tapetenwechsel? Lassen Sie die Küste von El Gouna für einige Stunden hinter sich und fahren Sie hinaus in die offene Wüste. Dort erwarten Sie zerklüftete Berge, weite Sandlandschaften und eine Portion Abenteuer.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nSobald Sie bereit sind, beginnt die Fahrt. Folgen Sie Ihrem Guide über die Wüstenpfade und durch offene Sandflächen, während sich in der Ferne die beeindruckende Bergkette des Roten Meeres erhebt. Genießen Sie den Nervenkitzel auf den Wegen, die frische Wüstenluft und die Landschaft entlang der Strecke.\n\nNach etwa einer Stunde Fahrt erreichen Sie ein traditionelles Beduinendorf. Hier wird es ruhiger und Sie erhalten einen Einblick in eine andere Lebensweise. Nehmen Sie Platz, genießen Sie eine Tasse traditionellen Beduinentee und erfahren Sie mehr über die örtlichen Bräuche und den Alltag in der Wüste.\n\nZu einem Besuch gehört natürlich auch die Begegnung mit einem Kamel. Unternehmen Sie einen kurzen Kamelritt und machen Sie ein paar Erinnerungsfotos, bevor Sie sich auf die Rückfahrt vorbereiten.\n\nFür den Rückweg steigen Sie wieder auf Ihr Quad und folgen den Wüstenpfaden zum Ausgangspunkt. Anschließend bringt Sie Ihr Transfer bequem zurück zu Ihrem Hotel in El Gouna.\n\nOb Sie zu zweit, mit Freunden oder auf der Suche nach einem besonderen Urlaubserlebnis unterwegs sind: Diese Wüstensafari zeigt Ihnen die abenteuerliche Seite Ägyptens jenseits der Strände.",
+        "itinerary": [
+          {
+            "time": "Abholung am Hotel",
+            "title": "Abholoptionen ab El Gouna",
+            "description": "Die Abholoptionen für Hotels in El Gouna werden während der Buchung angezeigt. Sofern bestätigt, erfolgt der klimatisierte Transfer zur Quad-Station im Wüstengebiet von Hurghada.",
+            "sort_order": 1
+          },
+          {
+            "time": "Vor der Fahrt",
+            "title": "Sicherheitseinweisung und Übung",
+            "description": "Treffen Sie das Wüstenteam, machen Sie sich mit dem Quad vertraut und erhalten Sie vor der Abfahrt eine Sicherheitseinweisung.",
+            "sort_order": 2
+          },
+          {
+            "time": "Wüstenfahrt",
+            "title": "Geführte Quad-Tour durch die Wüste",
+            "description": "Folgen Sie Ihrem Guide auf Wüstenwegen; in der Ferne sehen Sie das Gebirge am Roten Meer.",
+            "sort_order": 3
+          },
+          {
+            "time": "Beduinendorf",
+            "title": "Beduinendorf und Kamelritt",
+            "description": "Besuchen Sie ein traditionelles Beduinendorf, genießen Sie Beduinentee, erfahren Sie mehr über lokale Bräuche und unternehmen Sie einen kurzen Kamelritt.",
+            "sort_order": 4
+          },
+          {
+            "time": "Rückfahrt",
+            "title": "Rücktransfer nach El Gouna",
+            "description": "Fahren Sie mit dem Quad zum Ausgangspunkt zurück. Der anschließende Transfer nach El Gouna erfolgt gemäß den für Ihre Buchung bestätigten Angaben.",
+            "sort_order": 5
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Erleben Sie ein aufregendes Quad-Abenteuer in der beeindruckenden ägyptischen Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fahren Sie etwa 55 km durch Wüstenlandschaften, umgeben vom Gebirge am Roten Meer.",
+            "sort_order": 2
+          },
+          {
+            "item": "Spüren Sie den Nervenkitzel auf offenen Sandflächen und rauen Wüstenwegen.",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuchen Sie ein traditionelles Beduinendorf und erfahren Sie mehr über das Leben in der Wüste.",
+            "sort_order": 4
+          },
+          {
+            "item": "Entspannen Sie bei einer frisch zubereiteten Tasse traditionellem Beduinentee.",
+            "sort_order": 5
+          },
+          {
+            "item": "Unternehmen Sie einen kurzen Kamelritt und machen Sie unvergessliche Wüstenfotos.",
+            "sort_order": 6
+          },
+          {
+            "item": "Genießen Sie die eindrucksvolle Landschaft der östlichen Wüste.",
+            "sort_order": 7
+          },
+          {
+            "item": "Abholoptionen für El Gouna werden während der Buchung angezeigt.",
+            "sort_order": 8
+          },
+          {
+            "item": "Wählen Sie zwischen einem gemeinsamen Doppel-Quad, einem Einzel-Quad oder einem privaten Safari-Erlebnis.",
+            "sort_order": 9
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport zur und von der Wüstensafari-Station gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Etwa 55 km Quad-Safari.",
+            "sort_order": 3
+          },
+          {
+            "item": "Doppel- oder Einzel-Quad entsprechend der gewählten Option.",
+            "sort_order": 4
+          },
+          {
+            "item": "Professioneller Wüstenguide und Fahranweisungen.",
+            "sort_order": 5
+          },
+          {
+            "item": "Schutzhelm während der Quadfahrt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Besuch eines traditionellen Beduinendorfs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Kurzer Kamelritt (etwa 5 Minuten).",
+            "sort_order": 8
+          },
+          {
+            "item": "Traditioneller Beduinentee.",
+            "sort_order": 9
+          },
+          {
+            "item": "Trinkwasser in Flaschen.",
+            "sort_order": 10
+          },
+          {
+            "item": "Grundlegende Sicherheitseinweisung vor dem Abenteuer.",
+            "sort_order": 11
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Beduinenschal (als optionales Extra erhältlich).",
+            "sort_order": 1
+          },
+          {
+            "item": "Schutzbrille (als optionales Extra erhältlich).",
+            "sort_order": 2
+          },
+          {
+            "item": "Upgrade auf privaten Transfer (als optionales Extra erhältlich).",
+            "sort_order": 3
+          },
+          {
+            "item": "Staatliche Touristensteuer von 1 US-Dollar pro Person.",
+            "sort_order": 4
+          },
+          {
+            "item": "Persönliche Ausgaben und Souvenirs.",
+            "sort_order": 5
+          },
+          {
+            "item": "Trinkgelder für Wüstenguide und Fahrer.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 7
+          }
+        ],
+        "faqs": []
       },
       "duration": "Halbtägig (ca. 3 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -583,7 +730,127 @@
       "summary": "Entfliehen Sie den Lichtern von El Gouna und verbringen Sie einen unvergesslichen Abend inmitten der ägyptischen Wüste. Erleben Sie eine aufregende 4x4-Jeep-Safari durch die Berge am Roten Meer, beobachten Sie den Sonnenuntergang und genießen Sie traditionelle Beduinen-Gastfreundschaft bei einem köstlichen BBQ-Abendessen. Nach Einbruch der Dunkelheit entdecken Sie mit einem professionellen Teleskop und einem Astronomie-Guide die Magie des Sternenhimmels und erfahren mehr über Sterne und Planeten.",
       "content": {
         "short_description": "Entfliehen Sie den Lichtern von El Gouna und verbringen Sie einen unvergesslichen Abend inmitten der ägyptischen Wüste. Erleben Sie eine aufregende 4x4-Jeep-Safari durch die Berge am Roten Meer, beobachten Sie den Sonnenuntergang und genießen Sie traditionelle Beduinen-Gastfreundschaft bei einem köstlichen BBQ-Abendessen. Nach Einbruch der Dunkelheit entdecken Sie mit einem professionellen Teleskop und einem Astronomie-Guide die Magie des Sternenhimmels und erfahren mehr über Sterne und Planeten.",
-        "description": "Ein Abend voller Wüstenabenteuer, Beduinen-Gastfreundschaft und einem Himmel voller Sterne\n\nManche Erlebnisse entfalten ihren besonderen Zauber erst nach Sonnenuntergang – diese Wüstentour gehört dazu.\n\nLassen Sie die lebhafte Atmosphäre von El Gouna hinter sich und fahren Sie für einen Abend voller Abenteuer, lokaler Traditionen und faszinierender Eindrücke in die wunderschöne östliche Wüste. Von der aufregenden Fahrt im Geländewagen bis zur friedlichen Schönheit eines sternenklaren Himmels erleben Sie eine Seite Ägyptens, die vielen Besuchern verborgen bleibt.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nNach einer Fahrt von ungefähr 26 Kilometern in die Wüste erreichen Sie einen Aussichtspunkt, an dem Sie den Sonnenuntergang genießen können. Beobachten Sie, wie sich die Farben des Himmels verändern und die Sonne langsam hinter den Bergen verschwindet. Nutzen Sie den Moment für Fotos, atmen Sie die frische Wüstenluft ein und genießen Sie die Umgebung.\n\nAnschließend geht es weiter zu einem traditionellen Beduinencamp, wo Sie herzlich empfangen werden. Nehmen Sie Platz, genießen Sie eine Tasse Kräuter-Beduinentee und erhalten Sie einen Einblick in die Traditionen und Lebensweise der Wüstengemeinschaften. Außerdem haben Sie die Möglichkeit zu einem kurzen Kamelritt und zu Erinnerungsfotos.\n\nWenn der Abend hereinbricht, erwartet Sie ein köstliches BBQ-Buffet. Genießen Sie frisch zubereitete Speisen, traditionelle Aromen und Erfrischungsgetränke in entspannter Beduinenatmosphäre, umgeben von der Ruhe der Wüste.\n\nDoch der magischste Teil des Abends steht noch bevor.\n\nSobald es dunkel ist und Sie sich fernab der hellen Stadtlichter befinden, eröffnet sich Ihnen ein ganz anderer Blick auf den Nachthimmel. Mit Unterstützung eines professionellen Astronomie-Guides erkunden Sie die Sterne, erfahren Wissenswertes über die Galaxie und lernen, verschiedene Himmelsobjekte zu erkennen.\n\nBlicken Sie durch ein professionelles Teleskop und entdecken Sie sichtbare Planeten sowie andere faszinierende Objekte am Nachthimmel – abhängig vom Wetter und den astronomischen Bedingungen.\n\nDieses Erlebnis verbindet Abenteuer, Kultur und Astronomie zu einem unvergesslichen Abend.\n\nNach Ihrer Zeit unter dem Sternenhimmel lehnen Sie sich zurück und genießen die Jeep-Fahrt zurück nach El Gouna. Dabei nehmen Sie die Erinnerungen an eine ganz besondere Nacht in der Wüste mit."
+        "description": "Ein Abend voller Wüstenabenteuer, Beduinen-Gastfreundschaft und einem Himmel voller Sterne\n\nManche Erlebnisse entfalten ihren besonderen Zauber erst nach Sonnenuntergang – diese Wüstentour gehört dazu.\n\nLassen Sie die lebhafte Atmosphäre von El Gouna hinter sich und fahren Sie für einen Abend voller Abenteuer, lokaler Traditionen und faszinierender Eindrücke in die wunderschöne östliche Wüste. Von der aufregenden Fahrt im Geländewagen bis zur friedlichen Schönheit eines sternenklaren Himmels erleben Sie eine Seite Ägyptens, die vielen Besuchern verborgen bleibt.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nNach einer Fahrt von ungefähr 26 Kilometern in die Wüste erreichen Sie einen Aussichtspunkt, an dem Sie den Sonnenuntergang genießen können. Beobachten Sie, wie sich die Farben des Himmels verändern und die Sonne langsam hinter den Bergen verschwindet. Nutzen Sie den Moment für Fotos, atmen Sie die frische Wüstenluft ein und genießen Sie die Umgebung.\n\nAnschließend geht es weiter zu einem traditionellen Beduinencamp, wo Sie herzlich empfangen werden. Nehmen Sie Platz, genießen Sie eine Tasse Kräuter-Beduinentee und erhalten Sie einen Einblick in die Traditionen und Lebensweise der Wüstengemeinschaften. Außerdem haben Sie die Möglichkeit zu einem kurzen Kamelritt und zu Erinnerungsfotos.\n\nWenn der Abend hereinbricht, erwartet Sie ein köstliches BBQ-Buffet. Genießen Sie frisch zubereitete Speisen, traditionelle Aromen und Erfrischungsgetränke in entspannter Beduinenatmosphäre, umgeben von der Ruhe der Wüste.\n\nDoch der magischste Teil des Abends steht noch bevor.\n\nSobald es dunkel ist und Sie sich fernab der hellen Stadtlichter befinden, eröffnet sich Ihnen ein ganz anderer Blick auf den Nachthimmel. Mit Unterstützung eines professionellen Astronomie-Guides erkunden Sie die Sterne, erfahren Wissenswertes über die Galaxie und lernen, verschiedene Himmelsobjekte zu erkennen.\n\nBlicken Sie durch ein professionelles Teleskop und entdecken Sie sichtbare Planeten sowie andere faszinierende Objekte am Nachthimmel – abhängig vom Wetter und den astronomischen Bedingungen.\n\nDieses Erlebnis verbindet Abenteuer, Kultur und Astronomie zu einem unvergesslichen Abend.\n\nNach Ihrer Zeit unter dem Sternenhimmel lehnen Sie sich zurück und genießen die Jeep-Fahrt zurück nach El Gouna. Dabei nehmen Sie die Erinnerungen an eine ganz besondere Nacht in der Wüste mit.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erleben Sie eine aufregende 4x4-Jeep-Safari durch die beeindruckende östliche Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fahren Sie etwa 26 km in die Wüste, umgeben von den imposanten Bergen am Roten Meer.",
+            "sort_order": 2
+          },
+          {
+            "item": "Beobachten Sie einen wunderschönen Sonnenuntergang von einem malerischen Aussichtspunkt in der Wüste.",
+            "sort_order": 3
+          },
+          {
+            "item": "Erleben Sie traditionelle Beduinengastfreundschaft in einem Wüstencamp.",
+            "sort_order": 4
+          },
+          {
+            "item": "Unternehmen Sie einen kurzen Kamelritt und machen Sie unvergessliche Fotos.",
+            "sort_order": 5
+          },
+          {
+            "item": "Probieren Sie frisch zubereiteten Beduinentee und traditionelles Brot.",
+            "sort_order": 6
+          },
+          {
+            "item": "Genießen Sie ein köstliches BBQ-Buffet-Abendessen mit alkoholfreien Getränken.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erkunden Sie den Nachthimmel mit einem professionellen Astronomie-Guide.",
+            "sort_order": 8
+          },
+          {
+            "item": "Beobachten Sie sichtbare Planeten und Himmelsobjekte durch ein professionelles Teleskop.",
+            "sort_order": 9
+          },
+          {
+            "item": "Erfahren Sie Wissenswertes über Sterne, Planeten und die Galaxie.",
+            "sort_order": 10
+          },
+          {
+            "item": "Die Abholoptionen für El Gouna werden während der Buchung angezeigt.",
+            "sort_order": 11
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "4x4-Jeep-Wüstensafari.",
+            "sort_order": 2
+          },
+          {
+            "item": "Etwa 26 km lange Wüstenfahrt.",
+            "sort_order": 3
+          },
+          {
+            "item": "Eine Flasche Mineralwasser während der Jeepfahrt.",
+            "sort_order": 4
+          },
+          {
+            "item": "Malerischer Sonnenuntergangsstopp in der Wüste.",
+            "sort_order": 5
+          },
+          {
+            "item": "Kurzer Kamelritt mit Fotomöglichkeiten.",
+            "sort_order": 6
+          },
+          {
+            "item": "Traditioneller Beduinentee und frisch gebackenes Brot.",
+            "sort_order": 7
+          },
+          {
+            "item": "BBQ-Buffet-Abendessen in einem Beduinen-Wüstencamp.",
+            "sort_order": 8
+          },
+          {
+            "item": "Alkoholfreie Getränke und Wasser in Flaschen zum Abendessen.",
+            "sort_order": 9
+          },
+          {
+            "item": "Professionelles Teleskop-Erlebnis zur Sternenbeobachtung.",
+            "sort_order": 10
+          },
+          {
+            "item": "Professioneller Astronomie-Guide.",
+            "sort_order": 11
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Staatliche Touristensteuer von 1 US-Dollar pro Person.",
+            "sort_order": 1
+          },
+          {
+            "item": "Persönliche Ausgaben und Souvenirs.",
+            "sort_order": 2
+          },
+          {
+            "item": "Zusätzliche Speisen und Getränke, die nicht unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 3
+          },
+          {
+            "item": "Trinkgelder für Guide und Fahrer.",
+            "sort_order": 4
+          },
+          {
+            "item": "Professionelle Fotodienstleistungen.",
+            "sort_order": 5
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
       },
       "duration": "Ganztägig (ca. 5 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
