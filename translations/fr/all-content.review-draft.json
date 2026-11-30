@@ -7456,7 +7456,8 @@
           "ageRestrictions": "Restrictions d’âge",
           "bookNow": "Réserver",
           "browseMore": "Voir plus d’excursions"
-        }
+        },
+        "ageRestrictions": "Âge minimum indiqué par le prestataire : 4 ans ; les nourrissons ne sont pas autorisés. Le tarif enfant est indiqué pour les 6–11 ans. Veuillez confirmer le tarif applicable aux enfants de 4–5 ans avant de réserver."
       },
       "pickup_info": "Lieu de prise en charge : votre hôtel à Hurghada.\n\nZone de prise en charge incluse :\nCentre de Hurghada.\n\nZones de transfert avec supplément :\n- Baie de Makadi\n- Sahl Hasheesh\n- El Gouna\n- Baie de Soma\n- Safaga",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
@@ -7702,7 +7703,8 @@
           "ageRestrictions": "Restrictions d’âge",
           "bookNow": "Réserver maintenant",
           "browseMore": "Voir d’autres excursions"
-        }
+        },
+        "ageRestrictions": ""
       },
       "review_note": "Tous les horaires de l’itinéraire source sont indiqués à 00:00. Confirmer les horaires réels avant publication."
     },
@@ -8019,7 +8021,8 @@
           "ageRestrictions": "Restrictions d’âge",
           "bookNow": "Réserver maintenant",
           "browseMore": "Voir d’autres excursions"
-        }
+        },
+        "ageRestrictions": ""
       },
       "review_note": "Les données sources indiquent pickup_available=false, alors que le texte d’origine annonce une prise en charge à l’hôtel. La version française ne promet aucune prise en charge. Confirmer le lieu de rendez-vous et les conditions d’annulation avant publication. Les données sources indiquent qu’aucune prise en charge n’est autorisée, malgré des promesses de prise en charge dans certains textes. La version française ne promet aucune prise en charge. Les horaires et les conditions doivent être confirmés avant publication."
     },
