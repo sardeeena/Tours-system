@@ -38,6 +38,13 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
 
   const uiCatalog = bundle.records.find((record) => record.entity_type === 'ui_catalog');
   assert.ok(uiCatalog, `${locale} UI catalogue missing`);
+  for (const tour of bundle.records.filter((record) => record.entity_type === 'tour')) {
+    assert.ok(Array.isArray(tour.content?.highlights), `${locale} tour ${tour.entity_key} highlights must be an array`);
+    assert.ok(tour.content.highlights.every((item) => typeof item === 'string'), `${locale} tour ${tour.entity_key} highlights must preserve the source string-array shape`);
+  }
+  const installSubtitle = uiCatalog.content['pwa.installSubtitle'];
+  assert.equal(typeof installSubtitle, 'string', `${locale} PWA install subtitle missing`);
+  assert.doesNotMatch(installSubtitle, /offline|hors ligne|zonder internet|bez internetu|dostęp offline/i, `${locale} PWA install subtitle must not promise offline access`);
   assert.equal(uiCatalog.private_ui_message_count, expected.privateUi, `${locale} private UI count`);
   if (uiCatalog.public_ui_message_count !== undefined) {
     assert.equal(uiCatalog.public_ui_message_count, expected.publicUi, `${locale} public UI count`);
