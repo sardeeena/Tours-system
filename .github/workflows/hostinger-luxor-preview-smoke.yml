@@ -59,6 +59,7 @@ jobs:
         run: npx playwright test --config=playwright.production-live.config.ts --reporter=line
         env:
           CI: true
+          PRODUCTION_RELEASE_AUDIT: ${{ github.event_name == 'push' && 'true' || 'false' }}
 
       - name: Upload production browser diagnostics
         if: always()
