@@ -204,13 +204,13 @@
             "sort_order": 8
           },
           {
-            "item": "Hotelabholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "item": "Die Abholoptionen für Sharm El Sheikh werden während der Buchung angezeigt.",
             "sort_order": 9
           }
         ],
         "included": [
           {
-            "item": "Abholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
             "sort_order": 1
           },
           {
@@ -288,7 +288,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Private Stadtrundfahrt in Scharm El-Scheich mit Al-Sahaba-Moschee und Altem Markt",
       "seo_description": "Entdecken Sie Moschee, Kathedrale, Aussichtspunkte und den Alten Markt auf einer privaten Stadtrundfahrt durch Scharm El-Scheich.",
-      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Hotelabholung in Beschreibung und Inklusivliste an die generische pickup_info-Regel angepasst."
     },
     {
       "entity_type": "tour",
