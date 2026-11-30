@@ -69,7 +69,7 @@ async function main() {
   const names = (await readdir(directory)).filter(name => name.endsWith('.review-draft.json') && !name.includes('import-bundle'));
   const drafts = await Promise.all(names.map(async name => JSON.parse(await readFile(join(directory, name), 'utf8'))));
   const bundle = assembleTranslationReviewBundle(source, drafts, locale);
-  await writeFile(outputPath, JSON.stringify(bundle, null, 2) + '\\n');
+  await writeFile(outputPath, JSON.stringify(bundle, null, 2) + '\n');
   console.log('Assembled ' + bundle.records.length + ' checksum-bound drafts for ' + locale + '.');
 }
 if (process.argv[1]?.endsWith('assemble_translation_review_bundle.ts')) await main();
