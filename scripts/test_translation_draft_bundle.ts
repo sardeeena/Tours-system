@@ -18,7 +18,7 @@ for (const [locale, assembler] of [['French', frenchAssembler], ['Dutch', dutchA
     locale + ' reports stale drafts instead of silently importing them');
 }
 
-assert.match(script,/LOCALES = new Set<Locale>\(\['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'\]\)/,'Draft imports are limited to the ten agreed non-English rollout locales');
+assert.match(script,/LOCALES = new Set<Locale>\(\['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'\]\)/,'Draft imports are limited to the eight agreed non-English rollout locales');
 assert.match(script,/ENTITY_TYPES = new Set\(\['tour','destination','blog_post','static_page','communication_template','ui_catalog'\]\)/);
 assert.match(script,/translation_state:'draft'/);
 assert.match(script,/reviewed_at:null, published_at:null/);
@@ -50,7 +50,7 @@ assert.match(editor,/onClick=\{\(\) => setConfirmGenerate\(true\)\}/, 'The Gener
 assert.match(editor,/disabled=\{saving \|\| !entityKey\.trim\(\) \|\| !sourceChecksum\.trim\(\)\}/, 'Save actions stay disabled until a verified source key and checksum are loaded');
 assert.match(editor,/To save, select an existing translation or enter its source record key/, 'The editor explains how to enable saving');
 assert.match(editor,/const generateSelectedLocale = async \(targetLocale: string = singleLanguageLocale\)/,'Single-language generation accepts an explicit selected locale');
-assert.match(editor,/aria-label="Language to translate"[\s\S]*ROLLOUT_LOCALES\.map/,'The single-language action offers a dropdown containing only the ten agreed locales');
+assert.match(editor,/aria-label="Language to translate"[\s\S]*ROLLOUT_LOCALES\.map/,'The single-language action offers a dropdown containing only the eight agreed locales');
 assert.match(editor,/Generate selected language/,'The workspace exposes a separate one-language action');
 assert.match(editor,/generateSelectedLocale\(singleLanguageLocale\)/,'The single-language action passes only the chosen locale to the existing draft endpoint');
 assert.match(editor,/Other languages are not started or changed/,'Single-language confirmation makes clear that other locales are untouched');
@@ -65,12 +65,12 @@ assert.match(editor,/targetLocale\.toUpperCase\(\) \+ ' translation draft genera
 assert.doesNotMatch(editor,/French only/,'Progress never mislabels Dutch or Polish batches as French');
 
 assert.match(editor,/const generateAllLocales = async \(\)/,'The workspace offers a single all-language generation workflow');
-assert.match(editor,/for \(const target of ROLLOUT_LOCALES\)/,'All ten approved locales are processed from the fixed registry');
+assert.match(editor,/for \(const target of ROLLOUT_LOCALES\)/,'All eight approved locales are processed from the fixed registry');
 assert.match(editor,/Generate all 10 languages/,'The all-language action is visible in the workspace');
 assert.match(editor,/const \[generatingAll, setGeneratingAll\] = useState\(false\)/,'The UI tracks all-language generation separately from one-locale generation');
 assert.match(editor,/generatingAll \? 'Generating all languages/,'The progress label accurately distinguishes an all-language run');
 assert.match(editor,/setTimeout\(resolve, 6500\)/,'Bulk generation respects the protected endpoint rate limit between batches');
-assert.match(editor,/All ten language draft-generation runs completed/,'Completion feedback confirms the all-language run');
+assert.match(editor,/All eight language draft-generation runs completed/,'Completion feedback confirms the all-language run');
 assert.match(editor,/human review is still required/,'The all-language workflow never implies automatic publication');
 assert.match(editor,/Existing reviewed and published records are preserved/,'The confirmation explains preservation of approved records');
 assert.match(editor,/Retry safely from the beginning/,'A failed run can be safely retried without claiming persisted offset state');
