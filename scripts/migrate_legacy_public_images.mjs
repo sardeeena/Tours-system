@@ -75,12 +75,12 @@ async function verify(url) {
   if (!response.ok) throw new Error('New AwesomeAdventure image URL verification failed (' + response.status + '): ' + url);
 }
 
-async function main() {
+export async function runMigration() {
   if (process.env.NODE_ENV !== 'production') throw new Error('Production-only guard: NODE_ENV must be production');
   if (process.env.SUPABASE_URL !== TARGET_URL) throw new Error('Refusing to run against any project except AwesomeAdventure');
   const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error('Missing Supabase server secret');
-  const apply = process.argv.includes('--apply');
+  const apply = process.env.APPLY_LEGACY_IMAGE_MIGRATION === '1';
   const supabase = createClient(TARGET_URL, key, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   });
@@ -158,6 +158,3 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
 }
 
-if (process.env.RUN_LEGACY_IMAGE_MIGRATION === '1') {
-  main().catch(error => { console.error(error); process.exitCode = 1; });
-}

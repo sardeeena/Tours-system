@@ -50,13 +50,8 @@ jobs:
           test -n "$SUPABASE_SECRET_KEY"
       - name: Download public legacy assets and prepare current-project copies
         env:
-          RUN_LEGACY_IMAGE_MIGRATION: '1'
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            node scripts/migrate_legacy_public_images.mjs \${{ inputs.apply == true && '--apply' || '' }}
-          else
-            node scripts/migrate_legacy_public_images.mjs
-          fi
+          APPLY_LEGACY_IMAGE_MIGRATION: ${{ inputs.apply == true && '1' || '0' }}
+        run: node --input-type=module -e "import('./scripts/migrate_legacy_public_images.mjs').then(({ runMigration }) => runMigration()).catch(error => { console.error(error); process.exitCode = 1; })"
       - name: Publish migration report
         uses: actions/upload-artifact@v7
         with:
