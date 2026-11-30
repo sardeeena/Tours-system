@@ -1,4 +1,4 @@
-name: Hostinger Luxor booking preview smoke
+name: Production browser journey smoke
 
 on:
   pull_request:
@@ -9,29 +9,45 @@ permissions:
   contents: read
 
 concurrency:
-  group: hostinger-luxor-preview-${{ github.event.pull_request.number }}
+  group: production-browser-journey-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  luxor-booking-preview:
-    if: github.head_ref == 'fix/booking-empty-and-invalid-tour-guard'
+  production-browser:
+    name: Real production homepage and Luxor booking journey
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env:
-      PREVIEW_URL: https://spry-bisque-panther-15.hostingersite.com
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out the pull request revision
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
+          package-manager-cache: false
+
       - name: Install project dependencies
         run: npm ci --include=dev --no-audit --no-fund
-      - name: Install Playwright and Chromium
-        run: |
-          npm install --no-save --no-package-lock @playwright/test
-          npx playwright install --with-deps chromium
-      - name: Allow Hostinger preview deployment to finish
-        run: sleep 45
-      - name: Test Luxor booking flow on the live Hostinger preview
-        run: npx playwright test --config tests/hostinger-preview/playwright.config.ts tests/hostinger-preview --reporter=line --workers=1
+
+      - name: Install Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the live production site in desktop and mobile browsers
+        run: npx playwright test --config=playwright.production-live.config.ts --reporter=line
+        env:
+          CI: true
+
+      - name: Upload production browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awesome-adventure-production-browser-diagnostics
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 30
