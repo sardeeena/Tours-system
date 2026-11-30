@@ -66,17 +66,17 @@ assert.match(nonMarineFaqCleanup, /DELETE FROM public\.tour_faqs/);
 
 
 assert.match(sourcePlaceholderRemediation, /cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh/);
-assert.match(sourcePlaceholderRemediation, /itinerary\\.title = 'New Stop'[\\s\\S]*itinerary\\.description = 'Brief description of activity'/,
+assert.match(sourcePlaceholderRemediation, /itinerary\.title = 'New Stop'[\s\S]*itinerary\.description = 'Brief description of activity'/,
   'Only the exact known Cairo placeholder stop is removed');
 assert.match(sourcePlaceholderRemediation, /Safety briefing and quad-bike instructions/);
 assert.match(sourcePlaceholderRemediation, /The current listing does not confirm whether the entrance fee is included/);
-assert.match(sourcePlaceholderRemediation, /Supplier minimum riding age: 4 years[\\s\\S]*ages 6–11[\\s\\S]*ages 4–5/);
-assert.match(sourcePlaceholderRemediation, /itinerary\\.time IN \\('00', '00:00'\\)/);
-assert.match(sourcePlaceholderRemediation, /UPDATE public\\.tour_itinerary[\\s\\S]*itinerary\\.time IN \\('00', '00:00'\\)/,
+assert.match(sourcePlaceholderRemediation, /Supplier minimum riding age: 4 years[\s\S]*ages 6–11[\s\S]*ages 4–5/);
+assert.match(sourcePlaceholderRemediation, /itinerary\.time IN \('00', '00:00'\)/);
+assert.match(sourcePlaceholderRemediation, /UPDATE public\.tour_itinerary[\s\S]*itinerary\.time IN \('00', '00:00'\)/,
   'Only verified placeholder itinerary times are cleared, without inventing replacements');
-assert.match(sourcePlaceholderRemediation, /IF EXISTS \\([\\s\\S]*tour\\.slug = 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh'/,
+assert.match(sourcePlaceholderRemediation, /IF EXISTS \([\s\S]*tour\.slug = 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh'/,
   'Source corrections are conditional so clean databases without the production catalogue can replay migrations');
-assert.doesNotMatch(sourcePlaceholderRemediation, /v_rows <> \\d+/,
+assert.doesNotMatch(sourcePlaceholderRemediation, /v_rows <> \d+/,
   'Migration replay must not depend on production-only seed row counts');
 assert.match(sourcePlaceholderRemediation, /Placeholder itinerary times remain after remediation/);
 
