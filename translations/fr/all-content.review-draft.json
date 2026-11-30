@@ -7343,25 +7343,6 @@
         "active Luxor City Hotels mapping with zero fee"
       ],
       "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "faqs.cancellation",
-      "source_value": "Free cancellation up to 12 hours before departure",
-      "observed_values": [
-        "Free cancellation up to 24 hours",
-        "50% refund at 12 hours",
-        "no refund at 6 hours"
-      ],
-      "issue": "The cancellation FAQ conflicts with the tour cancellation_policy. The source FAQ is preserved in this draft; align it with the authoritative policy before publication."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "included",
-      "source_value": "Entrance fees to the sightseeing sites included in the programme.",
-      "issue": "The exact same inclusion appears twice. Both source rows are preserved in the review draft; remove the duplicate only after confirming the intended inclusions."
     }
   ]
 }
