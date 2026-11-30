@@ -42,6 +42,9 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     assert.ok(Array.isArray(tour.content?.highlights), `${locale} tour ${tour.entity_key} highlights must be an array`);
     assert.ok(tour.content.highlights.every((item) => typeof item === 'string'), `${locale} tour ${tour.entity_key} highlights must preserve the source string-array shape`);
   }
+  const orangeBay = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'd55aaf3f-582c-4207-b7dc-ee67f92a3677');
+  const orangeBayFaq = orangeBay?.content?.faqs?.find((row: any) => /Orange Bay/i.test(row.question));
+  assert.ok(typeof orangeBayFaq?.answer === 'string' && orangeBayFaq.answer.trim().length > 60 && orangeBayFaq.answer.trim() !== orangeBayFaq.question, `${locale} Orange Bay entrance-fee FAQ must explain that inclusion is unconfirmed`);
   const installSubtitle = uiCatalog.content['pwa.installSubtitle'];
   assert.equal(typeof installSubtitle, 'string', `${locale} PWA install subtitle missing`);
   assert.doesNotMatch(installSubtitle, /offline|hors ligne|zonder internet|bez internetu|dostęp offline/i, `${locale} PWA install subtitle must not promise offline access`);
