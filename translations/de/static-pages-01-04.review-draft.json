@@ -1,0 +1,123 @@
+{
+  "locale": "de",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "static_page",
+      "entity_key": "about",
+      "source_slug": "about",
+      "translated_slug": "ueber-uns",
+      "title": "Über Awesome Adventure Tours",
+      "summary": "Wir sind ein Team aus Hurghada und helfen Besuchern, das Rote Meer zu erleben. Wählen Sie aus Bootsausflügen, Inseltagen, Schnorcheln, Tauchen und Wüstensafaris. Sehen Sie sich die Ausflüge an, prüfen Sie die Einzelheiten und kontaktieren Sie uns, wenn Sie Unterstützung benötigen.",
+      "seo_title": "Über Awesome Adventure Tours | Ausflüge und Erlebnisse am Roten Meer",
+      "seo_description": "Lernen Sie Awesome Adventure Tours in Hurghada, Ägypten, kennen. Entdecken Sie veröffentlichte Bootsausflüge, Inseltrips, Schnorcheln, Tauchen, Wüstensafaris und Kulturerlebnisse am Roten Meer.",
+      "content": {
+        "heroHeadline": "Entdecken Sie mit uns das Rote Meer",
+        "heroSubtitle": "Wir sind ein Team aus Hurghada und helfen Besuchern, das Rote Meer zu erleben. Wählen Sie aus Bootsausflügen, Inseltagen, Schnorcheln, Tauchen und Wüstensafaris. Sehen Sie sich die Ausflüge an, prüfen Sie die Einzelheiten und kontaktieren Sie uns, wenn Sie Unterstützung benötigen.",
+        "sections": [
+          {
+            "title": "Ausflüge in Ägypten",
+            "content": "Sie finden Ausflüge in Hurghada, El Gouna, Scharm El-Scheich und anderen Teilen Ägyptens. Dazu gehören Bootsausflüge, Inselbesuche, Schnorcheln, Tauchen, Wüstensafaris und Besichtigungen. Das verfügbare Angebot hängt vom jeweiligen Reiseziel ab."
+          },
+          {
+            "title": "Prüfen Sie die enthaltenen Leistungen",
+            "content": "Jeder Ausflug ist anders. Prüfen Sie auf der jeweiligen Seite Preis, Zeiten, enthaltene Leistungen, Altersgrenzen und Stornierungsbedingungen. Informationen zur Abholung finden Sie ebenfalls vor der Buchung."
+          },
+          {
+            "title": "Ein lokales Team in Hurghada",
+            "content": "Unser Standort ist Hurghada. Wenn Sie Fragen zu einem Ausflug, einer Hotelabholung oder Ihrer Buchung haben, kontaktieren Sie uns. Wir helfen Ihnen, die benötigten Informationen zu erhalten."
+          },
+          {
+            "title": "Finden Sie den passenden Ausflug",
+            "content": "Wählen Sie zunächst einen Ort oder eine Aktivität. Vergleichen Sie Dauer, Preis, Ablauf und enthaltene Leistungen. Bootsausflüge können sich aufgrund des Wetters ändern. Prüfen Sie daher vor der Abfahrt die Angaben für Ihr Datum."
+          }
+        ]
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "contact",
+      "source_slug": "contact",
+      "translated_slug": "kontakt",
+      "title": "Kontakt zu Awesome Adventure Tours",
+      "summary": "Benötigen Sie Hilfe bei der Auswahl eines Ausflugs, der Organisation einer Abholung oder einer Buchung? Schreiben Sie uns oder rufen Sie uns an. Wir helfen Ihnen gerne.",
+      "seo_title": "Kontakt | Awesome Adventure Tours in Hurghada, Ägypten",
+      "seo_description": "Kontaktieren Sie Awesome Adventure Tours in Hurghada bei Fragen zu Ausflügen, Buchungen, Abholinformationen und Kundenservice.",
+      "content": {
+        "heroHeadline": "Sprechen Sie mit unserem Team",
+        "heroSubtitle": "Benötigen Sie Hilfe bei der Auswahl eines Ausflugs, der Organisation einer Abholung oder einer Buchung? Schreiben Sie uns oder rufen Sie uns an. Wir helfen Ihnen gerne.",
+        "sections": [
+          {
+            "title": "Kontaktieren Sie uns",
+            "content": "Rufen Sie uns unter +20 151 5212741 an, wenn Sie Fragen zu einem Ausflug oder einer Buchung haben. Hilfreich sind der Name des Ausflugs, Ihr Reisedatum und die Anzahl der Teilnehmer. Wenn Sie bereits gebucht haben, halten Sie bitte Ihre Buchungsnummer bereit."
+          },
+          {
+            "title": "Besuchen Sie unser Büro in Hurghada",
+            "content": "Unser Büro befindet sich im 2. Stock des Bostan Cafe, Madres, Hurghada, Gouvernement Rotes Meer, Ägypten. Wenn Sie persönlich vorbeikommen möchten, kontaktieren Sie uns bitte vorher, damit wir Ihre Frage besprechen und passende Vorkehrungen bestätigen können."
+          },
+          {
+            "title": "Hilfe bei der Auswahl eines Ausflugs",
+            "content": "Prüfen Sie auf der Ausflugsseite Preis, Dauer, Ablauf, enthaltene Leistungen, Altersgrenzen und Stornierungsbedingungen. Die Abholung kann vom Hotel und vom gewählten Ausflug abhängen. Wenn etwas unklar ist, teilen Sie uns mit, welchen Ausflug Sie ansehen."
+          },
+          {
+            "title": "Unterstützung in Ihrer Sprache",
+            "content": "Wir begrüßen Besucher aus aller Welt. Teilen Sie uns bei Ihrer Kontaktaufnahme mit, welche Sprache Sie bevorzugen. Die verfügbaren Guide-Sprachen unterscheiden sich je nach Ausflug; prüfen Sie die Optionen auf der jeweiligen Seite."
+          },
+          {
+            "title": "Buchen Sie sicher",
+            "content": "Verwenden Sie das Buchungsformular und folgen Sie den Zahlungsanweisungen für Ihren Ausflug. Senden Sie niemals Passwörter, vollständige Kartennummern oder Sicherheitscodes in einer Nachricht. Prüfen Sie vor der Bestätigung Datum, Teilnehmerzahl und Gesamtpreis."
+          }
+        ]
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "why-us",
+      "source_slug": "why-us",
+      "translated_slug": "warum-wir",
+      "title": "Warum Awesome Adventure Tours wählen?",
+      "summary": "Finden Sie den Ausflug, der zu Ihren Plänen passt. Prüfen Sie die Details, vergleichen Sie Ihre Möglichkeiten und fragen Sie uns, wenn Sie Hilfe benötigen.",
+      "seo_title": "Warum Awesome Adventure Tours? | Ausflüge am Roten Meer",
+      "seo_description": "Vergleichen Sie Ausflugsinformationen, Leistungen, Abholoptionen und Buchungsbedingungen bei Awesome Adventure Tours.",
+      "content": {
+        "heroHeadline": "Warum bei uns buchen?",
+        "heroSubtitle": "Finden Sie den Ausflug, der zu Ihren Plänen passt. Prüfen Sie die Details, vergleichen Sie Ihre Möglichkeiten und fragen Sie uns, wenn Sie Hilfe benötigen.",
+        "sections": [
+          {
+            "title": "Alle Ausflugsinformationen an einem Ort",
+            "content": "Prüfen Sie vor Ihrer Reservierung die Beschreibung, den Preis, die Dauer, den Ablauf und die enthaltenen Leistungen jedes Ausflugs."
+          },
+          {
+            "title": "Prüfen Sie die wichtigen Einzelheiten",
+            "content": "Abholoptionen, Altersanforderungen, Verfügbarkeit und Stornierungsbedingungen können je nach Ausflug variieren. Lesen Sie vor der Bestätigung die entsprechende Ausflugsseite und die Buchungsdetails."
+          }
+        ]
+      }
+    },
+    {
+      "entity_type": "static_page",
+      "entity_key": "marine-safety",
+      "source_slug": "marine-safety",
+      "translated_slug": "sicherheit-auf-dem-meer",
+      "title": "Sicherheit auf dem Meer und Abfahrtsinformationen",
+      "summary": "Ausflüge auf dem Meer können durch Wetter, Seebedingungen und betriebliche Einschränkungen beeinflusst werden. Lesen Sie die Informationen zu Ihrem ausgewählten Ausflug.",
+      "seo_title": "Sicherheit auf dem Meer und Abfahrtsinformationen",
+      "seo_description": "Wichtige Hinweise zu Abfahrt, Ausrüstung, Crew-Anweisungen und wetterbedingten Änderungen bei Ausflügen auf dem Meer.",
+      "content": {
+        "heroHeadline": "Sicherheits- und Abfahrtsinformationen",
+        "heroSubtitle": "Ausflüge auf dem Meer können durch Wetter, Seebedingungen und betriebliche Einschränkungen beeinflusst werden. Lesen Sie die Informationen zu Ihrem ausgewählten Ausflug.",
+        "sections": [
+          {
+            "title": "Vor der Abfahrt",
+            "content": "Lesen Sie die Abfahrtsanweisungen, Teilnahmebedingungen und Ausrüstungsinformationen des ausgewählten Ausflugs. Befolgen Sie während des Erlebnisses die Anweisungen der Crew und des Aktivitätspersonals."
+          },
+          {
+            "title": "Wetter und betriebliche Änderungen",
+            "content": "Aktivitäten auf dem Meer können geändert, verschoben oder abgesagt werden, wenn die Bedingungen keine sichere Abfahrt zulassen. Prüfen Sie die für Ihren konkreten Ausflug geltenden Buchungsbedingungen."
+          }
+        ]
+      }
+    }
+  ]
+}
