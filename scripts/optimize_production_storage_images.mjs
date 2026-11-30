@@ -132,6 +132,20 @@ async function verifyPublicImage(url) {
   }
 }
 
+function resolveMappedUrl(value, mapping) {
+  const sourcePath = parsePublicObjectPath(value);
+  return sourcePath ? mapping.get(sourcePath)?.urls[800] || null : null;
+}
+
+function rewriteEmbeddedStorageUrls(value, mapping) {
+  if (typeof value !== 'string' || !value.includes(PUBLIC_OBJECT_PREFIX)) return value;
+  let next = value;
+  for (const entry of mapping.values()) {
+    if (entry.sourceUrl && entry.urls[800]) next = next.replaceAll(entry.sourceUrl, entry.urls[800]);
+  }
+  return next;
+}
+
 async function updateRows(supabase, table, primaryKey, columns, mapping) {
   const selectColumns = [primaryKey, ...columns].join(',');
   const { data, error } = await supabase.from(table).select(selectColumns);
@@ -139,12 +153,16 @@ async function updateRows(supabase, table, primaryKey, columns, mapping) {
   let changed = 0;
   for (const row of data || []) {
     const patch = {};
+    if (table === 'media_assets' && row.bucket_name !== BUCKET) continue;
     for (const column of columns) {
       const value = row[column];
-      if (typeof value !== 'string' || !value) continue;
-      const sourcePath = parsePublicObjectPath(value);
-      const replacement = sourcePath ? mapping.get(sourcePath)?.urls[800] : null;
-      if (replacement && replacement !== value) patch[column] = replacement;
+      if (typeof value === 'string' && value) {
+        const replacement = resolveMappedUrl(value, mapping) || rewriteEmbeddedStorageUrls(value, mapping);
+        if (replacement !== value) patch[column] = replacement;
+      } else if (Array.isArray(value) || (value && typeof value === 'object')) {
+        const nextValue = rewriteJsonImageUrls(value, (candidate) => resolveMappedUrl(candidate, mapping));
+        if (JSON.stringify(nextValue) !== JSON.stringify(value)) patch[column] = nextValue;
+      }
     }
     if (table === 'media_assets' && typeof row.storage_path === 'string') {
       const replacement = mapping.get(row.storage_path);
@@ -241,6 +259,7 @@ export async function runOptimization({ apply = false, env = process.env } = {})
         if (error) throw new Error('Unable to upload optimized image ' + variant.path + ': ' + error.message);
       }
     }
+    entry.sourceUrl = getPublicUrl(storage, object.path);
     mapping.set(object.path, entry);
     report.optimized_objects += 1;
     report.optimized_800_bytes += optimized.variants[800].bytes;
@@ -264,12 +283,12 @@ export async function runOptimization({ apply = false, env = process.env } = {})
       await verifyPublicImage(entry.urls[1600]);
     }
     const updates = {};
-    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url', 'storage_path', 'file_size_bytes', 'mime_type'], mapping);
+    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url', 'storage_path', 'file_size_bytes', 'mime_type', 'bucket_name'], mapping);
     updates.tour_images = await updateRows(supabase, 'tour_images', 'id', ['image_url', 'storage_path'], mapping);
     updates.categories = await updateRows(supabase, 'categories', 'id', ['image'], mapping);
-    updates.destinations = await updateRows(supabase, 'destinations', 'id', ['main_image'], mapping);
-    updates.blog_posts = await updateRows(supabase, 'blog_posts', 'id', ['cover_image_url'], mapping);
-    updates.seo_metadata = await updateRows(supabase, 'seo_metadata', 'id', ['og_image', 'social_image'], mapping);
+    updates.destinations = await updateRows(supabase, 'destinations', 'id', ['main_image', 'gallery'], mapping);
+    updates.blog_posts = await updateRows(supabase, 'blog_posts', 'id', ['cover_image_url', 'content'], mapping);
+    updates.seo_metadata = await updateRows(supabase, 'seo_metadata', 'id', ['og_image', 'social_image', 'structured_data'], mapping);
     updates.tour_extras = await updateRows(supabase, 'tour_extras', 'id', ['image_url'], mapping);
     updates.site_settings = await updateSiteSettings(supabase, mapping);
     report.updated_rows = updates;
