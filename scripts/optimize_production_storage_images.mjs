@@ -83,8 +83,15 @@ async function readAndOptimize(storage, source) {
   const { data, error } = await storage.from(BUCKET).download(source.path);
   if (error || !data) throw new Error('Unable to download ' + source.path + ': ' + (error?.message || 'empty response'));
   const input = Buffer.from(await data.arrayBuffer());
-  const image = sharp(input, { failOn: 'error', limitInputPixels: 40000000 });
-  const metadata = await image.metadata();
+  let metadata;
+  try {
+    metadata = await sharp(input, { failOn: 'error', limitInputPixels: 100000000 }).metadata();
+  } catch (error) {
+    if (String(error?.message || error).toLowerCase().includes('pixel limit')) {
+      return { skipped: true, reason: 'image exceeds the 100-megapixel safety limit', sourceBytes: input.length };
+    }
+    throw new Error('Unable to inspect production image ' + source.path + ': ' + (error?.message || error));
+  }
   if (!metadata.width || !metadata.height || metadata.width < 800 || (metadata.pages && metadata.pages > 1)) {
     return { skipped: true, reason: 'unsupported dimensions or animated image', sourceBytes: input.length };
   }
@@ -94,7 +101,7 @@ async function readAndOptimize(storage, source) {
 
   const variants = {};
   for (const width of WIDTHS) {
-    const output = await sharp(input, { failOn: 'error', limitInputPixels: 40000000 })
+    const output = await sharp(input, { failOn: 'error', limitInputPixels: 100000000 })
       .rotate()
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 82, effort: 5, smartSubsample: true })
