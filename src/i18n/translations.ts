@@ -107,7 +107,7 @@ export const TRANSLATIONS: Partial<Record<LanguageCode, Record<string, string>>>
     // PWA & Mobile Install
     'pwa.installApp': 'Install App',
     'pwa.saveToPhone': 'Save to Phone',
-    'pwa.installSubtitle': 'Fast offline access to tour vouchers & bookings',
+    'pwa.installSubtitle': 'Quick access to tour vouchers and bookings',
     'category.boat-trips-island-tours.name': "Boat Trips & Island Tours",
     'category.boat-trips-island-tours.description': "Discover the beauty of the Red Sea with unforgettable boat trips, island escapes, yacht cruises, and relaxing beach experiences.",
     'category.boat-trips-island-tours.aria': "Browse Boat Trips & Island Tours excursions",
@@ -323,7 +323,7 @@ export const TRANSLATIONS: Partial<Record<LanguageCode, Record<string, string>>>
     "footer.allRights": "Alle rechten voorbehouden.",
     "pwa.installApp": "App installeren",
     "pwa.saveToPhone": "Opslaan op telefoon",
-    "pwa.installSubtitle": "Snelle offline toegang tot tourvouchers en boekingen",
+    "pwa.installSubtitle": "Snelle toegang tot tourvouchers en boekingen",
   },
 
   de: {
@@ -432,7 +432,7 @@ export const TRANSLATIONS: Partial<Record<LanguageCode, Record<string, string>>>
     // PWA & Mobile Install
     'pwa.installApp': 'App installieren',
     'pwa.saveToPhone': 'Zum Startbildschirm',
-    'pwa.installSubtitle': 'Schneller Offline-Zugriff auf Gutscheine & Buchungen',
+    'pwa.installSubtitle': 'Schneller Zugriff auf Gutscheine und Buchungen',
     'category.boat-trips-island-tours.name': "Bootsausflüge und Insel-Touren",
     'category.boat-trips-island-tours.description': "Entdecken Sie die Schönheit des Roten Meeres bei unvergesslichen Bootsausflügen, Insel-Erlebnissen, Yachtfahrten und entspannten Strandaufenthalten.",
     'category.boat-trips-island-tours.aria': "Bootsausflüge und Insel-Touren ansehen",
@@ -674,7 +674,7 @@ export const TRANSLATIONS: Partial<Record<LanguageCode, Record<string, string>>>
     // PWA & Mobile Install
     'pwa.installApp': 'Installa App',
     'pwa.saveToPhone': 'Salva sul Telefono',
-    'pwa.installSubtitle': 'Accesso rapido offline a voucher e prenotazioni',
+    'pwa.installSubtitle': 'Accesso rapido a voucher e prenotazioni',
     'category.boat-trips-island-tours.name': "Escursioni in barca e gite alle isole",
     'category.boat-trips-island-tours.description': "Scopri la bellezza del Mar Rosso con escursioni in barca, visite alle isole, crociere in yacht e momenti di relax in spiaggia.",
     'category.boat-trips-island-tours.aria': "Esplora le escursioni in barca e le gite alle isole",
