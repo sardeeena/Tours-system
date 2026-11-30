@@ -257,8 +257,8 @@ export async function runOptimization({ apply = false, env = process.env } = {})
       await verifyPublicImage(entry.urls[1600]);
     }
     const updates = {};
-    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url'], mapping);
-    updates.tour_images = await updateRows(supabase, 'tour_images', 'id', ['image_url'], mapping);
+    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url', 'storage_path', 'file_size_bytes', 'mime_type'], mapping);
+    updates.tour_images = await updateRows(supabase, 'tour_images', 'id', ['image_url', 'storage_path'], mapping);
     updates.categories = await updateRows(supabase, 'categories', 'id', ['image'], mapping);
     updates.destinations = await updateRows(supabase, 'destinations', 'id', ['main_image'], mapping);
     updates.blog_posts = await updateRows(supabase, 'blog_posts', 'id', ['cover_image_url'], mapping);
