@@ -952,46 +952,16 @@
         "description": "Échappez à l’agitation des stations balnéaires et plongez au cœur du spectaculaire désert du Sinaï lors d’une aventure palpitante en quad au départ de Charm el-Cheikh.\n\nAprès votre prise en charge à l’hôtel, vous rejoindrez le point de départ dans le désert. Votre guide professionnel vous présentera le quad, vous expliquera les commandes de base et les règles de sécurité, puis vous laissera le temps de vous exercer avant le départ.\n\nLorsque tout le monde sera prêt, l’aventure pourra commencer. Parcourez les vastes étendues désertiques sur des pistes spécialement sélectionnées, entourées par les reliefs accidentés du sud du Sinaï. Les paysages changeants, les formations rocheuses et le calme du désert vous feront découvrir la région sous un tout autre angle.\n\nPendant la randonnée, vous atteindrez les fascinantes montagnes de l’Écho, une formation naturelle où les rochers environnants produisent un remarquable effet d’écho. Prenez le temps de tester cet effet, d’admirer le paysage et de prendre des photos avant de poursuivre votre route.\n\nL’aventure se poursuit vers un village bédouin traditionnel. Vous pourrez y faire une pause, déguster un authentique thé bédouin et découvrir un aperçu de la vie dans le désert.\n\nPour les participants qui choisissent la formule en soirée, l’expérience se prolonge après la randonnée en quad avec des vues sur le coucher du soleil, un dîner et un spectacle traditionnel bédouin.\n\nQue vous choisissiez un quad partagé, votre propre quad ou une formule privée, cette excursion associe aventure, paysages désertiques, culture locale et panoramas montagneux pour une expérience mémorable.",
         "durationLabel": "3 heures",
         "highlights": [
-          {
-            "item": "Parcourez le désert du Sinaï en quad",
-            "sort_order": 1
-          },
-          {
-            "item": "Explorez environ 30 km de pistes désertiques",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez le phénomène naturel de l’écho",
-            "sort_order": 3
-          },
-          {
-            "item": "Faites des arrêts dans des lieux panoramiques pour prendre des photos",
-            "sort_order": 4
-          },
-          {
-            "item": "Visitez un village bédouin traditionnel",
-            "sort_order": 5
-          },
-          {
-            "item": "Dégustez un thé bédouin traditionnel",
-            "sort_order": 6
-          },
-          {
-            "item": "Balade à dos de chameau en option",
-            "sort_order": 7
-          },
-          {
-            "item": "Transfert aller-retour depuis votre hôtel",
-            "sort_order": 8
-          },
-          {
-            "item": "Briefing de sécurité et instructions pour conduire le quad",
-            "sort_order": 9
-          },
-          {
-            "item": "Option de visite privée disponible",
-            "sort_order": 10
-          }
+          "Parcourez le désert du Sinaï en quad",
+          "Explorez environ 30 km de pistes désertiques",
+          "Découvrez le phénomène naturel de l’écho",
+          "Faites des arrêts dans des lieux panoramiques pour prendre des photos",
+          "Visitez un village bédouin traditionnel",
+          "Dégustez un thé bédouin traditionnel",
+          "Balade à dos de chameau en option",
+          "Transfert aller-retour depuis votre hôtel",
+          "Briefing de sécurité et instructions pour conduire le quad",
+          "Option de visite privée disponible"
         ],
         "itinerary": [
           {
@@ -1242,42 +1212,15 @@
         "description": "Profitez pleinement de votre séjour à Charm el-Cheikh grâce à un voyage inoubliable vers la capitale historique de l’Égypte. Cette excursion d’une journée vous emmène des rives de la mer Rouge au cœur de la civilisation égyptienne antique, où vous attendent certains des monuments les plus extraordinaires au monde.\n\nVotre aventure commence par une prise en charge tard dans la nuit à votre hôtel de Charm el-Cheikh. Installez-vous confortablement pour le trajet vers Le Caire, où votre guide égyptologue vous accueillera et vous présentera l’histoire fascinante de la ville et ses trésors antiques.\n\nVotre première grande étape est le musée égyptien du Caire, qui abrite une collection exceptionnelle d’objets anciens couvrant plusieurs milliers d’années. Parcourez ses galeries et découvrez des statues remarquables, des objets royaux et des trésors archéologiques qui racontent l’histoire des grandes civilisations égyptiennes.\n\nPoursuivez vers le plateau de Gizeh, où les majestueuses pyramides de Khéops, Khéphren et Mykérinos dominent le paysage désertique. Admirez ces constructions extraordinaires, découvrez leur édification et leur importance historique, et profitez du temps disponible pour prendre des photos mémorables.\n\nVous vous trouverez également face au Grand Sphinx, monument légendaire au corps de lion et au visage royal, qui veille sur le plateau de Gizeh depuis des milliers d’années.\n\nAprès la découverte de ces sites antiques, profitez d’un déjeuner dans un restaurant local à Gizeh et prenez le temps de découvrir l’atmosphère des environs. Des arrêts shopping sont également prévus au programme.\n\nÀ la fin de cette journée mémorable, vous reprendrez la route vers Charm el-Cheikh et regagnerez votre hôtel après une découverte exceptionnelle de l’histoire et du patrimoine du Caire.\n\nDes trésors royaux antiques aux pyramides intemporelles de Gizeh, cette excursion réunit quelques-uns des sites les plus emblématiques d’Égypte en une seule journée remarquable.",
         "durationLabel": "Journée complète (environ 24 heures)",
         "highlights": [
-          {
-            "item": "Découvrez Le Caire lors d’une excursion d’une journée au départ de Charm el-Cheikh",
-            "sort_order": 1
-          },
-          {
-            "item": "Explorez le musée égyptien et son remarquable ensemble d’objets de l’Égypte antique",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez les légendaires pyramides de Gizeh, parmi les monuments antiques les plus emblématiques au monde",
-            "sort_order": 3
-          },
-          {
-            "item": "Admirez la grande pyramide de Khéops ainsi que les pyramides de Khéphren et de Mykérinos",
-            "sort_order": 4
-          },
-          {
-            "item": "Tenez-vous devant le majestueux Grand Sphinx",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’un déjeuner dans un restaurant local à Gizeh",
-            "sort_order": 6
-          },
-          {
-            "item": "Découvrez l’histoire de l’Égypte antique avec un guide égyptologue qualifié",
-            "sort_order": 7
-          },
-          {
-            "item": "Profitez des possibilités de shopping pendant votre visite du Caire",
-            "sort_order": 8
-          },
-          {
-            "item": "Voyagez avec prise en charge et retour à l’hôtel depuis Charm el-Cheikh",
-            "sort_order": 9
-          }
+          "Découvrez Le Caire lors d’une excursion d’une journée au départ de Charm el-Cheikh",
+          "Explorez le musée égyptien et son remarquable ensemble d’objets de l’Égypte antique",
+          "Visitez les légendaires pyramides de Gizeh, parmi les monuments antiques les plus emblématiques au monde",
+          "Admirez la grande pyramide de Khéops ainsi que les pyramides de Khéphren et de Mykérinos",
+          "Tenez-vous devant le majestueux Grand Sphinx",
+          "Profitez d’un déjeuner dans un restaurant local à Gizeh",
+          "Découvrez l’histoire de l’Égypte antique avec un guide égyptologue qualifié",
+          "Profitez des possibilités de shopping pendant votre visite du Caire",
+          "Voyagez avec prise en charge et retour à l’hôtel depuis Charm el-Cheikh"
         ],
         "itinerary": [
           {
@@ -1532,42 +1475,15 @@
         "description": "### Troquez la plage contre une aventure dans le désert égyptien\n\nEnvie de changer de décor ? Quittez le littoral d’El Gouna pendant quelques heures et partez dans le désert, entre montagnes escarpées, vastes étendues de sable et sensations fortes.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Après votre arrivée à la station de quad dans la région désertique de Hurghada, vous rencontrerez l’équipe, vous familiariserez avec votre véhicule et recevrez un briefing de sécurité avant le départ.\n\nLorsque vous serez prêt, la randonnée pourra commencer. Suivez votre guide sur les pistes du désert et traversez de vastes étendues de sable, avec l’impressionnante chaîne de montagnes de la mer Rouge à l’horizon. Profitez des sensations de la conduite sur les pistes, de l’air frais du désert et des paysages tout au long du parcours.\n\nAprès environ une heure de randonnée, vous atteindrez un village bédouin traditionnel. Le rythme ralentit et vous découvrirez un autre mode de vie. Installez-vous, dégustez un thé bédouin traditionnel et découvrez quelques coutumes locales ainsi que la vie quotidienne dans le désert.\n\nEt bien sûr, une visite ne serait pas tout à fait complète sans rencontrer un chameau. Profitez d’une courte balade à dos de chameau et prenez quelques photos mémorables avant de vous préparer au retour.\n\nLorsque viendra le moment de repartir, remontez sur votre quad et suivez les pistes du désert jusqu’au point de départ. Après la randonnée, votre transfert vous ramènera confortablement à votre hôtel à El Gouna.\n\nQue vous voyagiez en couple, entre amis ou que vous cherchiez une activité originale à ajouter à vos vacances, ce safari dans le désert est une excellente façon de découvrir une autre facette de l’Égypte, loin des plages.",
         "durationLabel": "Demi-journée (environ 3 heures)",
         "highlights": [
-          {
-            "item": "Vivez une aventure palpitante en quad dans le magnifique désert égyptien",
-            "sort_order": 1
-          },
-          {
-            "item": "Parcourez environ 55 km de pistes désertiques entourées par les montagnes de la mer Rouge",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez les sensations de la conduite sur de vastes étendues sablonneuses et des pistes désertiques accidentées",
-            "sort_order": 3
-          },
-          {
-            "item": "Visitez un village bédouin traditionnel et découvrez un aperçu de la vie locale dans le désert",
-            "sort_order": 4
-          },
-          {
-            "item": "Détendez-vous autour d’une tasse de thé bédouin fraîchement préparé",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’une courte balade à dos de chameau et prenez des photos mémorables dans le désert",
-            "sort_order": 6
-          },
-          {
-            "item": "Admirez les paysages spectaculaires du désert oriental",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          },
-          {
-            "item": "Choisissez entre un quad double partagé, un quad simple ou un safari privé",
-            "sort_order": 9
-          }
+          "Vivez une aventure palpitante en quad dans le magnifique désert égyptien",
+          "Parcourez environ 55 km de pistes désertiques entourées par les montagnes de la mer Rouge",
+          "Découvrez les sensations de la conduite sur de vastes étendues sablonneuses et des pistes désertiques accidentées",
+          "Visitez un village bédouin traditionnel et découvrez un aperçu de la vie locale dans le désert",
+          "Détendez-vous autour d’une tasse de thé bédouin fraîchement préparé",
+          "Profitez d’une courte balade à dos de chameau et prenez des photos mémorables dans le désert",
+          "Admirez les paysages spectaculaires du désert oriental",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+          "Choisissez entre un quad double partagé, un quad simple ou un safari privé"
         ],
         "itinerary": [
           {
@@ -1716,50 +1632,17 @@
         "description": "Une soirée d’aventure dans le désert, d’hospitalité bédouine et de ciel étoilé\n\nCertaines expériences prennent toute leur dimension après le coucher du soleil, et cette aventure dans le désert en fait partie.\n\nQuittez l’ambiance animée d’El Gouna et partez dans le magnifique désert oriental pour une soirée pleine d’aventure, de traditions locales et d’émerveillement. De l’excitation d’une excursion en Jeep 4x4 à la beauté paisible d’un ciel étoilé, découvrez une facette de l’Égypte que de nombreux visiteurs ne connaissent pas.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. À mesure que la ville disparaît derrière vous, le paysage s’ouvre sur de vastes étendues, des montagnes escarpées et des panoramas désertiques à perte de vue.\n\nAprès avoir parcouru environ 26 kilomètres dans le désert, vous atteindrez un point de vue panoramique pour admirer le coucher du soleil. Observez les couleurs du ciel changer tandis que le soleil disparaît lentement derrière les montagnes. C’est le moment idéal pour prendre des photos, profiter de l’air frais du désert et apprécier simplement le paysage.\n\nL’aventure se poursuit vers un camp bédouin traditionnel, où vous serez accueilli selon les traditions de l’hospitalité locale. Installez-vous, dégustez un thé bédouin aux herbes et découvrez un aperçu des traditions et du mode de vie des communautés du désert. Vous aurez également l’occasion de faire une courte balade à dos de chameau et de prendre quelques photos mémorables.\n\nÀ la tombée de la nuit, un délicieux dîner buffet barbecue vous attend. Savourez des plats fraîchement préparés, des saveurs traditionnelles et des boissons sans alcool rafraîchissantes dans une ambiance bédouine détendue, au milieu du calme du désert.\n\nMais le moment le plus magique de la soirée reste à venir.\n\nLorsque la nuit sera installée et que vous serez loin des lumières de la ville, levez les yeux et découvrez un tout autre spectacle dans le ciel. Avec l’aide d’un guide professionnel en astronomie, explorez les étoiles, apprenez des faits intéressants sur la galaxie et découvrez comment reconnaître différents objets célestes.\n\nGrâce à un télescope professionnel, observez de plus près les planètes visibles et d’autres objets fascinants du ciel nocturne, selon la météo et les conditions astronomiques.\n\nCette expérience associe aventure, culture et astronomie au cours d’une soirée mémorable.\n\nAprès ce moment sous les étoiles, détendez-vous pendant le trajet de retour en Jeep vers El Gouna et repartez avec le souvenir d’une nuit exceptionnelle dans le désert.",
         "durationLabel": "Journée complète (environ 5 heures)",
         "highlights": [
-          {
-            "item": "Vivez un safari palpitant en Jeep 4x4 dans le magnifique désert oriental",
-            "sort_order": 1
-          },
-          {
-            "item": "Parcourez environ 26 km dans le désert, entouré par les impressionnantes montagnes de la mer Rouge",
-            "sort_order": 2
-          },
-          {
-            "item": "Admirez un magnifique coucher de soleil depuis un point de vue panoramique dans le désert",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez l’hospitalité bédouine traditionnelle dans un camp du désert",
-            "sort_order": 4
-          },
-          {
-            "item": "Profitez d’une courte balade à dos de chameau et prenez des photos mémorables",
-            "sort_order": 5
-          },
-          {
-            "item": "Dégustez un thé bédouin fraîchement préparé et du pain traditionnel",
-            "sort_order": 6
-          },
-          {
-            "item": "Savourez un délicieux dîner buffet barbecue accompagné de boissons sans alcool",
-            "sort_order": 7
-          },
-          {
-            "item": "Explorez le ciel nocturne avec un guide professionnel en astronomie",
-            "sort_order": 8
-          },
-          {
-            "item": "Observez les planètes visibles et les objets célestes à travers un télescope professionnel",
-            "sort_order": 9
-          },
-          {
-            "item": "Apprenez des faits fascinants sur les étoiles, les planètes et la galaxie",
-            "sort_order": 10
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 11
-          }
+          "Vivez un safari palpitant en Jeep 4x4 dans le magnifique désert oriental",
+          "Parcourez environ 26 km dans le désert, entouré par les impressionnantes montagnes de la mer Rouge",
+          "Admirez un magnifique coucher de soleil depuis un point de vue panoramique dans le désert",
+          "Découvrez l’hospitalité bédouine traditionnelle dans un camp du désert",
+          "Profitez d’une courte balade à dos de chameau et prenez des photos mémorables",
+          "Dégustez un thé bédouin fraîchement préparé et du pain traditionnel",
+          "Savourez un délicieux dîner buffet barbecue accompagné de boissons sans alcool",
+          "Explorez le ciel nocturne avec un guide professionnel en astronomie",
+          "Observez les planètes visibles et les objets célestes à travers un télescope professionnel",
+          "Apprenez des faits fascinants sur les étoiles, les planètes et la galaxie",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -1871,46 +1754,16 @@
         "description": "Découvrez les merveilles de l’ancienne Thèbes lors d’un voyage à Louxor\n\nSi vous avez toujours voulu découvrir les lieux où les grands pharaons vivaient, pratiquaient leur culte et furent enterrés, une journée à Louxor est une expérience à ne pas manquer.\n\nSouvent décrite comme le plus grand musée à ciel ouvert du monde, Louxor abrite certains des monuments les plus extraordinaires de l’Égypte antique. Cette excursion d’une journée au départ de Hurghada vous fait traverser le désert oriental jusqu’au cœur de l’ancienne ville de Thèbes, où chaque temple et chaque tombe royale racontent une histoire.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Installez-vous dans un véhicule confortable et climatisé et profitez du trajet vers Louxor, avec des pauses en cours de route pour rendre le voyage plus agréable.\n\nÀ votre arrivée, votre première grande étape sera le majestueux complexe du temple de Karnak. Cet immense site religieux antique a été construit et agrandi par plusieurs générations de pharaons. Marchez sous les imposantes colonnes de la grande salle hypostyle, admirez les hiéroglyphes finement sculptés et découvrez le lac sacré tandis que votre égyptologue vous explique l’histoire fascinante de ce lieu exceptionnel.\n\nSi vous souhaitez découvrir Louxor sous un autre angle, vous pouvez également ajouter une promenade traditionnelle en felouque sur le Nil en direction de l’île aux Bananes. Profitez de la brise légère, observez la vie quotidienne sur les rives et accordez-vous une pause reposante au milieu des visites.\n\nEnsuite, savourez un délicieux déjeuner égyptien dans un restaurant local avant de traverser vers la rive ouest de Louxor, où vous attendent certains des monuments royaux les plus célèbres de l’Égypte antique.\n\nVotre prochaine destination est la légendaire Vallée des Rois. Nichée dans les collines désertiques, cette remarquable nécropole fut le dernier lieu de repos de nombreux pharaons parmi les plus puissants d’Égypte. Entrez dans les trois tombeaux royaux inclus et admirez les peintures murales colorées, les hiéroglyphes détaillés et les scènes fascinantes qui ont traversé les millénaires. Vous pouvez également choisir d’ajouter l’entrée au célèbre tombeau de Toutânkhamon pour rendre votre visite encore plus spéciale.\n\nPoursuivez vers le magnifique temple de la reine Hatchepsout à Deir el-Bahari. Construit directement contre d’impressionnantes falaises de calcaire, ses terrasses élégantes et son architecture remarquable en font l’un des temples les plus singuliers d’Égypte. Découvrez l’histoire de cette reine exceptionnelle qui régna en tant que pharaon et laissa l’un des monuments les plus mémorables du pays.\n\nAvant de quitter la rive ouest, faites un dernier arrêt aux colosses de Memnon. Ces deux statues monumentales d’Aménophis III se dressent dans le paysage thébain depuis plus de 3,000 ans et restent parmi les sites les plus reconnaissables de Louxor. C’est un endroit idéal pour prendre des photos et apprécier l’ampleur du savoir-faire des anciens Égyptiens.\n\nÀ la fin de vos visites, détendez-vous dans votre véhicule climatisé pour le trajet de retour à Hurghada.\n\nLa journée est longue, mais elle est remplie de lieux inoubliables, d’histoires fascinantes et d’une compréhension bien plus profonde de la civilisation égyptienne antique.\n\nQue vous visitiez l’Égypte pour la première fois ou que son histoire vous passionne déjà, cette excursion à Louxor est une occasion exceptionnelle de découvrir certains des trésors archéologiques les plus emblématiques du pays en une seule journée.",
         "durationLabel": "Journée complète",
         "highlights": [
-          {
-            "item": "Découvrez Louxor, l’une des destinations les plus remarquables au monde pour l’histoire de l’Égypte antique",
-            "sort_order": 1
-          },
-          {
-            "item": "Explorez le magnifique complexe du temple de Karnak et sa célèbre grande salle hypostyle, avec ses 134 colonnes monumentales",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez la légendaire Vallée des Rois et découvrez trois tombeaux royaux richement décorés",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez la vie et les traditions funéraires des pharaons les plus puissants d’Égypte",
-            "sort_order": 4
-          },
-          {
-            "item": "Admirez l’extraordinaire temple de la reine Hatchepsout, construit contre les falaises spectaculaires de Deir el-Bahari",
-            "sort_order": 5
-          },
-          {
-            "item": "Faites un arrêt photo devant les impressionnants colosses de Memnon",
-            "sort_order": 6
-          },
-          {
-            "item": "Profitez en option d’une promenade traditionnelle en felouque sur le Nil jusqu’à l’île aux Bananes",
-            "sort_order": 7
-          },
-          {
-            "item": "Ajoutez en option un billet d’entrée au tombeau de Toutânkhamon",
-            "sort_order": 8
-          },
-          {
-            "item": "Savourez un déjeuner égyptien fraîchement préparé dans un restaurant local",
-            "sort_order": 9
-          },
-          {
-            "item": "Voyagez confortablement depuis Hurghada dans un véhicule climatisé avec un égyptologue expérimenté",
-            "sort_order": 10
-          }
+          "Découvrez Louxor, l’une des destinations les plus remarquables au monde pour l’histoire de l’Égypte antique",
+          "Explorez le magnifique complexe du temple de Karnak et sa célèbre grande salle hypostyle, avec ses 134 colonnes monumentales",
+          "Visitez la légendaire Vallée des Rois et découvrez trois tombeaux royaux richement décorés",
+          "Découvrez la vie et les traditions funéraires des pharaons les plus puissants d’Égypte",
+          "Admirez l’extraordinaire temple de la reine Hatchepsout, construit contre les falaises spectaculaires de Deir el-Bahari",
+          "Faites un arrêt photo devant les impressionnants colosses de Memnon",
+          "Profitez en option d’une promenade traditionnelle en felouque sur le Nil jusqu’à l’île aux Bananes",
+          "Ajoutez en option un billet d’entrée au tombeau de Toutânkhamon",
+          "Savourez un déjeuner égyptien fraîchement préparé dans un restaurant local",
+          "Voyagez confortablement depuis Hurghada dans un véhicule climatisé avec un égyptologue expérimenté"
         ],
         "itinerary": [],
         "included": [
@@ -2038,46 +1891,16 @@
         "description": "Découvrez la beauté de la mer Rouge lors d’une passionnante excursion en bateau au départ de Charm el-Cheikh vers le parc national de Ras Mohammed et White Island.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Vous monterez à bord d’un bateau spacieux doté de plusieurs ponts, de sièges confortables et d’espaces de détente ombragés.\n\nNaviguez sur les eaux splendides de la mer Rouge jusqu’au parc national de Ras Mohammed, une destination de renommée mondiale connue pour ses récifs coralliens spectaculaires, sa riche biodiversité marine et ses excellentes possibilités de snorkeling.\n\nProfitez de deux sessions de snorkeling dans des sites soigneusement sélectionnés. Admirez les poissons colorés, explorez des paysages sous-marins vibrants et découvrez de près la beauté de la mer Rouge.\n\nLe parcours comprend également une visite de White Island, un magnifique banc de sable entouré d’eaux turquoise et cristallines. Baignez-vous, détendez-vous sur le rivage, prenez de superbes photos et profitez de cet environnement naturel paisible.\n\nEnvie d’explorer les fonds marins ? Les débutants peuvent choisir une plongée sous-marine d’initiation, comprenant un briefing de sécurité et l’accompagnement d’un moniteur professionnel. Les plongeurs expérimentés peuvent opter pour une plongée professionnelle adaptée à leur certification et à leur niveau.\n\nLorsque viendra le moment de reprendre des forces, profitez d’un déjeuner buffet fraîchement servi à bord, accompagné d’eau, de boissons sans alcool, de thé et de café tout au long de l’excursion.\n\nÀ la fin de cette journée mémorable, entre snorkeling, baignade, plongée en option et vues marines à couper le souffle, détendez-vous pendant la croisière de retour vers la marina avant votre transfert à l’hôtel.",
         "durationLabel": "7 heures",
         "highlights": [
-          {
-            "item": "Explorez le parc national de Ras Mohammed",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez le spectaculaire White Island",
-            "sort_order": 2
-          },
-          {
-            "item": "Profitez de deux arrêts snorkeling",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez la faune marine colorée de la mer Rouge",
-            "sort_order": 4
-          },
-          {
-            "item": "Essayez une plongée d’initiation avec un moniteur professionnel",
-            "sort_order": 5
-          },
-          {
-            "item": "Choisissez une plongée professionnelle si vous êtes plongeur certifié",
-            "sort_order": 6
-          },
-          {
-            "item": "Détendez-vous à bord d’un spacieux bateau à plusieurs niveaux",
-            "sort_order": 7
-          },
-          {
-            "item": "Savourez un délicieux déjeuner buffet à bord",
-            "sort_order": 8
-          },
-          {
-            "item": "Rafraîchissez-vous avec des boissons à volonté",
-            "sort_order": 9
-          },
-          {
-            "item": "Immortalisez votre aventure en mer Rouge avec des photos inoubliables",
-            "sort_order": 10
-          }
+          "Explorez le parc national de Ras Mohammed",
+          "Visitez le spectaculaire White Island",
+          "Profitez de deux arrêts snorkeling",
+          "Découvrez la faune marine colorée de la mer Rouge",
+          "Essayez une plongée d’initiation avec un moniteur professionnel",
+          "Choisissez une plongée professionnelle si vous êtes plongeur certifié",
+          "Détendez-vous à bord d’un spacieux bateau à plusieurs niveaux",
+          "Savourez un délicieux déjeuner buffet à bord",
+          "Rafraîchissez-vous avec des boissons à volonté",
+          "Immortalisez votre aventure en mer Rouge avec des photos inoubliables"
         ],
         "itinerary": [],
         "included": [
@@ -2206,34 +2029,13 @@
         "description": "Échappez au continent et découvrez la beauté de la mer Rouge lors d’une excursion en bateau d’une journée vers Orange Bay et l’île Giftun.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Montez à bord d’un yacht spacieux et profitez d’une croisière panoramique sur les eaux bleu clair, avec de magnifiques vues sur le littoral tout au long du trajet.\n\nL’excursion comprend deux arrêts snorkeling sur des sites récifaux différents. Explorez les formations coralliennes colorées et observez la fascinante vie marine de la mer Rouge. Un moniteur professionnel de snorkeling vous accompagnera pour rendre l’expérience agréable aussi bien aux débutants qu’aux nageurs plus expérimentés.\n\nVous rejoindrez ensuite Orange Bay, célèbre pour son sable blanc et ses eaux turquoise peu profondes. Profitez d’environ deux heures de détente sur l’île : baignade, bain de soleil, photos ou simple moment de tranquillité sur la plage.\n\nDe retour à bord, savourez un déjeuner buffet fraîchement préparé, accompagné de fruits de saison, d’eau minérale, de boissons sans alcool, de thé et de café à volonté. Vous aurez tout le temps de vous détendre sur le pont et d’admirer le paysage avant le retour du yacht à la marina de Hurghada.\n\nAvec les transferts depuis l’hôtel, l’équipement de snorkeling, l’accès à l’île, le déjeuner et les boissons inclus, cette excursion est une merveilleuse façon de découvrir le meilleur de la mer Rouge en une journée inoubliable.\n\nEnvie d’aller plus loin ? Vous pouvez enrichir votre expérience avec une plongée sous-marine d’initiation, une séance de parachute ascensionnel ou une sortie privée en hors-bord vers Orange Bay.",
         "durationLabel": "Journée complète (environ 7 heures)",
         "highlights": [
-          {
-            "item": "Naviguez sur la mer Rouge jusqu’à Orange Bay et l’île Giftun",
-            "sort_order": 1
-          },
-          {
-            "item": "Profitez de deux arrêts snorkeling guidés sur de magnifiques sites de récifs coralliens",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez des poissons colorés et des paysages sous-marins fascinants",
-            "sort_order": 3
-          },
-          {
-            "item": "Passez environ deux heures à vous détendre sur la plage de sable blanc d’Orange Bay",
-            "sort_order": 4
-          },
-          {
-            "item": "Rafraîchissez-vous avec de l’eau minérale, des boissons sans alcool, du thé et du café à volonté",
-            "sort_order": 5
-          },
-          {
-            "item": "Savourez un déjeuner buffet fraîchement préparé à bord du yacht",
-            "sort_order": 6
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 7
-          }
+          "Naviguez sur la mer Rouge jusqu’à Orange Bay et l’île Giftun",
+          "Profitez de deux arrêts snorkeling guidés sur de magnifiques sites de récifs coralliens",
+          "Découvrez des poissons colorés et des paysages sous-marins fascinants",
+          "Passez environ deux heures à vous détendre sur la plage de sable blanc d’Orange Bay",
+          "Rafraîchissez-vous avec de l’eau minérale, des boissons sans alcool, du thé et du café à volonté",
+          "Savourez un déjeuner buffet fraîchement préparé à bord du yacht",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -2366,34 +2168,13 @@
         "description": "### Entrez dans l’univers de l’Égypte antique au Grand Musée égyptien\n\nImaginez-vous face à des monuments qui ont traversé des milliers d’années, entouré d’histoires de rois, de reines, de dieux et de l’une des civilisations les plus fascinantes de l’histoire humaine.\n\nLe Grand Musée égyptien est bien plus qu’un lieu où admirer des objets anciens. C’est l’occasion de vous rapprocher du passé de l’Égypte et de découvrir les histoires qui se cachent derrière certains de ses trésors les plus remarquables.\n\nVotre expérience commence au musée, où vous rencontrerez votre égyptologue professionnel avant de partir à la découverte de ses collections impressionnantes. L’un des premiers monuments qui vous accueillera est l’immense statue de Ramsès II, fièrement dressée dans le magnifique atrium d’entrée.\n\nVous poursuivrez votre visite le long du Grand Escalier, entouré de statues et de monuments antiques qui témoignent de la puissance et des réalisations artistiques des pharaons d’Égypte. Les galeries du musée vous feront traverser différentes périodes de l’histoire égyptienne antique, grâce à des objets fascinants et à des récits qui donnent vie au passé.\n\nL’un des moments les plus mémorables de la visite est la découverte des trésors de Toutânkhamon. Des bijoux magnifiquement décorés aux objets royaux et aux extraordinaires pièces funéraires, chaque élément offre un aperçu de la vie et de l’héritage du jeune roi.\n\nTout au long de la visite, votre égyptologue partagera des détails intéressants, des explications historiques et des récits moins connus qui rendent l’expérience bien plus enrichissante qu’une simple promenade dans les salles d’exposition.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nÀ la fin de la visite guidée, nul besoin de partir précipitamment. Prenez votre temps, retournez voir vos expositions préférées, profitez de l’atmosphère du musée ou arrêtez-vous pour prendre quelques photos mémorables.\n\nQue vous visitiez l’Égypte pour la première fois ou que vous souhaitiez simplement en apprendre davantage sur son histoire exceptionnelle, cette expérience est une merveilleuse façon de passer quelques heures au Caire.",
         "durationLabel": "Demi-journée (environ 3 heures)",
         "highlights": [
-          {
-            "item": "Explorez le remarquable Grand Musée égyptien avec un égyptologue professionnel",
-            "sort_order": 1
-          },
-          {
-            "item": "Admirez la magnifique statue de Ramsès II dans le grand atrium du musée",
-            "sort_order": 2
-          },
-          {
-            "item": "Parcourez le spectaculaire Grand Escalier entouré de monuments de l’Égypte antique",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez des artefacts fascinants représentant plusieurs milliers d’années d’histoire égyptienne",
-            "sort_order": 4
-          },
-          {
-            "item": "Approchez-vous des trésors légendaires du roi Toutânkhamon",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez des récits passionnants et des explications historiques de votre guide expert",
-            "sort_order": 6
-          },
-          {
-            "item": "Choisissez entre un rendez-vous directement au musée ou un transfert pratique depuis votre hôtel",
-            "sort_order": 7
-          }
+          "Explorez le remarquable Grand Musée égyptien avec un égyptologue professionnel",
+          "Admirez la magnifique statue de Ramsès II dans le grand atrium du musée",
+          "Parcourez le spectaculaire Grand Escalier entouré de monuments de l’Égypte antique",
+          "Découvrez des artefacts fascinants représentant plusieurs milliers d’années d’histoire égyptienne",
+          "Approchez-vous des trésors légendaires du roi Toutânkhamon",
+          "Profitez des récits passionnants et des explications historiques de votre guide expert",
+          "Choisissez entre un rendez-vous directement au musée ou un transfert pratique depuis votre hôtel"
         ],
         "itinerary": [],
         "included": [
@@ -2489,30 +2270,12 @@
         "description": "Rendez votre arrivée à Hurghada simple et confortable grâce à un transfert privé organisé à l’avance depuis l’aéroport.\n\nAprès avoir récupéré vos bagages et passé les formalités douanières, votre chauffeur vous attendra dans le hall des arrivées de l’aéroport avec une pancarte portant votre nom. Vous n’aurez pas besoin de chercher un taxi, de négocier le prix ni d’attendre d’autres passagers.\n\nProfitez d’un trajet direct jusqu’à votre hôtel dans votre propre véhicule privé et climatisé. Votre chauffeur vous aidera avec vos bagages et vous conduira directement à votre hébergement pour commencer vos vacances en toute tranquillité.\n\nLe service de transfert fonctionne 24 heures sur 24. Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nVous recevrez également un contact WhatsApp avant votre voyage, ce qui facilitera la coordination avec votre chauffeur si nécessaire. Si vous souhaitez faire un bref arrêt dans un magasin pour acheter de l’eau ou d’autres produits essentiels avant d’arriver à votre hôtel, vous pouvez demander un court arrêt en chemin.\n\nRéservez votre transfert à l’arrivée à l’avance et profitez d’un trajet privé et pratique entre l’aéroport de Hurghada et votre hôtel, sans attente inutile.",
         "durationLabel": "30 minutes",
         "highlights": [
-          {
-            "item": "Transfert privé aller simple de l’aéroport de Hurghada à votre hôtel",
-            "sort_order": 1
-          },
-          {
-            "item": "Accueil personnalisé dans le hall des arrivées de l’aéroport",
-            "sort_order": 2
-          },
-          {
-            "item": "Véhicule moderne et climatisé réservé exclusivement à votre groupe",
-            "sort_order": 3
-          },
-          {
-            "item": "Aide pour vos bagages par votre chauffeur",
-            "sort_order": 4
-          },
-          {
-            "item": "Service 24 h/24, y compris pour les arrivées tard dans la nuit ou tôt le matin",
-            "sort_order": 5
-          },
-          {
-            "item": "Aucun passager partagé, aucune file d’attente pour les taxis et aucune négociation de tarif",
-            "sort_order": 6
-          }
+          "Transfert privé aller simple de l’aéroport de Hurghada à votre hôtel",
+          "Accueil personnalisé dans le hall des arrivées de l’aéroport",
+          "Véhicule moderne et climatisé réservé exclusivement à votre groupe",
+          "Aide pour vos bagages par votre chauffeur",
+          "Service 24 h/24, y compris pour les arrivées tard dans la nuit ou tôt le matin",
+          "Aucun passager partagé, aucune file d’attente pour les taxis et aucune négociation de tarif"
         ],
         "itinerary": [],
         "included": [
@@ -2596,42 +2359,15 @@
         "description": "## Découvrez les sensations du désert égyptien\n\nVous cherchez une activité différente pendant vos vacances à Hurghada ? Quittez l’ambiance animée des resorts et découvrez la beauté du désert environnant lors d’un safari palpitant en quad.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Profitez d’un transfert confortable jusqu’à la station de quad, située près de la lisière du désert, où votre moniteur professionnel vous accueillera et vous préparera à la randonnée.\n\n## Préparez-vous à votre aventure en quad\n\nAvant le départ, vous recevrez un briefing de sécurité et apprendrez à utiliser les commandes de base de votre quad. Vous aurez également le temps d’effectuer un court essai afin de vous familiariser avec le véhicule et de prendre confiance avant de partir dans le désert.\n\nLorsque tout le monde sera prêt, suivez votre moniteur sur les étendues de sable lors d’une expérience palpitante de 45 minutes en quad. Sentez la brise fraîche du désert, profitez des paysages changeants et découvrez les sensations de la conduite à travers les étendues dorées qui entourent Hurghada.\n\nQue vous conduisiez un quad pour la première fois ou que vous aimiez déjà les aventures tout-terrain, votre guide veillera à ce que l’expérience reste agréable et adaptée au rythme du groupe.\n\n## Découvrez la chaleur de l’hospitalité bédouine\n\nAprès votre randonnée, faites une pause dans un village bédouin traditionnel et découvrez un aspect plus paisible de la vie dans le désert.\n\nDégustez un verre de thé aux herbes fraîchement préparé, rencontrez les hôtes locaux et découvrez quelques coutumes et traditions qui façonnent la vie dans le désert depuis des générations.\n\nC’est une belle occasion de ralentir, de profiter des environs et d’apprécier l’accueil chaleureux de l’hospitalité bédouine.\n\n## Profitez d’une balade traditionnelle à dos de chameau\n\nUne expérience dans le désert ne serait pas complète sans rencontrer l’un des animaux les plus emblématiques de la région.\n\nMontez à dos de chameau et profitez d’une promenade tranquille à travers les paysages sablonneux. À l’opposé des sensations du quad, cette expérience paisible vous permet d’apprécier le désert à un rythme plus lent et de prendre quelques photos mémorables.\n\n## Choisissez l’heure de départ qui vous convient\n\nPersonnalisez votre expérience en choisissant un départ le matin, l’après-midi ou au coucher du soleil.\n\nLes sorties matinales offrent un début de journée rafraîchissant, tandis que les excursions de l’après-midi et du coucher du soleil proposent une ambiance différente, au fil des changements de lumière dans le désert.\n\nAprès vos activités, retournez à la station de safari et profitez d’un transfert confortable jusqu’à votre hôtel.\n\nDes sensations de la randonnée en quad au plaisir simple de partager un thé dans un village bédouin, cette expérience réunit aventure, culture locale et moments mémorables dans le désert égyptien.",
         "durationLabel": "Demi-journée (environ 3 heures)",
         "highlights": [
-          {
-            "item": "Profitez d’une aventure palpitante de 45 minutes en quad dans le désert",
-            "sort_order": 1
-          },
-          {
-            "item": "Parcourez les paysages de sable doré qui entourent Hurghada",
-            "sort_order": 2
-          },
-          {
-            "item": "Recevez un briefing de sécurité et effectuez un court essai avant le départ",
-            "sort_order": 3
-          },
-          {
-            "item": "Visitez un village bédouin traditionnel et découvrez les traditions locales du désert",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez l’hospitalité bédouine authentique autour d’un thé aux herbes",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’une balade reposante à dos de chameau dans le désert",
-            "sort_order": 6
-          },
-          {
-            "item": "Choisissez un départ le matin, l’après-midi ou au coucher du soleil",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          },
-          {
-            "item": "Choisissez entre une aventure en groupe partagé ou une expérience privée",
-            "sort_order": 9
-          }
+          "Profitez d’une aventure palpitante de 45 minutes en quad dans le désert",
+          "Parcourez les paysages de sable doré qui entourent Hurghada",
+          "Recevez un briefing de sécurité et effectuez un court essai avant le départ",
+          "Visitez un village bédouin traditionnel et découvrez les traditions locales du désert",
+          "Découvrez l’hospitalité bédouine authentique autour d’un thé aux herbes",
+          "Profitez d’une balade reposante à dos de chameau dans le désert",
+          "Choisissez un départ le matin, l’après-midi ou au coucher du soleil",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+          "Choisissez entre une aventure en groupe partagé ou une expérience privée"
         ],
         "itinerary": [],
         "included": [
@@ -2743,38 +2479,14 @@
         "description": "## Découvrez la magie du désert après le coucher du soleil\n\nÉchangez l’agitation de Hurghada contre la beauté paisible du désert égyptien lors d’un safari en soirée unique, riche en aventures, en découvertes culturelles et en panoramas inoubliables.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. De là, montez à bord d’une puissante Jeep 4x4 et partez à la découverte des terrains accidentés du désert. Profitez des sensations de la conduite sur les pistes sablonneuses tout en admirant les impressionnants paysages montagneux et les vastes étendues du désert oriental.\n\n## Découvrez la vie bédouine traditionnelle\n\nPoursuivez votre parcours jusqu’à un village bédouin traditionnel, où vous découvrirez un aperçu du mode de vie local et recevrez un accueil chaleureux de la communauté. Découvrez certaines de leurs coutumes et traditions, détendez-vous dans un environnement paisible et goûtez à l’authentique hospitalité bédouine autour d’un thé traditionnel.\n\nVous aurez également l’occasion de faire une balade à dos de chameau, une belle façon de découvrir le désert à un rythme plus lent et de prendre quelques photos mémorables de vos vacances.\n\n## Admirez un magnifique coucher de soleil dans le désert\n\nÀ mesure que l’après-midi laisse place à la soirée, prenez le temps d’admirer les couleurs changeantes du ciel lorsque le soleil se couche derrière les montagnes du désert. Le calme des environs et les paysages naturels spectaculaires créent une atmosphère idéale pour se détendre et prendre des photos.\n\n## Un délicieux dîner sous le ciel du désert\n\nAprès avoir admiré le coucher du soleil, installez-vous pour un dîner traditionnel de style bédouin. Savourez une sélection de plats fraîchement préparés dans un cadre accueillant au cœur du désert, entouré par la tranquillité de la soirée.\n\n## Explorez les merveilles du ciel nocturne\n\nLe moment fort de votre aventure arrive après la tombée de la nuit. Loin des lumières éclatantes de la ville, le désert offre un cadre exceptionnel pour découvrir le ciel nocturne.\n\nAvec l’aide d’un guide expérimenté en astronomie, apprenez à connaître les étoiles, les constellations et des objets célestes fascinants. Regardez à travers un télescope pour observer de plus près la lune, les planètes et d’autres éléments visibles du ciel nocturne. Une expérience mémorable pour les voyageurs curieux comme pour les passionnés d’astronomie.\n\nAprès une soirée riche en aventures dans le désert, en découvertes culturelles, en cuisine savoureuse et en observation fascinante des étoiles, détendez-vous pendant le trajet de retour et profitez d’un transfert confortable jusqu’à votre hôtel à Hurghada.",
         "durationLabel": "5 heures",
         "highlights": [
-          {
-            "item": "Explorez le désert égyptien lors d’une passionnante aventure en Jeep 4x4",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez un village bédouin traditionnel et découvrez l’hospitalité locale",
-            "sort_order": 2
-          },
-          {
-            "item": "Profitez d’une balade reposante à dos de chameau dans le désert",
-            "sort_order": 3
-          },
-          {
-            "item": "Admirez de magnifiques vues sur le coucher du soleil derrière les montagnes du désert",
-            "sort_order": 4
-          },
-          {
-            "item": "Savourez un délicieux dîner bédouin traditionnel",
-            "sort_order": 5
-          },
-          {
-            "item": "Découvrez les étoiles et les constellations avec un guide expert en astronomie",
-            "sort_order": 6
-          },
-          {
-            "item": "Observez la lune, les planètes et le ciel nocturne à travers un télescope professionnel",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          }
+          "Explorez le désert égyptien lors d’une passionnante aventure en Jeep 4x4",
+          "Visitez un village bédouin traditionnel et découvrez l’hospitalité locale",
+          "Profitez d’une balade reposante à dos de chameau dans le désert",
+          "Admirez de magnifiques vues sur le coucher du soleil derrière les montagnes du désert",
+          "Savourez un délicieux dîner bédouin traditionnel",
+          "Découvrez les étoiles et les constellations avec un guide expert en astronomie",
+          "Observez la lune, les planètes et le ciel nocturne à travers un télescope professionnel",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -2874,38 +2586,14 @@
         "description": "Il y a quelque chose de particulier dans le fait d’apercevoir des dauphins en pleine mer. Vous profitez tranquillement du mouvement du bateau et, l’instant suivant, vous pouvez voir un groupe de dauphins nager dans les eaux bleues à proximité.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Mettez le cap sur Dolphin House, également connue sous le nom de Sha'ab El Erg, une zone récifale réputée pour ses dauphins à long bec sauvages.\n\nGardez les yeux sur l’eau et profitez de l’observation de ces magnifiques animaux dans leur habitat naturel. Les observations de dauphins sont fréquentes, mais elles ne peuvent jamais être garanties. L’équipage applique des pratiques responsables d’observation de la faune et laisse aux dauphins l’espace nécessaire pour se déplacer librement.\n\nL’aventure se poursuit avec deux arrêts snorkeling sur des récifs coralliens, où vous pourrez découvrir des poissons colorés et des paysages sous-marins fascinants. Que vous soyez un adepte expérimenté du snorkeling ou que vous essayiez pour la première fois, les guides sont là pour vous aider à vous sentir à l’aise.\n\nEntre les arrêts, profitez d’un déjeuner buffet, de boissons rafraîchissantes et de moments de détente sur le pont ensoleillé du bateau ou dans l’espace ombragé.\n\nC’est bien plus qu’une simple sortie en bateau. C’est l’occasion de ralentir, de profiter de la mer, de découvrir la vie marine et de regagner le rivage après une journée mémorable.",
         "durationLabel": "Journée complète (environ 7 heures)",
         "highlights": [
-          {
-            "item": "Recherchez les dauphins à long bec sauvages dans leur habitat naturel",
-            "sort_order": 1
-          },
-          {
-            "item": "Naviguez sur les magnifiques eaux de la mer Rouge",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez la célèbre zone récifale de Dolphin House",
-            "sort_order": 3
-          },
-          {
-            "item": "Explorez deux récifs coralliens lors d’arrêts snorkeling guidés",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez des poissons tropicaux colorés et la vie marine",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’un déjeuner buffet et de boissons rafraîchissantes à bord",
-            "sort_order": 6
-          },
-          {
-            "item": "Détendez-vous sur le pont ensoleillé ou dans le salon ombragé du yacht",
-            "sort_order": 7
-          },
-          {
-            "item": "Vivez une journée complète d’aventure marine au départ de Hurghada",
-            "sort_order": 8
-          }
+          "Recherchez les dauphins à long bec sauvages dans leur habitat naturel",
+          "Naviguez sur les magnifiques eaux de la mer Rouge",
+          "Visitez la célèbre zone récifale de Dolphin House",
+          "Explorez deux récifs coralliens lors d’arrêts snorkeling guidés",
+          "Découvrez des poissons tropicaux colorés et la vie marine",
+          "Profitez d’un déjeuner buffet et de boissons rafraîchissantes à bord",
+          "Détendez-vous sur le pont ensoleillé ou dans le salon ombragé du yacht",
+          "Vivez une journée complète d’aventure marine au départ de Hurghada"
         ],
         "itinerary": [],
         "included": [
@@ -3026,38 +2714,14 @@
         "description": "Découvrez Hurghada sous un tout nouvel angle grâce à une expérience palpitante de parachute ascensionnel et de sports nautiques au-dessus de la magnifique mer Rouge.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Une fois sur place, rencontrez l’équipage, recevez votre équipement de sécurité et préparez-vous pour le moment fort de l’expérience.\n\nMontez à bord du hors-bord et prenez le large. Lorsque le parachute prend le vent, vous vous élevez doucement au-dessus de la mer et profitez de magnifiques vues sur le littoral et les nuances de bleu qui s’étendent sur la mer Rouge. Que vous choisissiez de voler seul ou côte à côte avec un compagnon, l’expérience est mémorable et ne nécessite aucune expérience préalable.\n\nAprès votre retour à bord, prolongez les sensations avec une sortie amusante en bouée banane et une activité en bouée tractée sur l’eau. C’est une excellente façon de partager des moments de rire et d’ajouter encore plus d’action à votre journée en mer.\n\nLorsque les activités seront terminées, retournez à la marina et profitez d’un transfert confortable jusqu’à votre hôtel.\n\nQue vous recherchiez une dose d’adrénaline, un nouveau point de vue sur Hurghada ou simplement une activité amusante à partager avec votre famille et vos amis, cette expérience réunit trois activités nautiques agréables en une seule sortie.",
         "durationLabel": "2 heures",
         "highlights": [
-          {
-            "item": "Profitez d’un vol palpitant en parachute ascensionnel à 30–40 mètres au-dessus de la mer Rouge",
-            "sort_order": 1
-          },
-          {
-            "item": "Admirez de magnifiques vues aériennes sur le littoral de Hurghada et ses eaux turquoise",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez les sensations d’une ascension douce tractée par un hors-bord",
-            "sort_order": 3
-          },
-          {
-            "item": "Amusez-vous lors d’une sortie en bouée banane sur la mer",
-            "sort_order": 4
-          },
-          {
-            "item": "Ajoutez encore plus de sensations avec une sortie en bouée tractée",
-            "sort_order": 5
-          },
-          {
-            "item": "Aucune expérience préalable du parachute ascensionnel n’est nécessaire",
-            "sort_order": 6
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 7
-          },
-          {
-            "item": "Vivez les sensations d’une ascension douce tractée par un hors-bord",
-            "sort_order": 8
-          }
+          "Profitez d’un vol palpitant en parachute ascensionnel à 30–40 mètres au-dessus de la mer Rouge",
+          "Admirez de magnifiques vues aériennes sur le littoral de Hurghada et ses eaux turquoise",
+          "Découvrez les sensations d’une ascension douce tractée par un hors-bord",
+          "Amusez-vous lors d’une sortie en bouée banane sur la mer",
+          "Ajoutez encore plus de sensations avec une sortie en bouée tractée",
+          "Aucune expérience préalable du parachute ascensionnel n’est nécessaire",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+          "Vivez les sensations d’une ascension douce tractée par un hors-bord"
         ],
         "itinerary": [],
         "included": [
@@ -3161,42 +2825,15 @@
         "description": "## Une aventure palpitante dans le désert au départ de Hurghada\n\nPréparez-vous à vivre une aventure inoubliable au-delà de la ville en explorant les fascinants paysages désertiques qui entourent Hurghada. Que vous préfériez une sortie tôt le matin ou la magnifique ambiance du coucher du soleil, ce safari associe sensations en plein air et découverte de la culture bédouine traditionnelle.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\n## Préparez-vous à votre randonnée dans le désert\n\nÀ votre arrivée, rencontrez l’équipe du safari et recevez un briefing de sécurité ainsi que des instructions sur la conduite du véhicule choisi. Une fois tout prêt, partez pour une randonnée palpitante à travers le désert.\n\nChoisissez entre un puissant quad ou un buggy, selon l’option sélectionnée. Suivez votre guide sur les itinéraires désignés et profitez des paysages ouverts, des pistes sablonneuses et des impressionnants panoramas désertiques.\n\nSelon l’itinéraire de safari sélectionné, votre parcours peut également inclure des sections le long du littoral, offrant un autre point de vue sur la région de la mer Rouge.\n\n## Découvrez l’hospitalité bédouine traditionnelle\n\nPendant votre aventure, visitez un village de style bédouin traditionnel et découvrez de plus près le mode de vie et les coutumes locales. Profitez d’une pause reposante, appréciez l’atmosphère accueillante et dégustez un thé ou un café bédouin traditionnel.\n\nVous aurez également la possibilité de faire une balade à dos de chameau, une façon mémorable de découvrir les déplacements traditionnels dans le désert et une belle occasion de prendre des photos de vacances.\n\n## Aventure matinale ou expérience au coucher du soleil\n\nRendez votre expérience encore plus spéciale en choisissant l’heure de départ qui vous convient le mieux.\n\nUn safari le matin est idéal pour profiter du désert à la fraîcheur de la journée, tandis qu’un départ au coucher du soleil offre de beaux paysages et une atmosphère particulière lorsque le soleil descend à l’horizon.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nQue vous voyagiez entre amis, en couple ou en famille, ce safari dans le désert est une excellente façon d’ajouter de l’aventure et une touche de culture locale à vos vacances.",
         "durationLabel": "Demi-journée (environ 3 heures)",
         "highlights": [
-          {
-            "item": "Vivez un safari palpitant dans le désert au départ de Hurghada",
-            "sort_order": 1
-          },
-          {
-            "item": "Choisissez entre une aventure en quad ou en buggy",
-            "sort_order": 2
-          },
-          {
-            "item": "Parcourez des pistes désertiques panoramiques et des paysages sablonneux",
-            "sort_order": 3
-          },
-          {
-            "item": "Visitez un village bédouin traditionnel",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez les coutumes locales et l’authentique hospitalité bédouine",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’une balade mémorable à dos de chameau",
-            "sort_order": 6
-          },
-          {
-            "item": "Dégustez un thé ou un café bédouin traditionnel",
-            "sort_order": 7
-          },
-          {
-            "item": "Choisissez un départ le matin ou au coucher du soleil",
-            "sort_order": 8
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 9
-          }
+          "Vivez un safari palpitant dans le désert au départ de Hurghada",
+          "Choisissez entre une aventure en quad ou en buggy",
+          "Parcourez des pistes désertiques panoramiques et des paysages sablonneux",
+          "Visitez un village bédouin traditionnel",
+          "Découvrez les coutumes locales et l’authentique hospitalité bédouine",
+          "Profitez d’une balade mémorable à dos de chameau",
+          "Dégustez un thé ou un café bédouin traditionnel",
+          "Choisissez un départ le matin ou au coucher du soleil",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -3304,42 +2941,15 @@
         "description": "## Évadez-vous sur la magnifique île Hula Hula\n\nLaissez votre quotidien derrière vous et profitez d’une journée entière au cœur de la beauté de la mer Rouge. Cette excursion relaxante en yacht au départ de Hurghada vous emmène sur l’île Hula Hula, une charmante destination balnéaire réputée pour sa plage de sable fin, ses eaux turquoise et son atmosphère décontractée.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Voyagez dans un véhicule climatisé jusqu’à la marina, où l’équipage du yacht vous accueillera à bord. Installez-vous confortablement sur le pont, profitez de la brise marine et préparez-vous à passer une journée mémorable sur l’eau.\n\n## Naviguez sur la mer Rouge\n\nUne fois le yacht sorti de la marina, profitez d’une croisière panoramique vers l’île Hula Hula. Admirez les magnifiques vues côtières, détendez-vous à bord et savourez la sensation d’être en pleine mer.\n\nEn chemin, l’équipage vous conduira vers deux sites de snorkeling soigneusement sélectionnés, qui vous permettront de découvrir différentes facettes du monde sous-marin de la mer Rouge.\n\n## Découvrez deux magnifiques récifs coralliens\n\nProfitez pleinement de deux arrêts snorkeling dans des eaux claires peuplées de formations coralliennes colorées et d’une faune marine fascinante. L’équipement de snorkeling est fourni et un moniteur est disponible pour vous accompagner dans l’eau. Vous pourrez ainsi explorer les récifs à votre rythme et selon votre niveau de confort.\n\nQue vous pratiquiez déjà le snorkeling ou que vous l’essayiez pour la première fois, ces arrêts sont une belle occasion d’apprécier la beauté naturelle des fonds marins.\n\n## Profitez de temps libre sur l’île Hula Hula\n\nLe moment fort de la journée est votre visite de l’île Hula Hula. Posez le pied sur le sable fin, admirez les magnifiques nuances de bleu et profitez d’environ deux heures de temps libre dans ce cadre balnéaire reposant.\n\nNagez dans les eaux turquoise peu profondes, allongez-vous au soleil ou détendez-vous simplement en profitant de l’atmosphère paisible de l’île. C’est l’occasion idéale de ralentir, de prendre de belles photos de vacances et de passer du temps de qualité en famille ou entre amis.\n\n## Un délicieux déjeuner à bord\n\nAprès votre moment sur l’île, remontez à bord du yacht et reprenez des forces autour d’un déjeuner buffet fraîchement servi. Dégustez une sélection de plats accompagnés de fruits de saison, de boissons sans alcool, de boissons chaudes et d’eau minérale.\n\nAvec la mer tout autour de vous et le mouvement doux du yacht, le déjeuner devient un autre moment agréable de l’expérience, et pas seulement une pause entre deux activités.\n\n## Une deuxième expérience de snorkeling\n\nAvant le retour, profitez d’un nouvel arrêt snorkeling sur un récif corallien différent. Découvrez de nouveaux paysages sous-marins, observez les poissons colorés et profitez pleinement de vos derniers instants d’exploration de la mer Rouge.\n\n## Détendez-vous pendant le trajet du retour\n\nLorsque le yacht reprend la route vers la marina, prenez le temps de vous détendre sur le pont, d’admirer la mer et de repenser à cette journée remplie de baignades, de snorkeling, de soleil et de détente sur l’île.\n\nÀ votre arrivée à la marina, votre transfert climatisé vous attendra pour vous ramener confortablement à votre hôtel à Hurghada.\n\nEntre les paysages magnifiques de l’île, les récifs coralliens vibrants et l’atmosphère détendue à bord, cette excursion est une merveilleuse façon de découvrir la mer Rouge et de créer de beaux souvenirs de vacances.",
         "durationLabel": "Journée complète (environ 7 heures)",
         "highlights": [
-          {
-            "item": "Naviguez sur la magnifique mer Rouge à bord d’un yacht confortable",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez la superbe île Hula Hula et profitez de ses eaux turquoise",
-            "sort_order": 2
-          },
-          {
-            "item": "Explorez deux sites de récifs coralliens différents lors d’arrêts snorkeling guidés",
-            "sort_order": 3
-          },
-          {
-            "item": "Passez environ deux heures à vous détendre sur la plage de sable de l’île",
-            "sort_order": 4
-          },
-          {
-            "item": "Nagez dans des eaux claires et peu profondes et profitez de l’atmosphère paisible de l’île",
-            "sort_order": 5
-          },
-          {
-            "item": "Savourez un délicieux déjeuner buffet à volonté servi à bord",
-            "sort_order": 6
-          },
-          {
-            "item": "Profitez de fruits de saison, de boissons sans alcool, de boissons chaudes et d’eau minérale",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          },
-          {
-            "item": "Créez des souvenirs inoubliables grâce à un mélange idéal d’aventure en mer et de détente",
-            "sort_order": 9
-          }
+          "Naviguez sur la magnifique mer Rouge à bord d’un yacht confortable",
+          "Visitez la superbe île Hula Hula et profitez de ses eaux turquoise",
+          "Explorez deux sites de récifs coralliens différents lors d’arrêts snorkeling guidés",
+          "Passez environ deux heures à vous détendre sur la plage de sable de l’île",
+          "Nagez dans des eaux claires et peu profondes et profitez de l’atmosphère paisible de l’île",
+          "Savourez un délicieux déjeuner buffet à volonté servi à bord",
+          "Profitez de fruits de saison, de boissons sans alcool, de boissons chaudes et d’eau minérale",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+          "Créez des souvenirs inoubliables grâce à un mélange idéal d’aventure en mer et de détente"
         ],
         "itinerary": [],
         "included": [
@@ -3468,38 +3078,14 @@
         "description": "Vivez l’une des aventures les plus mémorables du Sinaï lors d’un voyage de nuit au mont Sinaï, où une randonnée nocturne exigeante vous mènera à un lever de soleil inoubliable au-dessus des montagnes.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. À votre arrivée, rencontrez votre guide local de montagne, préparez votre lampe frontale et commencez l’ascension sous les étoiles.\n\nSuivez le sentier historique de la montagne à un rythme régulier, en empruntant le chemin des Chameaux avant d’atteindre les célèbres marches finales du Repentir. L’ascension exige une bonne condition physique, mais les paysages extraordinaires et l’atmosphère paisible rendent chaque pas mémorable.\n\nAtteignez le sommet avant l’aube et trouvez un endroit pour admirer les couleurs changeantes du ciel tandis que le soleil se lève au-dessus des sommets escarpés du Sinaï. À environ 2,285 mètres d’altitude, le mont Sinaï offre un panorama spectaculaire et un moment vraiment exceptionnel.\n\nAprès le lever du soleil, redescendez de la montagne et prenez le temps de vous reposer avant de visiter le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO dont l’histoire s’étend sur de nombreux siècles. Découvrez son remarquable patrimoine religieux et le lieu traditionnellement associé au Buisson ardent.\n\nUne fois la visite terminée, détendez-vous pendant le trajet de retour vers Charm el-Cheikh. Vous arriverez à votre hôtel le lendemain après-midi.\n\nCette expérience associe aventure, paysages naturels à couper le souffle et histoire profonde de l’un des sites les plus importants du Sinaï.",
         "durationLabel": "Journée complète",
         "highlights": [
-          {
-            "item": "Gravissez le mont Sinaï sous un magnifique ciel nocturne étoilé",
-            "sort_order": 1
-          },
-          {
-            "item": "Atteignez le sommet à 2,285 mètres à temps pour admirer le lever du soleil",
-            "sort_order": 2
-          },
-          {
-            "item": "Profitez de vues panoramiques spectaculaires sur la chaîne de montagnes du Sinaï",
-            "sort_order": 3
-          },
-          {
-            "item": "Suivez le chemin historique des Chameaux et les célèbres marches du Repentir",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez l’importance spirituelle et historique du mont Sinaï",
-            "sort_order": 5
-          },
-          {
-            "item": "Visitez le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO",
-            "sort_order": 6
-          },
-          {
-            "item": "Explorez les environs historiques du monastère et le site traditionnel du Buisson ardent",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          }
+          "Gravissez le mont Sinaï sous un magnifique ciel nocturne étoilé",
+          "Atteignez le sommet à 2,285 mètres à temps pour admirer le lever du soleil",
+          "Profitez de vues panoramiques spectaculaires sur la chaîne de montagnes du Sinaï",
+          "Suivez le chemin historique des Chameaux et les célèbres marches du Repentir",
+          "Découvrez l’importance spirituelle et historique du mont Sinaï",
+          "Visitez le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO",
+          "Explorez les environs historiques du monastère et le site traditionnel du Buisson ardent",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -3595,46 +3181,16 @@
         "description": "Découvrez les récits, les rues et le patrimoine du Vieux Caire\n\nLe Caire est une ville aux multiples strates historiques, et certaines de ses histoires les plus fascinantes se cachent dans ses vieilles rues, ses mosquées historiques et ses églises séculaires.\n\nCette excursion privée d’une journée vous emmène au-delà des attractions touristiques habituelles, au cœur du riche patrimoine culturel et religieux de la ville. Accompagné de votre propre égyptologue professionnel, vous découvrirez les lieux qui ont façonné Le Caire au fil des générations, ainsi que les habitants, les traditions et les récits qui leur sont associés.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Installez-vous dans votre véhicule privé climatisé en direction de la citadelle historique de Saladin, l’un des monuments les plus remarquables du Caire. Dominant la ville, la citadelle offre de magnifiques vues panoramiques, tandis que la majestueuse mosquée de Muhammad Ali vous accueille avec ses impressionnants dômes, ses détails élégants et son bel intérieur.\n\nPoursuivez ensuite vers les rues historiques du Caire islamique. Se promener le long de la rue El Moez donne l’impression de remonter le temps, au milieu des anciennes mosquées, des bâtiments traditionnels, des entrées décorées et des boutiques locales animées. Votre guide vous aidera à remarquer les petits détails qui rendent ce quartier du Caire si particulier.\n\nAprès la découverte du patrimoine islamique de la ville, l’excursion vous conduit au cœur du Caire copte, un quartier chargé d’histoire religieuse et à l’atmosphère paisible. Visitez la célèbre église suspendue, connue pour sa position singulière au-dessus d’une ancienne porte romaine, puis découvrez l’église Saints-Serge-et-Bacchus, étroitement liée au récit traditionnel du voyage de la Sainte Famille en Égypte.\n\nL’un des aspects les plus intéressants de cette journée est de voir comment différentes traditions religieuses sont devenues une partie intégrante de l’identité du Caire. Églises, mosquées et quartiers historiques se côtoient dans un espace relativement restreint, chacun avec ses propres récits et son caractère architectural.\n\nÀ l’heure du déjeuner, faites une pause reposante dans un restaurant local et savourez des plats égyptiens traditionnels avant de poursuivre votre découverte.\n\nLa journée se termine par une visite du célèbre bazar Khan el-Khalili. C’est ici que l’énergie quotidienne du Caire prend véritablement vie. Parcourez les ruelles du marché, bordées de lanternes colorées, d’épices, de souvenirs faits main, de bijoux et d’artisanat traditionnel. Prenez le temps de flâner, de profiter de l’ambiance et, pourquoi pas, de trouver un souvenir spécial de votre visite en Égypte.\n\nTout au long de la journée, votre guide privé partagera des récits et des explications historiques de manière accessible et captivante, donnant davantage de sens à chaque étape.\n\nQue vous soyez passionné d’architecture, d’histoire ou de religion, ou que vous souhaitiez simplement découvrir une autre facette du Caire, cette excursion est une excellente occasion de comprendre la ville au-delà de ses célèbres pyramides.\n\nÀ la fin de l’expérience, détendez-vous pendant que votre chauffeur vous ramène confortablement à votre hôtel.",
         "durationLabel": "Journée complète (environ 7 heures)",
         "highlights": [
-          {
-            "item": "Profitez d’une journée privée à la découverte de l’histoire fascinante du Vieux Caire",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez la citadelle historique de Saladin et admirez son architecture impressionnante",
-            "sort_order": 2
-          },
-          {
-            "item": "Explorez la magnifique mosquée de Muhammad Ali, célèbre pour ses dômes élégants et ses vues panoramiques sur la ville",
-            "sort_order": 3
-          },
-          {
-            "item": "Parcourez la rue El Moez et découvrez le charme du Caire islamique médiéval",
-            "sort_order": 4
-          },
-          {
-            "item": "Entrez dans l’église suspendue, l’un des monuments coptes les plus remarquables du quartier",
-            "sort_order": 5
-          },
-          {
-            "item": "Visitez l’église Saints-Serge-et-Bacchus, traditionnellement associée au voyage de la Sainte Famille en Égypte",
-            "sort_order": 6
-          },
-          {
-            "item": "Découvrez le mélange unique du patrimoine islamique et copte qui rend Le Caire si particulier",
-            "sort_order": 7
-          },
-          {
-            "item": "Savourez un déjeuner égyptien traditionnel dans un restaurant local",
-            "sort_order": 8
-          },
-          {
-            "item": "Explorez les boutiques colorées, les épices, les lanternes et l’artisanat traditionnel du bazar Khan el-Khalili",
-            "sort_order": 9
-          },
-          {
-            "item": "Voyagez confortablement avec votre propre égyptologue et un transport privé climatisé",
-            "sort_order": 10
-          }
+          "Profitez d’une journée privée à la découverte de l’histoire fascinante du Vieux Caire",
+          "Visitez la citadelle historique de Saladin et admirez son architecture impressionnante",
+          "Explorez la magnifique mosquée de Muhammad Ali, célèbre pour ses dômes élégants et ses vues panoramiques sur la ville",
+          "Parcourez la rue El Moez et découvrez le charme du Caire islamique médiéval",
+          "Entrez dans l’église suspendue, l’un des monuments coptes les plus remarquables du quartier",
+          "Visitez l’église Saints-Serge-et-Bacchus, traditionnellement associée au voyage de la Sainte Famille en Égypte",
+          "Découvrez le mélange unique du patrimoine islamique et copte qui rend Le Caire si particulier",
+          "Savourez un déjeuner égyptien traditionnel dans un restaurant local",
+          "Explorez les boutiques colorées, les épices, les lanternes et l’artisanat traditionnel du bazar Khan el-Khalili",
+          "Voyagez confortablement avec votre propre égyptologue et un transport privé climatisé"
         ],
         "itinerary": [],
         "included": [
@@ -3730,38 +3286,14 @@
         "description": "Imaginez que vous quittez le rivage, sentez la brise marine sur votre visage et contemplez les eaux turquoise de la mer Rouge qui s’étendent à perte de vue. C’est ainsi que commence votre aventure à Orange Bay.\n\nAprès la prise en charge à votre hôtel de Hurghada, rejoignez la marina et montez à bord du bateau pour une croisière relaxante vers Orange Bay, sur l’île Giftun. À votre arrivée, profitez de la plage de sable, baignez-vous dans les eaux claires ou installez-vous simplement pour admirer les magnifiques paysages de l’île.\n\nL’expérience se poursuit en mer avec des arrêts snorkeling qui vous permettront de découvrir des jardins de corail colorés et des poissons tropicaux. Que vous soyez déjà amateur de snorkeling ou que vous essayiez pour la première fois, le monde sous-marin vous réserve de belles découvertes.\n\nProfitez du déjeuner pendant l’excursion, rafraîchissez-vous avec des boissons et partagez des moments de détente avec les autres voyageurs. Lorsque vous regagnerez Hurghada, vous aurez vécu un merveilleux mélange de soleil, de mer et de vie insulaire — une journée qui vous donnera l’impression d’être loin de votre quotidien.",
         "durationLabel": "7 heures",
         "highlights": [
-          {
-            "item": "Évadez-vous sur les magnifiques plages d’Orange Bay",
-            "sort_order": 1
-          },
-          {
-            "item": "Naviguez sur les eaux cristallines de la mer Rouge",
-            "sort_order": 2
-          },
-          {
-            "item": "Explorez des récifs coralliens colorés et observez les poissons tropicaux",
-            "sort_order": 3
-          },
-          {
-            "item": "Profitez de deux arrêts snorkeling dans des lieux différents",
-            "sort_order": 4
-          },
-          {
-            "item": "Détendez-vous sur la plage de sable de l’île",
-            "sort_order": 5
-          },
-          {
-            "item": "Savourez un déjeuner et des boissons rafraîchissantes pendant la sortie en bateau",
-            "sort_order": 6
-          },
-          {
-            "item": "Prenez de magnifiques photos de votre escapade sur l’île",
-            "sort_order": 7
-          },
-          {
-            "item": "Vivez une journée mémorable en mer au départ de Hurghada",
-            "sort_order": 8
-          }
+          "Évadez-vous sur les magnifiques plages d’Orange Bay",
+          "Naviguez sur les eaux cristallines de la mer Rouge",
+          "Explorez des récifs coralliens colorés et observez les poissons tropicaux",
+          "Profitez de deux arrêts snorkeling dans des lieux différents",
+          "Détendez-vous sur la plage de sable de l’île",
+          "Savourez un déjeuner et des boissons rafraîchissantes pendant la sortie en bateau",
+          "Prenez de magnifiques photos de votre escapade sur l’île",
+          "Vivez une journée mémorable en mer au départ de Hurghada"
         ],
         "itinerary": [
           {
@@ -3996,46 +3528,16 @@
         "description": "Partez pour une aventure marine inoubliable au départ de Charm el-Cheikh et découvrez deux des destinations les plus spectaculaires de la mer Rouge : le parc national de Ras Mohammed et White Island.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nNaviguez vers le parc national de Ras Mohammed, l’une des zones marines les plus réputées de la région, célèbre pour ses eaux cristallines, ses récifs coralliens colorés et sa faune marine diversifiée.\n\nPendant l’excursion, profitez de deux arrêts snorkeling qui vous permettront de nager parmi les poissons colorés et d’explorer les magnifiques récifs coralliens de la mer Rouge.\n\nVous visiterez également White Island, une superbe île de sable entourée d’eaux turquoise. Prenez le temps de nager, de vous détendre, d’admirer le paysage et de prendre des photos mémorables.\n\nPour les participants qui souhaitent faire de la plongée sous-marine, une plongée d’initiation est proposée aux débutants sans expérience préalable. Après un briefing de sécurité, vous plongerez sous la supervision d’un moniteur professionnel et découvrirez le monde sous-marin de la mer Rouge.\n\nLes plongeurs certifiés peuvent également choisir l’option de plongée professionnelle et profiter d’une expérience plus approfondie, adaptée à leur certification et à leur niveau d’expérience.\n\nTout au long de la journée, savourez un délicieux déjeuner buffet servi à bord, accompagné d’eau, de boissons sans alcool, de thé et de café.\n\nAprès une journée complète de baignade, de snorkeling, de plongée et de détente en mer, naviguez vers la marina avant de regagner votre hôtel.",
         "durationLabel": "7 heures",
         "highlights": [
-          {
-            "item": "Explorez le parc national de Ras Mohammed",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez le spectaculaire White Island",
-            "sort_order": 2
-          },
-          {
-            "item": "Profitez de deux arrêts snorkeling",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez la faune marine colorée de la mer Rouge",
-            "sort_order": 4
-          },
-          {
-            "item": "Essayez une plongée sous-marine d’initiation avec un moniteur professionnel",
-            "sort_order": 5
-          },
-          {
-            "item": "Choisissez la plongée professionnelle si vous êtes plongeur certifié",
-            "sort_order": 6
-          },
-          {
-            "item": "Détendez-vous à bord d’un spacieux bateau à plusieurs niveaux",
-            "sort_order": 7
-          },
-          {
-            "item": "Savourez un délicieux déjeuner buffet à bord",
-            "sort_order": 8
-          },
-          {
-            "item": "Rafraîchissez-vous avec des boissons à volonté",
-            "sort_order": 9
-          },
-          {
-            "item": "Prenez des photos inoubliables de votre aventure en mer Rouge",
-            "sort_order": 10
-          }
+          "Explorez le parc national de Ras Mohammed",
+          "Visitez le spectaculaire White Island",
+          "Profitez de deux arrêts snorkeling",
+          "Découvrez la faune marine colorée de la mer Rouge",
+          "Essayez une plongée sous-marine d’initiation avec un moniteur professionnel",
+          "Choisissez la plongée professionnelle si vous êtes plongeur certifié",
+          "Détendez-vous à bord d’un spacieux bateau à plusieurs niveaux",
+          "Savourez un délicieux déjeuner buffet à bord",
+          "Rafraîchissez-vous avec des boissons à volonté",
+          "Prenez des photos inoubliables de votre aventure en mer Rouge"
         ],
         "itinerary": [],
         "included": [
@@ -4168,42 +3670,15 @@
         "description": "### Découvrez le charme local de Charm el-Cheikh au-delà des resorts\n\nCharm el-Cheikh est célèbre pour ses magnifiques plages et ses eaux cristallines, mais la ville possède une autre facette qui mérite d’être découverte.\n\nÉloignez-vous de l’ambiance des resorts pendant quelques heures et explorez les lieux qui donnent à Charm el-Cheikh son caractère particulier. Entre monuments religieux impressionnants, belle architecture, points de vue panoramiques et rues commerçantes traditionnelles, cette visite privée de la ville vous permet de découvrir tranquillement la destination au-delà de votre hôtel.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Retrouvez votre guide local et dirigez-vous vers le cœur de Charm el-Cheikh, où votre premier arrêt vous fera découvrir l’un des monuments les plus remarquables de la ville.\n\nLa magnifique mosquée Al Sahaba se dresse fièrement dans la vieille ville, avec ses dômes impressionnants, ses minarets élégants et son architecture islamique détaillée. Prenez le temps d’admirer le bâtiment, de faire quelques photos et d’en apprendre davantage sur son importance pour la communauté locale. Lorsque cela est autorisé et en dehors des heures de prière, vous pourrez également découvrir son intérieur paisible.\n\nEnsuite, découvrez la cathédrale céleste, un magnifique monument souvent méconnu, célèbre pour ses fresques colorées peintes à la main et ses impressionnelles œuvres d’art religieux. L’atmosphère intérieure est très différente de celle des rues animées à l’extérieur : c’est un endroit agréable pour faire une pause et apprécier une autre facette de l’identité culturelle de la ville.\n\nEn poursuivant votre visite, votre guide vous conduira vers des points de vue panoramiques sur Charm el-Cheikh. Profitez de magnifiques vues sur la mer Rouge, la marina et les montagnes environnantes du Sinaï. Ces arrêts sont parfaits pour prendre des photos et découvrir la ville sous un autre angle.\n\nIl sera ensuite temps de découvrir l’un des quartiers les plus animés de Charm : le vieux marché. Parcourez les ruelles bordées d’épices colorées, de parfums, de lanternes traditionnelles, de souvenirs et d’objets artisanaux. Vous disposerez de temps libre pour flâner dans les boutiques, profiter de l’ambiance locale et choisir un souvenir à rapporter. Aucun achat n’est obligatoire : prenez simplement le temps de découvrir le quartier à votre rythme.\n\nVous souhaitez prolonger un peu votre sortie ? Vous pouvez ajouter une visite facultative au célèbre café Farsha, perché au-dessus de la mer Rouge, ou passer du temps à SOHO Square avec ses restaurants, ses boutiques et son ambiance en soirée. Vous pouvez également choisir de visiter le musée de Charm el-Cheikh pour en apprendre davantage sur l’histoire fascinante de l’Égypte.\n\nTout au long de l’expérience, vous profiterez du confort et de la flexibilité de votre propre véhicule privé et de votre guide, ce qui vous permettra de profiter de chaque arrêt sans vous presser.\n\nQue ce soit votre première visite à Charm el-Cheikh ou que vous ayez déjà passé plusieurs jours à profiter de la plage, cette visite de la ville est une belle occasion d’en découvrir davantage et de ressentir son caractère local.",
         "durationLabel": "Demi-journée (environ 3 heures)",
         "highlights": [
-          {
-            "item": "Découvrez la ville de Charm el-Cheikh lors d’une visite privée confortable",
-            "sort_order": 1
-          },
-          {
-            "item": "Visitez la magnifique mosquée Al Sahaba et admirez ses beaux dômes et ses minarets élancés",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez la cathédrale céleste et ses impressionnantes fresques bibliques peintes à la main",
-            "sort_order": 3
-          },
-          {
-            "item": "Profitez de vues panoramiques sur la mer Rouge, la marina et les montagnes environnantes du Sinaï",
-            "sort_order": 4
-          },
-          {
-            "item": "Parcourez le célèbre vieux marché, rempli d’épices, de parfums, de souvenirs et d’artisanat égyptien traditionnel",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez de temps libre pour faire du shopping sans aucune obligation d’achat",
-            "sort_order": 6
-          },
-          {
-            "item": "Voyagez avec votre propre guide local privé et un véhicule climatisé",
-            "sort_order": 7
-          },
-          {
-            "item": "Prolongez votre sortie avec des visites facultatives au café Farsha, à SOHO Square ou au musée de Charm el-Cheikh",
-            "sort_order": 8
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 9
-          }
+          "Découvrez la ville de Charm el-Cheikh lors d’une visite privée confortable",
+          "Visitez la magnifique mosquée Al Sahaba et admirez ses beaux dômes et ses minarets élancés",
+          "Découvrez la cathédrale céleste et ses impressionnantes fresques bibliques peintes à la main",
+          "Profitez de vues panoramiques sur la mer Rouge, la marina et les montagnes environnantes du Sinaï",
+          "Parcourez le célèbre vieux marché, rempli d’épices, de parfums, de souvenirs et d’artisanat égyptien traditionnel",
+          "Profitez de temps libre pour faire du shopping sans aucune obligation d’achat",
+          "Voyagez avec votre propre guide local privé et un véhicule climatisé",
+          "Prolongez votre sortie avec des visites facultatives au café Farsha, à SOHO Square ou au musée de Charm el-Cheikh",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -4315,42 +3790,15 @@
         "description": "## Explorez les merveilles naturelles de Ras Mohammed\n\nÉchappez à la routine habituelle des vacances et découvrez l’un des plus beaux espaces naturels de la région de la mer Rouge. Cette excursion au départ de Charm el-Cheikh vous emmène dans le parc national de Ras Mohammed, où paysages côtiers spectaculaires, formations géologiques fascinantes et vie sous-marine vibrante se réunissent pour une expérience mémorable.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Installez-vous confortablement et profitez du trajet vers le parc national, tandis que votre guide professionnel vous présente la beauté naturelle de la région et son histoire.\n\n## Découvrez la beauté sous-marine de Coral Gardens\n\nL’un des moments forts de votre visite est un arrêt snorkeling à Coral Gardens. Préparez-vous à explorer les eaux claires de la mer Rouge et à découvrir un monde sous-marin coloré, peuplé de formations coralliennes et d’une faune marine fascinante.\n\nQue vous soyez un adepte expérimenté du snorkeling ou que vous essayiez pour la première fois, c’est une merveilleuse occasion d’admirer la beauté du récif et le remarquable environnement marin de Ras Mohammed.\n\n## Visitez la célèbre porte d’Allah\n\nPoursuivez votre parcours vers l’impressionnante porte d’Allah, l’un des monuments les plus connus du parc. Sa structure de pierre distinctive constitue une entrée mémorable dans cette réserve naturelle remarquable et un superbe endroit pour prendre des photos.\n\nPrenez le temps d’apprécier les environs et d’immortaliser quelques souvenirs de votre visite.\n\n## Découvrez les formations géologiques liées aux séismes\n\nExplorez la fascinante dimension géologique de Ras Mohammed en vous arrêtant devant les fissures naturelles formées par l’activité sismique passée. Ces formations saisissantes donnent un aperçu des puissantes forces naturelles qui ont façonné les paysages du Sinaï au fil du temps.\n\nVotre guide vous aidera à comprendre les caractéristiques particulières de la région et l’histoire de ce terrain inhabituel.\n\n## Admirez les paysages de mangroves\n\nVisitez les magnifiques mangroves, qui constituent une partie importante de l’écosystème côtier du parc. Ces plantes remarquables poussent dans un environnement côtier salin et offrent un habitat particulier à différentes espèces animales.\n\nProfitez de l’atmosphère paisible, prenez des photos et découvrez une facette de la mer Rouge que de nombreux visiteurs ne voient jamais.\n\n## Détendez-vous au lac magique\n\nVotre aventure se poursuit avec une visite du célèbre lac magique, un magnifique site naturel réputé pour son atmosphère tranquille et ses paysages pittoresques.\n\nAdmirez la vue, profitez d’une baignade rafraîchissante si les conditions le permettent et savourez cette pause reposante avant de poursuivre votre découverte du parc.\n\n## Vues panoramiques sur le golfe d’Aqaba\n\nEn chemin, profitez de plusieurs points de vue sélectionnés sur les magnifiques paysages du golfe d’Aqaba. Ces arrêts offrent de belles occasions d’admirer le contraste entre les montagnes désertiques et les eaux bleues de la mer Rouge.\n\nAprès avoir découvert les sites les plus mémorables du parc, détendez-vous pendant le trajet de retour à Charm el-Cheikh et repartez avec de beaux souvenirs d’une journée consacrée à la nature, à l’exploration et à l’aventure.",
         "durationLabel": "Demi-journée (environ 5 heures)",
         "highlights": [
-          {
-            "item": "Explorez les paysages spectaculaires du parc national de Ras Mohammed",
-            "sort_order": 1
-          },
-          {
-            "item": "Profitez d’une expérience de snorkeling dans les magnifiques eaux de Coral Gardens",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez des récifs coralliens colorés et la fascinante faune marine de la mer Rouge",
-            "sort_order": 3
-          },
-          {
-            "item": "Visitez l’emblématique porte d’Allah et prenez des photos mémorables",
-            "sort_order": 4
-          },
-          {
-            "item": "Admirez les impressionnantes fissures naturelles créées par les séismes passés",
-            "sort_order": 5
-          },
-          {
-            "item": "Explorez les mangroves uniques et l’écosystème côtier",
-            "sort_order": 6
-          },
-          {
-            "item": "Profitez d’un arrêt reposant au célèbre lac magique",
-            "sort_order": 7
-          },
-          {
-            "item": "Admirez les vues panoramiques sur le golfe d’Aqaba",
-            "sort_order": 8
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 9
-          }
+          "Explorez les paysages spectaculaires du parc national de Ras Mohammed",
+          "Profitez d’une expérience de snorkeling dans les magnifiques eaux de Coral Gardens",
+          "Découvrez des récifs coralliens colorés et la fascinante faune marine de la mer Rouge",
+          "Visitez l’emblématique porte d’Allah et prenez des photos mémorables",
+          "Admirez les impressionnantes fissures naturelles créées par les séismes passés",
+          "Explorez les mangroves uniques et l’écosystème côtier",
+          "Profitez d’un arrêt reposant au célèbre lac magique",
+          "Admirez les vues panoramiques sur le golfe d’Aqaba",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -4501,42 +3949,15 @@
         "description": "Quittez l’agitation de la ville et plongez dans les paysages à couper le souffle du désert du Sinaï lors d’un safari inoubliable au départ de Charm el-Cheikh.\n\nCommencez votre aventure par une randonnée palpitante en quad à travers les étendues dorées du désert, entourées de montagnes spectaculaires et de paysages naturels magnifiques. Découvrez le mode de vie bédouin traditionnel, profitez de l’hospitalité chaleureuse des habitants et vivez une balade mémorable à dos de chameau dans le désert.\n\nÀ l’approche de la soirée, rendez-vous dans un camp bédouin traditionnel et savourez un délicieux dîner barbecue dans une véritable ambiance désertique. Assistez à des spectacles orientaux captivants et découvrez le charme unique de la culture bédouine.\n\nL’aventure se poursuit après la tombée de la nuit avec une séance spéciale d’observation des étoiles. Levez les yeux vers le ciel dégagé du désert et utilisez un télescope pour observer les étoiles et les objets célestes, loin des lumières éclatantes de la ville. Profitez de l’atmosphère paisible du désert du Sinaï tout en découvrant la beauté du ciel nocturne.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
         "durationLabel": "5 heures",
         "highlights": [
-          {
-            "item": "Faites du quad dans le désert du Sinaï",
-            "sort_order": 1
-          },
-          {
-            "item": "Profitez d’une balade à dos de chameau",
-            "sort_order": 2
-          },
-          {
-            "item": "Découvrez un camp bédouin",
-            "sort_order": 3
-          },
-          {
-            "item": "Dégustez un thé bédouin traditionnel",
-            "sort_order": 4
-          },
-          {
-            "item": "Visitez Echo Valley",
-            "sort_order": 5
-          },
-          {
-            "item": "Savourez un dîner barbecue",
-            "sort_order": 6
-          },
-          {
-            "item": "Assistez à des spectacles orientaux et à des animations en direct",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          },
-          {
-            "item": "Observez les étoiles avec un télescope",
-            "sort_order": 9
-          }
+          "Faites du quad dans le désert du Sinaï",
+          "Profitez d’une balade à dos de chameau",
+          "Découvrez un camp bédouin",
+          "Dégustez un thé bédouin traditionnel",
+          "Visitez Echo Valley",
+          "Savourez un dîner barbecue",
+          "Assistez à des spectacles orientaux et à des animations en direct",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+          "Observez les étoiles avec un télescope"
         ],
         "itinerary": [],
         "included": [
@@ -4648,38 +4069,14 @@
         "description": "Certains lieux se découvrent mieux en prenant son temps, avec une touche d’aventure et de nombreuses occasions d’admirer les paysages. Ce voyage à travers le Sinaï réunit la beauté spectaculaire du Colored Canyon, le littoral paisible de Dahab et le remarquable monde sous-marin de la mer Rouge.\n\nQuittez les rues animées de Charm el-Cheikh et partez dans le désert, où des couches de grès naturellement colorées composent un paysage unique. Marchez entre les parois du canyon, observez les nuances changeantes de la roche et profitez de la sensation d’être entouré par la nature.\n\nL’aventure se poursuit au Blue Hole de Dahab, où la mer offre une beauté tout à fait différente. Prenez le temps de profiter du bord de l’eau, faites du snorkeling si vous le souhaitez et détendez-vous autour d’un déjeuner face au paysage côtier.\n\nVous aurez également le temps de découvrir le côté plus simple de Dahab. Profitez d’une balade traditionnelle à dos de chameau le long de la côte, parcourez les boutiques locales et imprégnez-vous de l’atmosphère décontractée qui rend cette ville si particulière. Selon la formule choisie, vous pourrez également ajouter une sortie en quad pour encore plus de sensations.\n\nQue vous voyagiez en couple, entre amis ou en famille, cette excursion vous permet de sortir du programme habituel des vacances et de découvrir une autre facette de l’Égypte, entre grands espaces, air marin et souvenirs mémorables.",
         "durationLabel": "8 heures",
         "highlights": [
-          {
-            "item": "Parcourez le canyon de grès naturellement sculpté du Sinaï",
-            "sort_order": 1
-          },
-          {
-            "item": "Profitez d’une aventure hors piste à travers les paysages désertiques",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez le célèbre Blue Hole sur la côte de la mer Rouge",
-            "sort_order": 3
-          },
-          {
-            "item": "Découvrez l’atmosphère balnéaire décontractée de Dahab",
-            "sort_order": 4
-          },
-          {
-            "item": "Faites une pause pour déjeuner et savourer les spécialités locales",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’une balade traditionnelle à dos de chameau au bord de la mer",
-            "sort_order": 6
-          },
-          {
-            "item": "Parcourez les petites boutiques et les étals du marché local de Dahab",
-            "sort_order": 7
-          },
-          {
-            "item": "Ajoutez une sortie en quad pour encore plus d’aventure, selon disponibilité",
-            "sort_order": 8
-          }
+          "Parcourez le canyon de grès naturellement sculpté du Sinaï",
+          "Profitez d’une aventure hors piste à travers les paysages désertiques",
+          "Visitez le célèbre Blue Hole sur la côte de la mer Rouge",
+          "Découvrez l’atmosphère balnéaire décontractée de Dahab",
+          "Faites une pause pour déjeuner et savourer les spécialités locales",
+          "Profitez d’une balade traditionnelle à dos de chameau au bord de la mer",
+          "Parcourez les petites boutiques et les étals du marché local de Dahab",
+          "Ajoutez une sortie en quad pour encore plus d’aventure, selon disponibilité"
         ],
         "itinerary": [
           {
@@ -4911,34 +4308,13 @@
         "description": "Quittez l’ambiance animée des resorts de Charm el-Cheikh et partez à la découverte de deux des destinations les plus fascinantes du Sinaï lors d’un voyage mémorable d’une journée.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. En direction des montagnes, vous traverserez des paysages désertiques accidentés et des formations naturelles remarquables avant d’arriver au monastère Sainte-Catherine, l’un des plus anciens monastères chrétiens encore en activité au monde.\n\nSitué au pied du mont Sinaï, le monastère est un lieu remarquable par son histoire, sa spiritualité et son architecture. Accompagné d’un égyptologue qualifié, découvrez son patrimoine fascinant, admirez des icônes et des manuscrits religieux vieux de plusieurs siècles et visitez la chapelle traditionnellement associée au Buisson ardent.\n\nAprès la découverte du monastère, poursuivez vers le littoral de la mer Rouge et la ville décontractée de Dahab. L’atmosphère passe alors de la tranquillité des montagnes au charme du bord de mer. Profitez du déjeuner, admirez les vues côtières et prenez du temps libre pour vous promener à Dahab à votre rythme.\n\nEn associant découverte culturelle, magnifiques paysages montagneux et escapade côtière reposante, cette excursion vous offre une autre perspective sur le Sinaï, au-delà des plages de Charm el-Cheikh.",
         "durationLabel": "Journée complète (environ 9 heures)",
         "highlights": [
-          {
-            "item": "Explorez le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO",
-            "sort_order": 1
-          },
-          {
-            "item": "Découvrez l’histoire remarquable du monastère avec un égyptologue qualifié",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez la chapelle traditionnellement associée au Buisson ardent",
-            "sort_order": 3
-          },
-          {
-            "item": "Admirez les anciennes icônes religieuses, l’architecture historique et le cadre paisible des montagnes",
-            "sort_order": 4
-          },
-          {
-            "item": "Profitez d’un trajet panoramique à travers les paysages spectaculaires du désert et des montagnes du Sinaï",
-            "sort_order": 5
-          },
-          {
-            "item": "Rejoignez Dahab pour déjeuner et profiter de temps libre au bord de la mer Rouge",
-            "sort_order": 6
-          },
-          {
-            "item": "Voyagez confortablement avec des transferts aller-retour depuis votre hôtel à Charm el-Cheikh",
-            "sort_order": 7
-          }
+          "Explorez le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO",
+          "Découvrez l’histoire remarquable du monastère avec un égyptologue qualifié",
+          "Visitez la chapelle traditionnellement associée au Buisson ardent",
+          "Admirez les anciennes icônes religieuses, l’architecture historique et le cadre paisible des montagnes",
+          "Profitez d’un trajet panoramique à travers les paysages spectaculaires du désert et des montagnes du Sinaï",
+          "Rejoignez Dahab pour déjeuner et profiter de temps libre au bord de la mer Rouge",
+          "Voyagez confortablement avec des transferts aller-retour depuis votre hôtel à Charm el-Cheikh"
         ],
         "itinerary": [],
         "included": [
@@ -5030,38 +4406,14 @@
         "description": "Échappez à la ville et découvrez la beauté du désert du Sinaï lors d’une aventure safari inoubliable au départ de Charm el-Cheikh.\n\nProfitez d’une passionnante randonnée en quad à travers le désert, découvrez l’hospitalité bédouine traditionnelle, faites une balade à dos de chameau et passez une soirée dans un camp bédouin autour d’un délicieux dîner barbecue et de spectacles orientaux divertissants.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
         "durationLabel": "5 heures",
         "highlights": [
-          {
-            "item": "Faire du quad dans le désert du Sinaï",
-            "sort_order": 1
-          },
-          {
-            "item": "Balade à dos de chameau",
-            "sort_order": 2
-          },
-          {
-            "item": "Découverte d’un camp bédouin",
-            "sort_order": 3
-          },
-          {
-            "item": "Thé bédouin traditionnel",
-            "sort_order": 4
-          },
-          {
-            "item": "Echo Valley",
-            "sort_order": 5
-          },
-          {
-            "item": "Dîner barbecue",
-            "sort_order": 6
-          },
-          {
-            "item": "Spectacles orientaux et animations en direct",
-            "sort_order": 7
-          },
-          {
-            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
-            "sort_order": 8
-          }
+          "Faire du quad dans le désert du Sinaï",
+          "Balade à dos de chameau",
+          "Découverte d’un camp bédouin",
+          "Thé bédouin traditionnel",
+          "Echo Valley",
+          "Dîner barbecue",
+          "Spectacles orientaux et animations en direct",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "itinerary": [],
         "included": [
@@ -7192,34 +6544,13 @@
         "description": "# Découvrez Hurghada à cheval, entre la mer Rouge et le désert\n\nEnvie de vivre une expérience différente pendant votre séjour à Hurghada ? Éloignez-vous de l’agitation des stations balnéaires et découvrez la beauté de la côte égyptienne de la mer Rouge sous un autre angle.\n\nCette aventure équestre associe la tranquillité du désert aux magnifiques paysages du littoral. Parcourez les étendues de sable, profitez des vues sur la mer et découvrez le lien unique entre le cheval et son cavalier.\n\n## Une expérience adaptée à tous les niveaux\n\nQue vous soyez cavalier expérimenté ou débutant, cette activité accueille différents niveaux. Un moniteur professionnel vous accompagne, vous explique les consignes de sécurité et vous aide à vous sentir à l’aise avant le départ.\n\n## Balade de 2 heures entre mer, désert et baignade à cheval\n\nProlongez l’aventure et terminez par une expérience particulière : entrer dans la mer Rouge avec votre cheval pour nager à ses côtés.\n\n## Options de transfert depuis l’hôtel\n\nLa prise en charge et le retour à l’hôtel sont inclus pour les hôtels du centre de Hurghada uniquement si cette option est confirmée lors de la réservation. Des frais supplémentaires peuvent s’appliquer dans les zones voisines. Après votre balade, détendez-vous pendant le trajet de retour si le transfert a été confirmé.\n\nEn couple, entre amis ou en famille, cette balade à cheval est une belle façon de découvrir les paysages naturels de Hurghada.\n\nRéservez votre aventure avec Awesome Adventure Tours et créez un souvenir de vacances inoubliable !",
         "durationLabel": "2 heures",
         "highlights": [
-          {
-            "item": "Découvrez la côte de Hurghada à cheval.",
-            "sort_order": 1
-          },
-          {
-            "item": "Profitez d’une balade unique entre la mer Rouge et le désert.",
-            "sort_order": 2
-          },
-          {
-            "item": "Convient aux débutants comme aux cavaliers expérimentés.",
-            "sort_order": 3
-          },
-          {
-            "item": "Un moniteur professionnel vous accompagne.",
-            "sort_order": 4
-          },
-          {
-            "item": "Casque de sécurité et consignes de conduite fournis.",
-            "sort_order": 5
-          },
-          {
-            "item": "Les options de prise en charge et de retour sont indiquées lors de la réservation.",
-            "sort_order": 6
-          },
-          {
-            "item": "Options de balade partagée ou privée disponibles.",
-            "sort_order": 7
-          }
+          "Découvrez la côte de Hurghada à cheval.",
+          "Profitez d’une balade unique entre la mer Rouge et le désert.",
+          "Convient aux débutants comme aux cavaliers expérimentés.",
+          "Un moniteur professionnel vous accompagne.",
+          "Casque de sécurité et consignes de conduite fournis.",
+          "Les options de prise en charge et de retour sont indiquées lors de la réservation.",
+          "Options de balade partagée ou privée disponibles."
         ],
         "itinerary": [
           {
@@ -7479,30 +6810,12 @@
         "description": "Plongez dans l’univers fascinant de l’Égypte ancienne lors d’un voyage privé sur la rive ouest de Louxor. Accompagné d’un guide égyptologue professionnel, découvrez certains des sites archéologiques les plus remarquables de la région et les histoires des rois, des reines et des souverains de l’ancienne Thèbes.\n\nVotre journée commence par une prise en charge à votre hôtel de Louxor dans un véhicule privé climatisé. Dirigez-vous vers la vallée des Rois, célèbre nécropole des pharaons, où vous pourrez découvrir des tombeaux royaux magnifiquement décorés.\n\nContinuez vers la vallée des Reines, dernière demeure des épouses royales et des membres de la famille royale. Le site abrite également le célèbre tombeau de Néfertari, réputé pour ses décorations exceptionnelles.\n\nVisitez ensuite l’impressionnant temple d’Hatchepsout, monument spectaculaire construit dans les falaises de Deir el-Bahari. Découvrez l’histoire de cette souveraine remarquable, dont l’héritage a fait l’une des figures les plus fascinantes de l’Égypte ancienne.\n\nAvant de quitter la rive ouest, arrêtez-vous aux colosses de Memnon, deux statues monumentales qui se dressent dans la plaine thébaine depuis des milliers d’années.\n\nAprès la découverte de ces sites historiques, savourez un déjeuner égyptien traditionnel dans un restaurant local, puis retournez confortablement à votre hôtel.",
         "durationLabel": "6 heures",
         "highlights": [
-          {
-            "item": "Explorez la célèbre vallée des Rois",
-            "sort_order": 1
-          },
-          {
-            "item": "Découvrez les sépultures royales de la vallée des Reines",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez le magnifique temple d’Hatchepsout",
-            "sort_order": 3
-          },
-          {
-            "item": "Admirez les impressionnants colosses de Memnon",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez l’histoire de l’Égypte ancienne avec un guide égyptologue privé",
-            "sort_order": 5
-          },
-          {
-            "item": "Savourez un déjeuner égyptien traditionnel dans un restaurant local",
-            "sort_order": 6
-          }
+          "Explorez la célèbre vallée des Rois",
+          "Découvrez les sépultures royales de la vallée des Reines",
+          "Visitez le magnifique temple d’Hatchepsout",
+          "Admirez les impressionnants colosses de Memnon",
+          "Découvrez l’histoire de l’Égypte ancienne avec un guide égyptologue privé",
+          "Savourez un déjeuner égyptien traditionnel dans un restaurant local"
         ],
         "itinerary": [
           {
@@ -7723,38 +7036,14 @@
         "description": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
         "durationLabel": "Journée complète",
         "highlights": [
-          {
-            "item": "Explorez le magnifique temple de Karnak et ses impressionnantes structures antiques.",
-            "sort_order": 1
-          },
-          {
-            "item": "Découvrez les tombeaux royaux fascinants de la Vallée des Rois.",
-            "sort_order": 2
-          },
-          {
-            "item": "Visitez le remarquable temple de la reine Hatchepsout à Deir el-Bahari.",
-            "sort_order": 3
-          },
-          {
-            "item": "Admirez les célèbres colosses de Memnon sur la rive ouest de Louxor.",
-            "sort_order": 4
-          },
-          {
-            "item": "Découvrez l’univers des anciens pharaons avec un guide égyptologue professionnel.",
-            "sort_order": 5
-          },
-          {
-            "item": "Profitez d’un déjeuner dans un restaurant local à Louxor.",
-            "sort_order": 6
-          },
-          {
-            "item": "Choisissez une promenade traditionnelle en felouque sur le Nil, en option.",
-            "sort_order": 7
-          },
-          {
-            "item": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
-            "sort_order": 8
-          }
+          "Explorez le magnifique temple de Karnak et ses impressionnantes structures antiques.",
+          "Découvrez les tombeaux royaux fascinants de la Vallée des Rois.",
+          "Visitez le remarquable temple de la reine Hatchepsout à Deir el-Bahari.",
+          "Admirez les célèbres colosses de Memnon sur la rive ouest de Louxor.",
+          "Découvrez l’univers des anciens pharaons avec un guide égyptologue professionnel.",
+          "Profitez d’un déjeuner dans un restaurant local à Louxor.",
+          "Choisissez une promenade traditionnelle en felouque sur le Nil, en option.",
+          "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver."
         ],
         "itinerary": [
           {
