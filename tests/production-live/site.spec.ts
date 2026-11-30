@@ -53,6 +53,21 @@ test('live Luxor detail URL renders the published tour rather than a blank or fa
   await expect(page.getByText(/This excursion is unavailable/i)).toHaveCount(0);
 });
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
+  const viewport = page.viewportSize();
+  const isMobile = (viewport?.width || 0) <= 768;
+  if (isMobile) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await cdp.send('Network.emulateNetworkConditions', {
+      offline: false,
+      latency: 150,
+      downloadThroughput: 1_600_000 / 8,
+      uploadThroughput: 750_000 / 8,
+      connectionType: 'cellular3g',
+    });
+  }
+
   await page.addInitScript(() => {
     const target = window as typeof window & {
       __productionVitals?: { lcp: number; cls: number; blockingMs: number };
@@ -124,7 +139,7 @@ test('measures real production Core Web Vitals and image transfer sizes', async 
 
   const heroResponse = imageResponses.find((item) => item.url === metrics.heroCurrentSrc);
   const report = {
-    viewport: page.viewportSize(),
+    viewport,
     ...metrics,
     heroImageBytes: heroResponse?.bytes || 0,
     imageResponseCount: imageResponses.length,
@@ -136,5 +151,15 @@ test('measures real production Core Web Vitals and image transfer sizes', async 
   expect(metrics.lcpMs).toBeGreaterThan(0);
   expect(metrics.heroNaturalWidth).toBeGreaterThan(0);
   expect(report.failedImageResponses).toEqual([]);
+
+  if (process.env.PRODUCTION_RELEASE_AUDIT === 'true') {
+    expect(metrics.ttfbMs).toBeLessThan(isMobile ? 800 : 500);
+    expect(metrics.lcpMs).toBeLessThan(isMobile ? 2500 : 2000);
+    expect(metrics.cls).toBeLessThanOrEqual(0.1);
+    expect(metrics.totalBlockingTimeEstimateMs).toBeLessThan(isMobile ? 300 : 200);
+    expect(report.heroImageBytes).toBeGreaterThan(0);
+    expect(report.heroImageBytes).toBeLessThan(isMobile ? 60_000 : 150_000);
+    expect(report.totalImageBytesFromHeaders).toBeLessThan(isMobile ? 1_000_000 : 2_500_000);
+  }
 });
 
