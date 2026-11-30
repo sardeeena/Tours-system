@@ -156,7 +156,7 @@
             "description": "Przygotuj się do wyjazdu i skorzystaj z transferu powrotnego do hotelu."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Bardzo ważna informacja",
             "description": "Wszystkie godziny i aktywności są orientacyjne i mogą się zmienić w zależności od harmonogramu wycieczki."
           }
@@ -751,7 +751,7 @@
             "description": "Transfer powrotny do hotelu."
           },
           {
-            "time": "00",
+            "time": "",
             "title": "Bardzo ważna uwaga",
             "description": "Wszystkie godziny i atrakcje są orientacyjne i mogą ulec zmianie w zależności od harmonogramu wycieczki."
           }
@@ -1962,14 +1962,9 @@
             "description": "Powrót do Szarm el-Szejk; po przyjeździe późnym wieczorem odwieziemy Cię do hotelu."
           },
           {
-            "time": "00",
+            "time": "",
             "title": "Bardzo ważna uwaga",
             "description": "Wszystkie godziny i atrakcje są orientacyjne i mogą ulec zmianie w zależności od harmonogramu wycieczki."
-          },
-          {
-            "time": "11:00",
-            "title": "Nowy przystanek",
-            "description": "Krótki opis atrakcji."
           }
         ],
         "included": [
@@ -5427,32 +5422,32 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "",
             "title": "Odbiór z hotelu",
             "description": "Spotkaj się z prywatnym przewodnikiem i kierowcą w hotelu w Luksorze, a następnie przejedź klimatyzowanym samochodem na zachodni brzeg."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królów",
             "description": "Zwiedź królewską nekropolię i odkryj zdobione grobowce faraonów starożytnego Egiptu."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królowych",
             "description": "Odwiedź miejsce pochówku królewskich małżonek i poznaj słynny grobowiec Nefertari."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Świątynia Hatszepsut",
             "description": "Podziwiaj imponujące tarasy świątyni i poznaj życie oraz dziedzictwo królowej Hatszepsut."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Kolosy Memnona",
             "description": "Zatrzymaj się przy dwóch monumentalnych posągach i zrób wyjątkowe zdjęcia."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Lunch i powrót",
             "description": "Zjedz egipski lunch w lokalnej restauracji, a następnie prywatnym transportem wróć do hotelu."
           }
@@ -5609,47 +5604,47 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "",
             "title": "Odbiór z hotelu w Luksorze",
             "description": "Dzień rozpocznie się odbiorem z hotelu w Luksorze. Spotkaj się z kierowcą i wygodnym, klimatyzowanym samochodem udaj się na pierwszą atrakcję."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Pierwszy przystanek – świątynia Karnak",
             "description": "Odwiedź jeden z najbardziej imponujących starożytnych kompleksów religijnych w Egipcie. Zobacz monumentalne kolumny, historyczne dziedzińce i niezwykłe detale architektoniczne, poznając znaczenie tego miejsca dla starożytnej cywilizacji egipskiej."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Przerwa na lunch",
             "description": "Zatrzymaj się w lokalnej restauracji w Luksorze i zjedz lunch przed dalszym zwiedzaniem."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Opcjonalny rejs feluką po Nilu",
             "description": "Wybierz tradycyjny rejs feluką po Nilu. Odpocznij na wodzie i podziwiaj piękne okolice Luksoru."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królów",
             "description": "Odkryj starożytną nekropolię faraonów Egiptu. Zwiedź wybrane grobowce i podziwiaj kolorowe malowidła ścienne oraz szczegółowe hieroglify."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Świątynia królowej Hatszepsut",
             "description": "Poznaj niezwykłą świątynię wzniesioną w klifach Deir el-Bahari. Odkryj jej wyjątkową architekturę i historię niezwykłej władczyni, która zleciła jej budowę."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Kolosy Memnona",
             "description": "Zatrzymaj się przy dwóch ogromnych posągach Amenhotepa III. Przewodnik opowie o ich historii i roli, jaką niegdyś pełniły przy królewskim kompleksie."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Powrót do hotelu",
             "description": "Po zakończeniu programu zwiedzania wygodnym transportem wrócisz do hotelu w Luksorze."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Ważna uwaga",
             "description": "Kolejność programu może ulec zmianie w zależności od lokalnych warunków i ustaleń operacyjnych. Rejs feluką po Nilu jest opcjonalny i nie jest wliczony w cenę wycieczki."
           }
@@ -5688,7 +5683,7 @@
           },
           {
             "question": "Jakie są zasady anulowania?",
-            "answer": "Możesz bezpłatnie anulować rezerwację do 12 godzin przed planowanym rozpoczęciem wycieczki.",
+            "answer": "Bezpłatne anulowanie jest możliwe do 24 godzin przed rozpoczęciem wycieczki. Anulowanie 12 godzin przed odjazdem uprawnia do zwrotu 50% ceny. Anulowanie 6 godzin przed odjazdem nie podlega zwrotowi; termin można zmienić za opłatą.",
             "section": "faq"
           },
           {
