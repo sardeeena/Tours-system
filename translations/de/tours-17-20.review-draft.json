@@ -15,37 +15,37 @@
         "description": "Tauchen Sie auf einer privaten Reise durch das Westufer von Luxor in die faszinierende Welt des alten Ägypten ein. In Begleitung eines professionellen Ägyptologen erkunden Sie einige der bedeutendsten archäologischen Stätten der Region und erfahren mehr über die Könige, Königinnen und Herrscher des antiken Theben.\n\nIhr Tag beginnt mit der Abholung an Ihrem Hotel in Luxor in einem privaten, klimatisierten Fahrzeug. Sie fahren zum Tal der Könige, der legendären Begräbnisstätte der Pharaonen, und entdecken dort kunstvoll verzierte königliche Gräber.\n\nAnschließend besuchen Sie das Tal der Königinnen, die letzte Ruhestätte königlicher Gemahlinnen und weiterer Mitglieder der Königsfamilie. Hier befindet sich auch das berühmte Grab der Nefertari, das für seine außergewöhnliche Dekoration bekannt ist.\n\nDanach steht der beeindruckende Hatschepsut-Tempel auf dem Programm. Das markante Bauwerk wurde in die Felsen von Deir el-Bahari hineingebaut. Ihr Guide erzählt Ihnen von der außergewöhnlichen Herrscherin, deren Vermächtnis sie zu einer der faszinierendsten Persönlichkeiten des alten Ägypten macht.\n\nBevor Sie das Westufer verlassen, halten Sie an den Memnonkolossen – zwei gewaltigen antiken Statuen, die seit Jahrtausenden auf der thebanischen Ebene stehen.\n\nNach der Besichtigung dieser historischen Sehenswürdigkeiten genießen Sie ein traditionelles ägyptisches Mittagessen in einem lokalen Restaurant. Anschließend werden Sie bequem zu Ihrem Hotel zurückgebracht.",
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Abholung am Hotel",
             "description": "Treffen Sie Ihren privaten Guide und Fahrer an Ihrem Hotel in Luxor. Anschließend fahren Sie in einem klimatisierten Fahrzeug zum Westufer.",
             "sort_order": 1
           },
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Tal der Könige",
             "description": "Erkunden Sie die königliche Nekropole und entdecken Sie die dekorierten Gräber altägyptischer Pharaonen.",
             "sort_order": 2
           },
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Tal der Königinnen",
             "description": "Besuchen Sie die Begräbnisstätte der Königinnen und entdecken Sie das berühmte Grab der Nefertari.",
             "sort_order": 3
           },
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Tempel der Hatschepsut",
             "description": "Bewundern Sie die beeindruckenden Terrassen des Tempels und erfahren Sie mehr über das Leben und Vermächtnis von Königin Hatschepsut.",
             "sort_order": 4
           },
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Memnonkolosse",
             "description": "Halten Sie an, um die beiden monumentalen Statuen zu sehen und Erinnerungsfotos zu machen.",
             "sort_order": 5
           },
           {
-            "time": "00:00",
+            "time": "Zu bestätigen",
             "title": "Mittagessen und Rückfahrt",
             "description": "Genießen Sie ein ägyptisches Mittagessen in einem lokalen Restaurant, bevor Sie privat zu Ihrem Hotel zurückgebracht werden.",
             "sort_order": 6
@@ -226,7 +226,7 @@
       "age_restrictions": null,
       "seo_title": "Private Tour am Westufer von Luxor mit Tal der Könige und Hatschepsut-Tempel",
       "seo_description": "Erkunden Sie das Tal der Könige und Königinnen, den Hatschepsut-Tempel und die Memnonkolosse auf einer privaten Tour ab Luxor – inklusive Mittagessen und Hotelabholung.",
-      "review_note": "Alle Quellzeiten der Reiseroute sind mit 00:00 angegeben; tatsächlichen Zeitplan vor Veröffentlichung bestätigen."
+      "review_note": "Alle Quellzeiten der Reiseroute sind mit 00:00 angegeben; tatsächlichen Zeitplan vor Veröffentlichung bestätigen. Alle Quellzeiten sind mit 00:00 angegeben; tatsächlichen Zeitplan vor Veröffentlichung bestätigen."
     },
     {
       "entity_type": "tour",
@@ -518,7 +518,7 @@
             "sort_order": 8
           },
           {
-            "time": "00",
+            "time": "Hinweis",
             "title": "Sehr wichtiger Hinweis",
             "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
             "sort_order": 9
