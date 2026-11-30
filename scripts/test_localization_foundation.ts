@@ -38,8 +38,8 @@ assert.match(app, /key=\{tourDetailSlug\}/, 'Tour detail component state is rese
 assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.name`/, 'Database-driven category names use the active locale catalogue.');
 assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.description`/, 'Database-driven category descriptions use the active locale catalogue.');
 assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.aria`/, 'Category card accessible names use the active locale catalogue.');
-const germanLocaleBlock = translationCatalog.match(/de:\s*\\{([\\s\\S]*?)\\n  \\},/);
-const frenchLocaleBlock = translationCatalog.match(/fr:\s*\\{([\\s\\S]*?)\\n  \\},/);
+const germanLocaleBlock = translationCatalog.match(/de:\s*\{([\s\S]*?)\n  \},/);
+const frenchLocaleBlock = translationCatalog.match(/fr:\s*\{([\s\S]*?)\n  \},/);
 assert.ok(germanLocaleBlock, 'German translation catalogue exists');
 assert.ok(frenchLocaleBlock, 'French translation catalogue exists');
 for (const categorySlug of ['boat-trips-island-tours', 'snorkeling-diving', 'water-sports', 'desert-safaris', 'quad-biking-buggy-tours', 'city-tours-sightseeing', 'cultural-historical-tours', 'private-tours']) {
