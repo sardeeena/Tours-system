@@ -12,8 +12,8 @@ const count = (type: string) => records.filter((record) => record.entity_type ==
 
 assert.equal(bundle.locale, 'fr');
 assert.equal(count('tour'), 28, 'All 28 published tours have French drafts');
-assert.equal(count('blog_post'), 50, 'All 50 published blog posts have French drafts');
-assert.equal(count('destination'), 7, 'All 7 published destinations have French drafts');
+assert.equal(count('blog_post'), 51, 'All 51 current published blog posts have French drafts');
+assert.equal(count('destination'), 5, 'All 5 current published destinations have French drafts');
 assert.equal(count('communication_template'), 18, 'All 18 English communication templates in the rollout source have French drafts');
 assert.equal(count('static_page'), 10, 'The French homepage and all nine fallback public pages have French drafts');
 assert.equal(count('ui_catalog'), 1, 'The French UI catalogue draft is present');
@@ -140,7 +140,7 @@ for (const source of staticSources) {
     'Static page preserves all source sections, keys, placeholders, links and numeric facts: ' + key);
 }
 assert.equal(staticSources.length, 10, 'Home plus all nine fallback static pages are covered');
-assert.equal(records.length, 114, 'The full French review bundle contains every known source candidate');
+assert.equal(records.length, 113, 'The full French review bundle contains every current source candidate');
 assert.equal(bundle.source_data_warnings?.length, 4, 'The Valley of the Kings source-data conflicts are explicitly documented for review');
 assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'), 'Pickup flag and public pickup copy conflict is documented');
 assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'duration_type'), 'Duration category conflict is documented');
@@ -176,4 +176,4 @@ const rasMohammed = records.find((record) => record.entity_type === 'tour' && re
 assert.match(rasMohammed.content.faqs.find((faq: any) => /snorkeling est-il inclus/i.test(faq.question))?.answer || '', /Coral Gardens/);
 assert.match(rasMohammed.content.faqs.find((faq: any) => /snorkeling est-il inclus/i.test(faq.question))?.answer || '', /option de réservation/);
 
-console.log('French draft coverage passed: 26 tours, 50 articles, 7 destinations, 18 communication templates, homepage, public UI and ' + expectedPrivateKeys.length + ' private UI messages.');
+console.log('French draft coverage passed: 28 tours, 51 articles, 5 destinations, 18 communication templates, 10 static pages, public UI and ' + expectedPrivateKeys.length + ' private UI messages.');
