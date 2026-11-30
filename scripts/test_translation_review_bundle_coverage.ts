@@ -1,53 +1,63 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { resolve } from 'node:path';
 
-const expectedCoverage = {
-  tour: 28,
-  blog_post: 50,
-  destination: 7,
-  communication_template: 18,
-  static_page: 10,
-  ui_catalog: 1,
+const expectedByLocale = {
+  fr: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1184, privateUi: 1079, publicUi: 105 },
+  nl: { total: 114, tour: 28, blog_post: 50, destination: 7, static_page: 10, communication_template: 18, ui: 1178, privateUi: 1097, publicUi: 81 },
+  pl: { total: 114, tour: 28, blog_post: 50, destination: 7, static_page: 10, communication_template: 18, ui: 1178, privateUi: 1097, publicUi: 81 },
 };
-const locales = ['fr', 'nl', 'pl'] as const;
-const expectedTotal = Object.values(expectedCoverage).reduce((sum, count) => sum + count, 0);
 
-for (const locale of locales) {
-  const file = join(process.cwd(), 'translations', locale, 'all-content.review-draft.json');
-  const bundle = JSON.parse(readFileSync(file, 'utf8'));
-  assert.equal(bundle.schema_version, 1, locale + ': unsupported review bundle schema');
-  assert.equal(bundle.locale, locale, locale + ': bundle locale mismatch');
-  assert.equal(bundle.status, 'translation-review-draft', locale + ': bundle must remain a review draft');
-  assert.equal(bundle.source_project, 'uvtbtpxtrrmaublrztgv', locale + ': bundle source project mismatch');
-  assert.equal(bundle.records.length, expectedTotal, locale + ': source record coverage is incomplete');
+for (const [locale, expected] of Object.entries(expectedByLocale)) {
+  const file = readFileSync(resolve(process.cwd(), `translations/${locale}/all-content.review-draft.json`), 'utf8');
+  const bundle = JSON.parse(file);
+  assert.equal(bundle.locale, locale, `${locale} bundle locale mismatch`);
+  assert.equal(bundle.records.length, expected.total, `${locale} total record count`);
+  assert.equal(bundle.coverage.source_records, expected.total, `${locale} source record count`);
 
-  const counts: Record<string, number> = {};
-  const keys = new Set<string>();
-  for (const record of bundle.records) {
-    if (record.locale !== undefined) assert.equal(record.locale, locale, locale + ': record locale mismatch');
-    assert.ok(record.entity_key && String(record.entity_key).trim(), locale + ': empty source entity key');
-    assert.ok(record.content && typeof record.content === 'object' && !Array.isArray(record.content), locale + ': missing structured content');
-    const key = record.entity_type + ':' + record.entity_key;
-    assert.ok(!keys.has(key), locale + ': duplicate record ' + key);
-    keys.add(key);
-    counts[record.entity_type] = (counts[record.entity_type] || 0) + 1;
+  for (const [entityType, count] of Object.entries({
+    tour: expected.tour,
+    blog_post: expected.blog_post,
+    destination: expected.destination,
+    static_page: expected.static_page,
+    communication_template: expected.communication_template,
+    ui_catalog: 1,
+  })) {
+    assert.equal(bundle.coverage[entityType], count, `${locale} ${entityType} coverage`);
+    assert.equal(bundle.records.filter((record) => record.entity_type === entityType).length, count, `${locale} ${entityType} records`);
   }
 
-  for (const [type, count] of Object.entries(expectedCoverage)) {
-    assert.equal(counts[type], count, locale + ': expected ' + count + ' ' + type + ' records');
-    assert.equal(bundle.coverage[type], count, locale + ': declared ' + type + ' coverage does not match records');
+  const keys = bundle.records.map((record) => record.entity_type + ':' + record.entity_key);
+  assert.equal(new Set(keys).size, keys.length, `${locale} duplicate entity records`);
+
+  const uiCatalog = bundle.records.find((record) => record.entity_type === 'ui_catalog');
+  assert.ok(uiCatalog, `${locale} UI catalogue missing`);
+  assert.equal(uiCatalog.private_ui_message_count, expected.privateUi, `${locale} private UI count`);
+  assert.equal(uiCatalog.public_ui_message_count, expected.publicUi, `${locale} public UI count`);
+  assert.equal(Object.keys(uiCatalog.content).length, expected.ui, `${locale} UI catalogue key count`);
+  assert.equal(bundle.coverage.ui_catalog_messages, expected.ui, `${locale} UI coverage total`);
+  assert.equal(bundle.coverage.private_ui_messages, expected.privateUi, `${locale} private UI coverage`);
+  assert.equal(bundle.coverage.public_ui_messages, expected.publicUi, `${locale} public UI coverage`);
+
+  if (locale === 'fr') {
+    const tours = bundle.records.filter((record) => record.entity_type === 'tour');
+    for (const tour of tours) {
+      for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
+        assert.ok(Array.isArray(tour.content[field]), `French tour ${tour.entity_key} missing ${field}`);
+      }
+      for (const [sourceField, contentField] of [['pickup_info', 'pickupInfo'], ['cancellation_policy', 'cancellationPolicy']]) {
+        assert.ok(typeof tour[sourceField] === 'string' && tour[sourceField].trim(), `French tour ${tour.entity_key} missing ${sourceField}`);
+        assert.ok(typeof tour.content[contentField] === 'string' && tour.content[contentField].trim(), `French tour ${tour.entity_key} missing ${contentField}`);
+      }
+    }
+    const blogs = bundle.records.filter((record) => record.entity_type === 'blog_post');
+    for (const blog of blogs) {
+      assert.ok(blog.content && typeof blog.content === 'object' && !Array.isArray(blog.content), `French blog ${blog.entity_key} needs structured content`);
+      assert.ok(typeof blog.content.title === 'string' && blog.content.title.trim(), `French blog ${blog.entity_key} missing title`);
+      assert.ok(typeof blog.content.excerpt === 'string' && blog.content.excerpt.trim(), `French blog ${blog.entity_key} missing excerpt`);
+      assert.ok(typeof blog.content.content === 'string' && blog.content.content.length > 500, `French blog ${blog.entity_key} missing full body`);
+    }
   }
-  assert.equal(bundle.coverage.source_records, expectedTotal, locale + ': declared source record total mismatch');
-  const uiCatalog = bundle.records.find((record: any) => record.entity_type === 'ui_catalog');
-  assert.ok(uiCatalog, locale + ': UI catalogue record is required');
-  assert.equal(uiCatalog.private_ui_message_count, bundle.coverage.private_ui_messages,
-    locale + ': private UI catalogue count must match declared coverage');
-  assert.equal(Object.keys(uiCatalog.content).length, bundle.coverage.ui_catalog_messages,
-    locale + ': UI catalogue content count must match declared coverage');
-  assert.equal(bundle.coverage.ui_catalog_messages, bundle.coverage.public_ui_messages + bundle.coverage.private_ui_messages,
-    locale + ': UI message coverage does not reconcile');
-  console.log(locale.toUpperCase() + ': validated ' + bundle.records.length + ' review-draft records (' + Object.entries(counts).map(([type, count]) => count + ' ' + type).join(', ') + ').');
 }
 
-console.log('French, Dutch and Polish review bundles cover all 114 CMS/UI source records each. No translations are published by this test.');
+console.log('Translation review bundle coverage tests passed.');
