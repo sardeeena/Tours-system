@@ -33,6 +33,11 @@ for (const record of importable) {
   keys.add(key);
   assert.ok(record.content && typeof record.content === 'object' && !Array.isArray(record.content), key + ' needs structured content.');
   assert.ok(/^[a-z0-9-]+$/.test(record.translated_slug || ''), key + ' needs a canonical lowercase German slug.');
+  if (record.entity_type === 'blog_post') {
+    assert.ok(typeof record.content.title === 'string' && record.content.title.trim(), key + ' needs a localized blog title.');
+    assert.ok(typeof record.content.excerpt === 'string' && record.content.excerpt.trim(), key + ' needs a localized blog excerpt.');
+    assert.ok(typeof record.content.content === 'string' && record.content.content.length > 500, key + ' needs the complete localized blog body.');
+  }
 }
 
 const tours = records.filter((record) => record.entity_type === 'tour');
