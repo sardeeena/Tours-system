@@ -67,15 +67,15 @@ The German and French repository bundles have complete draft coverage for the cu
 
 The German review drafts now include the full five related tour datasets for every published tour: itinerary, highlights, inclusions, exclusions and FAQs. Their per-tour array counts were compared with the current production source and match for all 28 tours. The 51 translated blog-post IDs also match the current published/scheduled source set exactly. The German coverage test checks record counts, category-to-UI mapping, placeholder preservation, static-page section coverage, canonical slugs and tour sub-content arrays.
 
-Do not publish German until these source-content issues have been corrected or explicitly approved:
+Do not publish any locale until these source-content items are verified:
 
-- Tour `17e6cedc-b281-4528-a42b-35faee49ac57` contains a placeholder itinerary stop ("New Stop" / "Brief description of activity").
-- Tour `b3524f6e-ef5a-4585-ae5a-d6569e3a1468` has a truncated English highlight ending at "instructio".
-- Tour `9d5ffc61-a204-4fcc-9f8c-e10b3499dfa9` has every itinerary time stored as `00:00`.
-- Tour `b4ef01ac-9971-441f-a8af-fcea73e4a0cb` has conflicting pickup data (`pickup_available=false` but source copy advertises hotel pickup) and conflicting cancellation statements. The German draft does not promise pickup or free cancellation.
-- Tour `c343a962-c9b3-4789-8a2d-a260e1d4c2ce` has an age/pricing inconsistency: minimum riding age is 4, while child pricing is listed for ages 6–11.
-- Tour `d55aaf3f-582c-4207-b7dc-ee67f92a3677` has an unanswered FAQ about the Orange Bay entrance fee.
-- The English private UI source catalogue contains universal free-24-hour-cancellation and 100%-weather-refund statements, fixed visibility/weather claims, an offline-voucher-access claim despite the online-only PWA requirement, and a hotel-pickup payment statement that needs booking-context qualification. German and French drafts use policy-neutral wording, but the originating English component copy must be corrected before any locale is released.
+- The Cairo day-trip placeholder stop ("New Stop" / "Brief description of activity") is removed by the new forward migration. The translated placeholder row is also removed from the German and French review drafts.
+- The truncated desert-safari highlight is corrected to "Safety briefing and quad-bike instructions"; German and French drafts contain the complete meaning.
+- Seventeen itinerary rows across five tours had placeholder times (`00` or `00:00`). The new migration clears these values rather than inventing schedules. Exact timings remain unpublished until the operator confirms them; the Luxor West Bank tour's six itinerary times and the Valley of the Kings tour's nine times are intentionally blank.
+- The horse-riding tour now states the supplier's minimum age of 4, that infants are not permitted, and that child pricing is listed for ages 6–11. The price for ages 4–5 remains unconfirmed and must be checked with the supplier before accepting a booking in that age range.
+- The Orange Bay entrance-fee FAQ now clearly says the current listing does not confirm whether the fee is included and directs customers to contact the team before booking. Obtain the supplier's current fee/inclusion answer before replacing this neutral wording with a definite promise.
+- The current production record for the Valley of the Kings full-day tour has pickup enabled and a consistent per-tour cancellation policy; the earlier report of a pickup/cancellation conflict was stale and is withdrawn.
+- The online-only PWA requirement is reflected in the English, German, Italian, Dutch and Polish install-subtitle copy; it no longer promises offline access to vouchers or bookings.
 
 The German drafts remain review-only. No production translation rows have been written. The latest PR head has active CI, security, Playwright and production-browser workflows; the latest completed attempt exposed a locale-scope test mismatch and is being corrected. Do not treat the PR as green until the current head completes every required check.
 
