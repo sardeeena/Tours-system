@@ -97,4 +97,17 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
   }
 }
 
+for (const locale of ['ar', 'ru', 'es']) {
+  const file = readFileSync(resolve(process.cwd(), `translations/${locale}/core-ui-and-home.review-draft.json`), 'utf8');
+  const bundle = JSON.parse(file);
+  assert.equal(bundle.locale, locale, `${locale} core bundle locale mismatch`);
+  const ui = bundle.records.find((record: any) => record.entity_type === 'ui_catalog');
+  assert.ok(ui, `${locale} public UI draft exists`);
+  assert.equal(Object.keys(ui.content).length, 105, `${locale} public UI message count`);
+  assert.equal(Object.keys(ui.content).filter((key: string) => key.startsWith('category.')).length, 24, `${locale} category UI message count`);
+  for (const [key, value] of Object.entries(ui.content)) {
+    assert.ok(typeof value === 'string' && value.trim(), `${locale} public UI message is non-empty: ${key}`);
+  }
+  assert.doesNotMatch(ui.content['pwa.installSubtitle'], /offline|sin conexión|دون اتصال|без интернета/i, `${locale} PWA subtitle must not promise offline access`);
+}
 console.log('Translation review bundle coverage tests passed.');
