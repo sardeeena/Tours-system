@@ -21,6 +21,7 @@ const header = read('../src/components/common/Header.tsx');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
 const experienceCategories = read('../src/components/home/ExperienceCategories.tsx');
 const translationCatalog = read('../src/i18n/translations.ts');
+const translationWorkspace = read('../src/components/admin/AdminTranslationManager.tsx');
 
 assert.match(server, /currentTour = data && data\.slug === slug \? data : null/, 'SSR refuses a tour record whose slug differs from the requested URL');
 assert.match(server, /CDN-Cache-Control', 'no-store'/, 'Tour detail HTML bypasses intermediary CDN caches');
@@ -60,6 +61,8 @@ for (const locale of ['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl']) {
   assert.match(locales, new RegExp(`code: '${locale}'`), `Locale registry includes ${locale}`);
 }
 assert.match(locales, /rollout: 'planned'/, 'New languages are explicitly planned rather than falsely marked translated');
+assert.match(translationWorkspace, /German, Italian, Arabic, Russian, French, Dutch, Polish and Spanish/, 'Bulk translation confirmation names exactly the eight requested non-English locales');
+assert.doesNotMatch(translationWorkspace, /Romanian|Czech|Swedish/, 'Retired locale names are absent from the bulk translation confirmation');
 assert.deepEqual(ROUTABLE_LOCALE_CODES, ['en', 'de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl'], 'Only English and the eight requested locales are routable.');
 assert.match(locales, /code: 'ar',[\s\S]*direction: 'rtl'/, 'Arabic is explicitly configured for right-to-left layout.');
 assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr|ro|cs|sv)'/, 'Unrequested legacy locales are excluded from the catalogue.');
