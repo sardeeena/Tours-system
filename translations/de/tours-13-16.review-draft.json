@@ -296,7 +296,107 @@
       "summary": "Schweben Sie bei einem aufregenden Parasailing-Flug über dem glitzernden Roten Meer und genießen Sie anschließend eine Fahrt mit dem Bananenboot und dem Tube. Dieses Wassersporterlebnis eignet sich auch für Anfänger und umfasst eine bequeme Abholung und Rückfahrt zu Hotels in Hurghada.",
       "content": {
         "short_description": "Schweben Sie bei einem aufregenden Parasailing-Flug über dem glitzernden Roten Meer und genießen Sie anschließend eine Fahrt mit dem Bananenboot und dem Tube. Dieses Wassersporterlebnis eignet sich auch für Anfänger und umfasst eine bequeme Abholung und Rückfahrt zu Hotels in Hurghada.",
-        "description": "Entdecken Sie Hurghada aus einer ganz neuen Perspektive bei einem aufregenden Parasailing- und Wassersporterlebnis über dem wunderschönen Roten Meer.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nSteigen Sie ins Schnellboot und fahren Sie hinaus aufs offene Wasser. Sobald sich der Parasail im Wind fängt, steigen Sie sanft über dem Meer auf und genießen wunderschöne Ausblicke auf die Küste und die verschiedenen Blautöne des Roten Meeres. Sie können allein oder gemeinsam mit einer Begleitperson fliegen. Vorkenntnisse sind nicht erforderlich.\n\nNach der Landung auf dem Boot geht der Spaß mit einer Fahrt auf dem Bananenboot und einer Tube-Fahrt über das Wasser weiter. Das ist eine tolle Gelegenheit für gemeinsames Lachen und noch mehr Action auf dem Meer.\n\nNach Abschluss der Aktivitäten kehren Sie zum Yachthafen zurück und genießen den bequemen Transfer zu Ihrem Hotel.\n\nOb Sie etwas Nervenkitzel suchen, Hurghada aus einer neuen Perspektive sehen oder einfach eine unterhaltsame Aktivität mit Familie und Freunden teilen möchten – dieses Erlebnis vereint drei abwechslungsreiche Wassersportaktivitäten in einem unkomplizierten Ausflug."
+        "description": "Entdecken Sie Hurghada aus einer ganz neuen Perspektive bei einem aufregenden Parasailing- und Wassersporterlebnis über dem wunderschönen Roten Meer.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nSteigen Sie ins Schnellboot und fahren Sie hinaus aufs offene Wasser. Sobald sich der Parasail im Wind fängt, steigen Sie sanft über dem Meer auf und genießen wunderschöne Ausblicke auf die Küste und die verschiedenen Blautöne des Roten Meeres. Sie können allein oder gemeinsam mit einer Begleitperson fliegen. Vorkenntnisse sind nicht erforderlich.\n\nNach der Landung auf dem Boot geht der Spaß mit einer Fahrt auf dem Bananenboot und einer Tube-Fahrt über das Wasser weiter. Das ist eine tolle Gelegenheit für gemeinsames Lachen und noch mehr Action auf dem Meer.\n\nNach Abschluss der Aktivitäten kehren Sie zum Yachthafen zurück und genießen den bequemen Transfer zu Ihrem Hotel.\n\nOb Sie etwas Nervenkitzel suchen, Hurghada aus einer neuen Perspektive sehen oder einfach eine unterhaltsame Aktivität mit Familie und Freunden teilen möchten – dieses Erlebnis vereint drei abwechslungsreiche Wassersportaktivitäten in einem unkomplizierten Ausflug.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Genießen Sie einen aufregenden Parasailing-Flug in 30–40 Metern Höhe über dem Roten Meer.",
+            "sort_order": 1
+          },
+          {
+            "item": "Bewundern Sie die wunderschöne Luftansicht der Küste Hurghadas und des türkisfarbenen Wassers.",
+            "sort_order": 2
+          },
+          {
+            "item": "Erleben Sie den Nervenkitzel, sanft von einem Schnellboot in die Höhe gezogen zu werden.",
+            "sort_order": 3
+          },
+          {
+            "item": "Haben Sie Spaß bei einer Bananenbootfahrt über das Meer.",
+            "sort_order": 4
+          },
+          {
+            "item": "Erleben Sie mit einer Tube-Fahrt noch mehr Action auf dem Wasser.",
+            "sort_order": 5
+          },
+          {
+            "item": "Vorerfahrung im Parasailing ist nicht erforderlich.",
+            "sort_order": 6
+          },
+          {
+            "item": "Die Abholoptionen für Hurghada werden während der Buchung angezeigt.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erleben Sie den Nervenkitzel, sanft von einem Schnellboot in die Höhe gezogen zu werden.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer in Hurghada sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransfer in einem modernen, klimatisierten Fahrzeug gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Eintritt zur Marina Hurghada.",
+            "sort_order": 3
+          },
+          {
+            "item": "Fahrt mit dem Schnellboot zum Parasailing-Gebiet.",
+            "sort_order": 4
+          },
+          {
+            "item": "Parasailing-Flug (etwa 5–7 Minuten in der Luft).",
+            "sort_order": 5
+          },
+          {
+            "item": "Bananenbootfahrt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Tube-Fahrt.",
+            "sort_order": 7
+          },
+          {
+            "item": "Sicherheitsausrüstung und Schwimmweste.",
+            "sort_order": 8
+          },
+          {
+            "item": "Alle anfallenden Steuern und Servicegebühren.",
+            "sort_order": 9
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Fotos und Videos Ihres Erlebnisses.",
+            "sort_order": 1
+          },
+          {
+            "item": "Jetbootfahrt (als optionales Extra verfügbar).",
+            "sort_order": 2
+          },
+          {
+            "item": "Hoteltransfers aus Makadi Bay, Sahl Hasheesh, El Gouna, Safaga und Soma Bay (zusätzliche Gebühren können anfallen).",
+            "sort_order": 3
+          },
+          {
+            "item": "Speisen und Getränke.",
+            "sort_order": 4
+          },
+          {
+            "item": "Trinkgelder und persönliche Ausgaben.",
+            "sort_order": 5
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
       },
       "duration": "2 Stunden",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -304,7 +404,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Parasailing und Bananenboot in Hurghada mit Abholoptionen",
       "seo_description": "Erleben Sie Parasailing über dem Roten Meer sowie Bananenboot- und Tube-Fahrten. Die Abholoptionen für Hotels in Hurghada werden während der Buchung angezeigt.",
-      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Abhol- und Transferleistungen sind an die bestätigten Abholorte und Optionen der Buchung gebunden."
     },
     {
       "entity_type": "tour",
