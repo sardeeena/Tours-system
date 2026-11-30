@@ -237,7 +237,99 @@
       "summary": "Erleben Sie ein unvergessliches Abenteuer über Nacht ab Scharm El-Scheich. Wandern Sie unter einem sternenklaren Himmel auf den Berg Sinai, erreichen Sie rechtzeitig zum Sonnenaufgang den Gipfel und besuchen Sie anschließend das historische Katharinenkloster am Fuß des Berges.",
       "content": {
         "short_description": "Erleben Sie ein unvergessliches Abenteuer über Nacht ab Scharm El-Scheich. Wandern Sie unter einem sternenklaren Himmel auf den Berg Sinai, erreichen Sie rechtzeitig zum Sonnenaufgang den Gipfel und besuchen Sie anschließend das historische Katharinenkloster am Fuß des Berges.",
-        "description": "Erleben Sie eines der eindrucksvollsten Abenteuer des Sinai: eine Fahrt über Nacht zum Berg Sinai, bei der Sie nach einer anspruchsvollen Nachtwanderung einen unvergesslichen Sonnenaufgang über den Bergen erleben.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nFolgen Sie dem historischen Bergpfad in gleichmäßigem Tempo. Sie wandern zunächst über den Kamelpfad und erreichen schließlich die berühmten letzten Stufen, die als Stufen der Reue bekannt sind. Für den Aufstieg ist eine gute körperliche Fitness erforderlich. Die beeindruckende Landschaft und die friedliche Atmosphäre machen jeden Schritt lohnenswert.\n\nErreichen Sie den Gipfel vor Tagesanbruch und suchen Sie sich einen Platz, von dem aus Sie beobachten können, wie sich der Himmel bei Sonnenaufgang verfärbt. Auf etwa 2.285 Metern über dem Meeresspiegel bietet der Berg Sinai einen spektakulären Panoramablick und einen ganz besonderen Moment.\n\nNach dem Sonnenaufgang steigen Sie wieder hinab und haben etwas Zeit, sich auszuruhen. Anschließend besuchen Sie das Katharinenkloster, eine UNESCO-Welterbestätte mit einer jahrhundertealten Geschichte. Entdecken Sie sein bedeutendes religiöses Erbe und den Ort, der traditionell mit dem Brennenden Dornbusch in Verbindung gebracht wird.\n\nNach dem Besuch entspannen Sie sich während der Rückfahrt nach Scharm El-Scheich. Ihr Hotel erreichen Sie am folgenden Nachmittag.\n\nDieses Erlebnis verbindet Abenteuer, beeindruckende Naturlandschaften und die lange Geschichte eines der bedeutendsten Wahrzeichen des Sinai."
+        "description": "Erleben Sie eines der eindrucksvollsten Abenteuer des Sinai: eine Fahrt über Nacht zum Berg Sinai, bei der Sie nach einer anspruchsvollen Nachtwanderung einen unvergesslichen Sonnenaufgang über den Bergen erleben.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nFolgen Sie dem historischen Bergpfad in gleichmäßigem Tempo. Sie wandern zunächst über den Kamelpfad und erreichen schließlich die berühmten letzten Stufen, die als Stufen der Reue bekannt sind. Für den Aufstieg ist eine gute körperliche Fitness erforderlich. Die beeindruckende Landschaft und die friedliche Atmosphäre machen jeden Schritt lohnenswert.\n\nErreichen Sie den Gipfel vor Tagesanbruch und suchen Sie sich einen Platz, von dem aus Sie beobachten können, wie sich der Himmel bei Sonnenaufgang verfärbt. Auf etwa 2.285 Metern über dem Meeresspiegel bietet der Berg Sinai einen spektakulären Panoramablick und einen ganz besonderen Moment.\n\nNach dem Sonnenaufgang steigen Sie wieder hinab und haben etwas Zeit, sich auszuruhen. Anschließend besuchen Sie das Katharinenkloster, eine UNESCO-Welterbestätte mit einer jahrhundertealten Geschichte. Entdecken Sie sein bedeutendes religiöses Erbe und den Ort, der traditionell mit dem Brennenden Dornbusch in Verbindung gebracht wird.\n\nNach dem Besuch entspannen Sie sich während der Rückfahrt nach Scharm El-Scheich. Ihr Hotel erreichen Sie am folgenden Nachmittag.\n\nDieses Erlebnis verbindet Abenteuer, beeindruckende Naturlandschaften und die lange Geschichte eines der bedeutendsten Wahrzeichen des Sinai.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Besteigen Sie den Berg Sinai unter einem wunderschönen, sternenklaren Nachthimmel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Erreichen Sie den 2.285 Meter hohen Gipfel rechtzeitig zum Sonnenaufgang.",
+            "sort_order": 2
+          },
+          {
+            "item": "Genießen Sie spektakuläre Panoramablicke über das Sinai-Gebirge.",
+            "sort_order": 3
+          },
+          {
+            "item": "Folgen Sie dem historischen Kamelpfad und den berühmten Stufen der Buße.",
+            "sort_order": 4
+          },
+          {
+            "item": "Entdecken Sie die spirituelle und historische Bedeutung des Berges Sinai.",
+            "sort_order": 5
+          },
+          {
+            "item": "Besuchen Sie das Katharinenkloster, eine UNESCO-Welterbestätte.",
+            "sort_order": 6
+          },
+          {
+            "item": "Erkunden Sie die historische Umgebung des Klosters und den traditionellen Ort des Brennenden Dornbuschs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Hotelabholung, professionelle Begleitung und ein unvergessliches Abenteuer über Nacht.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransfer in einem modernen, klimatisierten Fahrzeug.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller Bergguide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Wandererlebnis zum Sonnenaufgang auf dem Berg Sinai.",
+            "sort_order": 4
+          },
+          {
+            "item": "Besuch des Katharinenklosters.",
+            "sort_order": 5
+          },
+          {
+            "item": "Stirnlampe für die Nachtwanderung.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle anfallenden Steuern und Servicegebühren.",
+            "sort_order": 7
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Mahlzeiten und Getränke.",
+            "sort_order": 1
+          },
+          {
+            "item": "Kamelritt (als optionales Extra verfügbar).",
+            "sort_order": 2
+          },
+          {
+            "item": "Miete einer warmen Decke (als optionales Extra verfügbar).",
+            "sort_order": 3
+          },
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 4
+          },
+          {
+            "item": "Trinkgelder.",
+            "sort_order": 5
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
       },
       "duration": "Ganztägig (ca. 16 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -375,14 +467,245 @@
       "summary": "Verbringen Sie einen wunderschönen Tag auf Orange Bay. Türkisfarbenes Wasser, weiche Sandstrände und farbenfrohe Korallenriffe machen die Insel zum idealen Ort, um dem Alltag zu entfliehen.",
       "content": {
         "short_description": "Verbringen Sie einen wunderschönen Tag auf Orange Bay. Türkisfarbenes Wasser, weiche Sandstrände und farbenfrohe Korallenriffe machen die Insel zum idealen Ort, um dem Alltag zu entfliehen.",
-        "description": "Stellen Sie sich vor, Sie lassen die Küste hinter sich, spüren die Meeresbrise im Gesicht und sehen, wie sich das türkisfarbene Wasser des Roten Meeres in alle Richtungen erstreckt. So beginnt Ihr Abenteuer auf Orange Bay.\n\nNach der Abholung an Ihrem Hotel in Hurghada fahren Sie zum Yachthafen und gehen an Bord des Boots. Anschließend beginnt die entspannte Fahrt zur Orange Bay auf der Insel Giftun. Nach Ihrer Ankunft können Sie Zeit am Sandstrand verbringen, im klaren Wasser schwimmen oder einfach die wunderschöne Inselkulisse genießen.\n\nAuf dem Meer geht das Erlebnis mit Schnorchelstopps weiter. Dabei entdecken Sie farbenfrohe Korallengärten und tropische Fische. Ganz gleich, ob Sie bereits Erfahrung mit dem Schnorcheln haben oder es zum ersten Mal ausprobieren – unter Wasser gibt es viel zu entdecken.\n\nGenießen Sie während des Ausflugs ein Mittagessen, erfrischende Getränke und entspannte gemeinsame Momente mit den anderen Gästen. Wenn Sie nach Hurghada zurückkehren, liegt ein abwechslungsreicher Tag voller Sonne, Meer und Inselatmosphäre hinter Ihnen – wie eine kleine Auszeit vom Alltag."
+        "description": "Stellen Sie sich vor, Sie lassen die Küste hinter sich, spüren die Meeresbrise im Gesicht und sehen, wie sich das türkisfarbene Wasser des Roten Meeres in alle Richtungen erstreckt. So beginnt Ihr Abenteuer auf Orange Bay.\n\nNach der Abholung an Ihrem Hotel in Hurghada fahren Sie zum Yachthafen und gehen an Bord des Boots. Anschließend beginnt die entspannte Fahrt zur Orange Bay auf der Insel Giftun. Nach Ihrer Ankunft können Sie Zeit am Sandstrand verbringen, im klaren Wasser schwimmen oder einfach die wunderschöne Inselkulisse genießen.\n\nAuf dem Meer geht das Erlebnis mit Schnorchelstopps weiter. Dabei entdecken Sie farbenfrohe Korallengärten und tropische Fische. Ganz gleich, ob Sie bereits Erfahrung mit dem Schnorcheln haben oder es zum ersten Mal ausprobieren – unter Wasser gibt es viel zu entdecken.\n\nGenießen Sie während des Ausflugs ein Mittagessen, erfrischende Getränke und entspannte gemeinsame Momente mit den anderen Gästen. Wenn Sie nach Hurghada zurückkehren, liegt ein abwechslungsreicher Tag voller Sonne, Meer und Inselatmosphäre hinter Ihnen – wie eine kleine Auszeit vom Alltag.",
+        "itinerary": [
+          {
+            "time": "08:00",
+            "title": "Abholung am Hotel",
+            "description": "Abholung in einem klimatisierten Fahrzeug entsprechend dem für Ihre Unterkunft ausgewählten Abholgebiet und Transfer zur Marina.",
+            "sort_order": 1
+          },
+          {
+            "time": "09:00",
+            "title": "Abfahrt des Bootes und Fahrt nach Orange Bay",
+            "description": "Fahrt nach Orange Bay auf Giftun Island; an Bord werden heiße und kalte Getränke angeboten.",
+            "sort_order": 2
+          },
+          {
+            "time": "10:45",
+            "title": "Zeit am Inselstrand",
+            "description": "Entspannen Sie am Strand von Giftun Island mit Sonnenschirmen und Sitzgelegenheiten, sofern verfügbar.",
+            "sort_order": 3
+          },
+          {
+            "time": "13:00",
+            "title": "Erster Schnorchelstopp",
+            "description": "Schnorcheln Sie mit der bereitgestellten Ausrüstung, abhängig von Wetter und Seebedingungen.",
+            "sort_order": 4
+          },
+          {
+            "time": "14:00",
+            "title": "Zweiter Schnorchelstopp",
+            "description": "Ein weiterer Schnorchelstopp, abhängig von Wetter und Seebedingungen.",
+            "sort_order": 5
+          },
+          {
+            "time": "15:00",
+            "title": "Mittagessen",
+            "description": "Mittagessen während des Ausflugs.",
+            "sort_order": 6
+          },
+          {
+            "time": "16:00",
+            "title": "Rückfahrt mit dem Boot",
+            "description": "Entspannen Sie an Bord, während wir nach Hurghada zurückfahren.",
+            "sort_order": 7
+          },
+          {
+            "time": "17:00",
+            "title": "Rücktransfer zum Hotel",
+            "description": "Transfer zurück zu Ihrem Hotel.",
+            "sort_order": 8
+          },
+          {
+            "time": "00",
+            "title": "Sehr wichtiger Hinweis",
+            "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
+            "sort_order": 9
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Entfliehen Sie an die wunderschönen Strände von Orange Bay.",
+            "sort_order": 1
+          },
+          {
+            "item": "Segeln Sie über das kristallklare Wasser des Roten Meeres.",
+            "sort_order": 2
+          },
+          {
+            "item": "Entdecken Sie farbenprächtige Korallenriffe und tropische Fische.",
+            "sort_order": 3
+          },
+          {
+            "item": "Genießen Sie zwei Schnorchelstopps an unterschiedlichen Orten.",
+            "sort_order": 4
+          },
+          {
+            "item": "Entspannen Sie am Sandstrand der Insel.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie Mittagessen und erfrischende Getränke während der Bootsfahrt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Machen Sie wunderschöne Fotos von Ihrem Inselaufenthalt.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erleben Sie einen unvergesslichen Tag auf dem Meer ab Hurghada.",
+            "sort_order": 8
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer entsprechend dem ausgewählten Abholgebiet.",
+            "sort_order": 1
+          },
+          {
+            "item": "Klimatisierter Transport.",
+            "sort_order": 2
+          },
+          {
+            "item": "Bootsfahrt nach Orange Bay auf Giftun Island.",
+            "sort_order": 3
+          },
+          {
+            "item": "Zeit zum Entspannen am Inselstrand.",
+            "sort_order": 4
+          },
+          {
+            "item": "Schnorchelausrüstung.",
+            "sort_order": 5
+          },
+          {
+            "item": "Zwei Schnorchelstopps, abhängig von Wetter und Seebedingungen.",
+            "sort_order": 6
+          },
+          {
+            "item": "Mittagessen während des Ausflugs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Heiße und kalte Getränke an Bord.",
+            "sort_order": 8
+          },
+          {
+            "item": "Nutzung von Sonnenschirmen und Sitzgelegenheiten am Strand, sofern verfügbar.",
+            "sort_order": 9
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Zusätzliche Transfergebühren für ausgewählte Abholgebiete.",
+            "sort_order": 1
+          },
+          {
+            "item": "Speisen und Getränke, die auf Orange Bay Island gekauft werden.",
+            "sort_order": 2
+          },
+          {
+            "item": "Handtücher und persönliche Strandutensilien.",
+            "sort_order": 3
+          },
+          {
+            "item": "Fotos und Videos des Bordfotografen.",
+            "sort_order": 4
+          },
+          {
+            "item": "Persönliche Ausgaben und Trinkgelder.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Badebekleidung.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Wie lauten die ungefähren Abhol- und Abfahrtszeiten des Bootes?",
+            "answer": "Die Abholung beginnt je nach Lage Ihres Hotels gegen 08:00 Uhr und kann etwas früher oder später erfolgen. Das Boot legt gegen 09:00 Uhr ab. Die Rückkehr zu Ihrem Hotel ist ungefähr für 17:00 Uhr geplant.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Befolgen Sie jederzeit die Anweisungen der Crew und der Guides.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Ist die Eintrittsgebühr für Orange Bay Island enthalten?",
+            "answer": "Die Quelle enthält hierzu keine eindeutige Antwort. Bitte bestätigen Sie vor der Buchung, ob die Eintrittsgebühr für Orange Bay in Ihrem gewählten Paket enthalten ist.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Befolgen Sie beim Tauchen, Schnorcheln und Schwimmen alle Anweisungen.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Handtuch.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Wird Schnorchelausrüstung bereitgestellt?",
+            "answer": "Ja. Schnorchelausrüstung ist verfügbar und im Preis enthalten.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Achten Sie an Bord des Bootes auf Kinder.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenschutzmittel, Hut und Sonnenbrille.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Informieren Sie die Crew oder den Guide sofort, wenn Ihnen seekrank wird.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Kleidung für die Bootsfahrt.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Mobiltelefon für Fotos.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für persönliche Ausgaben.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          }
+        ]
       },
       "duration": "7 Stunden",
       "pickup_info": "Hotelabholung und Rücktransfer sind von allen Hotels innerhalb der Stadt Hurghada inbegriffen. Für Hotels in El Gouna, Safaga, Makadi Bay, Sahl Hasheesh, Marsa Alam und allen anderen Gebieten außerhalb der Stadt Hurghada fällt eine zusätzliche Transfergebühr an.",
       "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor der Abfahrt. Bei einer Stornierung 12 Stunden vor der Abfahrt werden 50 % erstattet. Stornierungen 6 Stunden vor der Abfahrt sind nicht erstattungsfähig; das Datum kann jedoch gegen eine zusätzliche Gebühr geändert werden.",
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Orange-Bay-Insel: Bootsausflug ab Hurghada",
-      "seo_description": "Besuchen Sie Orange Bay auf einem Bootsausflug ab Hurghada mit Strandzeit, Schnorchelstopps, Mittagessen und Getränken."
+      "seo_description": "Besuchen Sie Orange Bay auf einem Bootsausflug ab Hurghada mit Strandzeit, Schnorchelstopps, Mittagessen und Getränken.",
+      "review_note": "FAQ zur Eintrittsgebühr für Orange Bay enthält in der Quelle keine Antwort; vor Veröffentlichung bestätigen."
     }
   ]
 }
