@@ -6,14 +6,15 @@
   "coverage": {
     "tour": 28,
     "blog_post": 50,
-    "destination": 7,
+    "destination": 5,
     "communication_template": 18,
     "static_page": 10,
     "ui_catalog": 1,
     "public_ui_messages": 105,
     "private_ui_messages": 1097,
     "ui_catalog_messages": 1202,
-    "source_records": 114
+    "source_records": 112,
+    "total_records": 112
   },
   "records": [
     {
@@ -3600,46 +3601,6 @@
         "title": "Kair",
         "description": "Poznaj Kair, tętniącą życiem stolicę Egiptu, w której starożytne cuda łączą się z nowoczesnym życiem miasta. Odwiedź słynne piramidy w Gizie, Wielkiego Sfinksa, Wielkie Muzeum Egipskie, zabytkowe meczety i gwarne bazary. Poznaj historię Egiptu, lokalną kuchnię i niezapomniane doświadczenia kulturowe.",
         "tagline": "Piramidy, starożytna historia i kultura Egiptu",
-        "paragraphs": [],
-        "labels": {
-          "browseMore": "Odkryj więcej"
-        }
-      }
-    },
-    {
-      "entity_type": "destination",
-      "entity_key": "16e32986-869a-4bf1-aa2f-aa7552e46b05",
-      "locale": "pl",
-      "source_slug": "sahl-hasheesh",
-      "translated_slug": "sahl-hasheesh",
-      "title": "Sahl Hasheesh",
-      "summary": "Luksusowe kurorty nad Morzem Czerwonym i dziewicze plaże",
-      "seo_title": "Sahl Hasheesh",
-      "seo_description": "Zatrzymaj się w Sahl Hasheesh na południe od Hurghady i korzystaj z dziewiczych plaż, hoteli przy morzu, snorkelingu i nurkowania.",
-      "content": {
-        "title": "Sahl Hasheesh",
-        "description": "Odkryj Sahl Hasheesh, elegancki kurort nad Morzem Czerwonym na południe od Hurghady. Ciesz się krystalicznie czystą wodą, pięknymi piaszczystymi plażami, luksusowymi hotelami przy plaży, snorkelingiem, nurkowaniem i romantycznymi spacerami wzdłuż wybrzeża. To idealne miejsce dla par, rodzin i podróżnych szukających relaksu oraz wysokiego standardu wypoczynku.",
-        "tagline": "Luksusowe kurorty nad Morzem Czerwonym i dziewicze plaże",
-        "paragraphs": [],
-        "labels": {
-          "browseMore": "Odkryj więcej"
-        }
-      }
-    },
-    {
-      "entity_type": "destination",
-      "entity_key": "ebf085ec-ebaa-4b73-ac66-ebedb34c74f0",
-      "locale": "pl",
-      "source_slug": "makadi-bay",
-      "translated_slug": "makadi-bay",
-      "title": "Makadi Bay",
-      "summary": "Rodzinne kurorty, rafy koralowe i morskie przygody",
-      "seo_title": "Makadi Bay: plaże, rafy i wycieczki",
-      "seo_description": "Odkryj Makadi Bay: hotele all-inclusive, snorkeling, nurkowanie, rejsy łodzią, safari na pustyni i atrakcje dla całej rodziny.",
-      "content": {
-        "title": "Makadi Bay",
-        "description": "Odpocznij w Makadi Bay, popularnym kurorcie nad Morzem Czerwonym, znanym z hoteli all-inclusive, pięknego wybrzeża i kolorowych raf koralowych. Odkryj snorkeling, nurkowanie, rejsy łodzią, safari na pustyni i atrakcje dla całej rodziny. Makadi Bay to spokojne miejsce na wakacje dla par, rodzin i miłośników przygód.",
-        "tagline": "Rodzinne kurorty, rafy koralowe i morskie przygody",
         "paragraphs": [],
         "labels": {
           "browseMore": "Odkryj więcej"
