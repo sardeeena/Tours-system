@@ -47,7 +47,7 @@ jobs:
         run: npm ci --include=dev --no-audit --no-fund
 
       - name: Install current Sharp image engine
-        run: npm install --no-save --package-lock=false sharp@0.35.6
+        run: npm install --no-save --package-lock=false --include=dev sharp@0.35.6
 
       - name: Test production project guard and image URL mapping
         run: node --test scripts/optimize_production_storage_images.test.mjs
