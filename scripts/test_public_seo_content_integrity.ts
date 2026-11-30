@@ -21,9 +21,11 @@ const slugMigration = read('../supabase/migrations/20261125202009_fix_sharm_safa
 const slugMigrationTest = read('../supabase/tests/seo_slug_and_index_cleanup.test.sql');
 const luxorSeoMigration = read('../supabase/migrations/20261129100000_enable_luxor_destination_indexability.sql');
 const appConfig = read('../src/config/appConfig.ts');
-assert.match(
-  server,
-  /filePath\\.endsWith\\('\\/robots\\.txt'\\)[\\s\\S]*?Cache-Control', 'no-cache, no-store, must-revalidate'[\\s\\S]*?CDN-Cache-Control', 'no-store'[\\s\\S]*?Surrogate-Control', 'no-store'/,
+assert.ok(
+  server.includes("filePath.endsWith('/robots.txt')") &&
+  server.includes("res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')") &&
+  server.includes("res.setHeader('CDN-Cache-Control', 'no-store')") &&
+  server.includes("res.setHeader('Surrogate-Control', 'no-store')"),
   'robots.txt release marker bypasses browser and CDN caches'
 );
 
