@@ -108,7 +108,31 @@
         "footer.allRights": "Todos los derechos reservados.",
         "pwa.installApp": "Instalar aplicación",
         "pwa.saveToPhone": "Guardar en el teléfono",
-        "pwa.installSubtitle": "Acceso rápido a tus vales y reservas"
+        "pwa.installSubtitle": "Acceso rápido a tus vales y reservas",
+        "category.boat-trips-island-tours.name": "Excursiones en barco y visitas a islas",
+        "category.boat-trips-island-tours.description": "Descubre la belleza del mar Rojo con excursiones en barco, visitas a islas, cruceros en yate y momentos de relax en la playa.",
+        "category.boat-trips-island-tours.aria": "Ver excursiones en barco y visitas a islas",
+        "category.snorkeling-diving.name": "Esnórquel y buceo",
+        "category.snorkeling-diving.description": "Explora el mundo submarino del mar Rojo, descubre coloridos arrecifes de coral, nada entre peces tropicales y disfruta de experiencias inolvidables de esnórquel y buceo.",
+        "category.snorkeling-diving.aria": "Ver excursiones de esnórquel y buceo",
+        "category.water-sports.name": "Deportes acuáticos",
+        "category.water-sports.description": "Añade emoción a tus vacaciones con actividades como parasailing, banana boat, inflables remolcables y otras experiencias recreativas en el mar Rojo.",
+        "category.water-sports.aria": "Ver deportes y actividades acuáticas",
+        "category.desert-safaris.name": "Safaris por el desierto",
+        "category.desert-safaris.description": "Descubre los paisajes desérticos de Egipto con safaris, visitas a pueblos beduinos, paseos en camello, experiencias al atardecer y cenas tradicionales bajo las estrellas.",
+        "category.desert-safaris.aria": "Ver safaris por el desierto",
+        "category.quad-biking-buggy-tours.name": "Excursiones en quad y buggy",
+        "category.quad-biking-buggy-tours.description": "Siente la emoción de conducir un quad o un buggy por el desierto. Disfruta de rutas panorámicas, vistas de las montañas y aventuras todoterreno.",
+        "category.quad-biking-buggy-tours.aria": "Ver excursiones en quad y buggy",
+        "category.city-tours-sightseeing.name": "Visitas guiadas y recorridos por ciudades",
+        "category.city-tours-sightseeing.description": "Explora las ciudades de Egipto, su cultura local, monumentos famosos, mercados tradicionales y lugares menos conocidos con visitas guiadas.",
+        "category.city-tours-sightseeing.aria": "Ver visitas por ciudades y recorridos turísticos",
+        "category.cultural-historical-tours.name": "Excursiones culturales e históricas",
+        "category.cultural-historical-tours.description": "Descubre la rica historia y el patrimonio de Egipto a través de templos antiguos, monasterios, museos, yacimientos arqueológicos y experiencias culturales.",
+        "category.cultural-historical-tours.aria": "Ver excursiones culturales e históricas",
+        "category.private-tours.name": "Excursiones privadas",
+        "category.private-tours.description": "Descubre Egipto a tu propio ritmo con excursiones privadas. Explora lugares históricos, el mar Rojo o el desierto con itinerarios personalizados, transporte privado y un servicio dedicado a tus preferencias.",
+        "category.private-tours.aria": "Ver excursiones privadas"
       }
     }
   ]
