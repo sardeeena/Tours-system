@@ -80,7 +80,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       })
       .catch(() => { if (active) setRemoteDictionary({}); });
     return () => { active = false; };
-  }, [language, currentLanguageConfig.direction]);
+  }, [language]);
 
   const setLanguage = (newLang: LanguageCode) => {
     if (typeof window === 'undefined') { setLanguageState(newLang); return; }
