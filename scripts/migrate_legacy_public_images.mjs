@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { createClient } from '@supabase/supabase-js';
 
@@ -13,7 +12,7 @@ const MAX_PIXELS = 100000000;
 
 export function parseLegacyUrl(value) {
   const url = new URL(value);
-  if (url.hostname !== LEGACY_HOST || !url.pathname.startsWith(PREFIX)) {
+  if (url.origin !== 'https://' + LEGACY_HOST || !url.pathname.startsWith(PREFIX)) {
     throw new Error('Refusing non-allowlisted legacy public image URL: ' + value);
   }
   const sourcePath = decodeURIComponent(url.pathname.slice(PREFIX.length));
@@ -159,6 +158,6 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (path.basename(process.argv[1] || '') === 'migrate_legacy_public_images.mjs') {
   main().catch(error => { console.error(error); process.exitCode = 1; });
 }
