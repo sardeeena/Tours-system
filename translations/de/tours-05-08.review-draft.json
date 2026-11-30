@@ -193,7 +193,95 @@
       "summary": "Sie können Ihren Guide direkt am Museum treffen. Die verfügbaren Abholoptionen ab Kairo oder Gizeh werden während der Buchung angezeigt.",
       "content": {
         "short_description": "Die Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.",
-        "description": "### Tauchen Sie im Großen Ägyptischen Museum in die Welt des alten Ägyptens ein\n\nStellen Sie sich vor, Sie stehen Monumenten gegenüber, die Jahrtausende überdauert haben, umgeben von Geschichten über Könige, Königinnen, Götter und eine der faszinierendsten Zivilisationen der Menschheitsgeschichte.\n\nDas Große Ägyptische Museum ist weit mehr als ein Ort, an dem antike Objekte ausgestellt werden. Es bietet Ihnen die Möglichkeit, der Vergangenheit Ägyptens näherzukommen und die Geschichten hinter einigen seiner außergewöhnlichsten Schätze zu entdecken.\n\nIhr Erlebnis beginnt im Museum. Dort treffen Sie Ihren professionellen Ägyptologen und starten die Erkundung der beeindruckenden Sammlung. Eines der ersten Highlights ist die riesige Statue von Ramses II., die stolz im prächtigen Eingangsatrium steht.\n\nAnschließend gehen Sie die Große Treppe entlang, umgeben von Statuen und antiken Monumenten, die die Macht und die künstlerischen Leistungen der Pharaonen widerspiegeln. Die Museumsgalerien führen Sie durch verschiedene Epochen der altägyptischen Geschichte. Faszinierende Objekte und Erzählungen lassen die Vergangenheit lebendig werden.\n\nZu den eindrucksvollsten Teilen des Besuchs gehört die Entdeckung der Schätze Tutanchamuns. Von kunstvoll verziertem Schmuck und persönlichen Gegenständen des Königs bis hin zu außergewöhnlichen Grabbeigaben bietet jedes Stück einen Einblick in das Leben und Vermächtnis des jungen Königs.\n\nWährend der gesamten Führung vermittelt Ihnen Ihr Ägyptologen-Guide interessante Einzelheiten, historische Hintergründe und weniger bekannte Geschichten. So wird der Besuch zu weit mehr als einem Rundgang durch Ausstellungssäle.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nNach dem Ende der Führung müssen Sie nicht sofort aufbrechen. Nehmen Sie sich Zeit, Ihre Lieblingsausstellungen erneut anzusehen, die Atmosphäre des Museums zu genießen oder einige Erinnerungsfotos zu machen.\n\nOb Sie Ägypten zum ersten Mal besuchen oder mehr über seine außergewöhnliche Geschichte erfahren möchten: Dieses Erlebnis ist eine wunderbare Möglichkeit, einige Stunden in Kairo zu verbringen."
+        "description": "### Tauchen Sie im Großen Ägyptischen Museum in die Welt des alten Ägyptens ein\n\nStellen Sie sich vor, Sie stehen Monumenten gegenüber, die Jahrtausende überdauert haben, umgeben von Geschichten über Könige, Königinnen, Götter und eine der faszinierendsten Zivilisationen der Menschheitsgeschichte.\n\nDas Große Ägyptische Museum ist weit mehr als ein Ort, an dem antike Objekte ausgestellt werden. Es bietet Ihnen die Möglichkeit, der Vergangenheit Ägyptens näherzukommen und die Geschichten hinter einigen seiner außergewöhnlichsten Schätze zu entdecken.\n\nIhr Erlebnis beginnt im Museum. Dort treffen Sie Ihren professionellen Ägyptologen und starten die Erkundung der beeindruckenden Sammlung. Eines der ersten Highlights ist die riesige Statue von Ramses II., die stolz im prächtigen Eingangsatrium steht.\n\nAnschließend gehen Sie die Große Treppe entlang, umgeben von Statuen und antiken Monumenten, die die Macht und die künstlerischen Leistungen der Pharaonen widerspiegeln. Die Museumsgalerien führen Sie durch verschiedene Epochen der altägyptischen Geschichte. Faszinierende Objekte und Erzählungen lassen die Vergangenheit lebendig werden.\n\nZu den eindrucksvollsten Teilen des Besuchs gehört die Entdeckung der Schätze Tutanchamuns. Von kunstvoll verziertem Schmuck und persönlichen Gegenständen des Königs bis hin zu außergewöhnlichen Grabbeigaben bietet jedes Stück einen Einblick in das Leben und Vermächtnis des jungen Königs.\n\nWährend der gesamten Führung vermittelt Ihnen Ihr Ägyptologen-Guide interessante Einzelheiten, historische Hintergründe und weniger bekannte Geschichten. So wird der Besuch zu weit mehr als einem Rundgang durch Ausstellungssäle.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nNach dem Ende der Führung müssen Sie nicht sofort aufbrechen. Nehmen Sie sich Zeit, Ihre Lieblingsausstellungen erneut anzusehen, die Atmosphäre des Museums zu genießen oder einige Erinnerungsfotos zu machen.\n\nOb Sie Ägypten zum ersten Mal besuchen oder mehr über seine außergewöhnliche Geschichte erfahren möchten: Dieses Erlebnis ist eine wunderbare Möglichkeit, einige Stunden in Kairo zu verbringen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erkunden Sie das beeindruckende Große Ägyptische Museum mit einem professionellen Ägyptologen.",
+            "sort_order": 1
+          },
+          {
+            "item": "Sehen Sie die prachtvolle Statue von Ramses II. im großen Atrium des Museums.",
+            "sort_order": 2
+          },
+          {
+            "item": "Gehen Sie die spektakuläre Große Treppe entlang, umgeben von altägyptischen Monumenten.",
+            "sort_order": 3
+          },
+          {
+            "item": "Entdecken Sie faszinierende Artefakte aus Tausenden Jahren ägyptischer Geschichte.",
+            "sort_order": 4
+          },
+          {
+            "item": "Kommen Sie den legendären Schätzen von König Tutanchamun näher.",
+            "sort_order": 5
+          },
+          {
+            "item": "Hören Sie interessante Geschichten und historische Hintergründe von Ihrem erfahrenen Guide.",
+            "sort_order": 6
+          },
+          {
+            "item": "Treffen Sie Ihren Guide direkt am Museum oder prüfen Sie die verfügbaren Hoteltransferoptionen.",
+            "sort_order": 7
+          }
+        ],
+        "included": [
+          {
+            "item": "Eintrittskarte für das Große Ägyptische Museum mit vorab vereinbartem Zeitfenster.",
+            "sort_order": 1
+          },
+          {
+            "item": "Geführte Museumstour mit einem professionellen Ägyptologen.",
+            "sort_order": 2
+          },
+          {
+            "item": "Live-Tourguide in der ausgewählten verfügbaren Sprache.",
+            "sort_order": 3
+          },
+          {
+            "item": "Audioguide in ausgewählten Sprachen, sofern verfügbar.",
+            "sort_order": 4
+          },
+          {
+            "item": "Hotelabholung und Rücktransfer in Kairo oder Gizeh nur bei Auswahl einer Transferoption.",
+            "sort_order": 5
+          },
+          {
+            "item": "Komfortabler Transport in einem modernen, klimatisierten Fahrzeug bei gewählter Transferoption.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle anfallenden Steuern und Servicegebühren.",
+            "sort_order": 7
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Tutanchamun-Immersionsausstellung (als optionales Extra verfügbar).",
+            "sort_order": 1
+          },
+          {
+            "item": "Mittagessen, Getränke und Snacks.",
+            "sort_order": 2
+          },
+          {
+            "item": "Persönliche Ausgaben und Souvenirs.",
+            "sort_order": 3
+          },
+          {
+            "item": "Trinkgelder für Guide und Fahrer.",
+            "sort_order": 4
+          },
+          {
+            "item": "Gebühren für professionelle Foto- oder Filmerlaubnisse.",
+            "sort_order": 5
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
       },
       "duration": "Halbtägig (ca. 3 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -201,7 +289,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Großes Ägyptisches Museum in Kairo: Führung und Eintritt",
       "seo_description": "Besichtigen Sie das Große Ägyptische Museum mit einem Ägyptologen-Guide und entdecken Sie Ramses II., die Große Treppe und die Schätze Tutanchamuns.",
-      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Abhol- und Transferleistungen sind an die im Buchungsvorgang bestätigte Option gebunden."
     }
   ]
 }
