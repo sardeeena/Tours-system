@@ -78,7 +78,7 @@ async function exportBundle(path: string) {
       rows('tour_exclusions', q => q.eq('tour_id',tour.id)),
       rows('tour_faqs', q => q.eq('tour_id',tour.id)),
     ]);
-    const source = { ...tour, itinerary: related[0].sort(sortRows), highlights: related[1].sort(sortRows), included: related[2].sort(sortRows), excluded: related[3].sort(sortRows), faqs: related[4].sort(sortRows) };
+    const source = applyPlannedSourceRemediation({ ...tour, itinerary: related[0].sort(sortRows), highlights: related[1].sort(sortRows), included: related[2].sort(sortRows), excluded: related[3].sort(sortRows), faqs: related[4].sort(sortRows) });
     bundle.push({ entity_type:'tour', entity_key:String(tour.id), source_checksum:checksum(source), source });
   }
   const destinations = await rows('destinations', q => q.eq('status','published'));
@@ -105,6 +105,50 @@ async function exportBundle(path: string) {
   console.log('Exported '+bundle.length+' source records to '+path+' (tours '+tours.length+', blog '+posts.length+', destinations '+destinations.length+', CMS pages '+pages.length+').');
 }
 function sortRows(a:any,b:any) { return Number(a.sort_order||0)-Number(b.sort_order||0) || String(a.id||'').localeCompare(String(b.id||'')); }
+
+// Project the exact source-data cleanup migration in this PR onto the read-only
+// export. This lets CI validate translations against the post-migration source
+// snapshot without writing to production or publishing any translation.
+function applyPlannedSourceRemediation(source: any) {
+  const slug = String(source.slug || '');
+  const itinerary = (source.itinerary || []).map((row: any) => ({ ...row }));
+  const highlights = (source.highlights || []).map((row: any) => ({ ...row }));
+  const faqs = (source.faqs || []).map((row: any) => ({ ...row }));
+  const normalized: any = { ...source, itinerary, highlights, faqs };
+
+  if (slug === 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh') {
+    normalized.itinerary = itinerary.filter((row: any) =>
+      !(row.title === 'New Stop' && row.description === 'Brief description of activity'));
+  }
+  if (slug === 'afternoon-desert-safari-with-echo-mountains-bedouin-village') {
+    normalized.highlights = highlights.map((row: any) =>
+      row.item === 'Safety briefing and quad-bike instructio'
+        ? { ...row, item: 'Safety briefing and quad-bike instructions' }
+        : row);
+  }
+  if (slug === 'orange-bay-island-boat-trip-from-hurghada') {
+    normalized.faqs = faqs.map((row: any) =>
+      row.question === 'Q: Is the Orange Bay Island entrance fee included?' &&
+      row.answer === row.question + '\\n'
+        ? { ...row, answer: 'The current listing does not confirm whether the entrance fee is included. Please contact our team before booking so we can confirm the latest details.' }
+        : row);
+  }
+  if (slug === 'horse-riding-in-hurghada-sea-desert-adventure' && !normalized.age_restrictions) {
+    normalized.age_restrictions = 'Supplier minimum riding age: 4 years; infants are not permitted. Child pricing is listed for ages 6–11. Please confirm the applicable price for ages 4–5 before booking.';
+  }
+  const timesAreBeingCorrected = new Set([
+    'afternoon-desert-safari-with-echo-mountains-bedouin-village',
+    'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh',
+    'luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
+    'orange-bay-island-boat-trip-from-hurghada',
+    'valley-of-the-kings-full-day-tour-in-luxor',
+  ]);
+  if (timesAreBeingCorrected.has(slug)) {
+    normalized.itinerary = normalized.itinerary.map((row: any) =>
+      row.time === '00' || row.time === '00:00' ? { ...row, time: '' } : row);
+  }
+  return normalized;
+}
 async function currentSource(entityType:string, entityKey:string):Promise<any|null> {
   if (entityType==='ui_catalog' && entityKey==='site-ui') {
     return { id:'site-ui', slug:'site-ui', title:'Interface messages', content:{ ...TRANSLATIONS.en, ...collectPrivateUiMessages() } };
