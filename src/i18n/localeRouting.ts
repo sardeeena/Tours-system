@@ -4,7 +4,7 @@
  * hreflang targets are generated only for locales confirmed by the server.
  */
 export const ROUTABLE_LOCALE_CODES = [
-  'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es',
+  'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es', 'ar',
 ] as const;
 
 export type RoutableLocaleCode = typeof ROUTABLE_LOCALE_CODES[number];
