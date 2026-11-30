@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Camera, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { getResponsiveImageSource } from '../../utils/responsiveImage';
 
 interface TourGalleryProps {
   primaryImage: string;
@@ -13,6 +14,8 @@ export const TourGallery: React.FC<TourGalleryProps> = ({
   tourTitle,
 }) => {
   const allImages = Array.from(new Set([primaryImage, ...galleryImages].filter(Boolean)));
+  const primaryImageSource = getResponsiveImageSource(allImages[0], 1600);
+  const lightboxImageSource = getResponsiveImageSource(allImages[activePhotoIndex], 1600);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -105,7 +108,9 @@ export const TourGallery: React.FC<TourGalleryProps> = ({
                 className="md:col-span-3 h-full w-full relative cursor-pointer group overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A6C74]"
               >
                 <img
-                  src={allImages[0]}
+                  src={primaryImageSource.src}
+                  srcSet={primaryImageSource.srcSet}
+                  sizes="(max-width: 768px) 100vw, 75vw"
                   alt={`${tourTitle} primary`}
                   loading="eager"
                   fetchPriority="high"
@@ -195,7 +200,9 @@ export const TourGallery: React.FC<TourGalleryProps> = ({
 
           <div className="max-w-4xl max-h-[85vh] flex flex-col items-center">
             <img
-              src={allImages[activePhotoIndex]}
+              src={lightboxImageSource.src}
+              srcSet={lightboxImageSource.srcSet}
+              sizes="100vw"
               alt={`Photo ${activePhotoIndex + 1} of ${tourTitle}`}
               loading="eager"
               decoding="async"
