@@ -61,7 +61,7 @@ test('measures real production Core Web Vitals and image transfer sizes', async 
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await cdp.send('Network.emulateNetworkConditionsByRule', {
       matchedNetworkConditions: [{
-        urlPattern: '*',
+        urlPattern: '',
         latency: 150,
         downloadThroughput: 1_600_000 / 8,
         uploadThroughput: 750_000 / 8,
