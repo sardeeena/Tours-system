@@ -280,8 +280,8 @@ export async function deleteTourMedia(storagePath: string): Promise<{ success: b
 
   // Delete the source object and its pre-generated responsive WebP variants together.
   // Original files remain the canonical storage paths in media_assets for rollback and media-library audits.
-  const sourcePath = storagePath.replace(/^optimized\\/(?:800|1600)\\//, '');
-  const extension = sourcePath.match(/\\.([^.\\/]+)$/)?.[1]?.toLowerCase() || '';
+  const sourcePath = storagePath.replace(/^optimized\/(?:800|1600)\//, '');
+  const extension = sourcePath.match(/\.([^.\/]+)$/)?.[1]?.toLowerCase() || '';
   const imageExtensions = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'tif', 'tiff']);
   const basePath = sourcePath.replace(/\\.[^.\\/]+$/, '');
   const pathsToRemove = new Set([storagePath]);
