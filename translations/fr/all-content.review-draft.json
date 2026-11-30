@@ -1122,7 +1122,10 @@
         }
       },
       "notes": [],
-      "source_slug": "afternoon-desert-safari-with-echo-mountains-bedouin-village"
+      "source_slug": "afternoon-desert-safari-with-echo-mountains-bedouin-village",
+      "pickup_info": "La prise en charge à l’hôtel est incluse pour tous les hôtels situés dans la ville de Charm el-Cheikh.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1314,7 +1317,10 @@
         }
       },
       "notes": [],
-      "source_slug": "cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh"
+      "source_slug": "cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh",
+      "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus depuis tous les hôtels de Charm el-Cheikh.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1409,7 +1415,10 @@
       "notes": [
         "L’itinéraire source de ce produit de safari en quad décrit une journée en bateau au départ de la marina de Hurghada (navigation, snorkeling, déjeuner à bord et plage d’île). Cette incohérence du contenu source a été conservée et traduite fidèlement ; elle doit être vérifiée par l’équipe opérationnelle avant toute publication."
       ],
-      "source_slug": "el-gouna-desert-quad-safari-bedouin-village-camel-ride"
+      "source_slug": "el-gouna-desert-quad-safari-bedouin-village-camel-ride",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1477,7 +1486,10 @@
         }
       },
       "notes": [],
-      "source_slug": "el-gouna-jeep-desert-safari-bbq-dinner-stargazing-experience"
+      "source_slug": "el-gouna-jeep-desert-safari-bbq-dinner-stargazing-experience",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1548,7 +1560,10 @@
         }
       },
       "notes": [],
-      "source_slug": "from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings"
+      "source_slug": "from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1627,7 +1642,10 @@
         }
       },
       "notes": [],
-      "source_slug": "from-sharm-white-island-ras-mohamed-snorkeling-trip"
+      "source_slug": "from-sharm-white-island-ras-mohamed-snorkeling-trip",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1704,7 +1722,10 @@
         }
       },
       "notes": [],
-      "source_slug": "giftun-island-orange-bay-yacht-trip-with-snorkeling-lunch"
+      "source_slug": "giftun-island-orange-bay-yacht-trip-with-snorkeling-lunch",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1764,7 +1785,10 @@
         }
       },
       "notes": [],
-      "source_slug": "grand-egyptian-museum-guided-tour-with-entry-ticket"
+      "source_slug": "grand-egyptian-museum-guided-tour-with-entry-ticket",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1820,7 +1844,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-airport-to-hotel-private-arrival-transfer"
+      "source_slug": "hurghada-airport-to-hotel-private-arrival-transfer",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de ce transfert.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1886,7 +1913,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-desert-quad-safari-atv-adventure-camel-ride-bedouin-village"
+      "source_slug": "hurghada-desert-quad-safari-atv-adventure-camel-ride-bedouin-village",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1948,7 +1978,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-desert-stargazing-safari-jeep-adventure-bedouin-dinner-telescope-experience"
+      "source_slug": "hurghada-desert-stargazing-safari-jeep-adventure-bedouin-dinner-telescope-experience",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2023,7 +2056,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-dolphin-watching-snorkeling-boat-trip"
+      "source_slug": "hurghada-dolphin-watching-snorkeling-boat-trip",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2086,7 +2122,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-parasailing-banana-boat-adventure-with-hotel-pickup"
+      "source_slug": "hurghada-parasailing-banana-boat-adventure-with-hotel-pickup",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2151,7 +2190,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-quad-bike-safari-desert-ride-camel-experience-bedouin-village"
+      "source_slug": "hurghada-quad-bike-safari-desert-ride-camel-experience-bedouin-village",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2229,7 +2271,10 @@
         }
       },
       "notes": [],
-      "source_slug": "hurghada-hula-hula-island-yacht-trip-with-snorkeling-lunch"
+      "source_slug": "hurghada-hula-hula-island-yacht-trip-with-snorkeling-lunch",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2290,7 +2335,10 @@
         }
       },
       "notes": [],
-      "source_slug": "mount-sinai-sunrise-hike-st-catherines-monastery-from-sharm-el-sheikh"
+      "source_slug": "mount-sinai-sunrise-hike-st-catherines-monastery-from-sharm-el-sheikh",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2353,7 +2401,10 @@
         }
       },
       "notes": [],
-      "source_slug": "old-cairo-full-day-tour-islamic-coptic-heritage-with-lunch"
+      "source_slug": "old-cairo-full-day-tour-islamic-coptic-heritage-with-lunch",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2527,7 +2578,10 @@
         }
       },
       "notes": [],
-      "source_slug": "orange-bay-island-boat-trip-from-hurghada"
+      "source_slug": "orange-bay-island-boat-trip-from-hurghada",
+      "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus pour tous les hôtels de la ville de Hurghada. Des frais de transfert supplémentaires s’appliquent pour les hôtels situés à El Gouna, Safaga, dans la baie de Makadi, à Sahl Hasheesh, à Marsa Alam et dans toute autre zone en dehors de la ville de Hurghada.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2607,7 +2661,10 @@
         }
       },
       "notes": [],
-      "source_slug": "ras-mohamed-white-island-diving-snorkeling-boat-trip"
+      "source_slug": "ras-mohamed-white-island-diving-snorkeling-boat-trip",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2673,7 +2730,10 @@
         }
       },
       "notes": [],
-      "source_slug": "sharm-el-sheikh-private-city-tour-old-market-mosque-cathedral"
+      "source_slug": "sharm-el-sheikh-private-city-tour-old-market-mosque-cathedral",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2772,7 +2832,10 @@
       "notes": [
         "Le texte source de la FAQ sur le gilet de sauvetage contient une phrase corrompue fusionnant la réponse sur les gilets de flottaison avec le contenu sur le snorkeling. La traduction de la FAQ a été rédigée à partir du sens cohérent du reste de la fiche ; la FAQ source doit être corrigée avant publication."
       ],
-      "source_slug": "sharm-el-sheikh-ras-mohammed-magic-lake-snorkeling-adventure"
+      "source_slug": "sharm-el-sheikh-ras-mohammed-magic-lake-snorkeling-adventure",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -2838,7 +2901,10 @@
         }
       },
       "notes": [],
-      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure-copy-757"
+      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure-copy-757",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -3008,7 +3074,10 @@
         }
       },
       "notes": [],
-      "source_slug": "sinai-adventure-colored-canyon-blue-hole-dahab"
+      "source_slug": "sinai-adventure-colored-canyon-blue-hole-dahab",
+      "pickup_info": "La prise en charge à l’hôtel est incluse depuis tous les hôtels de la ville de Charm el-Cheikh.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -3067,7 +3136,10 @@
         }
       },
       "notes": [],
-      "source_slug": "st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh"
+      "source_slug": "st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -3131,7 +3203,10 @@
         }
       },
       "notes": [],
-      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure"
+      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "ui_catalog",
@@ -5332,7 +5407,10 @@
           "bookNow": "Réserver",
           "browseMore": "Voir plus d’excursions"
         }
-      }
+      },
+      "pickup_info": "Lieu de prise en charge : votre hôtel à Hurghada.\n\nZone de prise en charge incluse :\nCentre de Hurghada.\n\nZones de transfert avec supplément :\n- Baie de Makadi\n- Sahl Hasheesh\n- El Gouna\n- Baie de Soma\n- Safaga",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "review_note": "La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication."
     },
     {
       "entity_type": "tour",
@@ -5348,8 +5426,8 @@
       "duration_type": "Journée complète",
       "departure_time": "07:00 AM, 08:00 AM, 09:00 AM",
       "age_restrictions": "",
-      "pickup_info": "* Prise en charge gratuite dans tous les hôtels de la ville de Louxor.\n* Les hôtels situés en dehors de la ville de Louxor peuvent entraîner des frais supplémentaires.\n* Veuillez nous communiquer le nom de votre hôtel lors de la réservation ; nous confirmerons l’heure de prise en charge.",
-      "cancellation_policy": "* Annulation gratuite jusqu’à 24 heures avant le début de l’excursion.\n* Annulation 12 heures avant l’excursion : remboursement de 50 %.\n* Annulation 6 heures avant l’excursion : aucun remboursement, mais la date peut être modifiée moyennant des frais.",
+      "pickup_info": "Prise en charge gratuite dans tous les hôtels de la ville de Louxor. Des frais supplémentaires peuvent s’appliquer pour les hôtels situés en dehors de la ville. Veuillez nous communiquer le nom de votre hôtel lors de la réservation afin que nous puissions confirmer l’heure de prise en charge.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
       "content": {
         "title": "Visite privée de la rive ouest de Louxor : rois, reines et temple d’Hatchepsout avec déjeuner",
         "description": "Plongez dans l’univers fascinant de l’Égypte ancienne lors d’un voyage privé sur la rive ouest de Louxor. Accompagné d’un guide égyptologue professionnel, découvrez certains des sites archéologiques les plus remarquables de la région et les histoires des rois, des reines et des souverains de l’ancienne Thèbes.\n\nVotre journée commence par une prise en charge à votre hôtel de Louxor dans un véhicule privé climatisé. Dirigez-vous vers la vallée des Rois, célèbre nécropole des pharaons, où vous pourrez découvrir des tombeaux royaux magnifiquement décorés.\n\nContinuez vers la vallée des Reines, dernière demeure des épouses royales et des membres de la famille royale. Le site abrite également le célèbre tombeau de Néfertari, réputé pour ses décorations exceptionnelles.\n\nVisitez ensuite l’impressionnant temple d’Hatchepsout, monument spectaculaire construit dans les falaises de Deir el-Bahari. Découvrez l’histoire de cette souveraine remarquable, dont l’héritage a fait l’une des figures les plus fascinantes de l’Égypte ancienne.\n\nAvant de quitter la rive ouest, arrêtez-vous aux colosses de Memnon, deux statues monumentales qui se dressent dans la plaine thébaine depuis des milliers d’années.\n\nAprès la découverte de ces sites historiques, savourez un déjeuner égyptien traditionnel dans un restaurant local, puis retournez confortablement à votre hôtel.",
@@ -5528,8 +5606,8 @@
       "duration_type": "Demi-journée",
       "departure_time": "04:00 AM",
       "age_restrictions": "",
-      "pickup_info": "Prise en charge et retour à l’hôtel à Louxor.",
-      "cancellation_policy": "* Annulation gratuite jusqu’à 24 heures avant le début de l’excursion.\n* Annulation 12 heures avant l’excursion : remboursement de 50 %.\n* Annulation 6 heures avant l’excursion : aucun remboursement, mais la date peut être modifiée moyennant des frais.",
+      "pickup_info": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
       "content": {
         "title": "Excursion d’une journée dans la Vallée des Rois à Louxor",
         "description": "Passez une journée à découvrir l’histoire exceptionnelle de Louxor, une ville souvent décrite comme le plus grand musée à ciel ouvert du monde. Des vastes complexes de temples aux anciennes nécropoles royales, cette excursion vous rapproche des récits, des traditions et des réalisations des pharaons de l’Égypte ancienne.\n\nVotre journée commence par une prise en charge à votre hôtel à Louxor. Voyagez confortablement dans un véhicule climatisé jusqu’à votre première étape, accompagné d’un guide égyptologue professionnel qui vous présentera l’histoire fascinante de l’ancienne ville.\n\nCommencez votre visite au temple de Karnak, un immense complexe religieux composé de colonnes impressionnantes, de portes monumentales et de détails historiques remarquablement préservés. En parcourant ses salles extraordinaires, découvrez comment plusieurs générations de souverains égyptiens ont contribué à sa construction et à son agrandissement.\n\nAprès la visite de Karnak, profitez d’un déjeuner dans un restaurant local à Louxor avant de poursuivre votre découverte.\n\nVous pouvez également choisir une promenade traditionnelle en felouque sur le Nil (en option), pour profiter paisiblement du fleuve et du paysage environnant.\n\nContinuez vers la rive ouest et visitez la légendaire Vallée des Rois, où reposent de nombreux pharaons parmi les plus puissants de l’Égypte ancienne. Entrez dans les tombeaux sélectionnés et admirez les décorations colorées, les hiéroglyphes détaillés et les scènes fascinantes qui révèlent les croyances égyptiennes sur l’au-delà.\n\nExplorez ensuite le remarquable temple de la reine Hatchepsout à Deir el-Bahari. Construit au pied d’une impressionnante montagne calcaire, ce monument se distingue par ses terrasses élégantes et son architecture singulière.\n\nVotre dernière étape est celle des colosses de Memnon, deux immenses statues de pierre qui veillent sur la plaine thébaine depuis des milliers d’années. Prenez des photos et découvrez leur histoire.\n\nAprès une journée riche en histoire et en découvertes, détendez-vous pendant que votre chauffeur vous ramène à votre hôtel à Louxor.\n\nQue vous soyez passionné d’architecture ancienne, d’histoire royale ou de patrimoine culturel égyptien, cette excursion vous permet de découvrir les grands sites de Louxor en une seule journée.",
@@ -5735,7 +5813,8 @@
           "bookNow": "Réserver maintenant",
           "browseMore": "Voir d’autres excursions"
         }
-      }
+      },
+      "review_note": "Les données sources indiquent pickup_available=false, alors que le texte d’origine annonce une prise en charge à l’hôtel. La version française ne promet aucune prise en charge. Confirmer le lieu de rendez-vous et les conditions d’annulation avant publication."
     },
     {
       "entity_type": "blog_post",
