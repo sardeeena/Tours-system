@@ -62,8 +62,14 @@ jobs:
             exit 1
           fi
 
-      - name: Run read-only production image estimate or approved apply
-        run: node scripts/optimize_production_storage_images.mjs ${{ inputs.apply == true && '--apply' || '' }}
+      - name: Apply verified responsive image variants to production on this approved branch push
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            node scripts/optimize_production_storage_images.mjs --apply
+          else
+            node scripts/optimize_production_storage_images.mjs ${{ inputs.apply == true && '--apply' || '' }}
+          fi
 
       - name: Publish optimization report
         if: always()
