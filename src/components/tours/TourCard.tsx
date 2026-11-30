@@ -6,6 +6,7 @@ import { formatPrice } from '../../data/toursData';
 import { getTourAdultRateEur } from '../../services/pricingService';
 import { useWishlist } from '../../contexts/WishlistContext';
 import { useComparison } from '../../contexts/ComparisonContext';
+import { getResponsiveImageSource } from '../../utils/responsiveImage';
 
 interface TourCardProps {
   tour: Tour;
@@ -27,6 +28,7 @@ export const TourCard: React.FC<TourCardProps> = ({
 
   const favorite = isFavorite(tour.slug);
   const compared = isCompared(tour.slug);
+  const primaryImageSource = getResponsiveImageSource(tour.primaryImage);
 
   return (
     <motion.article 
@@ -38,7 +40,7 @@ export const TourCard: React.FC<TourCardProps> = ({
       <div className="tour-card-media relative overflow-hidden bg-stone-100 shrink-0">
         <button type="button" onClick={() => onViewTour(tour)} aria-label={`View ${tour.title} details`} className="absolute inset-0 z-0 h-full w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A6C74]">
           {tour.primaryImage ? (
-            <img src={tour.primaryImage} alt="" className="h-full w-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out" loading="lazy" decoding="async" />
+            <img src={primaryImageSource.src} srcSet={primaryImageSource.srcSet} sizes="(max-width: 768px) 100vw, 33vw" alt="" className="h-full w-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out" loading="lazy" decoding="async" />
           ) : (
             <span className="flex h-full w-full flex-col items-center justify-center bg-stone-200 text-stone-500">
               <Compass className="mb-1 h-8 w-8 text-[#0A6C74]" aria-hidden="true" />

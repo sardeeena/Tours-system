@@ -6462,8 +6462,11 @@ async function startServer() {
         index: false,
         maxAge: '1h',
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+          if (filePath.endsWith('/robots.txt') || filePath.endsWith('sw.js') || filePath.endsWith('manifest.webmanifest')) {
+            // Deployment verification reads the robots.txt release marker; prevent stale CDN/browser copies.
             res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('CDN-Cache-Control', 'no-store');
+            res.setHeader('Surrogate-Control', 'no-store');
           } else if (filePath.includes('/assets/')) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
           }

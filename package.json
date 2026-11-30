@@ -80,7 +80,7 @@
     "test:booking-cancellation-feedback": "tsx scripts/test_booking_cancellation_feedback.ts",
     "test:coupon-rbac": "tsx scripts/test_coupon_rbac_alignment.ts",
     "test:tour-pricing": "tsx scripts/test_tour_pricing_consistency.ts",
-    "test:performance-cache": "tsx scripts/test_performance_cache_navigation.ts",
+    "test:performance-cache": "tsx scripts/test_performance_cache_navigation.ts && tsx scripts/test_responsive_image_source.ts",
     "test:supplier-managed-departures": "tsx scripts/test_supplier_managed_departure_notifications.ts",
     "test:root-error-boundary": "tsx scripts/test_root_error_boundary.ts",
     "test:public-review-submission": "tsx scripts/test_public_review_submission.ts"

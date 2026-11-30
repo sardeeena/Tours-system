@@ -278,13 +278,27 @@ export async function deleteTourMedia(storagePath: string): Promise<{ success: b
     return { success: false, error: 'Supabase Storage is not configured; the production media file was not changed.' };
   }
 
-  // Remove the metadata row first. If object deletion fails, the orphan audit can safely find the storage object.
-  const { error: metadataError } = await supabase.from('media_assets').delete().eq('storage_path', storagePath);
-  if (metadataError) return { success: false, error: formatSupabaseError(metadataError) };
+  // Delete the source object and its pre-generated responsive WebP variants together.
+  // Original files remain the canonical storage paths in media_assets for rollback and media-library audits.
+  const sourcePath = storagePath.replace(/^optimized\/(?:800|1600)\//, '');
+  const extension = sourcePath.match(/\.([^.\/]+)$/)?.[1]?.toLowerCase() || '';
+  const imageExtensions = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'tif', 'tiff']);
+  const basePath = sourcePath.replace(/\.[^.\/]+$/, '');
+  const pathsToRemove = new Set([storagePath]);
+  if (imageExtensions.has(extension)) {
+    pathsToRemove.add('optimized/800/' + basePath + '.webp');
+    pathsToRemove.add('optimized/1600/' + basePath + '.webp');
+    if (storagePath.startsWith('optimized/')) pathsToRemove.add(sourcePath);
+  }
 
-  const { error: storageError } = await supabase.storage.from(MEDIA_BUCKET).remove([storagePath]);
+  const { error: storageError } = await supabase.storage.from(MEDIA_BUCKET).remove([...pathsToRemove]);
   if (storageError) {
-    return { success: false, error: `Media metadata was removed, but the storage object could not be deleted: ${formatSupabaseError(storageError)}` };
+    return { success: false, error: `The media files could not be deleted: ${formatSupabaseError(storageError)}` };
+  }
+
+  const { error: metadataError } = await supabase.from('media_assets').delete().eq('storage_path', storagePath);
+  if (metadataError) {
+    return { success: false, error: `Storage files were deleted, but media metadata could not be removed: ${formatSupabaseError(metadataError)}` };
   }
 
   saveLocalAssets(getLocalAssets().filter((item) => item.storagePath !== storagePath));

@@ -1,0 +1,199 @@
+import { test, expect } from '@playwright/test';
+
+const LUXOR_SLUG = 'valley-of-the-kings-full-day-tour-in-luxor';
+const LUXOR_TITLE = 'Valley of the Kings Full-Day Tour in Luxor';
+
+test('live homepage renders its real heading and the priority hero image', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+
+  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle(/Awesome Adventure Tours/i);
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+
+  const hero = page.locator('section img[fetchpriority="high"]').first();
+  await expect(hero).toBeVisible();
+  await expect.poll(
+    () => hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0),
+    { timeout: 35_000 },
+  ).toBe(true);
+
+  expect(pageErrors).toEqual([]);
+});
+
+test('live Luxor tour card Book action opens the real production booking flow without submitting a booking', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+
+  const response = await page.goto('/excursions', { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+
+  const luxorCard = page.locator('article').filter({ hasText: LUXOR_TITLE }).first();
+  await expect(luxorCard).toBeVisible({ timeout: 45_000 });
+
+  const bookButton = luxorCard.getByRole('button', { name: 'Book', exact: true });
+  await expect(bookButton).toBeVisible();
+  await Promise.all([
+    page.waitForURL(new RegExp('/booking\\?tour=' + LUXOR_SLUG)),
+    bookButton.click(),
+  ]);
+
+  expect(page.url()).not.toBe('about:blank');
+  await expect(page.getByRole('heading', { name: 'Reserve Your Excursion' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'This excursion is unavailable for booking' })).toHaveCount(0);
+  await expect(page.getByText(LUXOR_TITLE, { exact: false }).first()).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
+
+test('live Luxor detail URL renders the published tour rather than a blank or fallback page', async ({ page }) => {
+  const response = await page.goto('/excursions/' + LUXOR_SLUG, { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: /Valley of the Kings Full-Day Tour in Luxor/i }).first()).toBeVisible();
+  await expect(page.getByText(/This excursion is unavailable/i)).toHaveCount(0);
+});
+
+test('live guest can open the review form without an admin session or submitting test data', async ({ page }) => {
+  const response = await page.goto('/excursions/' + LUXOR_SLUG, { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+
+  const rejectOptional = page.getByRole('button', { name: 'Reject optional', exact: true });
+  if (await rejectOptional.isVisible().catch(() => false)) {
+    await rejectOptional.click();
+  }
+
+  const reviewsTab = page.getByRole('tab', { name: 'Reviews', exact: true });
+  await expect(reviewsTab).toBeVisible();
+  await reviewsTab.click();
+  const reviewsSection = page.locator('#tour-reviews-container');
+  await expect(reviewsSection).toBeVisible();
+  const writeReview = reviewsSection.getByRole('button', { name: 'Write a Review', exact: true });
+  await expect(writeReview).toBeVisible();
+  await writeReview.click();
+
+  await expect(page.getByRole('heading', { name: 'Review ' + LUXOR_TITLE })).toBeVisible();
+  await expect(page.getByPlaceholder('e.g. Thomas K.')).toBeVisible();
+  await expect(page.getByPlaceholder(/Tell us about the boat/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Submit Review', exact: true })).toBeVisible();
+  // Intentionally do not submit: this is a read-only production verification.
+});
+
+test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
+  const viewport = page.viewportSize();
+  const isMobile = (viewport?.width || 0) <= 768;
+  if (isMobile) {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    await cdp.send('Network.emulateNetworkConditionsByRule', {
+      matchedNetworkConditions: [{
+        urlPattern: '',
+        latency: 150,
+        downloadThroughput: 1_600_000 / 8,
+        uploadThroughput: 750_000 / 8,
+      }],
+    });
+    await cdp.send('Network.overrideNetworkState', {
+      offline: false,
+      latency: 150,
+      downloadThroughput: 1_600_000 / 8,
+      uploadThroughput: 750_000 / 8,
+      connectionType: 'cellular3g',
+    });
+  }
+
+  await page.addInitScript(() => {
+    const target = window as typeof window & {
+      __productionVitals?: { lcp: number; cls: number; blockingMs: number };
+    };
+    target.__productionVitals = { lcp: 0, cls: 0, blockingMs: 0 };
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          target.__productionVitals!.lcp = entry.startTime;
+        }
+      }).observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch {}
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const shift = entry as PerformanceEntry & { hadRecentInput?: boolean; value?: number };
+          if (!shift.hadRecentInput) target.__productionVitals!.cls += shift.value || 0;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch {}
+    try {
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          target.__productionVitals!.blockingMs += Math.max(0, entry.duration - 50);
+        }
+      }).observe({ type: 'longtask', buffered: true });
+    } catch {}
+  });
+
+  const imageResponses: Array<{ url: string; status: number; bytes: number }> = [];
+  page.on('response', (response) => {
+    if (response.request().resourceType() !== 'image') return;
+    const headers = response.headers();
+    imageResponses.push({
+      url: response.url(),
+      status: response.status(),
+      bytes: Number(headers['content-length'] || 0),
+    });
+  });
+
+  const response = await page.goto('/', { waitUntil: 'load' });
+  expect(response?.status()).toBe(200);
+  const hero = page.locator('section img[fetchpriority="high"]').first();
+  await expect.poll(
+    () => hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0),
+    { timeout: 35_000 },
+  ).toBe(true);
+  await page.waitForTimeout(1200);
+
+  const metrics = await page.evaluate(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    const vitals = (window as typeof window & {
+      __productionVitals?: { lcp: number; cls: number; blockingMs: number };
+    }).__productionVitals || { lcp: 0, cls: 0, blockingMs: 0 };
+    const heroImage = document.querySelector('section img[fetchpriority="high"]') as HTMLImageElement | null;
+    return {
+      ttfbMs: navigation?.responseStart || 0,
+      domContentLoadedMs: navigation?.domContentLoadedEventEnd || 0,
+      loadEventMs: navigation?.loadEventEnd || 0,
+      lcpMs: vitals.lcp,
+      cls: Number(vitals.cls.toFixed(4)),
+      totalBlockingTimeEstimateMs: Math.round(vitals.blockingMs),
+      heroCurrentSrc: heroImage?.currentSrc || '',
+      heroNaturalWidth: heroImage?.naturalWidth || 0,
+      resourceTransferBytes: performance.getEntriesByType('resource')
+        .reduce((total, entry) => total + ((entry as PerformanceResourceTiming).transferSize || 0), 0),
+    };
+  });
+
+  const heroResponse = imageResponses.find((item) => item.url === metrics.heroCurrentSrc);
+  const report = {
+    viewport,
+    ...metrics,
+    heroImageBytes: heroResponse?.bytes || 0,
+    imageResponseCount: imageResponses.length,
+    failedImageResponses: imageResponses.filter((item) => item.status >= 400).map((item) => ({ url: item.url, status: item.status })),
+    totalImageBytesFromHeaders: imageResponses.reduce((total, item) => total + item.bytes, 0),
+  };
+  console.log('AWESOME_ADVENTURE_PRODUCTION_PERFORMANCE ' + JSON.stringify(report));
+  expect(metrics.ttfbMs).toBeGreaterThan(0);
+  expect(metrics.lcpMs).toBeGreaterThan(0);
+  expect(metrics.heroNaturalWidth).toBeGreaterThan(0);
+  expect(report.failedImageResponses).toEqual([]);
+
+  if (process.env.PRODUCTION_RELEASE_AUDIT === 'true') {
+    expect(metrics.ttfbMs).toBeLessThan(isMobile ? 800 : 500);
+    expect(metrics.lcpMs).toBeLessThan(isMobile ? 2500 : 2000);
+    expect(metrics.cls).toBeLessThanOrEqual(0.1);
+    expect(metrics.totalBlockingTimeEstimateMs).toBeLessThan(isMobile ? 300 : 200);
+    expect(report.heroImageBytes).toBeGreaterThan(0);
+    expect(report.heroImageBytes).toBeLessThan(isMobile ? 60_000 : 150_000);
+    expect(report.totalImageBytesFromHeaders).toBeLessThan(isMobile ? 1_000_000 : 2_500_000);
+  }
+});
+

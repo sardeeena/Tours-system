@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'motion/react';
 import { MapPin, ArrowUpRight, AlertTriangle, RotateCcw } from 'lucide-react';
 import { Destination } from '../../types';
+import { getResponsiveImageSource } from '../../utils/responsiveImage';
 import { getPublishedDestinations, NEUTRAL_DESTINATION_PLACEHOLDER } from '../../services/tourService';
 
 interface DestinationsSectionProps {
@@ -144,7 +145,9 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
         {/* Database-Driven Destination Cards Layout */}
         {!isLoading && !error && destinations.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="destination-grid">
-            {destinations.map((dest, idx) => (
+            {destinations.map((dest, idx) => {
+            const imageSource = getResponsiveImageSource(dest.image || NEUTRAL_DESTINATION_PLACEHOLDER, 800);
+            return (
               <motion.button
                 type="button"
                 aria-label={`Explore ${dest.name} excursions and schedules`}
@@ -163,14 +166,20 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   {/* Photo container */}
                   <div className="relative aspect-[16/9] overflow-hidden bg-stone-100 dark:bg-slate-800">
                     <img
-                      src={dest.image || NEUTRAL_DESTINATION_PLACEHOLDER}
+                      src={imageSource.src || NEUTRAL_DESTINATION_PLACEHOLDER}
+                      srcSet={imageSource.srcSet}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       alt={dest.name}
+                      width={1600}
+                      height={900}
                       onError={(e) => {
-                        // Switch gracefully to neutral placeholder if remote photo fails to load
-                        (e.target as HTMLImageElement).src = NEUTRAL_DESTINATION_PLACEHOLDER;
+                        const image = e.currentTarget;
+                        image.src = NEUTRAL_DESTINATION_PLACEHOLDER;
+                        image.srcset = '';
                       }}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
@@ -229,7 +238,8 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                   <span className="text-stone-400 dark:text-slate-500 group-hover:translate-x-1 group-hover:text-[#0A6C74] transition-all">→</span>
                 </div>
               </motion.button>
-            ))}
+            );
+          })}
           </div>
         )}
 
