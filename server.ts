@@ -6457,6 +6457,20 @@ async function startServer() {
       console.warn(`WARNING: Production build not found at ${distPath}. Running "npm run build" is required for production.`);
     }
 
+    const robotsPath = path.resolve(distPath, 'robots.txt');
+    // Serve the release marker directly from the build output before the static
+    // middleware. This prevents a stale document-root/CDN copy from masking the
+    // commit marker that Hostinger injected during the build.
+    app.get('/robots.txt', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('CDN-Cache-Control', 'no-store');
+      res.setHeader('Surrogate-Control', 'no-store');
+      if (!fs.existsSync(robotsPath)) {
+        return res.status(503).type('text/plain').send('Production robots.txt is unavailable.');
+      }
+      return res.type('text/plain').send(fs.readFileSync(robotsPath, 'utf8'));
+    });
+
     app.use(
       express.static(distPath, {
         index: false,
