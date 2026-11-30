@@ -269,13 +269,13 @@
             "sort_order": 7
           },
           {
-            "item": "Hotelabholung, professionelle Begleitung und ein unvergessliches Abenteuer über Nacht.",
+            "item": "Die Abholoptionen für Sharm El Sheikh werden während der Buchung angezeigt.",
             "sort_order": 8
           }
         ],
         "included": [
           {
-            "item": "Abholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
             "sort_order": 1
           },
           {
@@ -337,7 +337,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Berg Sinai: Sonnenaufgangswanderung und Katharinenkloster ab Scharm El-Scheich",
       "seo_description": "Wandern Sie nachts auf den Berg Sinai, erleben Sie den Sonnenaufgang am Gipfel und besuchen Sie das Katharinenkloster auf einem Ausflug über Nacht ab Scharm El-Scheich.",
-      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholversprechen wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Hotelabholung in Beschreibung und Inklusivliste an die generische pickup_info-Regel angepasst."
     },
     {
       "entity_type": "tour",
