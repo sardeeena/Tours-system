@@ -165,18 +165,6 @@ async function updateRows(supabase, table, primaryKey, columns, mapping) {
         if (JSON.stringify(nextValue) !== JSON.stringify(value)) patch[column] = nextValue;
       }
     }
-    if (table === 'media_assets' && typeof row.storage_path === 'string') {
-      const replacement = mapping.get(row.storage_path);
-      if (replacement) {
-        patch.storage_path = replacement.paths[REFERENCE_WIDTH];
-        patch.file_size_bytes = replacement.bytes[REFERENCE_WIDTH];
-        patch.mime_type = 'image/webp';
-      }
-    }
-    if (table === 'tour_images' && typeof row.storage_path === 'string') {
-      const replacement = mapping.get(row.storage_path);
-      if (replacement) patch.storage_path = replacement.paths[REFERENCE_WIDTH];
-    }
     if (Object.keys(patch).length === 0) continue;
     const result = await supabase.from(table).update(patch).eq(primaryKey, row[primaryKey]);
     if (result.error) throw new Error('Unable to update ' + table + '.' + primaryKey + ': ' + result.error.message);
@@ -285,8 +273,8 @@ export async function runOptimization({ apply = false, env = process.env } = {})
       await verifyPublicImage(entry.urls[1600]);
     }
     const updates = {};
-    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url', 'storage_path', 'file_size_bytes', 'mime_type', 'bucket_name'], mapping);
-    updates.tour_images = await updateRows(supabase, 'tour_images', 'id', ['image_url', 'storage_path'], mapping);
+    updates.media_assets = await updateRows(supabase, 'media_assets', 'id', ['public_url', 'bucket_name'], mapping);
+    updates.tour_images = await updateRows(supabase, 'tour_images', 'id', ['image_url'], mapping);
     updates.categories = await updateRows(supabase, 'categories', 'id', ['image'], mapping);
     updates.destinations = await updateRows(supabase, 'destinations', 'id', ['main_image', 'gallery'], mapping);
     updates.blog_posts = await updateRows(supabase, 'blog_posts', 'id', ['cover_image_url', 'content'], mapping);
