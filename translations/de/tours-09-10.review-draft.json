@@ -12,12 +12,12 @@
       "summary": "Entdecken Sie die Naturschönheit Hurghadas vom Pferderücken aus! Genießen Sie einen unvergesslichen Ausritt entlang der Küste des Roten Meeres und durch die umliegende Wüstenlandschaft. Wählen Sie ein ein- oder zweistündiges Erlebnis; Hoteltransfers und professionelle Betreuung sind inbegriffen. Bei der zweistündigen Option haben Sie außerdem die besondere Möglichkeit, mit Ihrem Pferd im Roten Meer zu schwimmen.",
       "content": {
         "short_description": "Entdecken Sie die Naturschönheit Hurghadas vom Pferderücken aus! Genießen Sie einen Ausritt entlang der Küste des Roten Meeres und durch die umliegende Wüstenlandschaft. Wählen Sie ein ein- oder zweistündiges Erlebnis; Hoteltransfers und professionelle Betreuung sind inbegriffen. Bei der zweistündigen Option können Sie außerdem mit Ihrem Pferd im Roten Meer schwimmen.",
-        "description": "Hurghada zu Pferd erleben – zwischen Rotem Meer und Wüste\n\nMöchten Sie während Ihres Urlaubs in Hurghada etwas anderes erleben? Lassen Sie die geschäftige Atmosphäre der Ferienorte hinter sich und entdecken Sie die Schönheit der ägyptischen Küste des Roten Meeres aus einer ganz neuen Perspektive.\n\nUnser Reiterlebnis verbindet die ruhige Atmosphäre der Wüste mit der beeindruckenden Landschaft der Küste. Reiten Sie durch offene Sandlandschaften, genießen Sie den Blick auf das Meer und erleben Sie die besondere Verbindung zwischen Pferd und Reiter.\n\nEin Reiterlebnis für unterschiedliche Erfahrungsstufen\n\nOb Sie erfahren reiten oder zum ersten Mal auf einem Pferd sitzen – dieses Erlebnis ist für unterschiedliche Könnensstufen gedacht. Ein professioneller Trainer begleitet Sie, erklärt die Sicherheitsregeln und hilft Ihnen, sich vor dem Ausritt sicher zu fühlen.\n\nZweistündiges Erlebnis mit Meer, Wüste und Pferdeschwimmen: Verlängern Sie Ihr Abenteuer mit einem längeren Ausritt, der mit dem besonderen Erlebnis endet, Ihr Pferd zum Schwimmen ins Rote Meer zu führen.\n\nBequeme Hoteltransfers\n\nIn Ihrem Erlebnis ist ein klimatisierter Hin- und Rücktransfer von Hotels im Zentrum Hurghadas enthalten. Nach dem Ausritt können Sie sich auf der Rückfahrt zu Ihrem Hotel entspannen.\n\nOb als Paar, mit Freunden oder mit der Familie – ein Ausritt ist eine unvergessliche Möglichkeit, die Naturlandschaften Hurghadas zu genießen.\n\nBuchen Sie Ihr Erlebnis bei Awesome Adventure Tours und schaffen Sie eine Urlaubserinnerung der besonderen Art!",
+        "description": "Hurghada zu Pferd erleben – zwischen Rotem Meer und Wüste\n\nMöchten Sie während Ihres Urlaubs in Hurghada etwas anderes erleben? Lassen Sie die geschäftige Atmosphäre der Ferienorte hinter sich und entdecken Sie die Schönheit der ägyptischen Küste des Roten Meeres aus einer ganz neuen Perspektive.\n\nUnser Reiterlebnis verbindet die ruhige Atmosphäre der Wüste mit der beeindruckenden Landschaft der Küste. Reiten Sie durch offene Sandlandschaften, genießen Sie den Blick auf das Meer und erleben Sie die besondere Verbindung zwischen Pferd und Reiter.\n\nEin Reiterlebnis für unterschiedliche Erfahrungsstufen\n\nOb Sie erfahren reiten oder zum ersten Mal auf einem Pferd sitzen – dieses Erlebnis ist für unterschiedliche Könnensstufen gedacht. Ein professioneller Trainer begleitet Sie, erklärt die Sicherheitsregeln und hilft Ihnen, sich vor dem Ausritt sicher zu fühlen.\n\nZweistündiges Erlebnis mit Meer, Wüste und Pferdeschwimmen: Verlängern Sie Ihr Abenteuer mit einem längeren Ausritt, der mit dem besonderen Erlebnis endet, Ihr Pferd zum Schwimmen ins Rote Meer zu führen.\n\nTransferoptionen vom Hotel\n\nAbhol- und Rücktransfer für Hotels im Zentrum von Hurghada sind nur enthalten, wenn sie für Ihre Unterkunft während der Buchung bestätigt werden. Für umliegende Gebiete können zusätzliche Gebühren anfallen. Nach dem Ausritt können Sie sich auf der Rückfahrt entspannen, sofern der Transfer bestätigt wurde.\n\nOb als Paar, mit Freunden oder mit der Familie – ein Ausritt ist eine unvergessliche Möglichkeit, die Naturlandschaften Hurghadas zu genießen.\n\nBuchen Sie Ihr Erlebnis bei Awesome Adventure Tours und schaffen Sie eine Urlaubserinnerung der besonderen Art!",
         "itinerary": [
           {
             "time": "11:00",
-            "title": "Abholung am Hotel",
-            "description": "Die Abholoptionen für Hotels in Hurghada werden während der Buchung angezeigt. Sofern bestätigt, erfolgt der Transfer in einem klimatisierten Fahrzeug.",
+            "title": "Abhol- und Transferdetails",
+            "description": "Abholoptionen für Hotels im Zentrum von Hurghada werden während der Buchung angezeigt. Sofern bestätigt, erfolgt der Transfer in einem klimatisierten Fahrzeug.",
             "sort_order": 1
           },
           {
@@ -254,7 +254,7 @@
           },
           {
             "question": "Welche Startzeiten sind verfügbar?",
-            "answer": "Die aufgeführten Optionen sind 11:00, 12:00 und 15:00 Uhr. Ihre genaue Abholzeit hängt von Ihrem Standort ab und wird für Ihre Buchung bestätigt.",
+            "answer": "Die aufgeführten Startzeiten sind unter anderem 11:00, 12:00 und 15:00 Uhr. Die genaue Abholzeit wird, sofern eine Abholung für Ihr Hotel bestätigt ist, abhängig von Ihrem Standort mitgeteilt.",
             "section": "faq",
             "sort_order": 9
           }
@@ -265,7 +265,7 @@
       "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt.\nBei Stornierungen 12 Stunden vor Abfahrt werden 50 % erstattet.\nStornierungen 6 Stunden vor Abfahrt sind nicht erstattungsfähig; das Datum kann jedoch gegen eine zusätzliche Gebühr geändert werden.",
       "seo_title": "Reiten in Hurghada: Ausritt am Roten Meer und in der Wüste",
       "seo_description": "Erleben Sie einen geführten Ausritt in Hurghada entlang der Küste und durch die Wüste. Wählen Sie ein oder zwei Stunden; optional mit Pferdeschwimmen im Roten Meer.",
-      "review_note": "Abhol- und Transferleistungen wurden an die für die Unterkunft im Buchungsvorgang bestätigten Optionen gebunden."
+      "review_note": "Abhol- und Transferleistungen wurden an die für die Unterkunft im Buchungsvorgang bestätigten Optionen gebunden. Abhol- und Rücktransfer sind auf Hotels im Zentrum von Hurghada beschränkt und müssen während der Buchung für die Unterkunft bestätigt werden; umliegende Gebiete können Zuschläge verursachen."
     },
     {
       "entity_type": "tour",
