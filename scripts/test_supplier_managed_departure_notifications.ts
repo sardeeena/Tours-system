@@ -34,7 +34,14 @@ assert.match(communication, /export async function checkAndGenerateStaffNotifica
 const media = read('../src/config/media.ts');
 const heroImage = media.match(/HERO_IMAGE_URL = '([^']+)'/)?.[1];
 assert.ok(heroImage && hero.includes('getResponsiveImageSource(HERO_IMAGE_URL, 1600)') && hero.includes('src={heroImageSource.src}'), 'hero renders the single shared first-party image through responsive source selection');
-assert.ok(html.includes('rel="preload" as="image" href="' + heroImage + '" fetchpriority="high"'), 'HTML preloads the actual single hero image');
+assert.ok(
+  html.includes('rel="preload" as="image" href="' + heroImage + '"') &&
+  html.includes('imagesrcset="' + heroImage.replace('/optimized/1600/', '/optimized/800/') + ' 800w, ' + heroImage + ' 1600w"') &&
+  html.includes('imagesizes="100vw"') &&
+  html.includes('type="image/webp"') &&
+  html.includes('fetchpriority="high"'),
+  'HTML preloads the responsive hero image candidates at high priority'
+);
 assert.doesNotMatch(hero, /CINEMATIC_SLIDES|imageUrl:|setInterval|new Image\(/, 'hero no longer has rotating slides or speculative image downloads');
 assert.doesNotMatch(html, /images\.unsplash\.com/, 'static homepage metadata no longer depends on an external Unsplash image');
 
