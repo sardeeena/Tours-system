@@ -120,7 +120,7 @@ assert.match(languageContext, /window\.location\.replace/, 'Automatic locale sel
 assert.match(languageContext, /LANGUAGE_PREFERENCE_KEY/, 'A manually selected language is remembered');
 assert.equal(detectPreferredLocale(['es-ES', 'en-US'], ['en', 'es']), 'es', 'Browser region tags map to the available base language');
 assert.equal(detectPreferredLocale(['pl-PL'], ['en', 'de']), 'en', 'Unavailable browser languages safely fall back to English');
-assert.equal(detectPreferredLocale(['sv-SE'], ['en', 'sv']), 'sv', 'Swedish is detected when its full locale is published');
+assert.equal(detectPreferredLocale(['ar-EG'], ['en', 'ar']), 'ar', 'Arabic is detected when its full locale is published');
 assert.match(localizedPage, /cache: 'no-store'/, 'Public translation resolution bypasses stale browser caches');
 assert.match(localizedPage, /translation\.entity_type === 'tour'/, 'Translated tour routes retain a booking handoff');
 assert.match(localizedPage, /labels\.bookNow/, 'Localized page actions require translated UI labels');
