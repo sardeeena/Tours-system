@@ -7174,7 +7174,7 @@
           },
           {
             "question": "Quelle est la politique d’annulation ?",
-            "answer": "Vous pouvez annuler votre réservation gratuitement jusqu’à 12 heures avant le départ prévu de l’excursion.",
+            "answer": "L’annulation gratuite est possible jusqu’à 24 heures avant le début de l’excursion. Une annulation effectuée 12 heures avant le départ donne droit à un remboursement de 50 %. Une annulation effectuée 6 heures avant le départ n’est pas remboursable ; un changement de date reste possible moyennant des frais.",
             "section": "faq",
             "sort_order": 4
           },
@@ -7210,7 +7210,7 @@
           },
           {
             "question": "Où commence l’excursion ?",
-            "answer": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+            "answer": "L’excursion commence à Louxor, avec prise en charge et retour gratuits depuis les hôtels de la ville.",
             "section": "faq",
             "sort_order": 10
           },
@@ -7228,7 +7228,7 @@
           },
           {
             "question": "À quelle heure commence l’excursion ?",
-            "answer": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+            "answer": "L’heure de départ actuellement indiquée est d’environ 04:00 AM. L’heure exacte de prise en charge à l’hôtel sera confirmée avant l’excursion.",
             "section": "faq",
             "sort_order": 13
           },
