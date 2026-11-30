@@ -17,6 +17,7 @@ const bookingPage = read('../src/pages/BookingPage.tsx');
 const appNavigation = read('../src/App.tsx');
 const bookingNotificationWorker = read('../src/server/bookingNotificationWorker.ts');
 const languageContext = read('../src/contexts/LanguageContext.tsx');
+const header = read('../src/components/common/Header.tsx');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
 const experienceCategories = read('../src/components/home/ExperienceCategories.tsx');
 const translationCatalog = read('../src/i18n/translations.ts');
@@ -63,6 +64,8 @@ assert.deepEqual(ROUTABLE_LOCALE_CODES, ['en', 'de', 'fr', 'it', 'ar', 'ru', 'es
 assert.match(locales, /code: 'ar',[\s\S]*direction: 'rtl'/, 'Arabic is explicitly configured for right-to-left layout.');
 assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr|ro|cs|sv)'/, 'Unrequested legacy locales are excluded from the catalogue.');
 assert.match(languageContext, /document\.documentElement\.dir = currentLanguageConfig\.direction \|\| 'ltr'/, 'The document direction follows the active locale configuration.');
+assert.match(header, /supportedLanguages\.map\(\(langItem\) => \(/, 'The language selector only exposes server-published locales.');
+assert.doesNotMatch(header, /Object\.values\(SUPPORTED_LANGUAGES\)/, 'Unpublished draft locales are not exposed in the language selector.');
 assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.content_translations/, 'Translation content schema exists');
 assert.match(server, /app\.get\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation listing API requires Super Admin AAL2');
 assert.match(server, /app\.post\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation writes require Super Admin AAL2');
