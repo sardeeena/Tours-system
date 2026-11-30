@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const directory = join(process.cwd(), 'translations', 'de');
+const names = (await (await import('node:fs/promises')).readdir(directory))
+  .filter((name) => name.endsWith('.review-draft.json') && !name.includes('import-bundle'));
+const bundles = await Promise.all(names.map(async (name) => JSON.parse(await readFile(join(directory, name), 'utf8'))));
+assert.ok(bundles.length > 0, 'German review-draft files must exist.');
+
+const records: any[] = [];
+for (const bundle of bundles) {
+  assert.equal(bundle.locale, 'de', 'Every German bundle must use locale de.');
+  assert.equal(bundle.status, 'translation-review-draft', 'German records remain unpublished review drafts.');
+  assert.equal(bundle.source_project, 'uvtbtpxtrrmaublrztgv', 'German drafts must target only AwesomeAdventure.');
+  assert.ok(Array.isArray(bundle.records), 'Every German bundle must contain records.');
+  records.push(...bundle.records);
+}
+
+const count = (type: string) => records.filter((record) => record.entity_type === type).length;
+const uniqueCount = (type: string) => new Set(records.filter((record) => record.entity_type === type).map((record) => record.entity_key)).size;
+const expected = { tour: 28, destination: 5, category: 8, blog_post: 51, static_page: 10, communication_template: 18, ui_catalog: 1 };
+for (const [type, expectedCount] of Object.entries(expected)) {
+  assert.equal(count(type), expectedCount, 'German ' + type + ' coverage must be complete.');
+  assert.equal(uniqueCount(type), expectedCount, 'German ' + type + ' records must not contain duplicate source keys.');
+}
+
+const importable = records.filter((record) => record.entity_type !== 'category');
+const keys = new Set<string>();
+for (const record of importable) {
+  const key = record.entity_type + ':' + record.entity_key;
+  assert.ok(!keys.has(key), 'Duplicate importable German draft: ' + key);
+  keys.add(key);
+  assert.ok(record.content && typeof record.content === 'object' && !Array.isArray(record.content), key + ' needs structured content.');
+}
+
+const uiRecord = records.find((record) => record.entity_type === 'ui_catalog');
+assert.equal(uiRecord.entity_key, 'site-ui');
+const ui = uiRecord.content as Record<string, string>;
+const privateKeys = Object.keys(ui).filter((key) => key.startsWith('private.text.'));
+assert.equal(privateKeys.length, 1079, 'Every extracted private customer UI message must be translated.');
+assert.equal(Object.keys(ui).length, 1184, 'Public, category and private UI message coverage must reconcile.');
+assert.ok(Object.values(ui).every((value) => typeof value === 'string' && value.trim()), 'No UI translation may be empty.');
+
+const categories = records.filter((record) => record.entity_type === 'category');
+for (const category of categories) {
+  const prefix = 'category.' + category.source_slug + '.';
+  for (const field of ['name', 'description', 'aria']) {
+    assert.ok(ui[prefix + field]?.trim(), 'Missing German category ' + field + ': ' + category.source_slug);
+  }
+}
+
+const templates = records.filter((record) => record.entity_type === 'communication_template');
+const templateKeys = new Set<string>();
+for (const template of templates) {
+  const key = String(template.content.template_key || '');
+  assert.ok(key && !templateKeys.has(key), 'Communication template keys must be unique.');
+  templateKeys.add(key);
+  const variables = Array.isArray(template.content.variables) ? template.content.variables.map(String) : [];
+  const sourceTokens = (String(template.content.subject || '') + '\\n' + String(template.content.body_text || ''))
+    .match(/\\{\\{([a-zA-Z0-9_]+)\\}\\}/g) || [];
+  for (const token of sourceTokens) {
+    const variable = token.slice(2, -2);
+    assert.ok(variables.includes(variable), 'German template ' + key + ' is missing placeholder metadata for ' + token);
+  }
+  assert.ok(String(template.content.body_text || '').trim(), 'German template ' + key + ' needs a body.');
+}
+
+console.log('German translation coverage passed: 28 tours, 5 destinations, 8 categories, 51 blog posts, 10 static pages, 18 communication templates, and 1,184 UI messages.');
