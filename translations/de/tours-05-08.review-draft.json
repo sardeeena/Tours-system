@@ -49,7 +49,132 @@
       "summary": "Verbringen Sie einen wunderschönen Tag auf einer Yacht von Hurghada zur Orange Bay und zur Giftun-Insel. Entdecken Sie an zwei Schnorchelstopps farbenfrohe Korallenriffe, entspannen Sie an einem traumhaften weißen Sandstrand und genießen Sie an Bord ein Mittagsbuffet mit erfrischenden Getränken.",
       "content": {
         "short_description": "Verbringen Sie einen wunderschönen Tag auf einer Yacht von Hurghada zur Orange Bay und zur Giftun-Insel. Entdecken Sie an zwei Schnorchelstopps farbenfrohe Korallenriffe, entspannen Sie an einem traumhaften weißen Sandstrand und genießen Sie an Bord ein Mittagsbuffet mit erfrischenden Getränken.",
-        "description": "Lassen Sie das Festland hinter sich und entdecken Sie die Schönheit des Roten Meeres bei einem Ganztagesausflug mit dem Boot zur Orange Bay und zur Giftun-Insel.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDer Ausflug umfasst zwei Schnorchelstopps an unterschiedlichen Riffplätzen. Dort können Sie farbenfrohe Korallenformationen erkunden und die faszinierende Unterwasserwelt des Roten Meeres beobachten. Ein professioneller Schnorchelguide begleitet Sie und sorgt dafür, dass sowohl Anfänger als auch erfahrenere Schwimmer das Erlebnis genießen können.\n\nAnschließend fahren Sie zur Orange Bay, die für ihren weichen weißen Sand und das flache türkisfarbene Wasser bekannt ist. Verbringen Sie etwa zwei entspannte Stunden auf der Insel: Schwimmen Sie, sonnen Sie sich, machen Sie Fotos oder genießen Sie einfach die ruhige Strandatmosphäre.\n\nZurück an Bord erwartet Sie ein frisch zubereitetes Mittagsbuffet mit saisonalem Obst sowie unbegrenzt Mineralwasser, alkoholfreien Getränken, Tee und Kaffee. Auf dem Deck bleibt genügend Zeit zum Entspannen und Genießen der Aussicht, bevor die Yacht zum Yachthafen von Hurghada zurückkehrt.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nMöchten Sie noch mehr erleben? Sie können Ihren Ausflug um einen Schnuppertauchgang, einen Parasailing-Flug oder eine private Schnellbootfahrt zur Orange Bay ergänzen."
+        "description": "Lassen Sie das Festland hinter sich und entdecken Sie die Schönheit des Roten Meeres bei einem Ganztagesausflug mit dem Boot zur Orange Bay und zur Giftun-Insel.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nDer Ausflug umfasst zwei Schnorchelstopps an unterschiedlichen Riffplätzen. Dort können Sie farbenfrohe Korallenformationen erkunden und die faszinierende Unterwasserwelt des Roten Meeres beobachten. Ein professioneller Schnorchelguide begleitet Sie und sorgt dafür, dass sowohl Anfänger als auch erfahrenere Schwimmer das Erlebnis genießen können.\n\nAnschließend fahren Sie zur Orange Bay, die für ihren weichen weißen Sand und das flache türkisfarbene Wasser bekannt ist. Verbringen Sie etwa zwei entspannte Stunden auf der Insel: Schwimmen Sie, sonnen Sie sich, machen Sie Fotos oder genießen Sie einfach die ruhige Strandatmosphäre.\n\nZurück an Bord erwartet Sie ein frisch zubereitetes Mittagsbuffet mit saisonalem Obst sowie unbegrenzt Mineralwasser, alkoholfreien Getränken, Tee und Kaffee. Auf dem Deck bleibt genügend Zeit zum Entspannen und Genießen der Aussicht, bevor die Yacht zum Yachthafen von Hurghada zurückkehrt.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nMöchten Sie noch mehr erleben? Sie können Ihren Ausflug um einen Schnuppertauchgang, einen Parasailing-Flug oder eine private Schnellbootfahrt zur Orange Bay ergänzen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Fahren Sie mit der Yacht über das Rote Meer nach Orange Bay und Giftun Island.",
+            "sort_order": 1
+          },
+          {
+            "item": "Genießen Sie zwei geführte Schnorchelstopps an wunderschönen Korallenriffen.",
+            "sort_order": 2
+          },
+          {
+            "item": "Entdecken Sie farbenprächtige Fische und faszinierende Unterwasserlandschaften.",
+            "sort_order": 3
+          },
+          {
+            "item": "Entspannen Sie etwa zwei Stunden am weißen Sandstrand von Orange Bay.",
+            "sort_order": 4
+          },
+          {
+            "item": "Erfrischen Sie sich mit unbegrenzt Mineralwasser, Softdrinks, Tee und Kaffee.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie ein frisch zubereitetes Mittagsbuffet an Bord der Yacht.",
+            "sort_order": 6
+          },
+          {
+            "item": "Die Abholoptionen für Hurghada werden während der Buchung angezeigt.",
+            "sort_order": 7
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer in Hurghada sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransfer in einem modernen, klimatisierten Fahrzeug gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Ganztägige Yachtfahrt nach Orange Bay und Giftun Island.",
+            "sort_order": 3
+          },
+          {
+            "item": "Eintrittsgebühren für den Giftun-Island-Nationalpark und Orange Bay.",
+            "sort_order": 4
+          },
+          {
+            "item": "Zwei Schnorchelstopps mit einem professionellen Guide.",
+            "sort_order": 5
+          },
+          {
+            "item": "Schnorchelausrüstung: Maske, Flossen und Schwimmweste.",
+            "sort_order": 6
+          },
+          {
+            "item": "Mittagsbuffet an Bord.",
+            "sort_order": 7
+          },
+          {
+            "item": "Frisches saisonales Obst.",
+            "sort_order": 8
+          },
+          {
+            "item": "Unbegrenzt Mineralwasser und Softdrinks.",
+            "sort_order": 9
+          },
+          {
+            "item": "Tee und Kaffee.",
+            "sort_order": 10
+          },
+          {
+            "item": "Süßwasserduschen an Bord.",
+            "sort_order": 11
+          },
+          {
+            "item": "Alle zutreffenden Servicegebühren.",
+            "sort_order": 12
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Transfer aus Makadi Bay, Sahl Hasheesh oder El Gouna (als kostenpflichtiges Extra verfügbar).",
+            "sort_order": 1
+          },
+          {
+            "item": "Transfer aus Safaga oder Soma Bay (als kostenpflichtiges Extra verfügbar).",
+            "sort_order": 2
+          },
+          {
+            "item": "Einführungstauchgang (mit dem Tauchpaket verfügbar).",
+            "sort_order": 3
+          },
+          {
+            "item": "Parasailing (mit dem Parasailing-Paket verfügbar).",
+            "sort_order": 4
+          },
+          {
+            "item": "Fotos und Videos.",
+            "sort_order": 5
+          },
+          {
+            "item": "Geburtstagstorte und andere optionale Extras.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 7
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wird Schnorchelausrüstung bereitgestellt oder sollte ich meine eigene mitbringen?",
+            "answer": "Desinfizierte Masken, Schnorchel und Flossen in Erwachsenen- und Kindergrößen werden an Bord kostenlos bereitgestellt.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Können Nichtschwimmer sicher teilnehmen?",
+            "answer": "Ja. Von der Küstenwache zugelassene Schwimmwesten werden bereitgestellt, und zertifizierte Tauchlehrer begleiten die Gäste im Wasser.",
+            "section": "faq",
+            "sort_order": 2
+          }
+        ]
       },
       "duration": "Ganztägig (ca. 7 Stunden)",
       "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
@@ -57,7 +182,7 @@
       "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
       "seo_title": "Orange Bay und Giftun-Insel: Yacht-Ausflug ab Hurghada",
       "seo_description": "Fahren Sie ab Hurghada zur Orange Bay und Giftun-Insel mit zwei Schnorchelstopps, Strandzeit, Mittagsbuffet und Getränken.",
-      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt. Tour-Unterinhalte (Ablauf, Highlights, Inklusiv-/Exklusivleistungen und FAQs) aus der aktuellen englischen Quelle ergänzt; Abholleistungen bei generischen Abholangaben ausdrücklich an Buchungsbestätigung gebunden."
     },
     {
       "entity_type": "tour",
