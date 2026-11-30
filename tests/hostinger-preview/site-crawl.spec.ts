@@ -99,7 +99,9 @@ test('key public routes hydrate to non-empty visible content', async ({ page }) 
   for (const path of paths) {
     await page.goto(new URL(path, previewUrl).toString(), { waitUntil: 'domcontentloaded', timeout: 60_000 });
     await expect(page.locator('body')).not.toBeEmpty();
-    const visibleText = (await page.locator('body').innerText()).trim();
-    expect(visibleText.length, `${path} should hydrate to visible page content`).toBeGreaterThan(150);
+    await expect.poll(
+      async () => (await page.locator('body').innerText()).trim().length,
+      { timeout: 30_000, message: `${path} should hydrate to visible page content` }
+    ).toBeGreaterThan(150);
   }
 });
