@@ -1043,7 +1043,7 @@
             "sort_order": 8
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Remarque très importante",
             "description": "Les horaires et les activités sont approximatifs et peuvent varier selon le programme de l’excursion.",
             "sort_order": 9
@@ -1329,13 +1329,13 @@
             "sort_order": 8
           },
           {
-            "time": "Note",
+            "time": "",
             "title": "Remarque très importante",
             "description": "Tous les horaires et toutes les activités sont indicatifs et peuvent varier selon le programme de l’excursion.",
             "sort_order": 9
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Étape à confirmer",
             "description": "La source contient un intitulé provisoire sans détail d’activité. Le contenu exact de cette étape doit être confirmé avant publication.",
             "sort_order": 10
@@ -3819,7 +3819,7 @@
             "sort_order": 8
           },
           {
-            "time": "00",
+            "time": "",
             "title": "Remarque très importante",
             "description": "Tous les horaires et toutes les activités sont indicatifs et peuvent varier selon le programme de l’excursion.",
             "sort_order": 9
@@ -3930,7 +3930,7 @@
           },
           {
             "question": "Les frais d’entrée à l’île Orange Bay sont-ils inclus ?",
-            "answer": "Les frais d’entrée à l’île Orange Bay sont-ils inclus ?\n",
+            "answer": "Le descriptif actuel ne confirme pas si les frais d’entrée sont inclus. Contactez notre équipe avant de réserver afin de confirmer les dernières informations.",
             "section": "faq",
             "sort_order": 8
           },
@@ -7492,37 +7492,37 @@
         ],
         "itinerary": [
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Prise en charge à l’hôtel",
             "description": "Retrouvez votre guide privé et votre chauffeur à votre hôtel de Louxor, puis rejoignez la rive ouest dans un véhicule climatisé.",
             "sort_order": 1
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Vallée des Rois",
             "description": "Explorez la nécropole royale et découvrez les tombeaux décorés des pharaons de l’Égypte ancienne.",
             "sort_order": 2
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Vallée des Reines",
             "description": "Visitez le lieu de sépulture des reines royales et découvrez le célèbre tombeau de Néfertari.",
             "sort_order": 3
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Temple d’Hatchepsout",
             "description": "Admirez les impressionnantes terrasses du temple et découvrez la vie et l’héritage de la reine Hatchepsout.",
             "sort_order": 4
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Colosses de Memnon",
             "description": "Arrêtez-vous devant les deux statues monumentales et prenez des photos mémorables.",
             "sort_order": 5
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Déjeuner et retour",
             "description": "Savourez un déjeuner égyptien dans un restaurant local avant votre transfert privé de retour à l’hôtel.",
             "sort_order": 6
@@ -7743,55 +7743,55 @@
         ],
         "itinerary": [
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Point de rendez-vous à Louxor",
             "description": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
             "sort_order": 1
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Première étape – Temple de Karnak",
             "description": "Visitez l’un des complexes religieux antiques les plus impressionnants d’Égypte. Découvrez ses colonnes monumentales, ses cours historiques et son architecture remarquable tout en apprenant son importance dans la civilisation égyptienne ancienne.",
             "sort_order": 2
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Pause déjeuner",
             "description": "Faites une pause dans un restaurant local à Louxor et profitez d’un déjeuner avant de poursuivre votre excursion.",
             "sort_order": 3
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Promenade facultative en felouque sur le Nil",
             "description": "Choisissez une traversée traditionnelle en felouque sur le Nil. Détendez-vous sur l’eau et admirez les beaux paysages de Louxor.",
             "sort_order": 4
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Vallée des Rois",
             "description": "Découvrez l’ancienne nécropole des pharaons d’Égypte. Visitez les tombeaux sélectionnés et admirez leurs peintures murales colorées et leurs hiéroglyphes détaillés.",
             "sort_order": 5
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Temple de la reine Hatchepsout",
             "description": "Explorez cet extraordinaire temple construit dans les falaises de Deir el-Bahari. Découvrez son architecture unique et l’histoire de la remarquable souveraine qui l’a fait construire.",
             "sort_order": 6
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Colosses de Memnon",
             "description": "Arrêtez-vous devant les deux immenses statues d’Amenhotep III. Votre guide vous expliquera leur histoire et leur rôle dans la protection de l’ancien complexe royal.",
             "sort_order": 7
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "Fin de l’excursion – retour à confirmer",
             "description": "Aucun transfert de retour vers l’hôtel n’est actuellement confirmé. Veuillez vérifier les modalités du retour et le lieu de rendez-vous avant de réserver.",
             "sort_order": 8
           },
           {
-            "time": "À confirmer",
+            "time": "",
             "title": "À noter",
             "description": "L’ordre de l’itinéraire peut changer selon les conditions locales et l’organisation de l’excursion. La promenade en felouque sur le Nil est facultative et n’est pas comprise dans le prix.",
             "sort_order": 9
