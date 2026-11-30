@@ -78,3 +78,9 @@ Do not publish German until these source-content issues have been corrected or e
 - The English private UI source catalogue contains universal free-24-hour-cancellation and 100%-weather-refund statements, plus fixed visibility/weather claims. German and French drafts use policy-neutral wording, but the originating English component copy must be corrected before any locale is released.
 
 The German drafts remain review-only. No production translation rows have been written. GitHub currently reports no workflow runs or combined status checks for the latest PR head, so automated CI is not verified green.
+
+## French review status
+
+French has now been reconciled to the current production source: 28 tours with all five related sub-content arrays, 5 current destinations, 51 blog posts, 10 static pages, 18 communication templates and a 1,184-key UI catalogue (1,079 private messages, 81 core UI messages and 24 category keys). The missing pyramids article was translated in full, the two no-longer-published destinations were removed, and the French blog content uses the structured title/excerpt/body shape.
+
+The French tour sub-content array counts match the current production records. Pickup and cancellation fields are present in both the draft record and localized content object; generic pickup claims were made conditional on confirmation during booking. French review notes carry the same source-data blockers listed above. French remains a review draft and has not been written to production.
