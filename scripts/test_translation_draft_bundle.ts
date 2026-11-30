@@ -18,7 +18,7 @@ for (const [locale, assembler] of [['French', frenchAssembler], ['Dutch', dutchA
     locale + ' reports stale drafts instead of silently importing them');
 }
 
-assert.match(script,/LOCALES = new Set<Locale>\\(\\['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl'\\]\\)/,'Draft imports are limited to the eight agreed non-English rollout locales');
+assert.match(script,/LOCALES = new Set<Locale>\(\['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl'\]\)/,'Draft imports are limited to the eight agreed non-English rollout locales');
 assert.match(script,/ENTITY_TYPES = new Set\(\['tour','destination','blog_post','static_page','communication_template','ui_catalog'\]\)/);
 assert.match(script,/translation_state:'draft'/);
 assert.match(script,/reviewed_at:null, published_at:null/);
