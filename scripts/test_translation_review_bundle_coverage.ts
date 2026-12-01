@@ -104,9 +104,13 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     for (const token of ['24', '12', '50', '6']) assert.ok(cancellation.answer.includes(token), 'Polish cancellation policy preserves source fact ' + token);
     const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
     assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
-    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
-      assert.ok(pyramidArticle.content.content.includes(token), 'Polish pyramid article preserves source fact ' + token);
+    const pyramidBody = pyramidArticle.content.content as string;
+    assert.equal((pyramidBody.match(/^## \\d+\\./gm) || []).length, 13, 'Polish pyramid article preserves all 13 source sections');
+    assert.equal((pyramidBody.match(/^\\*\\*[^*\\n]+\\?\\*\\*/gm) || []).length, 7, 'Polish pyramid article preserves all seven source FAQs');
+    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000', 'Imhotep', 'Snofru', 'Cheops', 'Tura', 'Asuanu', 'Merera', 'Herodota', 'rampy']) {
+      assert.ok(pyramidBody.includes(token), 'Polish pyramid article preserves source fact or topic ' + token);
     }
+    assert.ok(!bundle.source_data_warnings.some((warning) => warning.entity_key === pyramidArticle.entity_key), 'Polish article section and fact coverage has been manually checked; no stale length-only warning remains');
   }
 
   if (locale === 'fr') {
