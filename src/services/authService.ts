@@ -680,14 +680,15 @@ export async function verifyAdminAccess(): Promise<boolean> {
     const { data: accessContext, error: accessError } = await (supabase as any).rpc('get_my_access_context');
     if (accessError || !accessContext) return false;
     const roles = Array.isArray(accessContext.roles) ? accessContext.roles : [];
-    const isSuperAdmin = roles.includes('super_admin');
+    const hasStaffRole = roles.some(
+      (role: unknown) => typeof role === 'string' && role !== 'customer' && role !== 'guide'
+    );
+    if (!hasStaffRole) return false;
 
-    if (isSuperAdmin) {
-      const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      return !assuranceError && assurance.currentLevel === 'aal2';
-    }
-
-    return roles.some((role: unknown) => typeof role === 'string' && role !== 'customer' && role !== 'guide');
+    // Every role admitted to the admin console must satisfy the same AAL2
+    // boundary enforced by AuthContext and the database RBAC helpers.
+    const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    return !assuranceError && assurance.currentLevel === 'aal2';
   } catch (err) {
     console.error('Error verifying admin access against profiles table:', err);
     return false;
