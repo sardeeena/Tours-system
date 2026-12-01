@@ -12,7 +12,7 @@
       "summary": "Envolez-vous au-dessus de la mer Rouge scintillante lors d’une séance palpitante de parachute ascensionnel, puis amusez-vous avec des sorties en bouée banane et en bouée tractée. Parfaite pour les débutants, cette expérience de sports nautiques comprend une prise en charge et un retour confortables à votre hôtel à Hurghada.",
       "content": {
         "short_description": "Survolez les eaux scintillantes de la mer Rouge lors d’une séance palpitante de parachute ascensionnel, puis profitez d’une sortie en bouée banane et en bouée tractée. Cette expérience de sports nautiques adaptée aux débutants comprend une prise en charge et un retour confortables à votre hôtel à Hurghada.",
-        "description": "Découvrez Hurghada sous un tout nouvel angle grâce à une expérience palpitante de parachute ascensionnel et de sports nautiques au-dessus de la magnifique mer Rouge.\n\nVotre aventure commence par une prise en charge à votre hôtel de Hurghada et un transfert confortable jusqu’à la marina. Une fois sur place, rencontrez l’équipage, recevez votre équipement de sécurité et préparez-vous pour le moment fort de l’expérience.\n\nMontez à bord du hors-bord et prenez le large. Lorsque le parachute prend le vent, vous vous élevez doucement au-dessus de la mer et profitez de magnifiques vues sur le littoral et les nuances de bleu qui s’étendent sur la mer Rouge. Que vous choisissiez de voler seul ou côte à côte avec un compagnon, l’expérience est mémorable et ne nécessite aucune expérience préalable.\n\nAprès votre retour à bord, prolongez les sensations avec une sortie amusante en bouée banane et une activité en bouée tractée sur l’eau. C’est une excellente façon de partager des moments de rire et d’ajouter encore plus d’action à votre journée en mer.\n\nLorsque les activités seront terminées, retournez à la marina et profitez d’un transfert confortable jusqu’à votre hôtel.\n\nQue vous recherchiez une dose d’adrénaline, un nouveau point de vue sur Hurghada ou simplement une activité amusante à partager avec votre famille et vos amis, cette expérience réunit trois activités nautiques agréables en une seule sortie.",
+        "description": "Découvrez Hurghada sous un tout nouvel angle grâce à une expérience palpitante de parachute ascensionnel et de sports nautiques au-dessus de la magnifique mer Rouge.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Une fois sur place, rencontrez l’équipage, recevez votre équipement de sécurité et préparez-vous pour le moment fort de l’expérience.\n\nMontez à bord du hors-bord et prenez le large. Lorsque le parachute prend le vent, vous vous élevez doucement au-dessus de la mer et profitez de magnifiques vues sur le littoral et les nuances de bleu qui s’étendent sur la mer Rouge. Que vous choisissiez de voler seul ou côte à côte avec un compagnon, l’expérience est mémorable et ne nécessite aucune expérience préalable.\n\nAprès votre retour à bord, prolongez les sensations avec une sortie amusante en bouée banane et une activité en bouée tractée sur l’eau. C’est une excellente façon de partager des moments de rire et d’ajouter encore plus d’action à votre journée en mer.\n\nLorsque les activités seront terminées, retournez à la marina et profitez d’un transfert confortable jusqu’à votre hôtel.\n\nQue vous recherchiez une dose d’adrénaline, un nouveau point de vue sur Hurghada ou simplement une activité amusante à partager avec votre famille et vos amis, cette expérience réunit trois activités nautiques agréables en une seule sortie.",
         "highlights": [
           "Profitez d’un vol palpitant en parachute ascensionnel à 30–40 mètres au-dessus de la mer Rouge",
           "Admirez de magnifiques vues aériennes sur le littoral de Hurghada et ses eaux turquoise",
@@ -20,27 +20,72 @@
           "Amusez-vous lors d’une sortie en bouée banane sur la mer",
           "Ajoutez encore plus de sensations avec une sortie en bouée tractée",
           "Aucune expérience préalable du parachute ascensionnel n’est nécessaire",
-          "Profitez de la prise en charge et du retour à l’hôtel dans un véhicule climatisé",
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
           "Vivez les sensations d’une ascension douce tractée par un hors-bord"
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel dans toute la zone de Hurghada",
-          "Transferts aller-retour dans un véhicule moderne et climatisé",
-          "Accès à la marina de Hurghada",
-          "Trajet en hors-bord jusqu’à la zone de parachute ascensionnel",
-          "Vol en parachute ascensionnel (environ 5 à 7 minutes dans les airs)",
-          "Sortie en bouée banane",
-          "Sortie en bouée tractée",
-          "Équipement de sécurité et gilet de sauvetage",
-          "Toutes les taxes et frais de service applicables"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transferts aller-retour dans un véhicule moderne et climatisé",
+            "sort_order": 2
+          },
+          {
+            "item": "Accès à la marina de Hurghada",
+            "sort_order": 3
+          },
+          {
+            "item": "Trajet en hors-bord jusqu’à la zone de parachute ascensionnel",
+            "sort_order": 4
+          },
+          {
+            "item": "Vol en parachute ascensionnel (environ 5 à 7 minutes dans les airs)",
+            "sort_order": 5
+          },
+          {
+            "item": "Sortie en bouée banane",
+            "sort_order": 6
+          },
+          {
+            "item": "Sortie en bouée tractée",
+            "sort_order": 7
+          },
+          {
+            "item": "Équipement de sécurité et gilet de sauvetage",
+            "sort_order": 8
+          },
+          {
+            "item": "Toutes les taxes et frais de service applicables",
+            "sort_order": 9
+          }
         ],
         "excluded": [
-          "Photos et vidéos de votre expérience",
-          "Sortie en jet boat (disponible en option)",
-          "Transferts depuis les hôtels de Makadi Bay, Sahl Hasheesh, El Gouna, Safaga et Soma Bay (des frais supplémentaires s’appliquent)",
-          "Nourriture et boissons",
-          "Pourboires et dépenses personnelles",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Photos et vidéos de votre expérience",
+            "sort_order": 1
+          },
+          {
+            "item": "Sortie en jet boat (disponible en option)",
+            "sort_order": 2
+          },
+          {
+            "item": "Transferts depuis les hôtels de Makadi Bay, Sahl Hasheesh, El Gouna, Safaga et Soma Bay (des frais supplémentaires s’appliquent)",
+            "sort_order": 3
+          },
+          {
+            "item": "Nourriture et boissons",
+            "sort_order": 4
+          },
+          {
+            "item": "Pourboires et dépenses personnelles",
+            "sort_order": 5
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 6
+          }
         ],
         "faqs": [],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
@@ -64,7 +109,7 @@
       "summary": "Ajoutez une touche d’aventure à vos vacances à Hurghada avec un safari dans le désert en quad ou en buggy. Parcourez les paysages sablonneux, profitez des magnifiques panoramas désertiques et visitez un village bédouin traditionnel. Complétez l’expérience par une balade mémorable à dos de chameau et découvrez l’hospitalité bédouine authentique. Choisissez un départ le matin ou au coucher du soleil.",
       "content": {
         "short_description": "Ajoutez une touche d’aventure à vos vacances à Hurghada avec un safari dans le désert en quad ou en buggy. Parcourez les paysages sablonneux, profitez des panoramas désertiques et visitez un village bédouin traditionnel. Complétez l’expérience par une balade à dos de chameau et découvrez l’hospitalité bédouine authentique. Choisissez un départ le matin ou au coucher du soleil.",
-        "description": "## Une aventure palpitante dans le désert au départ de Hurghada\n\nPréparez-vous à vivre une aventure inoubliable au-delà de la ville en explorant les fascinants paysages désertiques qui entourent Hurghada. Que vous préfériez une sortie tôt le matin ou la magnifique ambiance du coucher du soleil, ce safari associe sensations en plein air et découverte de la culture bédouine traditionnelle.\n\nVotre expérience commence par une prise en charge pratique à votre hôtel de Hurghada et un transfert jusqu’à la base du safari, où l’aventure débute.\n\n## Préparez-vous à votre randonnée dans le désert\n\nÀ votre arrivée, rencontrez l’équipe du safari et recevez un briefing de sécurité ainsi que des instructions sur la conduite du véhicule choisi. Une fois tout prêt, partez pour une randonnée palpitante à travers le désert.\n\nChoisissez entre un puissant quad ou un buggy, selon l’option sélectionnée. Suivez votre guide sur les itinéraires désignés et profitez des paysages ouverts, des pistes sablonneuses et des impressionnants panoramas désertiques.\n\nSelon l’itinéraire de safari sélectionné, votre parcours peut également inclure des sections le long du littoral, offrant un autre point de vue sur la région de la mer Rouge.\n\n## Découvrez l’hospitalité bédouine traditionnelle\n\nPendant votre aventure, visitez un village de style bédouin traditionnel et découvrez de plus près le mode de vie et les coutumes locales. Profitez d’une pause reposante, appréciez l’atmosphère accueillante et dégustez un thé ou un café bédouin traditionnel.\n\nVous aurez également la possibilité de faire une balade à dos de chameau, une façon mémorable de découvrir les déplacements traditionnels dans le désert et une belle occasion de prendre des photos de vacances.\n\n## Aventure matinale ou expérience au coucher du soleil\n\nRendez votre expérience encore plus spéciale en choisissant l’heure de départ qui vous convient le mieux.\n\nUn safari le matin est idéal pour profiter du désert à la fraîcheur de la journée, tandis qu’un départ au coucher du soleil offre de beaux paysages et une atmosphère particulière lorsque le soleil descend à l’horizon.\n\nAprès vos activités, retournez à la base du safari avant de profiter de votre transfert de retour à l’hôtel à Hurghada.\n\nQue vous voyagiez entre amis, en couple ou en famille, ce safari dans le désert est une excellente façon d’ajouter de l’aventure et une touche de culture locale à vos vacances.",
+        "description": "## Une aventure palpitante dans le désert au départ de Hurghada\n\nPréparez-vous à vivre une aventure inoubliable au-delà de la ville en explorant les fascinants paysages désertiques qui entourent Hurghada. Que vous préfériez une sortie tôt le matin ou la magnifique ambiance du coucher du soleil, ce safari associe sensations en plein air et découverte de la culture bédouine traditionnelle.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\n## Préparez-vous à votre randonnée dans le désert\n\nÀ votre arrivée, rencontrez l’équipe du safari et recevez un briefing de sécurité ainsi que des instructions sur la conduite du véhicule choisi. Une fois tout prêt, partez pour une randonnée palpitante à travers le désert.\n\nChoisissez entre un puissant quad ou un buggy, selon l’option sélectionnée. Suivez votre guide sur les itinéraires désignés et profitez des paysages ouverts, des pistes sablonneuses et des impressionnants panoramas désertiques.\n\nSelon l’itinéraire de safari sélectionné, votre parcours peut également inclure des sections le long du littoral, offrant un autre point de vue sur la région de la mer Rouge.\n\n## Découvrez l’hospitalité bédouine traditionnelle\n\nPendant votre aventure, visitez un village de style bédouin traditionnel et découvrez de plus près le mode de vie et les coutumes locales. Profitez d’une pause reposante, appréciez l’atmosphère accueillante et dégustez un thé ou un café bédouin traditionnel.\n\nVous aurez également la possibilité de faire une balade à dos de chameau, une façon mémorable de découvrir les déplacements traditionnels dans le désert et une belle occasion de prendre des photos de vacances.\n\n## Aventure matinale ou expérience au coucher du soleil\n\nRendez votre expérience encore plus spéciale en choisissant l’heure de départ qui vous convient le mieux.\n\nUn safari le matin est idéal pour profiter du désert à la fraîcheur de la journée, tandis qu’un départ au coucher du soleil offre de beaux paysages et une atmosphère particulière lorsque le soleil descend à l’horizon.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nQue vous voyagiez entre amis, en couple ou en famille, ce safari dans le désert est une excellente façon d’ajouter de l’aventure et une touche de culture locale à vos vacances.",
         "highlights": [
           "Vivez un safari palpitant dans le désert au départ de Hurghada",
           "Choisissez entre une aventure en quad ou en buggy",
@@ -74,27 +119,75 @@
           "Profitez d’une balade mémorable à dos de chameau",
           "Dégustez un thé ou un café bédouin traditionnel",
           "Choisissez un départ le matin ou au coucher du soleil",
-          "Profitez de la prise en charge et du retour à l’hôtel à Hurghada"
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel à Hurghada",
-          "Véhicule de transfert climatisé",
-          "Randonnée en quad ou en buggy (selon l’option sélectionnée)",
-          "Guide professionnel de safari",
-          "Briefing et consignes de sécurité",
-          "Casque de sécurité",
-          "Visite d’un village bédouin traditionnel",
-          "Balade à dos de chameau",
-          "Thé ou café bédouin traditionnel"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Véhicule de transfert climatisé",
+            "sort_order": 2
+          },
+          {
+            "item": "Randonnée en quad ou en buggy (selon l’option sélectionnée)",
+            "sort_order": 3
+          },
+          {
+            "item": "Guide professionnel de safari",
+            "sort_order": 4
+          },
+          {
+            "item": "Briefing et consignes de sécurité",
+            "sort_order": 5
+          },
+          {
+            "item": "Casque de sécurité",
+            "sort_order": 6
+          },
+          {
+            "item": "Visite d’un village bédouin traditionnel",
+            "sort_order": 7
+          },
+          {
+            "item": "Balade à dos de chameau",
+            "sort_order": 8
+          },
+          {
+            "item": "Thé ou café bédouin traditionnel",
+            "sort_order": 9
+          }
         ],
         "excluded": [
-          "Frais de safari en ville et taxes applicables, s’ils sont facturés séparément",
-          "Frais de transfert supplémentaires pour les hôtels situés en dehors du centre de Hurghada, le cas échéant",
-          "Lunettes de protection et foulards, sauf s’ils sont inclus dans l’option sélectionnée",
-          "Services de photographie et de vidéo professionnels",
-          "Dépenses personnelles",
-          "Pourboires",
-          "Tout service non mentionné dans les prestations incluses"
+          {
+            "item": "Frais de safari en ville et taxes applicables, s’ils sont facturés séparément",
+            "sort_order": 1
+          },
+          {
+            "item": "Frais de transfert supplémentaires pour les hôtels situés en dehors du centre de Hurghada, le cas échéant",
+            "sort_order": 2
+          },
+          {
+            "item": "Lunettes de protection et foulards, sauf s’ils sont inclus dans l’option sélectionnée",
+            "sort_order": 3
+          },
+          {
+            "item": "Services de photographie et de vidéo professionnels",
+            "sort_order": 4
+          },
+          {
+            "item": "Dépenses personnelles",
+            "sort_order": 5
+          },
+          {
+            "item": "Pourboires",
+            "sort_order": 6
+          },
+          {
+            "item": "Tout service non mentionné dans les prestations incluses",
+            "sort_order": 7
+          }
         ],
         "faqs": [],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
