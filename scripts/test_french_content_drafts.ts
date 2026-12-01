@@ -141,9 +141,11 @@ for (const source of staticSources) {
 }
 assert.equal(staticSources.length, 10, 'Home plus all nine fallback static pages are covered');
 assert.equal(records.length, 113, 'The full French review bundle contains every current source candidate');
-assert.equal(bundle.source_data_warnings?.length, 2, 'Only unresolved Valley of the Kings duration and pickup conflicts remain documented');
-assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'), 'Pickup flag and public pickup copy conflict is documented');
-assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'duration_type'), 'Duration category conflict is documented');
+assert.deepEqual(bundle.source_data_warnings, [], 'French tour source warnings are resolved against current production records');
+const luxor = records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+assert.equal(luxor.duration_type, 'Journée complète', 'French Luxor duration matches the current 10-hour source');
+assert.match(luxor.pickup_info, /prise en charge à l’hôtel/i, 'French Luxor pickup reflects the active included hotel mapping');
+assert.doesNotMatch(luxor.pickup_info, /aucune prise en charge/i, 'French Luxor draft does not retain the stale no-pickup claim');
 const correctedQuad = records.find((record) => record.entity_type === 'tour' && record.entity_key === '18375e31-b866-4f07-b3a8-c13b2a5c243b');
 assert.equal(correctedQuad.content.itinerary.length, 5, 'El Gouna quad safari has five corrected itinerary steps');
 assert.equal(correctedQuad.content.faqs.length, 0, 'Unrelated boat/snorkeling FAQs are removed from the desert quad safari');
