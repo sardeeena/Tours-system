@@ -1,0 +1,491 @@
+{
+  "locale": "it",
+  "status": "review-draft",
+  "source_project": "Awesome Adventure Tours",
+  "source_bundle": "translations/fr/all-content.review-draft.json",
+  "records": [
+    {
+      "entity_type": "tour",
+      "entity_key": "b3524f6e-ef5a-4585-ae5a-d6569e3a1468",
+      "locale": "it",
+      "translated_slug": "safari-nel-deserto-pomeridiano-montagne-eco-villaggio-beduino",
+      "title": "Safari pomeridiano nel deserto con le montagne dell’Eco e un villaggio beduino",
+      "summary": "Vivi un’avventura in quad da Sharm el-Sheikh attraverso il deserto del Sinai. Scopri le montagne dell’Eco e un villaggio beduino, assaggia il tè tradizionale e scegli, se lo desideri, un giro in cammello, la cena e uno spettacolo beduino.",
+      "seo_title": "Safari pomeridiano nel deserto con le montagne dell’Eco e un villaggio beduino | Awesome Adventure Tours",
+      "seo_description": "Vivi un’avventura in quad da Sharm el-Sheikh attraverso il deserto del Sinai. Scopri le montagne dell’Eco e un villaggio beduino, assaggia il tè tradizionale e scegli, se lo desideri, un giro in cammello, la cena e uno spettacolo beduino.",
+      "content": {
+        "title": "Safari pomeridiano nel deserto con le montagne dell’Eco e un villaggio beduino",
+        "short_description": "Vivi un’avventura in quad da Sharm el-Sheikh attraverso il deserto del Sinai. Scopri le montagne dell’Eco e un villaggio beduino, assaggia il tè tradizionale e scegli, se lo desideri, un giro in cammello, la cena e uno spettacolo beduino.",
+        "description": "Vivi un’avventura in quad da Sharm el-Sheikh attraverso il deserto del Sinai. Scopri le montagne dell’Eco e un villaggio beduino, assaggia il tè tradizionale e scegli, se lo desideri, un giro in cammello, la cena e uno spettacolo beduino."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "17e6cedc-b281-4528-a42b-35faee49ac57",
+      "locale": "it",
+      "translated_slug": "cairo-piramidi-sfinge-museo-egizio-da-sharm-el-sheikh",
+      "title": "Da Sharm el-Sheikh: escursione al Cairo con piramidi, Sfinge e Museo Egizio",
+      "summary": "Parti da Sharm el-Sheikh per un’indimenticabile giornata al Cairo. Ammira le piramidi di Giza e la Grande Sfinge ed esplora i tesori del Museo Egizio con un egittologo qualificato. Pranzo e trasferimenti dall’hotel inclusi.",
+      "seo_title": "Da Sharm el-Sheikh: escursione al Cairo con piramidi, Sfinge e Museo Egizio | Awesome Adventure Tours",
+      "seo_description": "Parti da Sharm el-Sheikh per un’indimenticabile giornata al Cairo. Ammira le piramidi di Giza e la Grande Sfinge ed esplora i tesori del Museo Egizio con un egittologo qualificato. Pranzo e trasferimenti dall’hotel inclusi.",
+      "content": {
+        "title": "Da Sharm el-Sheikh: escursione al Cairo con piramidi, Sfinge e Museo Egizio",
+        "short_description": "Parti da Sharm el-Sheikh per un’indimenticabile giornata al Cairo. Ammira le piramidi di Giza e la Grande Sfinge ed esplora i tesori del Museo Egizio con un egittologo qualificato. Pranzo e trasferimenti dall’hotel inclusi.",
+        "description": "Parti da Sharm el-Sheikh per un’indimenticabile giornata al Cairo. Ammira le piramidi di Giza e la Grande Sfinge ed esplora i tesori del Museo Egizio con un egittologo qualificato. Pranzo e trasferimenti dall’hotel inclusi."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "18375e31-b866-4f07-b3a8-c13b2a5c243b",
+      "locale": "it",
+      "translated_slug": "el-gouna-safari-quad-deserto-villaggio-beduino-cammello",
+      "title": "El Gouna: safari in quad nel deserto, villaggio beduino e giro in cammello",
+      "summary": "Lascia il resort e scopri il lato selvaggio del deserto egiziano con un’avventura in quad da El Gouna. Attraversa sentieri sabbiosi con i monti del Mar Rosso sullo sfondo, visita un villaggio beduino tradizionale, gusta il tè beduino e fai un breve giro in cammello. Trasferimenti dall’hotel e guida professionale inclusi.",
+      "seo_title": "El Gouna: safari in quad nel deserto, villaggio beduino e giro in cammello | Awesome Adventure Tours",
+      "seo_description": "Lascia il resort e scopri il lato selvaggio del deserto egiziano con un’avventura in quad da El Gouna. Attraversa sentieri sabbiosi con i monti del Mar Rosso sullo sfondo, visita un villaggio beduino tradizionale, gusta il tè beduino e fai un breve giro in cammello. Trasferimenti dall’hotel e guida professionale inclusi.",
+      "content": {
+        "title": "El Gouna: safari in quad nel deserto, villaggio beduino e giro in cammello",
+        "short_description": "Lascia il resort e scopri il lato selvaggio del deserto egiziano con un’avventura in quad da El Gouna. Attraversa sentieri sabbiosi con i monti del Mar Rosso sullo sfondo, visita un villaggio beduino tradizionale, gusta il tè beduino e fai un breve giro in cammello. Trasferimenti dall’hotel e guida professionale inclusi.",
+        "description": "Lascia il resort e scopri il lato selvaggio del deserto egiziano con un’avventura in quad da El Gouna. Attraversa sentieri sabbiosi con i monti del Mar Rosso sullo sfondo, visita un villaggio beduino tradizionale, gusta il tè beduino e fai un breve giro in cammello. Trasferimenti dall’hotel e guida professionale inclusi."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "5a15257b-d664-4957-be77-c2cb87bd174a",
+      "locale": "it",
+      "translated_slug": "el-gouna-safari-jeep-deserto-cena-barbecue-stelle",
+      "title": "El Gouna: safari in jeep nel deserto, cena barbecue e osservazione delle stelle",
+      "summary": "Allontanati dalle luci di El Gouna per trascorrere una serata indimenticabile nel deserto egiziano. Parti per un safari in jeep 4x4 tra i monti del Mar Rosso, ammira il tramonto e scopri l’ospitalità beduina durante una cena barbecue. Dopo il tramonto osserva stelle e pianeti con un telescopio professionale e una guida esperta di astronomia.",
+      "seo_title": "El Gouna: safari in jeep nel deserto, cena barbecue e osservazione delle stelle | Awesome Adventure Tours",
+      "seo_description": "Allontanati dalle luci di El Gouna per trascorrere una serata indimenticabile nel deserto egiziano. Parti per un safari in jeep 4x4 tra i monti del Mar Rosso, ammira il tramonto e scopri l’ospitalità beduina durante una cena barbecue. Dopo il tramonto osserva stelle e pianeti con un telescopio professionale e una guida esperta di astronomia.",
+      "content": {
+        "title": "El Gouna: safari in jeep nel deserto, cena barbecue e osservazione delle stelle",
+        "short_description": "Allontanati dalle luci di El Gouna per trascorrere una serata indimenticabile nel deserto egiziano. Parti per un safari in jeep 4x4 tra i monti del Mar Rosso, ammira il tramonto e scopri l’ospitalità beduina durante una cena barbecue. Dopo il tramonto osserva stelle e pianeti con un telescopio professionale e una guida esperta di astronomia.",
+        "description": "Allontanati dalle luci di El Gouna per trascorrere una serata indimenticabile nel deserto egiziano. Parti per un safari in jeep 4x4 tra i monti del Mar Rosso, ammira il tramonto e scopri l’ospitalità beduina durante una cena barbecue. Dopo il tramonto osserva stelle e pianeti con un telescopio professionale e una guida esperta di astronomia."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "cda285d8-1119-4118-bb73-3a3c433f8daf",
+      "locale": "it",
+      "translated_slug": "hurghada-luxor-karnak-valle-dei-re-escursione-giornaliera",
+      "title": "Da Hurghada: escursione a Luxor, tempio di Karnak e Valle dei Re",
+      "summary": "Fai un viaggio nel tempo con un’escursione di un’intera giornata da Hurghada a Luxor. Esplora il maestoso tempio di Karnak, scopri le tombe reali della Valle dei Re e ammira il tempio della regina Hatshepsut, scavato nelle scogliere di Deir el-Bahari. La visita include spiegazioni di un egittologo, pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+      "seo_title": "Da Hurghada: escursione a Luxor, tempio di Karnak e Valle dei Re | Awesome Adventure Tours",
+      "seo_description": "Fai un viaggio nel tempo con un’escursione di un’intera giornata da Hurghada a Luxor. Esplora il maestoso tempio di Karnak, scopri le tombe reali della Valle dei Re e ammira il tempio della regina Hatshepsut, scavato nelle scogliere di Deir el-Bahari. La visita include spiegazioni di un egittologo, pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+      "content": {
+        "title": "Da Hurghada: escursione a Luxor, tempio di Karnak e Valle dei Re",
+        "short_description": "Fai un viaggio nel tempo con un’escursione di un’intera giornata da Hurghada a Luxor. Esplora il maestoso tempio di Karnak, scopri le tombe reali della Valle dei Re e ammira il tempio della regina Hatshepsut, scavato nelle scogliere di Deir el-Bahari. La visita include spiegazioni di un egittologo, pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+        "description": "Fai un viaggio nel tempo con un’escursione di un’intera giornata da Hurghada a Luxor. Esplora il maestoso tempio di Karnak, scopri le tombe reali della Valle dei Re e ammira il tempio della regina Hatshepsut, scavato nelle scogliere di Deir el-Bahari. La visita include spiegazioni di un egittologo, pranzo tradizionale egiziano e comodi trasferimenti dall’hotel."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "e604bc06-6f15-4e4b-a3d9-a3b1acbfb36d",
+      "locale": "it",
+      "translated_slug": "sharm-white-island-ras-mohammed-snorkeling-barca",
+      "title": "Da Sharm el-Sheikh: snorkeling a White Island e Ras Mohammed",
+      "summary": "Scopri una splendida escursione in barca sul Mar Rosso verso il Parco Nazionale di Ras Mohammed e White Island. Goditi due soste per lo snorkeling, acque cristalline e la possibilità di scegliere tra un’immersione introduttiva o un’immersione professionale. Pranzo a buffet e bevande a bordo inclusi.",
+      "seo_title": "Da Sharm el-Sheikh: snorkeling a White Island e Ras Mohammed | Awesome Adventure Tours",
+      "seo_description": "Scopri una splendida escursione in barca sul Mar Rosso verso il Parco Nazionale di Ras Mohammed e White Island. Goditi due soste per lo snorkeling, acque cristalline e la possibilità di scegliere tra un’immersione introduttiva o un’immersione professionale. Pranzo a buffet e bevande a bordo inclusi.",
+      "content": {
+        "title": "Da Sharm el-Sheikh: snorkeling a White Island e Ras Mohammed",
+        "short_description": "Scopri una splendida escursione in barca sul Mar Rosso verso il Parco Nazionale di Ras Mohammed e White Island. Goditi due soste per lo snorkeling, acque cristalline e la possibilità di scegliere tra un’immersione introduttiva o un’immersione professionale. Pranzo a buffet e bevande a bordo inclusi.",
+        "description": "Scopri una splendida escursione in barca sul Mar Rosso verso il Parco Nazionale di Ras Mohammed e White Island. Goditi due soste per lo snorkeling, acque cristalline e la possibilità di scegliere tra un’immersione introduttiva o un’immersione professionale. Pranzo a buffet e bevande a bordo inclusi."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "1ecd1710-72ff-4903-a88c-bc301b5b2d7f",
+      "locale": "it",
+      "translated_slug": "isola-giftun-orange-bay-yacht-snorkeling-pranzo",
+      "title": "Isola di Giftun e Orange Bay: escursione in yacht con snorkeling e pranzo",
+      "summary": "Trascorri una splendida giornata sul Mar Rosso con un’escursione in yacht da Hurghada verso Orange Bay e l’isola di Giftun. Esplora le barriere coralline durante due soste per lo snorkeling, rilassati su una magnifica spiaggia di sabbia bianca e gusta un pranzo a buffet con bevande rinfrescanti a bordo.",
+      "seo_title": "Isola di Giftun e Orange Bay: escursione in yacht con snorkeling e pranzo | Awesome Adventure Tours",
+      "seo_description": "Trascorri una splendida giornata sul Mar Rosso con un’escursione in yacht da Hurghada verso Orange Bay e l’isola di Giftun. Esplora le barriere coralline durante due soste per lo snorkeling, rilassati su una magnifica spiaggia di sabbia bianca e gusta un pranzo a buffet con bevande rinfrescanti a bordo.",
+      "content": {
+        "title": "Isola di Giftun e Orange Bay: escursione in yacht con snorkeling e pranzo",
+        "short_description": "Trascorri una splendida giornata sul Mar Rosso con un’escursione in yacht da Hurghada verso Orange Bay e l’isola di Giftun. Esplora le barriere coralline durante due soste per lo snorkeling, rilassati su una magnifica spiaggia di sabbia bianca e gusta un pranzo a buffet con bevande rinfrescanti a bordo.",
+        "description": "Trascorri una splendida giornata sul Mar Rosso con un’escursione in yacht da Hurghada verso Orange Bay e l’isola di Giftun. Esplora le barriere coralline durante due soste per lo snorkeling, rilassati su una magnifica spiaggia di sabbia bianca e gusta un pranzo a buffet con bevande rinfrescanti a bordo."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "b2303c4d-0803-4526-9246-31a19b8901c3",
+      "locale": "it",
+      "translated_slug": "grande-museo-egizio-visita-guidata-biglietto",
+      "title": "Grande Museo Egizio: visita guidata con biglietto d’ingresso",
+      "summary": "Scopri le meraviglie dell’antico Egitto con una visita guidata al Grande Museo Egizio del Cairo. Ammira la statua colossale di Ramses II, percorri la magnifica Grande Scalinata e approfondisci la storia di Tutankhamon con un egittologo professionista. Puoi incontrare la guida direttamente al museo oppure scegliere il trasferimento dal tuo hotel al Cairo o a Giza.",
+      "seo_title": "Grande Museo Egizio: visita guidata con biglietto d’ingresso | Awesome Adventure Tours",
+      "seo_description": "Scopri le meraviglie dell’antico Egitto con una visita guidata al Grande Museo Egizio del Cairo. Ammira la statua colossale di Ramses II, percorri la magnifica Grande Scalinata e approfondisci la storia di Tutankhamon con un egittologo professionista. Puoi incontrare la guida direttamente al museo oppure scegliere il trasferimento dal tuo hotel al Cairo o a Giza.",
+      "content": {
+        "title": "Grande Museo Egizio: visita guidata con biglietto d’ingresso",
+        "short_description": "Scopri le meraviglie dell’antico Egitto con una visita guidata al Grande Museo Egizio del Cairo. Ammira la statua colossale di Ramses II, percorri la magnifica Grande Scalinata e approfondisci la storia di Tutankhamon con un egittologo professionista. Puoi incontrare la guida direttamente al museo oppure scegliere il trasferimento dal tuo hotel al Cairo o a Giza.",
+        "description": "Scopri le meraviglie dell’antico Egitto con una visita guidata al Grande Museo Egizio del Cairo. Ammira la statua colossale di Ramses II, percorri la magnifica Grande Scalinata e approfondisci la storia di Tutankhamon con un egittologo professionista. Puoi incontrare la guida direttamente al museo oppure scegliere il trasferimento dal tuo hotel al Cairo o a Giza."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "87f5ab47-2499-4511-9a68-39a279e5bb85",
+      "locale": "it",
+      "translated_slug": "aeroporto-hurghada-trasferimento-privato-arrivo-hotel",
+      "title": "Aeroporto di Hurghada: trasferimento privato all’hotel",
+      "summary": "Inizia la tua vacanza a Hurghada senza stress con un trasferimento privato dall’aeroporto. L’autista ti aspetterà nella sala arrivi con un cartello con il tuo nome e ti accompagnerà direttamente in hotel a bordo di un veicolo moderno e climatizzato. Servizio disponibile 24 ore su 24, senza altri passeggeri né attese per i taxi.",
+      "seo_title": "Aeroporto di Hurghada: trasferimento privato all’hotel | Awesome Adventure Tours",
+      "seo_description": "Inizia la tua vacanza a Hurghada senza stress con un trasferimento privato dall’aeroporto. L’autista ti aspetterà nella sala arrivi con un cartello con il tuo nome e ti accompagnerà direttamente in hotel a bordo di un veicolo moderno e climatizzato. Servizio disponibile 24 ore su 24, senza altri passeggeri né attese per i taxi.",
+      "content": {
+        "title": "Aeroporto di Hurghada: trasferimento privato all’hotel",
+        "short_description": "Inizia la tua vacanza a Hurghada senza stress con un trasferimento privato dall’aeroporto. L’autista ti aspetterà nella sala arrivi con un cartello con il tuo nome e ti accompagnerà direttamente in hotel a bordo di un veicolo moderno e climatizzato. Servizio disponibile 24 ore su 24, senza altri passeggeri né attese per i taxi.",
+        "description": "Inizia la tua vacanza a Hurghada senza stress con un trasferimento privato dall’aeroporto. L’autista ti aspetterà nella sala arrivi con un cartello con il tuo nome e ti accompagnerà direttamente in hotel a bordo di un veicolo moderno e climatizzato. Servizio disponibile 24 ore su 24, senza altri passeggeri né attese per i taxi."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "a66d28fb-505c-4cf6-b326-c47bbabe2624",
+      "locale": "it",
+      "translated_slug": "hurghada-safari-quad-deserto-cammello-villaggio-beduino",
+      "title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino",
+      "summary": "Scopri il lato avventuroso di Hurghada con un emozionante tour in quad tra gli splendidi paesaggi del deserto. Segui l’istruttore professionista sui sentieri di sabbia dorata, visita un villaggio beduino tradizionale e goditi un rilassante giro in cammello. Fai una pausa con un autentico tè alle erbe e scopri la calorosa ospitalità del deserto. Scegli una partenza al mattino, al pomeriggio o al tramonto.",
+      "seo_title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino | Awesome Adventure Tours",
+      "seo_description": "Scopri il lato avventuroso di Hurghada con un emozionante tour in quad tra gli splendidi paesaggi del deserto. Segui l’istruttore professionista sui sentieri di sabbia dorata, visita un villaggio beduino tradizionale e goditi un rilassante giro in cammello. Fai una pausa con un autentico tè alle erbe e scopri la calorosa ospitalità del deserto. Scegli una partenza al mattino, al pomeriggio o al tramonto.",
+      "content": {
+        "title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino",
+        "short_description": "Scopri il lato avventuroso di Hurghada con un emozionante tour in quad tra gli splendidi paesaggi del deserto. Segui l’istruttore professionista sui sentieri di sabbia dorata, visita un villaggio beduino tradizionale e goditi un rilassante giro in cammello. Fai una pausa con un autentico tè alle erbe e scopri la calorosa ospitalità del deserto. Scegli una partenza al mattino, al pomeriggio o al tramonto.",
+        "description": "Scopri il lato avventuroso di Hurghada con un emozionante tour in quad tra gli splendidi paesaggi del deserto. Segui l’istruttore professionista sui sentieri di sabbia dorata, visita un villaggio beduino tradizionale e goditi un rilassante giro in cammello. Fai una pausa con un autentico tè alle erbe e scopri la calorosa ospitalità del deserto. Scegli una partenza al mattino, al pomeriggio o al tramonto."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "8737c07b-794e-4189-a7d3-401fd9c8c02b",
+      "locale": "it",
+      "translated_slug": "hurghada-safari-deserto-stelle-jeep-cena-beduina-telescopio",
+      "title": "Hurghada: safari nel deserto e osservazione delle stelle con jeep e cena beduina",
+      "summary": "Lascia alle spalle le luci della città e scopri la magia del deserto egiziano durante una serata indimenticabile da Hurghada. Partecipa a un emozionante tour in jeep fuoristrada, scopri l’ospitalità beduina, fai un giro in cammello e ammira il tramonto nel deserto. Concludi la serata con una gustosa cena e un’affascinante osservazione delle stelle al telescopio insieme a un esperto di astronomia.",
+      "seo_title": "Hurghada: safari nel deserto e osservazione delle stelle con jeep e cena beduina | Awesome Adventure Tours",
+      "seo_description": "Lascia alle spalle le luci della città e scopri la magia del deserto egiziano durante una serata indimenticabile da Hurghada. Partecipa a un emozionante tour in jeep fuoristrada, scopri l’ospitalità beduina, fai un giro in cammello e ammira il tramonto nel deserto. Concludi la serata con una gustosa cena e un’affascinante osservazione delle stelle al telescopio insieme a un esperto di astronomia.",
+      "content": {
+        "title": "Hurghada: safari nel deserto e osservazione delle stelle con jeep e cena beduina",
+        "short_description": "Lascia alle spalle le luci della città e scopri la magia del deserto egiziano durante una serata indimenticabile da Hurghada. Partecipa a un emozionante tour in jeep fuoristrada, scopri l’ospitalità beduina, fai un giro in cammello e ammira il tramonto nel deserto. Concludi la serata con una gustosa cena e un’affascinante osservazione delle stelle al telescopio insieme a un esperto di astronomia.",
+        "description": "Lascia alle spalle le luci della città e scopri la magia del deserto egiziano durante una serata indimenticabile da Hurghada. Partecipa a un emozionante tour in jeep fuoristrada, scopri l’ospitalità beduina, fai un giro in cammello e ammira il tramonto nel deserto. Concludi la serata con una gustosa cena e un’affascinante osservazione delle stelle al telescopio insieme a un esperto di astronomia."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "59b8ecbd-a2a7-4cbf-bbef-dc6f4f1374be",
+      "locale": "it",
+      "translated_slug": "hurghada-avvistamento-delfini-snorkeling-barca",
+      "title": "Hurghada: avvistamento dei delfini e snorkeling in barca",
+      "summary": "Trascorri una giornata sul Mar Rosso alla ricerca dei delfini selvatici, esplora colorate barriere coralline e gusta un pranzo preparato al momento a bordo.",
+      "seo_title": "Hurghada: avvistamento dei delfini e snorkeling in barca | Awesome Adventure Tours",
+      "seo_description": "Trascorri una giornata sul Mar Rosso alla ricerca dei delfini selvatici, esplora colorate barriere coralline e gusta un pranzo preparato al momento a bordo.",
+      "content": {
+        "title": "Hurghada: avvistamento dei delfini e snorkeling in barca",
+        "short_description": "Trascorri una giornata sul Mar Rosso alla ricerca dei delfini selvatici, esplora colorate barriere coralline e gusta un pranzo preparato al momento a bordo.",
+        "description": "Trascorri una giornata sul Mar Rosso alla ricerca dei delfini selvatici, esplora colorate barriere coralline e gusta un pranzo preparato al momento a bordo."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "e2019bda-5664-4dd3-ac21-a38c2fd95c9f",
+      "locale": "it",
+      "translated_slug": "hurghada-parasailing-banana-boat-prelievo-hotel",
+      "title": "Hurghada: parasailing e banana boat con prelievo in hotel",
+      "summary": "Vola sopra le acque scintillanti del Mar Rosso con un’emozionante esperienza di parasailing, poi divertiti con giri in banana boat e ciambella trainata. Ideale anche per principianti, questa esperienza di sport acquatici include il comodo prelievo e rientro in hotel a Hurghada.",
+      "seo_title": "Hurghada: parasailing e banana boat con prelievo in hotel | Awesome Adventure Tours",
+      "seo_description": "Vola sopra le acque scintillanti del Mar Rosso con un’emozionante esperienza di parasailing, poi divertiti con giri in banana boat e ciambella trainata. Ideale anche per principianti, questa esperienza di sport acquatici include il comodo prelievo e rientro in hotel a Hurghada.",
+      "content": {
+        "title": "Hurghada: parasailing e banana boat con prelievo in hotel",
+        "short_description": "Vola sopra le acque scintillanti del Mar Rosso con un’emozionante esperienza di parasailing, poi divertiti con giri in banana boat e ciambella trainata. Ideale anche per principianti, questa esperienza di sport acquatici include il comodo prelievo e rientro in hotel a Hurghada.",
+        "description": "Vola sopra le acque scintillanti del Mar Rosso con un’emozionante esperienza di parasailing, poi divertiti con giri in banana boat e ciambella trainata. Ideale anche per principianti, questa esperienza di sport acquatici include il comodo prelievo e rientro in hotel a Hurghada."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "0bf0a28b-b49e-4c3e-a076-6d5eb53e8c7d",
+      "locale": "it",
+      "translated_slug": "hurghada-safari-quad-deserto-cammello-villaggio",
+      "title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino",
+      "summary": "Aggiungi un tocco di avventura alla tua vacanza a Hurghada con un safari nel deserto in quad o buggy. Attraversa paesaggi sabbiosi, ammira gli splendidi panorami e visita un villaggio beduino tradizionale. Completa l’esperienza con un giro in cammello e scopri l’autentica ospitalità beduina. Scegli una partenza al mattino o al tramonto.",
+      "seo_title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino | Awesome Adventure Tours",
+      "seo_description": "Aggiungi un tocco di avventura alla tua vacanza a Hurghada con un safari nel deserto in quad o buggy. Attraversa paesaggi sabbiosi, ammira gli splendidi panorami e visita un villaggio beduino tradizionale. Completa l’esperienza con un giro in cammello e scopri l’autentica ospitalità beduina. Scegli una partenza al mattino o al tramonto.",
+      "content": {
+        "title": "Hurghada: safari in quad nel deserto, giro in cammello e villaggio beduino",
+        "short_description": "Aggiungi un tocco di avventura alla tua vacanza a Hurghada con un safari nel deserto in quad o buggy. Attraversa paesaggi sabbiosi, ammira gli splendidi panorami e visita un villaggio beduino tradizionale. Completa l’esperienza con un giro in cammello e scopri l’autentica ospitalità beduina. Scegli una partenza al mattino o al tramonto.",
+        "description": "Aggiungi un tocco di avventura alla tua vacanza a Hurghada con un safari nel deserto in quad o buggy. Attraversa paesaggi sabbiosi, ammira gli splendidi panorami e visita un villaggio beduino tradizionale. Completa l’esperienza con un giro in cammello e scopri l’autentica ospitalità beduina. Scegli una partenza al mattino o al tramonto."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "2c8dd759-1674-46d2-b550-2225ed61133c",
+      "locale": "it",
+      "translated_slug": "hurghada-yacht-isola-hula-hula-snorkeling-pranzo",
+      "title": "Hurghada: escursione in yacht all’isola Hula Hula con snorkeling e pranzo",
+      "summary": "Trascorri una splendida giornata alla scoperta del Mar Rosso con una rilassante escursione in yacht verso l’isola Hula Hula. Goditi due soste per lo snorkeling tra barriere coralline colorate, rilassati sulla magnifica spiaggia sabbiosa dell’isola e prendi il sole nelle acque cristalline. Un gustoso pranzo a buffet, bevande rinfrescanti e comodi trasferimenti dall’hotel completano questa indimenticabile esperienza da Hurghada.",
+      "seo_title": "Hurghada: escursione in yacht all’isola Hula Hula con snorkeling e pranzo | Awesome Adventure Tours",
+      "seo_description": "Trascorri una splendida giornata alla scoperta del Mar Rosso con una rilassante escursione in yacht verso l’isola Hula Hula. Goditi due soste per lo snorkeling tra barriere coralline colorate, rilassati sulla magnifica spiaggia sabbiosa dell’isola e prendi il sole nelle acque cristalline. Un gustoso pranzo a buffet, bevande rinfrescanti e comodi trasferimenti dall’hotel completano questa indimenticabile esperienza da Hurghada.",
+      "content": {
+        "title": "Hurghada: escursione in yacht all’isola Hula Hula con snorkeling e pranzo",
+        "short_description": "Trascorri una splendida giornata alla scoperta del Mar Rosso con una rilassante escursione in yacht verso l’isola Hula Hula. Goditi due soste per lo snorkeling tra barriere coralline colorate, rilassati sulla magnifica spiaggia sabbiosa dell’isola e prendi il sole nelle acque cristalline. Un gustoso pranzo a buffet, bevande rinfrescanti e comodi trasferimenti dall’hotel completano questa indimenticabile esperienza da Hurghada.",
+        "description": "Trascorri una splendida giornata alla scoperta del Mar Rosso con una rilassante escursione in yacht verso l’isola Hula Hula. Goditi due soste per lo snorkeling tra barriere coralline colorate, rilassati sulla magnifica spiaggia sabbiosa dell’isola e prendi il sole nelle acque cristalline. Un gustoso pranzo a buffet, bevande rinfrescanti e comodi trasferimenti dall’hotel completano questa indimenticabile esperienza da Hurghada."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "fb31d1b8-e3ed-4596-afd3-3adc5241111c",
+      "locale": "it",
+      "translated_slug": "monte-sinai-alba-monastero-santa-caterina-da-sharm",
+      "title": "Da Sharm el-Sheikh: escursione all’alba sul Monte Sinai e al monastero di Santa Caterina",
+      "summary": "Parti da Sharm el-Sheikh per un’indimenticabile avventura notturna. Sali sul Monte Sinai sotto un cielo stellato, raggiungi la vetta in tempo per ammirare uno spettacolare sorgere del sole e visita lo storico monastero di Santa Caterina ai piedi della montagna.",
+      "seo_title": "Da Sharm el-Sheikh: escursione all’alba sul Monte Sinai e al monastero di Santa Caterina | Awesome Adventure Tours",
+      "seo_description": "Parti da Sharm el-Sheikh per un’indimenticabile avventura notturna. Sali sul Monte Sinai sotto un cielo stellato, raggiungi la vetta in tempo per ammirare uno spettacolare sorgere del sole e visita lo storico monastero di Santa Caterina ai piedi della montagna.",
+      "content": {
+        "title": "Da Sharm el-Sheikh: escursione all’alba sul Monte Sinai e al monastero di Santa Caterina",
+        "short_description": "Parti da Sharm el-Sheikh per un’indimenticabile avventura notturna. Sali sul Monte Sinai sotto un cielo stellato, raggiungi la vetta in tempo per ammirare uno spettacolare sorgere del sole e visita lo storico monastero di Santa Caterina ai piedi della montagna.",
+        "description": "Parti da Sharm el-Sheikh per un’indimenticabile avventura notturna. Sali sul Monte Sinai sotto un cielo stellato, raggiungi la vetta in tempo per ammirare uno spettacolare sorgere del sole e visita lo storico monastero di Santa Caterina ai piedi della montagna."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "cc09c496-09f9-4036-aa69-fe5f20208a3d",
+      "locale": "it",
+      "translated_slug": "vecchio-cairo-tour-privato-patrimonio-islamico-copto-pranzo",
+      "title": "Vecchio Cairo: tour privato di un giorno tra patrimonio islamico e copto con pranzo",
+      "summary": "Scopri l’affascinante storia del Vecchio Cairo con un tour privato dedicato al patrimonio islamico e copto della città. Esplora l’imponente Cittadella di Saladino, ammira l’architettura delle moschee storiche, visita antiche chiese copte e passeggia tra le vivaci vie del bazar Khan el-Khalili. Ascolta la storia dei monumenti dal tuo egittologo professionista e goditi un pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+      "seo_title": "Vecchio Cairo: tour privato di un giorno tra patrimonio islamico e copto con pranzo | Awesome Adventure Tours",
+      "seo_description": "Scopri l’affascinante storia del Vecchio Cairo con un tour privato dedicato al patrimonio islamico e copto della città. Esplora l’imponente Cittadella di Saladino, ammira l’architettura delle moschee storiche, visita antiche chiese copte e passeggia tra le vivaci vie del bazar Khan el-Khalili. Ascolta la storia dei monumenti dal tuo egittologo professionista e goditi un pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+      "content": {
+        "title": "Vecchio Cairo: tour privato di un giorno tra patrimonio islamico e copto con pranzo",
+        "short_description": "Scopri l’affascinante storia del Vecchio Cairo con un tour privato dedicato al patrimonio islamico e copto della città. Esplora l’imponente Cittadella di Saladino, ammira l’architettura delle moschee storiche, visita antiche chiese copte e passeggia tra le vivaci vie del bazar Khan el-Khalili. Ascolta la storia dei monumenti dal tuo egittologo professionista e goditi un pranzo tradizionale egiziano e comodi trasferimenti dall’hotel.",
+        "description": "Scopri l’affascinante storia del Vecchio Cairo con un tour privato dedicato al patrimonio islamico e copto della città. Esplora l’imponente Cittadella di Saladino, ammira l’architettura delle moschee storiche, visita antiche chiese copte e passeggia tra le vivaci vie del bazar Khan el-Khalili. Ascolta la storia dei monumenti dal tuo egittologo professionista e goditi un pranzo tradizionale egiziano e comodi trasferimenti dall’hotel."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "d55aaf3f-582c-4207-b7dc-ee67f92a3677",
+      "locale": "it",
+      "translated_slug": "orange-bay-escursione-barca-da-hurghada",
+      "title": "Escursione in barca a Orange Bay da Hurghada",
+      "summary": "Trascorri una splendida giornata a Orange Bay, dove acque turchesi, spiagge di sabbia fine e barriere coralline colorate offrono una fuga perfetta dalla routine quotidiana.",
+      "seo_title": "Escursione in barca a Orange Bay da Hurghada | Awesome Adventure Tours",
+      "seo_description": "Trascorri una splendida giornata a Orange Bay, dove acque turchesi, spiagge di sabbia fine e barriere coralline colorate offrono una fuga perfetta dalla routine quotidiana.",
+      "content": {
+        "title": "Escursione in barca a Orange Bay da Hurghada",
+        "short_description": "Trascorri una splendida giornata a Orange Bay, dove acque turchesi, spiagge di sabbia fine e barriere coralline colorate offrono una fuga perfetta dalla routine quotidiana.",
+        "description": "Trascorri una splendida giornata a Orange Bay, dove acque turchesi, spiagge di sabbia fine e barriere coralline colorate offrono una fuga perfetta dalla routine quotidiana."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "686495d5-66bc-4e21-961f-fa26c1f917e7",
+      "locale": "it",
+      "translated_slug": "ras-mohammed-white-island-immersioni-snorkeling-barca",
+      "title": "Ras Mohammed e White Island: escursione in barca con immersioni e snorkeling",
+      "summary": "Scopri lo spettacolare mondo sottomarino del Mar Rosso durante un’escursione in barca di un’intera giornata al Parco Nazionale di Ras Mohammed e a White Island. Goditi due soste per lo snorkeling, rilassati sulla splendida White Island e scegli tra un’immersione introduttiva o un’immersione professionale. A bordo vengono serviti un gustoso pranzo a buffet e bevande rinfrescanti.",
+      "seo_title": "Ras Mohammed e White Island: escursione in barca con immersioni e snorkeling | Awesome Adventure Tours",
+      "seo_description": "Scopri lo spettacolare mondo sottomarino del Mar Rosso durante un’escursione in barca di un’intera giornata al Parco Nazionale di Ras Mohammed e a White Island. Goditi due soste per lo snorkeling, rilassati sulla splendida White Island e scegli tra un’immersione introduttiva o un’immersione professionale. A bordo vengono serviti un gustoso pranzo a buffet e bevande rinfrescanti.",
+      "content": {
+        "title": "Ras Mohammed e White Island: escursione in barca con immersioni e snorkeling",
+        "short_description": "Scopri lo spettacolare mondo sottomarino del Mar Rosso durante un’escursione in barca di un’intera giornata al Parco Nazionale di Ras Mohammed e a White Island. Goditi due soste per lo snorkeling, rilassati sulla splendida White Island e scegli tra un’immersione introduttiva o un’immersione professionale. A bordo vengono serviti un gustoso pranzo a buffet e bevande rinfrescanti.",
+        "description": "Scopri lo spettacolare mondo sottomarino del Mar Rosso durante un’escursione in barca di un’intera giornata al Parco Nazionale di Ras Mohammed e a White Island. Goditi due soste per lo snorkeling, rilassati sulla splendida White Island e scegli tra un’immersione introduttiva o un’immersione professionale. A bordo vengono serviti un gustoso pranzo a buffet e bevande rinfrescanti."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "86f2d93f-33bf-420a-88a5-4c6035ae05ba",
+      "locale": "it",
+      "translated_slug": "sharm-el-sheikh-tour-privato-citta-mercato-moschea-cattedrale",
+      "title": "Sharm el-Sheikh: tour privato della città tra mercato antico, moschea e cattedrale",
+      "summary": "Scopri un volto diverso di Sharm el-Sheikh con un tour privato tra cultura locale, architettura suggestiva e vivaci vie dello shopping. Visita l’imponente moschea Al Sahaba, ammira gli affreschi colorati della Cattedrale Celeste, goditi i panorami sul Mar Rosso e prenditi del tempo libero nel famoso mercato antico. Viaggia comodamente con una guida privata e un veicolo climatizzato, con soste facoltative al Farsha Café, a SOHO Square o al Museo di Sharm el-Sheikh.",
+      "seo_title": "Sharm el-Sheikh: tour privato della città tra mercato antico, moschea e cattedrale | Awesome Adventure Tours",
+      "seo_description": "Scopri un volto diverso di Sharm el-Sheikh con un tour privato tra cultura locale, architettura suggestiva e vivaci vie dello shopping. Visita l’imponente moschea Al Sahaba, ammira gli affreschi colorati della Cattedrale Celeste, goditi i panorami sul Mar Rosso e prenditi del tempo libero nel famoso mercato antico. Viaggia comodamente con una guida privata e un veicolo climatizzato, con soste facoltative al Farsha Café, a SOHO Square o al Museo di Sharm el-Sheikh.",
+      "content": {
+        "title": "Sharm el-Sheikh: tour privato della città tra mercato antico, moschea e cattedrale",
+        "short_description": "Scopri un volto diverso di Sharm el-Sheikh con un tour privato tra cultura locale, architettura suggestiva e vivaci vie dello shopping. Visita l’imponente moschea Al Sahaba, ammira gli affreschi colorati della Cattedrale Celeste, goditi i panorami sul Mar Rosso e prenditi del tempo libero nel famoso mercato antico. Viaggia comodamente con una guida privata e un veicolo climatizzato, con soste facoltative al Farsha Café, a SOHO Square o al Museo di Sharm el-Sheikh.",
+        "description": "Scopri un volto diverso di Sharm el-Sheikh con un tour privato tra cultura locale, architettura suggestiva e vivaci vie dello shopping. Visita l’imponente moschea Al Sahaba, ammira gli affreschi colorati della Cattedrale Celeste, goditi i panorami sul Mar Rosso e prenditi del tempo libero nel famoso mercato antico. Viaggia comodamente con una guida privata e un veicolo climatizzato, con soste facoltative al Farsha Café, a SOHO Square o al Museo di Sharm el-Sheikh."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "2f7cbd8c-bda2-4915-b5e4-5fc98927a388",
+      "locale": "it",
+      "translated_slug": "sharm-ras-mohammed-lago-magico-snorkeling",
+      "title": "Sharm el-Sheikh: Ras Mohammed, Lago Magico e avventura di snorkeling",
+      "summary": "Scopri la bellezza naturale del Parco Nazionale di Ras Mohammed con un’indimenticabile escursione di mezza giornata da Sharm el-Sheikh. Fai snorkeling tra pesci colorati, esplora la famosa Porta di Allah e scopri le formazioni geologiche e le mangrovie. Concludi con una pausa rilassante presso il magnifico Lago Magico, immerso nei tranquilli paesaggi costieri del Sinai.",
+      "seo_title": "Sharm el-Sheikh: Ras Mohammed, Lago Magico e avventura di snorkeling | Awesome Adventure Tours",
+      "seo_description": "Scopri la bellezza naturale del Parco Nazionale di Ras Mohammed con un’indimenticabile escursione di mezza giornata da Sharm el-Sheikh. Fai snorkeling tra pesci colorati, esplora la famosa Porta di Allah e scopri le formazioni geologiche e le mangrovie. Concludi con una pausa rilassante presso il magnifico Lago Magico, immerso nei tranquilli paesaggi costieri del Sinai.",
+      "content": {
+        "title": "Sharm el-Sheikh: Ras Mohammed, Lago Magico e avventura di snorkeling",
+        "short_description": "Scopri la bellezza naturale del Parco Nazionale di Ras Mohammed con un’indimenticabile escursione di mezza giornata da Sharm el-Sheikh. Fai snorkeling tra pesci colorati, esplora la famosa Porta di Allah e scopri le formazioni geologiche e le mangrovie. Concludi con una pausa rilassante presso il magnifico Lago Magico, immerso nei tranquilli paesaggi costieri del Sinai.",
+        "description": "Scopri la bellezza naturale del Parco Nazionale di Ras Mohammed con un’indimenticabile escursione di mezza giornata da Sharm el-Sheikh. Fai snorkeling tra pesci colorati, esplora la famosa Porta di Allah e scopri le formazioni geologiche e le mangrovie. Concludi con una pausa rilassante presso il magnifico Lago Magico, immerso nei tranquilli paesaggi costieri del Sinai."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "66490ba5-3887-4dca-985d-d5f85b7c01e4",
+      "locale": "it",
+      "translated_slug": "sharm-super-safari-quad-cammello-stelle-cena-barbecue",
+      "title": "Sharm el-Sheikh: super safari nel deserto in quad, cammello, stelle e cena barbecue",
+      "summary": "Scopri la magia del deserto del Sinai con un indimenticabile safari di 5 ore che include un emozionante giro in quad, una tradizionale passeggiata in cammello e un’autentica esperienza beduina. Gusta una deliziosa cena barbecue, assisti a coinvolgenti spettacoli orientali e osserva le stelle al telescopio sotto il cielo notturno.",
+      "seo_title": "Sharm el-Sheikh: super safari nel deserto in quad, cammello, stelle e cena barbecue | Awesome Adventure Tours",
+      "seo_description": "Scopri la magia del deserto del Sinai con un indimenticabile safari di 5 ore che include un emozionante giro in quad, una tradizionale passeggiata in cammello e un’autentica esperienza beduina. Gusta una deliziosa cena barbecue, assisti a coinvolgenti spettacoli orientali e osserva le stelle al telescopio sotto il cielo notturno.",
+      "content": {
+        "title": "Sharm el-Sheikh: super safari nel deserto in quad, cammello, stelle e cena barbecue",
+        "short_description": "Scopri la magia del deserto del Sinai con un indimenticabile safari di 5 ore che include un emozionante giro in quad, una tradizionale passeggiata in cammello e un’autentica esperienza beduina. Gusta una deliziosa cena barbecue, assisti a coinvolgenti spettacoli orientali e osserva le stelle al telescopio sotto il cielo notturno.",
+        "description": "Scopri la magia del deserto del Sinai con un indimenticabile safari di 5 ore che include un emozionante giro in quad, una tradizionale passeggiata in cammello e un’autentica esperienza beduina. Gusta una deliziosa cena barbecue, assisti a coinvolgenti spettacoli orientali e osserva le stelle al telescopio sotto il cielo notturno."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "74bfe543-678a-470f-958b-34087125a56b",
+      "locale": "it",
+      "translated_slug": "avventura-sinai-colored-canyon-blue-hole-dahab",
+      "title": "Avventura nel Sinai: Colored Canyon, Blue Hole e Dahab",
+      "summary": "Dai tortuosi canyon del deserto alle acque cristalline di Dahab, vivi una giornata ricca di meraviglie naturali, scoperte locali e momenti indimenticabili nel Sinai.",
+      "seo_title": "Avventura nel Sinai: Colored Canyon, Blue Hole e Dahab | Awesome Adventure Tours",
+      "seo_description": "Dai tortuosi canyon del deserto alle acque cristalline di Dahab, vivi una giornata ricca di meraviglie naturali, scoperte locali e momenti indimenticabili nel Sinai.",
+      "content": {
+        "title": "Avventura nel Sinai: Colored Canyon, Blue Hole e Dahab",
+        "short_description": "Dai tortuosi canyon del deserto alle acque cristalline di Dahab, vivi una giornata ricca di meraviglie naturali, scoperte locali e momenti indimenticabili nel Sinai.",
+        "description": "Dai tortuosi canyon del deserto alle acque cristalline di Dahab, vivi una giornata ricca di meraviglie naturali, scoperte locali e momenti indimenticabili nel Sinai."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "56fdd9fc-3a63-4faf-89b4-ac9e7332b86d",
+      "locale": "it",
+      "translated_slug": "monastero-santa-caterina-dahab-escursione-da-sharm",
+      "title": "Monastero di Santa Caterina e Dahab: escursione da Sharm el-Sheikh",
+      "summary": "Scopri la storia e l’atmosfera tranquilla del monastero di Santa Caterina, immerso tra le spettacolari montagne del Sinai, poi raggiungi la costa del Mar Rosso per un pomeriggio di relax a Dahab. Il tour comprende una visita guidata al monastero, un gustoso pranzo e tempo libero per esplorare questa affascinante località costiera.",
+      "seo_title": "Monastero di Santa Caterina e Dahab: escursione da Sharm el-Sheikh | Awesome Adventure Tours",
+      "seo_description": "Scopri la storia e l’atmosfera tranquilla del monastero di Santa Caterina, immerso tra le spettacolari montagne del Sinai, poi raggiungi la costa del Mar Rosso per un pomeriggio di relax a Dahab. Il tour comprende una visita guidata al monastero, un gustoso pranzo e tempo libero per esplorare questa affascinante località costiera.",
+      "content": {
+        "title": "Monastero di Santa Caterina e Dahab: escursione da Sharm el-Sheikh",
+        "short_description": "Scopri la storia e l’atmosfera tranquilla del monastero di Santa Caterina, immerso tra le spettacolari montagne del Sinai, poi raggiungi la costa del Mar Rosso per un pomeriggio di relax a Dahab. Il tour comprende una visita guidata al monastero, un gustoso pranzo e tempo libero per esplorare questa affascinante località costiera.",
+        "description": "Scopri la storia e l’atmosfera tranquilla del monastero di Santa Caterina, immerso tra le spettacolari montagne del Sinai, poi raggiungi la costa del Mar Rosso per un pomeriggio di relax a Dahab. Il tour comprende una visita guidata al monastero, un gustoso pranzo e tempo libero per esplorare questa affascinante località costiera."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "2f2ca1a1-f0c7-4737-9700-57e801a08d99",
+      "locale": "it",
+      "translated_slug": "super-safari-deserto-sinai-quad-cammello-barbecue",
+      "title": "Super safari nel deserto del Sinai: quad, cammello e avventura barbecue",
+      "summary": "Goditi un safari di 5 ore nel deserto di Sharm el-Sheikh, che combina quad, un tradizionale giro in cammello, cultura beduina e cena barbecue. Scopri gli spettacoli orientali e trascorri una serata memorabile nel deserto del Sinai.",
+      "seo_title": "Super safari nel deserto del Sinai: quad, cammello e avventura barbecue | Awesome Adventure Tours",
+      "seo_description": "Goditi un safari di 5 ore nel deserto di Sharm el-Sheikh, che combina quad, un tradizionale giro in cammello, cultura beduina e cena barbecue. Scopri gli spettacoli orientali e trascorri una serata memorabile nel deserto del Sinai.",
+      "content": {
+        "title": "Super safari nel deserto del Sinai: quad, cammello e avventura barbecue",
+        "short_description": "Goditi un safari di 5 ore nel deserto di Sharm el-Sheikh, che combina quad, un tradizionale giro in cammello, cultura beduina e cena barbecue. Scopri gli spettacoli orientali e trascorri una serata memorabile nel deserto del Sinai.",
+        "description": "Goditi un safari di 5 ore nel deserto di Sharm el-Sheikh, che combina quad, un tradizionale giro in cammello, cultura beduina e cena barbecue. Scopri gli spettacoli orientali e trascorri una serata memorabile nel deserto del Sinai."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "c343a962-c9b3-4789-8a2d-a260e1d4c2ce",
+      "locale": "it",
+      "translated_slug": "passeggiata-cavallo-hurghada-mare-deserto",
+      "title": "Passeggiata a cavallo a Hurghada: avventura tra mare e deserto",
+      "summary": "Scopri i paesaggi del Mar Rosso e del deserto a cavallo. Scegli un’escursione di una o due ore, con trasferimenti dall’hotel e assistenza di un istruttore professionista. L’opzione di due ore include anche la possibilità di fare il bagno in mare insieme al cavallo.",
+      "seo_title": "Passeggiata a cavallo a Hurghada: avventura tra mare e deserto | Awesome Adventure Tours",
+      "seo_description": "Scopri i paesaggi del Mar Rosso e del deserto a cavallo. Scegli un’escursione di una o due ore, con trasferimenti dall’hotel e assistenza di un istruttore professionista. L’opzione di due ore include anche la possibilità di fare il bagno in mare insieme al cavallo.",
+      "content": {
+        "title": "Passeggiata a cavallo a Hurghada: avventura tra mare e deserto",
+        "short_description": "Scopri i paesaggi del Mar Rosso e del deserto a cavallo. Scegli un’escursione di una o due ore, con trasferimenti dall’hotel e assistenza di un istruttore professionista. L’opzione di due ore include anche la possibilità di fare il bagno in mare insieme al cavallo.",
+        "description": "Scopri i paesaggi del Mar Rosso e del deserto a cavallo. Scegli un’escursione di una o due ore, con trasferimenti dall’hotel e assistenza di un istruttore professionista. L’opzione di due ore include anche la possibilità di fare il bagno in mare insieme al cavallo."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "9d5ffc61-a204-4fcc-9f8c-e10b3499dfa9",
+      "locale": "it",
+      "translated_slug": "luxor-riva-occidentale-tour-privato-re-regine-hatshepsut-pranzo",
+      "title": "Luxor: tour privato della riva occidentale tra re, regine e tempio di Hatshepsut",
+      "summary": "Scopri la riva occidentale di Luxor con un tour privato guidato da un egittologo. Esplora la Valle dei Re e la Valle delle Regine, il tempio di Hatshepsut e i Colossi di Memnone. Pranzo incluso.",
+      "seo_title": "Luxor: tour privato della riva occidentale tra re, regine e tempio di Hatshepsut | Awesome Adventure Tours",
+      "seo_description": "Scopri la riva occidentale di Luxor con un tour privato guidato da un egittologo. Esplora la Valle dei Re e la Valle delle Regine, il tempio di Hatshepsut e i Colossi di Memnone. Pranzo incluso.",
+      "content": {
+        "title": "Luxor: tour privato della riva occidentale tra re, regine e tempio di Hatshepsut",
+        "short_description": "Scopri la riva occidentale di Luxor con un tour privato guidato da un egittologo. Esplora la Valle dei Re e la Valle delle Regine, il tempio di Hatshepsut e i Colossi di Memnone. Pranzo incluso.",
+        "description": "Scopri la riva occidentale di Luxor con un tour privato guidato da un egittologo. Esplora la Valle dei Re e la Valle delle Regine, il tempio di Hatshepsut e i Colossi di Memnone. Pranzo incluso."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
+      "locale": "it",
+      "translated_slug": "luxor-escursione-giornaliera-valle-dei-re",
+      "title": "Luxor: escursione di un’intera giornata nella Valle dei Re",
+      "summary": "Scopri i tesori dell’antica Tebe con un’escursione di un’intera giornata a Luxor. Visita il tempio di Karnak, la Valle dei Re, il tempio di Hatshepsut e i Colossi di Memnone con una guida egittologa. Pranzo e trasferimenti dall’hotel inclusi.",
+      "seo_title": "Luxor: escursione di un’intera giornata nella Valle dei Re | Awesome Adventure Tours",
+      "seo_description": "Scopri i tesori dell’antica Tebe con un’escursione di un’intera giornata a Luxor. Visita il tempio di Karnak, la Valle dei Re, il tempio di Hatshepsut e i Colossi di Memnone con una guida egittologa. Pranzo e trasferimenti dall’hotel inclusi.",
+      "content": {
+        "title": "Luxor: escursione di un’intera giornata nella Valle dei Re",
+        "short_description": "Scopri i tesori dell’antica Tebe con un’escursione di un’intera giornata a Luxor. Visita il tempio di Karnak, la Valle dei Re, il tempio di Hatshepsut e i Colossi di Memnone con una guida egittologa. Pranzo e trasferimenti dall’hotel inclusi.",
+        "description": "Scopri i tesori dell’antica Tebe con un’escursione di un’intera giornata a Luxor. Visita il tempio di Karnak, la Valle dei Re, il tempio di Hatshepsut e i Colossi di Memnone con una guida egittologa. Pranzo e trasferimenti dall’hotel inclusi."
+      },
+      "source_locale": "fr",
+      "review_note": "Traduzione italiana di titolo e sintesi; descrizione estesa, itinerario, inclusioni, esclusioni, FAQ, pickup e politiche richiedono completamento editoriale prima della pubblicazione."
+    }
+  ],
+  "coverage": {
+    "tour": 28
+  },
+  "notes": [
+    "Copertura parziale: sono tradotti titolo, sintesi e metadati SEO dei 28 tour.",
+    "Non pubblicare: contenuti estesi e campi operativi devono essere tradotti e verificati prima dell’attivazione della lingua."
+  ]
+}
