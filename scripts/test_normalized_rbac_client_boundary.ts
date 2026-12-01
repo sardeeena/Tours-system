@@ -27,9 +27,11 @@ const verifyStart = authService.indexOf('export async function verifyAdminAccess
 const verifyEnd = authService.indexOf('\n/**', verifyStart);
 const verifyBlock = authService.slice(verifyStart, verifyEnd);
 check(
-  'Admin and Super Admin verification uses normalized role assignments only',
-  verifyBlock.includes('const isSuperAdmin = roles.includes(\'super_admin\');')
-    && verifyBlock.includes('roles.some(')
+  'Every admin-console staff role requires normalized-role verification and AAL2',
+  verifyBlock.includes('roles.some(')
+    && verifyBlock.includes("role !== 'customer' && role !== 'guide'")
+    && verifyBlock.includes('getAuthenticatorAssuranceLevel()')
+    && verifyBlock.includes("assurance.currentLevel === 'aal2'")
     && !verifyBlock.includes('profile.role ===')
 );
 
