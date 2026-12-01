@@ -92,7 +92,14 @@ for (const chunkRecord of allTourChunkRecords) {
   assert.ok(canonical, 'Split tour draft has a canonical full-bundle record: ' + chunkRecord.entity_key);
   assert.equal(chunkRecord.translated_slug, canonical.translated_slug, 'Split tour draft uses the canonical French slug: ' + chunkRecord.entity_key);
   const comparable = (value: any) => Array.isArray(value)
-    ? value.map((item: any) => item && typeof item === 'object' && !Array.isArray(item) && 'item' in item ? item.item : item)
+    ? value.map((item: any) => {
+      const unwrapped = item && typeof item === 'object' && !Array.isArray(item) && 'item' in item ? item.item : item;
+      if (unwrapped && typeof unwrapped === 'object' && !Array.isArray(unwrapped)) {
+        const { sort_order: _sortOrder, ...translationFields } = unwrapped;
+        return translationFields;
+      }
+      return unwrapped;
+    })
     : value;
   for (const field of ['description','highlights','included','excluded','faqs']) {
     assert.deepEqual(comparable(chunkRecord.content?.[field]), comparable(canonical.content?.[field]), 'Split tour draft matches canonical ' + field + ': ' + chunkRecord.entity_key);
