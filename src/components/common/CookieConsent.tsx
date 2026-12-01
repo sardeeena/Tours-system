@@ -10,7 +10,7 @@ type ConsentChoices = {
 };
 
 const CONSENT_KEY = 'aat_cookie_consent_v1';
-const GTM_ID = 'GTM-5SSVKB24';
+const GTM_ID = 'GTM-P3JMB57W';
 const GA4_MEASUREMENT_ID = 'G-XGYXLWF4FG';
 const CONSENT_VERSION = '2';
 
