@@ -208,7 +208,7 @@ assert.ok(tourRenderer.includes('tour_images(image_url,alt_text,is_primary,sort_
 assert.ok(!tourRenderer.includes('Promise.all([') && !tourRenderer.includes('relationQueries'), 'Tour HTML avoids repeated relation round trips');
 
 
-assert.match(cookieConsent, /const GTM_ID = 'GTM-5SSVKB24'/, 'Cookie consent loads the newly confirmed Google Tag Manager container');
+assert.match(cookieConsent, /const GTM_ID = 'GTM-P3JMB57W'/, 'Cookie consent loads the newly confirmed Google Tag Manager container');
 assert.doesNotMatch(cookieConsent, /GTM-MZVP38WC/, 'Retired Google Tag Manager container is no longer referenced');
 assert.match(cookieConsent, /choices\.marketing && !document\.getElementById\('aat-gtm-script'\)/, 'Google Tag Manager loads only after marketing consent');
 assert.match(cookieConsent, /gtag\?\.\('consent', 'update'/, 'Google Consent Mode is updated when visitors save their preferences');

@@ -13,7 +13,7 @@ const completeSchema = read('../complete_schema.sql');
 const supabaseSchema = read('../supabase/schema.sql');
 
 const denied = html.indexOf("analytics_storage: 'denied'");
-const loader = html.indexOf("var containerId = 'GTM-5SSVKB24'");
+const loader = html.indexOf("var containerId = 'GTM-P3JMB57W'");
 assert.ok(denied >= 0 && loader > denied, 'Consent Mode defaults are denied before the GTM loader');
 assert.match(html, /choices\.version !== '2'/, 'Only the current consent version is accepted');
 assert.match(html, /choices\.analytics \? 'granted' : 'denied'/, 'Analytics consent controls analytics storage');
