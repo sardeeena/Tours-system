@@ -25,26 +25,80 @@
           "Choisissez entre un quad double partagé, un quad simple ou un safari privé"
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel depuis tous les hôtels d’El Gouna",
-          "Transport aller-retour vers la station de safari dans le désert",
-          "Safari en quad d’environ 55 km",
-          "Quad double ou simple selon l’option sélectionnée",
-          "Guide professionnel dans le désert et consignes de conduite",
-          "Casque de sécurité pendant la randonnée en quad",
-          "Visite d’un village bédouin traditionnel",
-          "Courte balade à dos de chameau (environ 5 minutes)",
-          "Thé bédouin traditionnel",
-          "Eau potable en bouteille",
-          "Briefing de sécurité avant l’aventure"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport aller-retour vers la station de safari dans le désert",
+            "sort_order": 2
+          },
+          {
+            "item": "Safari en quad d’environ 55 km",
+            "sort_order": 3
+          },
+          {
+            "item": "Quad double ou simple selon l’option sélectionnée",
+            "sort_order": 4
+          },
+          {
+            "item": "Guide professionnel dans le désert et consignes de conduite",
+            "sort_order": 5
+          },
+          {
+            "item": "Casque de sécurité pendant la randonnée en quad",
+            "sort_order": 6
+          },
+          {
+            "item": "Visite d’un village bédouin traditionnel",
+            "sort_order": 7
+          },
+          {
+            "item": "Courte balade à dos de chameau (environ 5 minutes)",
+            "sort_order": 8
+          },
+          {
+            "item": "Thé bédouin traditionnel",
+            "sort_order": 9
+          },
+          {
+            "item": "Eau potable en bouteille",
+            "sort_order": 10
+          },
+          {
+            "item": "Briefing de sécurité avant l’aventure",
+            "sort_order": 11
+          }
         ],
         "excluded": [
-          "Foulard bédouin (disponible en option)",
-          "Lunettes de protection (disponibles en option)",
-          "Surclassement avec transfert privé (disponible en option)",
-          "Taxe touristique gouvernementale de 1 $ par personne",
-          "Dépenses personnelles et souvenirs",
-          "Pourboires pour le guide du désert et le chauffeur",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Foulard bédouin (disponible en option)",
+            "sort_order": 1
+          },
+          {
+            "item": "Lunettes de protection (disponibles en option)",
+            "sort_order": 2
+          },
+          {
+            "item": "Surclassement avec transfert privé (disponible en option)",
+            "sort_order": 3
+          },
+          {
+            "item": "Taxe touristique gouvernementale de 1 $ par personne",
+            "sort_order": 4
+          },
+          {
+            "item": "Dépenses personnelles et souvenirs",
+            "sort_order": 5
+          },
+          {
+            "item": "Pourboires pour le guide du désert et le chauffeur",
+            "sort_order": 6
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 7
+          }
         ],
         "itinerary": [
           {
@@ -95,7 +149,7 @@
       "summary": "Échappez aux lumières d’El Gouna pour passer une soirée inoubliable au cœur du désert égyptien. Partez en safari en Jeep 4x4 dans les montagnes de la mer Rouge, admirez le coucher du soleil et découvrez l’hospitalité bédouine autour d’un délicieux dîner barbecue. À la nuit tombée, observez le ciel du désert à travers un télescope professionnel et découvrez les étoiles et les planètes avec un guide en astronomie.",
       "content": {
         "short_description": "Échappez aux lumières d’El Gouna pour passer une soirée inoubliable au cœur du désert égyptien. Partez en safari en Jeep 4x4 dans les montagnes de la mer Rouge, admirez le coucher du soleil et découvrez l’hospitalité bédouine autour d’un délicieux dîner barbecue. À la nuit tombée, observez le ciel du désert à travers un télescope professionnel et découvrez les étoiles et les planètes avec un guide en astronomie.",
-        "description": "Une soirée d’aventure dans le désert, d’hospitalité bédouine et de ciel étoilé\n\nCertaines expériences prennent toute leur dimension après le coucher du soleil, et cette aventure dans le désert en fait partie.\n\nQuittez l’ambiance animée d’El Gouna et partez dans le magnifique désert oriental pour une soirée pleine d’aventure, de traditions locales et d’émerveillement. De l’excitation d’une excursion en Jeep 4x4 à la beauté paisible d’un ciel étoilé, découvrez une facette de l’Égypte que de nombreux visiteurs ne connaissent pas.\n\nVotre soirée commence par une prise en charge à votre hôtel d’El Gouna, puis vous rejoignez le désert à bord d’un véhicule 4x4. À mesure que la ville disparaît derrière vous, le paysage s’ouvre sur de vastes étendues, des montagnes escarpées et des panoramas désertiques à perte de vue.\n\nAprès avoir parcouru environ 26 kilomètres dans le désert, vous atteindrez un point de vue panoramique pour admirer le coucher du soleil. Observez les couleurs du ciel changer tandis que le soleil disparaît lentement derrière les montagnes. C’est le moment idéal pour prendre des photos, profiter de l’air frais du désert et apprécier simplement le paysage.\n\nL’aventure se poursuit vers un camp bédouin traditionnel, où vous serez accueilli selon les traditions de l’hospitalité locale. Installez-vous, dégustez un thé bédouin aux herbes et découvrez un aperçu des traditions et du mode de vie des communautés du désert. Vous aurez également l’occasion de faire une courte balade à dos de chameau et de prendre quelques photos mémorables.\n\nÀ la tombée de la nuit, un délicieux dîner buffet barbecue vous attend. Savourez des plats fraîchement préparés, des saveurs traditionnelles et des boissons sans alcool rafraîchissantes dans une ambiance bédouine détendue, au milieu du calme du désert.\n\nMais le moment le plus magique de la soirée reste à venir.\n\nLorsque la nuit sera installée et que vous serez loin des lumières de la ville, levez les yeux et découvrez un tout autre spectacle dans le ciel. Avec l’aide d’un guide professionnel en astronomie, explorez les étoiles, apprenez des faits intéressants sur la galaxie et découvrez comment reconnaître différents objets célestes.\n\nGrâce à un télescope professionnel, observez de plus près les planètes visibles et d’autres objets fascinants du ciel nocturne, selon la météo et les conditions astronomiques.\n\nCette expérience associe aventure, culture et astronomie au cours d’une soirée mémorable.\n\nAprès ce moment sous les étoiles, détendez-vous pendant le trajet de retour en Jeep vers El Gouna et repartez avec le souvenir d’une nuit exceptionnelle dans le désert.",
+        "description": "Une soirée d’aventure dans le désert, d’hospitalité bédouine et de ciel étoilé\n\nCertaines expériences prennent toute leur dimension après le coucher du soleil, et cette aventure dans le désert en fait partie.\n\nQuittez l’ambiance animée d’El Gouna et partez dans le magnifique désert oriental pour une soirée pleine d’aventure, de traditions locales et d’émerveillement. De l’excitation d’une excursion en Jeep 4x4 à la beauté paisible d’un ciel étoilé, découvrez une facette de l’Égypte que de nombreux visiteurs ne connaissent pas.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. À mesure que la ville disparaît derrière vous, le paysage s’ouvre sur de vastes étendues, des montagnes escarpées et des panoramas désertiques à perte de vue.\n\nAprès avoir parcouru environ 26 kilomètres dans le désert, vous atteindrez un point de vue panoramique pour admirer le coucher du soleil. Observez les couleurs du ciel changer tandis que le soleil disparaît lentement derrière les montagnes. C’est le moment idéal pour prendre des photos, profiter de l’air frais du désert et apprécier simplement le paysage.\n\nL’aventure se poursuit vers un camp bédouin traditionnel, où vous serez accueilli selon les traditions de l’hospitalité locale. Installez-vous, dégustez un thé bédouin aux herbes et découvrez un aperçu des traditions et du mode de vie des communautés du désert. Vous aurez également l’occasion de faire une courte balade à dos de chameau et de prendre quelques photos mémorables.\n\nÀ la tombée de la nuit, un délicieux dîner buffet barbecue vous attend. Savourez des plats fraîchement préparés, des saveurs traditionnelles et des boissons sans alcool rafraîchissantes dans une ambiance bédouine détendue, au milieu du calme du désert.\n\nMais le moment le plus magique de la soirée reste à venir.\n\nLorsque la nuit sera installée et que vous serez loin des lumières de la ville, levez les yeux et découvrez un tout autre spectacle dans le ciel. Avec l’aide d’un guide professionnel en astronomie, explorez les étoiles, apprenez des faits intéressants sur la galaxie et découvrez comment reconnaître différents objets célestes.\n\nGrâce à un télescope professionnel, observez de plus près les planètes visibles et d’autres objets fascinants du ciel nocturne, selon la météo et les conditions astronomiques.\n\nCette expérience associe aventure, culture et astronomie au cours d’une soirée mémorable.\n\nAprès ce moment sous les étoiles, détendez-vous pendant le trajet de retour en Jeep vers El Gouna et repartez avec le souvenir d’une nuit exceptionnelle dans le désert.",
         "highlights": [
           "Vivez un safari palpitant en Jeep 4x4 dans le magnifique désert oriental",
           "Parcourez environ 26 km dans le désert, entouré par les impressionnantes montagnes de la mer Rouge",
@@ -107,28 +161,79 @@
           "Explorez le ciel nocturne avec un guide professionnel en astronomie",
           "Observez les planètes visibles et les objets célestes à travers un télescope professionnel",
           "Apprenez des faits fascinants sur les étoiles, les planètes et la galaxie",
-          "Profitez de la prise en charge et du retour à l’hôtel à El Gouna"
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel depuis tous les hôtels d’El Gouna",
-          "Safari dans le désert en Jeep 4x4",
-          "Parcours d’environ 26 km dans le désert",
-          "Bouteille d’eau minérale pendant le trajet en Jeep",
-          "Arrêt panoramique au coucher du soleil dans le désert",
-          "Courte balade à dos de chameau avec possibilité de prendre des photos",
-          "Thé bédouin traditionnel et pain fraîchement préparé",
-          "Dîner buffet barbecue dans un camp du désert de style bédouin",
-          "Boissons sans alcool et eau en bouteille pendant le dîner",
-          "Séance d’observation des étoiles avec télescope professionnel",
-          "Guide professionnel en astronomie"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Safari dans le désert en Jeep 4x4",
+            "sort_order": 2
+          },
+          {
+            "item": "Parcours d’environ 26 km dans le désert",
+            "sort_order": 3
+          },
+          {
+            "item": "Bouteille d’eau minérale pendant le trajet en Jeep",
+            "sort_order": 4
+          },
+          {
+            "item": "Arrêt panoramique au coucher du soleil dans le désert",
+            "sort_order": 5
+          },
+          {
+            "item": "Courte balade à dos de chameau avec possibilité de prendre des photos",
+            "sort_order": 6
+          },
+          {
+            "item": "Thé bédouin traditionnel et pain fraîchement préparé",
+            "sort_order": 7
+          },
+          {
+            "item": "Dîner buffet barbecue dans un camp du désert de style bédouin",
+            "sort_order": 8
+          },
+          {
+            "item": "Boissons sans alcool et eau en bouteille pendant le dîner",
+            "sort_order": 9
+          },
+          {
+            "item": "Séance d’observation des étoiles avec télescope professionnel",
+            "sort_order": 10
+          },
+          {
+            "item": "Guide professionnel en astronomie",
+            "sort_order": 11
+          }
         ],
         "excluded": [
-          "Taxe touristique gouvernementale de 1 $ par personne",
-          "Dépenses personnelles et souvenirs",
-          "Nourriture et boissons supplémentaires non mentionnées dans les prestations incluses",
-          "Pourboires pour le guide et le chauffeur",
-          "Services de photographie professionnelle",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Taxe touristique gouvernementale de 1 $ par personne",
+            "sort_order": 1
+          },
+          {
+            "item": "Dépenses personnelles et souvenirs",
+            "sort_order": 2
+          },
+          {
+            "item": "Nourriture et boissons supplémentaires non mentionnées dans les prestations incluses",
+            "sort_order": 3
+          },
+          {
+            "item": "Pourboires pour le guide et le chauffeur",
+            "sort_order": 4
+          },
+          {
+            "item": "Services de photographie professionnelle",
+            "sort_order": 5
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 6
+          }
         ],
         "faqs": [],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
