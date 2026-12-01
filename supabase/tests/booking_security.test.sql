@@ -2,7 +2,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT plan(91);
+SELECT plan(96);
 
 SELECT ok(
   EXISTS (
@@ -62,6 +62,33 @@ SELECT ok(
 SELECT ok(
   to_regprocedure('public.admin_resolve_booking_cancellation(text,text,text)') IS NOT NULL,
   'admin cancellation resolution RPC is installed'
+);
+
+SELECT ok(
+  NOT has_function_privilege('anon', 'public.create_booking_atomic(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text)', 'EXECUTE'),
+  'anonymous users cannot call the legacy atomic booking RPC directly'
+);
+
+SELECT ok(
+  NOT has_function_privilege('anon', 'public.create_booking_atomic_with_language(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text)', 'EXECUTE'),
+  'anonymous users cannot call the legacy language booking RPC directly'
+);
+
+SELECT ok(
+  NOT has_function_privilege('anon', 'public.create_booking_atomic_with_locale(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text,text)', 'EXECUTE'),
+  'anonymous users cannot call the legacy locale booking RPC directly'
+);
+
+SELECT ok(
+  has_function_privilege('anon', 'public.create_booking_atomic_with_departure(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text,text,uuid)', 'EXECUTE'),
+  'anonymous guest checkout retains access to the departure-aware booking RPC'
+);
+
+SELECT ok(
+  (SELECT prosecdef AND proconfig @> ARRAY['search_path=""']::text[]
+   FROM pg_proc
+   WHERE oid = 'public.create_booking_atomic_with_departure(text,date,integer,integer,integer,text,text,text,text,text,text,text,text,jsonb,text,text,text,text,text,text,uuid)'::regprocedure),
+  'departure-aware guest RPC uses a SECURITY DEFINER boundary with an empty search_path'
 );
 
 SELECT ok(
