@@ -76,7 +76,9 @@ interface AuthContextType {
 }
 
 const requiresAdministratorMfa = (candidate: AppUser | null): boolean =>
-  Boolean(candidate?.roles?.some((role) => role === 'admin' || role === 'super_admin'));
+  // Every non-customer/non-guide role can enter the admin console; require AAL2
+  // for that entire access boundary, not only the two full-administrator roles.
+  isUserAdmin(candidate);
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
