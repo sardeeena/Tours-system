@@ -221,8 +221,8 @@ export const AdminTranslationManager: React.FC = () => {
       }
       const summaryResult = await request('/api/admin/translations?summary=true');
       setLocaleSummary(summaryResult.locale_summary || {});
-      showToast('All ten language draft-generation runs completed. Nothing was published; human review is still required.', 'success');
-      setGenerationProgress('Completed all ten languages: ' + totalGenerated + ' drafts saved, ' + totalSkipped + ' existing or ineligible records skipped. Review every language before publication.');
+      showToast('All eight language draft-generation runs completed. Nothing was published; human review is still required.', 'success');
+      setGenerationProgress('Completed all eight languages: ' + totalGenerated + ' drafts saved, ' + totalSkipped + ' existing or ineligible records skipped. Review every language before publication.');
     } catch (error: any) {
       const message = error instanceof Error ? error.message : 'Bulk translation generation stopped.';
       showToast(message, 'error');
@@ -241,16 +241,16 @@ export const AdminTranslationManager: React.FC = () => {
           <p className="mt-1 text-sm text-stone-400">Super Admin + verified MFA required. Drafts never appear on public pages.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setConfirmGenerateAll(true)} disabled={generating || loading || saving} className="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{generatingAll ? 'Generating all languages…' : 'Generate all 10 languages'}</button>
+          <button type="button" onClick={() => setConfirmGenerateAll(true)} disabled={generating || loading || saving} className="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{generatingAll ? 'Generating all languages…' : 'Generate all eight languages'}</button>
           <label className="flex items-center gap-2 text-xs text-stone-300">One language at a time<select aria-label="Language to translate" value={singleLanguageLocale} onChange={event => setSingleLanguageLocale(event.target.value)} disabled={generating || loading || saving} className="min-w-[150px] rounded border border-stone-700 bg-stone-950 px-2 py-2 text-sm text-white">{ROLLOUT_LOCALES.map(item => <option key={item.code} value={item.code}>{item.nativeName} ({item.code.toUpperCase()})</option>)}</select></label>
           <button type="button" onClick={() => setConfirmGenerate(true)} disabled={generating || loading || saving || !singleLanguageLocale} className="rounded bg-teal-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">Generate selected language</button>
           <button onClick={() => void load()} disabled={loading || generating} className="rounded border border-stone-700 px-3 py-2 text-sm disabled:opacity-50">{loading ? 'Loading…' : 'Refresh records'}</button>
         </div>
       </header>
       {confirmGenerateAll && !generating && <div role="dialog" aria-modal="true" aria-labelledby="translation-generate-all-title" className="rounded-xl border border-indigo-700 bg-indigo-950/40 p-4 space-y-3">
-        <h2 id="translation-generate-all-title" className="font-semibold text-white">Generate drafts in all ten languages?</h2>
-        <p className="text-sm text-stone-300">This runs the protected Gemini draft workflow sequentially for German, Italian, Romanian, Russian, French, Dutch, Polish, Czech, Swedish and Spanish. It may take several minutes. Existing reviewed and published records are preserved. Every generated record remains a draft; no customer-facing language is activated automatically. A human reviewer must approve translations and any external WhatsApp/Meta templates separately.</p>
-        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setConfirmGenerateAll(false)} className="rounded border border-stone-600 px-3 py-2 text-sm">Cancel</button><button type="button" onClick={() => { setConfirmGenerateAll(false); void generateAllLocales(); }} className="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Generate all ten languages</button></div>
+        <h2 id="translation-generate-all-title" className="font-semibold text-white">Generate drafts in all eight languages?</h2>
+        <p className="text-sm text-stone-300">This runs the protected Gemini draft workflow sequentially for German, Italian, Arabic, Russian, French, Dutch, Polish and Spanish. It may take several minutes. Existing reviewed and published records are preserved. Every generated record remains a draft; no customer-facing language is activated automatically. A human reviewer must approve translations and any external WhatsApp/Meta templates separately.</p>
+        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setConfirmGenerateAll(false)} className="rounded border border-stone-600 px-3 py-2 text-sm">Cancel</button><button type="button" onClick={() => { setConfirmGenerateAll(false); void generateAllLocales(); }} className="rounded bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Generate all eight languages</button></div>
       </div>}
       {confirmGenerate && !generating && <div role="dialog" aria-modal="true" aria-labelledby="translation-generate-title" className="rounded-xl border border-teal-700 bg-teal-950/40 p-4 space-y-3">
         <h2 id="translation-generate-title" className="font-semibold text-white">Generate translation drafts?</h2>
@@ -258,7 +258,7 @@ export const AdminTranslationManager: React.FC = () => {
         <div className="flex flex-wrap gap-2"><button type="button" onClick={() => setConfirmGenerate(false)} className="rounded border border-stone-600 px-3 py-2 text-sm">Cancel</button><button type="button" onClick={() => { setConfirmGenerate(false); void generateSelectedLocale(singleLanguageLocale); }} className="rounded bg-teal-700 px-3 py-2 text-sm font-semibold text-white">Generate {ROLLOUT_LOCALES.find(item => item.code === singleLanguageLocale)?.nativeName || singleLanguageLocale} drafts</button></div>
       </div>}
       <section aria-labelledby="translation-locale-overview" className="space-y-3">
-        <div><h2 id="translation-locale-overview" className="font-semibold text-white">Supported translation languages</h2><p className="text-xs text-stone-400">The ten agreed non-English languages are available for draft generation. Counts come from saved database records; prepared files are not counted until safely imported.</p></div>
+        <div><h2 id="translation-locale-overview" className="font-semibold text-white">Supported translation languages</h2><p className="text-xs text-stone-400">The eight agreed non-English languages are available for draft generation. Counts come from saved database records; prepared files are not counted until safely imported.</p></div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {ROLLOUT_LOCALES.map((item) => {
             const stats = localeSummary[item.code] || { draft: 0, review: 0, published: 0, outdated: 0, total: 0 };

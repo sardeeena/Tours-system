@@ -90,7 +90,31 @@
         "footer.allRights": "Alle rechten voorbehouden.",
         "pwa.installApp": "App installeren",
         "pwa.saveToPhone": "Opslaan op telefoon",
-        "pwa.installSubtitle": "Snelle offline toegang tot tourvouchers en boekingen"
+        "pwa.installSubtitle": "Snelle toegang tot tourvouchers en boekingen",
+        "category.boat-trips-island-tours.name": "Boottochten en eilandexcursies",
+        "category.boat-trips-island-tours.description": "Ontdek de schoonheid van de Rode Zee met bootexcursies, uitstapjes naar eilanden, jachtcruises en ontspannen momenten op het strand.",
+        "category.boat-trips-island-tours.aria": "Bekijk boottochten en eilandexcursies",
+        "category.snorkeling-diving.name": "Snorkelen en duiken",
+        "category.snorkeling-diving.description": "Verken de onderwaterwereld van de Rode Zee, ontdek kleurrijke koraalriffen, zwem tussen tropische vissen en geniet van onvergetelijke snorkel- en duikervaringen.",
+        "category.snorkeling-diving.aria": "Bekijk snorkel- en duikexcursies",
+        "category.water-sports.name": "Watersporten",
+        "category.water-sports.description": "Geef je vakantie extra spanning met watersporten zoals parasailing, bananenboottochten, getrokken banden en andere activiteiten op de Rode Zee.",
+        "category.water-sports.aria": "Bekijk watersportactiviteiten",
+        "category.desert-safaris.name": "Woestijnsafari's",
+        "category.desert-safaris.description": "Ontdek de woestijnlandschappen van Egypte tijdens safari's, bezoeken aan bedoeïenendorpen, kameelritten, zonsondergangervaringen en traditionele diners onder de sterren.",
+        "category.desert-safaris.aria": "Bekijk woestijnsafari's",
+        "category.quad-biking-buggy-tours.name": "Quad- en buggytochten",
+        "category.quad-biking-buggy-tours.description": "Ervaar de spanning van quadrijden of buggytochten door de woestijn. Geniet van schilderachtige routes, uitzicht op de bergen en avonturen buiten de gebaande paden.",
+        "category.quad-biking-buggy-tours.aria": "Bekijk quad- en buggytochten",
+        "category.city-tours-sightseeing.name": "Stadstours en bezienswaardigheden",
+        "category.city-tours-sightseeing.description": "Ontdek de steden van Egypte, de lokale cultuur, beroemde monumenten, traditionele markten en verborgen plekken tijdens begeleide rondleidingen.",
+        "category.city-tours-sightseeing.aria": "Bekijk stadstours en sightseeingexcursies",
+        "category.cultural-historical-tours.name": "Culturele en historische excursies",
+        "category.cultural-historical-tours.description": "Ontdek de rijke geschiedenis en het erfgoed van Egypte via oude tempels, kloosters, musea, archeologische vindplaatsen en culturele ervaringen.",
+        "category.cultural-historical-tours.aria": "Bekijk culturele en historische excursies",
+        "category.private-tours.name": "Privé-excursies",
+        "category.private-tours.description": "Ontdek Egypte in je eigen tempo met privé-excursies. Bezoek historische locaties, de Rode Zee of de woestijn met routes op maat, privévervoer en persoonlijke service.",
+        "category.private-tours.aria": "Bekijk privé-excursies"
       }
     }
   ]

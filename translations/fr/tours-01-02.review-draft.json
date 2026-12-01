@@ -26,99 +26,159 @@
           "Option de visite privée disponible"
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
-          "Quad tout-terrain",
-          "Guide professionnel dans le désert",
-          "Consignes de sécurité",
-          "Séance d’entraînement avant la randonnée",
-          "Visite des montagnes de l’Écho",
-          "Visite d’un village bédouin",
-          "Thé bédouin traditionnel"
+          {
+            "item": "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
+            "sort_order": 1
+          },
+          {
+            "item": "Quad tout-terrain",
+            "sort_order": 2
+          },
+          {
+            "item": "Guide professionnel dans le désert",
+            "sort_order": 3
+          },
+          {
+            "item": "Consignes de sécurité",
+            "sort_order": 4
+          },
+          {
+            "item": "Séance d’entraînement avant la randonnée",
+            "sort_order": 5
+          },
+          {
+            "item": "Visite des montagnes de l’Écho",
+            "sort_order": 6
+          },
+          {
+            "item": "Visite d’un village bédouin",
+            "sort_order": 7
+          },
+          {
+            "item": "Thé bédouin traditionnel",
+            "sort_order": 8
+          }
         ],
         "excluded": [
-          "Lunettes de protection, sauf si sélectionnées",
-          "Foulard du désert, sauf si sélectionné",
-          "Balade à dos de chameau, sauf si sélectionnée",
-          "Photographies professionnelles",
-          "Dépenses personnelles",
-          "Pourboires",
-          "Tout service non expressément mentionné dans l’option sélectionnée"
+          {
+            "item": "Lunettes de protection, sauf si sélectionnées",
+            "sort_order": 1
+          },
+          {
+            "item": "Foulard du désert, sauf si sélectionné",
+            "sort_order": 2
+          },
+          {
+            "item": "Balade à dos de chameau, sauf si sélectionnée",
+            "sort_order": 3
+          },
+          {
+            "item": "Photographies professionnelles",
+            "sort_order": 4
+          },
+          {
+            "item": "Dépenses personnelles",
+            "sort_order": 5
+          },
+          {
+            "item": "Pourboires",
+            "sort_order": 6
+          },
+          {
+            "item": "Tout service non expressément mentionné dans l’option sélectionnée",
+            "sort_order": 7
+          }
         ],
         "faqs": [
           {
             "question": "Que dois-je apporter pendant l’excursion ?",
             "answer": "Veuillez apporter des vêtements confortables, des chaussures fermées, des lunettes de soleil, de la crème solaire, un foulard ou un châle léger pour vous protéger de la poussière, un appareil photo ou un téléphone, ainsi qu’un peu d’argent liquide pour les dépenses supplémentaires.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 1
           },
           {
             "question": "À apporter",
             "answer": "Des vêtements confortables.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 2
           },
           {
             "question": "Informations importantes",
             "answer": "Ne convient pas aux femmes enceintes.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 3
           },
           {
             "question": "Q : Combien de temps dure toute l’excursion ?",
             "answer": "R : L’excursion dure environ 3 heures.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 4
           },
           {
             "question": "Informations importantes",
             "answer": "L’âge minimum pour conduire un quad est de 15 ans.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 5
           },
           {
             "question": "À apporter",
             "answer": "Des chaussures fermées.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 6
           },
           {
             "question": "Q : L’excursion est-elle proposée tous les jours ?",
             "answer": "R : Oui, l’excursion est proposée tous les jours.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 7
           },
           {
             "question": "Informations importantes",
             "answer": "Cette activité est déconseillée aux personnes de plus de 70 ans souffrant de problèmes de dos.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 8
           },
           {
             "question": "À apporter",
             "answer": "Des lunettes de soleil.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 9
           },
           {
             "question": "À apporter",
             "answer": "De la crème solaire.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 10
           },
           {
             "question": "Q : Une excursion privée est-elle possible ?",
             "answer": "R : Oui, une excursion privée est proposée moyennant un supplément. Contactez-nous pour l’organiser.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 11
           },
           {
             "question": "À apporter",
             "answer": "Un foulard ou un châle léger pour vous protéger de la poussière.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 12
           },
           {
             "question": "Q : Quel est l’âge minimum pour conduire un quad ?",
             "answer": "R : L’âge minimum pour conduire un quad est de 15 ans.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 13
           },
           {
             "question": "À apporter",
             "answer": "Un appareil photo ou un téléphone.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 14
           },
           {
             "question": "À apporter",
             "answer": "Un peu d’argent liquide pour les dépenses supplémentaires.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 15
           }
         ],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
@@ -155,100 +215,163 @@
           "Voyagez avec prise en charge et retour à l’hôtel depuis Charm el-Cheikh"
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
-          "Transport aller-retour entre Charm el-Cheikh et Le Caire",
-          "Transport climatisé",
-          "Guide égyptologue qualifié",
-          "Billets d’entrée au musée égyptien",
-          "Billets d’entrée au site des pyramides de Gizeh et au Grand Sphinx",
-          "Déjeuner dans un restaurant local à Gizeh",
-          "Arrêts shopping prévus au programme de l’excursion"
+          {
+            "item": "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport aller-retour entre Charm el-Cheikh et Le Caire",
+            "sort_order": 2
+          },
+          {
+            "item": "Transport climatisé",
+            "sort_order": 3
+          },
+          {
+            "item": "Guide égyptologue qualifié",
+            "sort_order": 4
+          },
+          {
+            "item": "Billets d’entrée au musée égyptien",
+            "sort_order": 5
+          },
+          {
+            "item": "Billets d’entrée au site des pyramides de Gizeh et au Grand Sphinx",
+            "sort_order": 6
+          },
+          {
+            "item": "Déjeuner dans un restaurant local à Gizeh",
+            "sort_order": 7
+          },
+          {
+            "item": "Arrêts shopping prévus au programme de l’excursion",
+            "sort_order": 8
+          }
         ],
         "excluded": [
-          "Promenade facultative en bateau sur le Nil",
-          "Entrée à l’intérieur de la pyramide du roi Khéops, si disponible avec un billet supplémentaire",
-          "Visa d’entrée en Égypte ou toute formalité de visa requise",
-          "Taxes gouvernementales et frais de service (10 € par personne, selon les indications de l’opérateur)",
-          "Boissons pendant le déjeuner",
-          "Dépenses personnelles et achats",
-          "Pourboires",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Promenade facultative en bateau sur le Nil",
+            "sort_order": 1
+          },
+          {
+            "item": "Entrée à l’intérieur de la pyramide du roi Khéops, si disponible avec un billet supplémentaire",
+            "sort_order": 2
+          },
+          {
+            "item": "Visa d’entrée en Égypte ou toute formalité de visa requise",
+            "sort_order": 3
+          },
+          {
+            "item": "Taxes gouvernementales et frais de service (10 € par personne, selon les indications de l’opérateur)",
+            "sort_order": 4
+          },
+          {
+            "item": "Boissons pendant le déjeuner",
+            "sort_order": 5
+          },
+          {
+            "item": "Dépenses personnelles et achats",
+            "sort_order": 6
+          },
+          {
+            "item": "Pourboires",
+            "sort_order": 7
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 8
+          }
         ],
         "faqs": [
           {
             "question": "Q : Combien de temps dure toute l’excursion ?",
             "answer": "R : Il s’agit d’une excursion d’une journée complète. Nous quittons Charm el-Cheikh vers minuit et rentrons tard dans la nuit.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 1
           },
           {
             "question": "Informations importantes",
             "answer": "Votre passeport original avec un visa vous autorisant à vous rendre au Caire est obligatoire pour participer à l’excursion.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 2
           },
           {
             "question": "À emporter",
             "answer": "- Des vêtements confortables et des chaussures confortables",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 3
           },
           {
             "question": "À emporter",
             "answer": "- Des lunettes de soleil",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 4
           },
           {
             "question": "Q : L’excursion comprend-elle le Grand Musée égyptien ou l’ancien Musée égyptien ?",
             "answer": "R : Cette excursion comprend la visite de l’ancien Musée égyptien, situé place Tahrir. Nous proposons une excursion distincte sur notre site pour le Grand Musée égyptien, avec un programme différent.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 5
           },
           {
             "question": "Informations importantes",
             "answer": "Il s’agit d’une excursion d’une journée complète, avec un long trajet de nuit d’environ 7 heures dans chaque sens.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 6
           },
           {
             "question": "À emporter",
             "answer": "- De l’eau et du jus, selon vos préférences",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 7
           },
           {
             "question": "Q : Le déjeuner est-il inclus ?",
             "answer": "R : Oui, le déjeuner est inclus dans un restaurant local à Gizeh.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 8
           },
           {
             "question": "Informations importantes",
             "answer": "Portez des vêtements et des chaussures confortables, car la visite du musée et du site des pyramides de Gizeh implique de la marche.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 9
           },
           {
             "question": "Q : Que dois-je emporter pour l’excursion ?",
             "answer": "R : Veuillez emporter :\n- Des vêtements confortables et des chaussures confortables\n- Des lunettes de soleil\n- De l’eau et du jus, selon vos préférences\n- Quelques encas légers\n- Votre passeport original avec un visa vous autorisant à vous rendre au Caire. Ce document est obligatoire pour participer à l’excursion.\n- Un peu d’argent de poche, selon vos besoins",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 10
           },
           {
             "question": "À emporter",
             "answer": "- Quelques encas légers",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 11
           },
           {
             "question": "Informations importantes",
             "answer": "Prévoyez de l’eau, du jus et quelques encas légers pour le trajet.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 12
           },
           {
             "question": "Informations importantes",
             "answer": "Prévoyez un peu d’argent de poche, selon vos besoins.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 13
           },
           {
             "question": "À emporter",
             "answer": "- Votre passeport original avec un visa vous autorisant à vous rendre au Caire. Ce document est obligatoire pour participer à l’excursion.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 14
           },
           {
             "question": "À emporter",
             "answer": "- Un peu d’argent de poche, selon vos besoins",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 15
           }
         ],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",

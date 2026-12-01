@@ -1,0 +1,385 @@
+{
+  "locale": "de",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "communication_template",
+      "entity_key": "18b48d44-d030-42de-8a8d-970cf3adc493",
+      "source_slug": "ticket_reply",
+      "translated_slug": "vorlage-ticket-reply",
+      "title": "Antwort auf Ihre Supportanfrage {{ticket_reference}}",
+      "summary": "Es gibt eine Aktualisierung zu Ihrer Supportanfrage",
+      "content": {
+        "name": "Antwort auf Ihre Supportanfrage {{ticket_reference}}",
+        "subject": "Es gibt eine Aktualisierung zu Ihrer Supportanfrage",
+        "body_text": "Hallo {{customer_name}},\n\nunser Team hat auf Ihre Supportanfrage ({{ticket_reference}}) geantwortet. Melden Sie sich in Ihrem Konto an, um die Antwort zu lesen.",
+        "variables": [
+          "customer_name",
+          "ticket_reference"
+        ],
+        "channel": "Email",
+        "template_key": "ticket_reply"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "286f3159-e9a2-4038-bcd8-ad2a0ec53079",
+      "source_slug": "payment_confirmation",
+      "translated_slug": "vorlage-payment-confirmation",
+      "title": "Zahlungsbestätigung",
+      "summary": "Zahlungsbestätigung: {{booking_reference}} – Awesome Adventure Tours",
+      "content": {
+        "name": "Zahlungsbestätigung",
+        "subject": "Zahlungsbestätigung: {{booking_reference}} – Awesome Adventure Tours",
+        "body_text": "Guten Tag {{customer_name}},\n\nwir haben Ihre Zahlung in Höhe von {{amount}} für die Buchung {{booking_reference}} ({{tour_name}}) erfolgreich verarbeitet.\n\nNoch offener Betrag: {{balance_due}}\n\nVielen Dank\nAwesome Adventure Tours – Finanzabteilung",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "amount",
+          "balance_due"
+        ],
+        "channel": "Both",
+        "template_key": "payment_confirmation"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "2e8a1598-4077-45f3-96c7-1c92503d39b3",
+      "source_slug": "refund",
+      "translated_slug": "vorlage-refund",
+      "title": "Mitteilung zur Rückerstattung",
+      "summary": "Rückerstattung bearbeitet: {{booking_reference}} – Awesome Adventure Tours",
+      "content": {
+        "name": "Mitteilung zur Rückerstattung",
+        "subject": "Rückerstattung bearbeitet: {{booking_reference}} – Awesome Adventure Tours",
+        "body_text": "Guten Tag {{customer_name}},\n\neine Rückerstattung für die Buchung {{booking_reference}} ({{tour_name}}) wurde genehmigt und bearbeitet.\n\nRückerstattungsbetrag: {{amount}}\n\nMit freundlichen Grüßen\nAwesome Adventure Tours – Finanzabteilung",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "amount"
+        ],
+        "channel": "Both",
+        "template_key": "refund"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "2f758e25-31ce-4a32-abaf-0f167c94ac1e",
+      "source_slug": "follow_up",
+      "translated_slug": "vorlage-follow-up",
+      "title": "Nachricht an unsere Gäste",
+      "summary": "Ihr persönlicher Service für Ihren Aufenthalt am Roten Meer",
+      "content": {
+        "name": "Nachricht an unsere Gäste",
+        "subject": "Ihr persönlicher Service für Ihren Aufenthalt am Roten Meer",
+        "body_text": "Guten Tag {{customer_name}},\n\nwir hoffen, dass Sie Ihren Aufenthalt in der Region des Roten Meeres genießen. Unser Team unterstützt Sie gerne bei der Planung Ihres nächsten Abenteuers.\n\nMit freundlichen Grüßen\nIhr VIP-Gästeservice von Awesome Adventure Tours",
+        "variables": [
+          "customer_name"
+        ],
+        "channel": "Both",
+        "template_key": "follow_up"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "2fe01cb2-58ed-41f6-aaa0-186fdfb78e5f",
+      "source_slug": "newsletter_welcome",
+      "translated_slug": "vorlage-newsletter-welcome",
+      "title": "Willkommen zu unserem Newsletter",
+      "summary": "Willkommen bei Awesome Adventure Tours – Ihr 15-%-Gutschein",
+      "content": {
+        "name": "Willkommen zu unserem Newsletter",
+        "subject": "Willkommen bei Awesome Adventure Tours – Ihr 15-%-Gutschein",
+        "body_text": "Vielen Dank für Ihre Anmeldung zum Newsletter von Awesome Adventure Tours. Ihr Gutscheincode für 15 % Rabatt lautet {{discount_code}}. Verwenden Sie ihn bei Ihrer nächsten Anfrage zu einem Ausflug.\n\nSie können sich jederzeit abmelden: {{unsubscribe_url}}",
+        "variables": [
+          "discount_code",
+          "unsubscribe_url"
+        ],
+        "channel": "Email",
+        "template_key": "newsletter_welcome"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "3f657bd6-15e7-477f-b513-ac9038af2383",
+      "source_slug": "booking_review_request",
+      "translated_slug": "vorlage-booking-review-request",
+      "title": "Bitte bewerten Sie Ihre abgeschlossene Buchung",
+      "summary": "Wie hat Ihnen {{tour_name}} gefallen? Wir freuen uns auf Ihr Feedback",
+      "content": {
+        "name": "Bitte bewerten Sie Ihre abgeschlossene Buchung",
+        "subject": "Wie hat Ihnen {{tour_name}} gefallen? Wir freuen uns auf Ihr Feedback",
+        "body_text": "Hallo {{customer_name}},\n\nvielen Dank, dass Sie mit uns an {{tour_name}} (Buchung {{booking_reference}}) teilgenommen haben. Wir hoffen, dass Sie eine schöne Zeit hatten.\n\nWenn Sie einen Moment Zeit haben, freuen wir uns über eine ehrliche Bewertung:\n\nGoogle: {{google_review_url}}\nTripadvisor: {{tripadvisor_review_url}}\nIhre Tourseite: {{tour_review_url}}\n\nVielen Dank, dass Sie Awesome Adventure Tours gewählt haben. Wir würden uns freuen, Sie wieder begrüßen zu dürfen!",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "google_review_url",
+          "tripadvisor_review_url",
+          "tour_review_url"
+        ],
+        "channel": "Email",
+        "template_key": "booking_review_request"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "612bdb2c-703a-4ac3-96d9-3554246b8426",
+      "source_slug": "post_trip_thank_you",
+      "translated_slug": "vorlage-post-trip-thank-you",
+      "title": "Vielen Dank für Ihre Reise mit uns",
+      "summary": "Vielen Dank für Ihre Teilnahme an {{tour_name}}",
+      "content": {
+        "name": "Vielen Dank für Ihre Reise mit uns",
+        "subject": "Vielen Dank für Ihre Teilnahme an {{tour_name}}",
+        "body_text": "Hallo {{customer_name}},\n\nvielen Dank, dass Sie an {{tour_name}} teilgenommen haben. Wir hoffen, Sie hatten ein wunderbares Erlebnis am Roten Meer, und freuen uns darauf, Sie wieder begrüßen zu dürfen.",
+        "variables": [
+          "customer_name",
+          "tour_name"
+        ],
+        "channel": "Email",
+        "template_key": "post_trip_thank_you"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "83b34c2d-3d1d-4a32-aed8-ae2d2cf35d50",
+      "source_slug": "welcome",
+      "translated_slug": "vorlage-welcome",
+      "title": "Willkommen bei Awesome Adventure Tours",
+      "summary": "Willkommen bei Awesome Adventure Tours, {{customer_name}}!",
+      "content": {
+        "name": "Willkommen bei Awesome Adventure Tours",
+        "subject": "Willkommen bei Awesome Adventure Tours, {{customer_name}}!",
+        "body_text": "Guten Tag {{customer_name}},\n\nherzlich willkommen bei Awesome Adventure Tours. Wir freuen uns darauf, Ihnen dabei zu helfen, das ägyptische Rote Meer zu entdecken.\n\nEntdecken Sie unsere ausgewählten Ausflüge: https://awesomeadventure.tours/excursions\n\nHerzliche Grüße\nAwesome Adventure Tours – Gästebetreuung",
+        "variables": [
+          "customer_name"
+        ],
+        "channel": "Both",
+        "template_key": "welcome"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "9143122e-c8e6-4d7b-bb64-ad562d44e8e4",
+      "source_slug": "pickup_reminder",
+      "translated_slug": "vorlage-pickup-reminder",
+      "title": "Erinnerung an die Abholung",
+      "summary": "Erinnerung: Abholung für morgen – {{tour_name}}",
+      "content": {
+        "name": "Erinnerung an die Abholung",
+        "subject": "Erinnerung: Abholung für morgen – {{tour_name}}",
+        "body_text": "Hallo {{customer_name}},\n\nwir freuen uns darauf, Sie morgen bei {{tour_name}} begrüßen zu dürfen.\n\nIhre Hotelabholung ist für {{pickup_time}} bestätigt.\nBuchungsnummer (bitte aufbewahren): {{booking_reference}}\n\nBitte bringen Sie Badebekleidung, Sonnenschutz, Handtücher und einen gültigen Lichtbildausweis/Reisepass mit.",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "pickup_time"
+        ],
+        "channel": "Both",
+        "template_key": "pickup_reminder"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "97dcca82-9361-4683-9097-ded3d3bfd338",
+      "source_slug": "payment_reminder",
+      "translated_slug": "vorlage-payment-reminder",
+      "title": "Zahlungserinnerung",
+      "summary": "Zahlungserinnerung: offener Betrag für {{tour_name}}",
+      "content": {
+        "name": "Zahlungserinnerung",
+        "subject": "Zahlungserinnerung: offener Betrag für {{tour_name}}",
+        "body_text": "Guten Tag {{customer_name}},\n\nwir möchten Sie freundlich an Ihre bevorstehende Abfahrt zu {{tour_name}} am {{tour_date}} erinnern.\n\nNoch offener Betrag: {{balance_due}}\nGeplante Hotelabholung: {{pickup_time}}\n\nMit freundlichen Grüßen\nAwesome Adventure Tours",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date",
+          "pickup_time",
+          "balance_due"
+        ],
+        "channel": "Both",
+        "template_key": "payment_reminder"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "9aca4700-542d-4c35-94ef-b0cae8095e19",
+      "source_slug": "booking_update",
+      "translated_slug": "vorlage-booking-update",
+      "title": "Aktualisierung Ihrer Buchung",
+      "summary": "Aktualisierung Ihrer Reservierung: {{tour_name}} (Referenz: {{booking_reference}})",
+      "content": {
+        "name": "Aktualisierung Ihrer Buchung",
+        "subject": "Aktualisierung Ihrer Reservierung: {{tour_name}} (Referenz: {{booking_reference}})",
+        "body_text": "Guten Tag {{customer_name}},\n\nIhre Reservierung für {{tour_name}} (Referenz {{booking_reference}}) wurde aktualisiert.\n\nAbreisedatum: {{tour_date}}\nAbholzeit: {{pickup_time}}\nNoch offener Betrag: {{balance_due}}\n\nMit freundlichen Grüßen\nDas Einsatzteam von Awesome Adventure Tours\nAbfahrtszeit: {{departure_time}}",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date",
+          "pickup_time",
+          "balance_due",
+          "departure_time"
+        ],
+        "channel": "Both",
+        "template_key": "booking_update"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "9d0afa47-45f6-47b8-8dde-eeae58e45b97",
+      "source_slug": "booking_confirmation",
+      "translated_slug": "vorlage-booking-confirmation",
+      "title": "Buchungsbestätigung",
+      "summary": "Buchungsbestätigung: {{tour_name}} (Referenz: {{booking_reference}})",
+      "content": {
+        "name": "Buchungsbestätigung",
+        "subject": "Buchungsbestätigung: {{tour_name}} (Referenz: {{booking_reference}})",
+        "body_text": "Guten Tag {{customer_name}},\n\nvielen Dank für Ihre Buchung bei Awesome Adventure Tours. Ihre Reservierung für {{tour_name}} am {{tour_date}} wurde bestätigt.\n\nBuchungsnummer (bitte aufbewahren): {{booking_reference}}\nGesamtbetrag: {{amount}}\nNoch offener Betrag: {{balance_due}}\nAbholzeit: {{pickup_time}}\n\nHerzliche Grüße\nAwesome Adventure Tours – Concierge-Service\nAbfahrtszeit: {{departure_time}}",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date",
+          "pickup_time",
+          "amount",
+          "balance_due",
+          "departure_time"
+        ],
+        "channel": "Both",
+        "template_key": "booking_confirmation"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "a2067910-50a2-41e4-bb08-80722a0750bf",
+      "source_slug": "booking_received",
+      "translated_slug": "vorlage-booking-received",
+      "title": "Buchungsticket",
+      "summary": "Ihr Buchungsticket von Awesome Adventure Tours: {{booking_reference}}",
+      "content": {
+        "name": "Buchungsticket",
+        "subject": "Ihr Buchungsticket von Awesome Adventure Tours: {{booking_reference}}",
+        "body_text": "Hallo {{customer_name}},\n\nwir haben Ihre Buchungsanfrage für {{tour_name}} am {{tour_date}} erhalten. Ihr digitales Buchungsticket finden Sie unten.\nAbfahrtszeit: {{departure_time}}\n\nBuchungsnummer (bitte aufbewahren): {{booking_reference}}\nBuchungsstatus: {{booking_status}}\nGesamtbetrag: {{currency}} {{amount}}\n\nHalten Sie Ihre Buchungsnummer bereit, wenn Sie unser Team kontaktieren. Die Abholzeit und weitere organisatorische Einzelheiten können separat bestätigt werden.\n\nVielen Dank\nAwesome Adventure Tours",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date",
+          "booking_status",
+          "currency",
+          "amount",
+          "departure_time"
+        ],
+        "channel": "Email",
+        "template_key": "booking_received"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "ba3bfad1-d02f-4d94-9cb3-be129dde05e0",
+      "source_slug": "cancellation",
+      "translated_slug": "vorlage-cancellation",
+      "title": "Stornierung Ihrer Buchung",
+      "summary": "Stornierungsbestätigung: {{booking_reference}} – {{tour_name}}",
+      "content": {
+        "name": "Stornierung Ihrer Buchung",
+        "subject": "Stornierungsbestätigung: {{booking_reference}} – {{tour_name}}",
+        "body_text": "Guten Tag {{customer_name}},\n\nIhre Reservierung {{booking_reference}} für {{tour_name}} am {{tour_date}} wurde storniert.\n\nUnser Team wird Sie kontaktieren, falls eine Rückerstattung vorgesehen ist.\n\nHerzliche Grüße\nAwesome Adventure Tours – Gästeservice",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date"
+        ],
+        "channel": "Both",
+        "template_key": "cancellation"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "d8e61555-7c7b-4286-8923-c78741d9cbf4",
+      "source_slug": "review_request",
+      "translated_slug": "vorlage-review-request",
+      "title": "Bitte bewerten Sie Ihr Erlebnis",
+      "summary": "Wie hat Ihnen {{tour_name}} gefallen?",
+      "content": {
+        "name": "Bitte bewerten Sie Ihr Erlebnis",
+        "subject": "Wie hat Ihnen {{tour_name}} gefallen?",
+        "body_text": "Guten Tag {{customer_name}},\n\nwir hoffen, Sie hatten eine wunderbare Zeit bei {{tour_name}}. Ihr Feedback bedeutet unserem lokalen Team viel.\n\nLink zur Bewertung: https://awesomeadventure.tours/review?ref={{booking_reference}}\n\nVielen Dank, dass Sie mit uns unterwegs waren.\nAwesome Adventure Tours",
+        "variables": [
+          "customer_name",
+          "tour_name",
+          "booking_reference"
+        ],
+        "channel": "Both",
+        "template_key": "review_request"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "dc0e86c3-edd5-48cc-8cd9-c3c2e7bb8cba",
+      "source_slug": "tour_reminder",
+      "translated_slug": "vorlage-tour-reminder",
+      "title": "Erinnerung an Ihren Ausflug",
+      "summary": "Erinnerung: Ihr Ausflug {{tour_name}} am {{tour_date}} steht bevor",
+      "content": {
+        "name": "Erinnerung an Ihren Ausflug",
+        "subject": "Erinnerung: Ihr Ausflug {{tour_name}} am {{tour_date}} steht bevor",
+        "body_text": "Guten Tag {{customer_name}},\n Ihr Ausflug {{tour_name}} findet bald statt – am {{tour_date}}.\n\nBuchungsnummer (bitte aufbewahren): {{booking_reference}}\nGeplante Abholzeit: {{pickup_time}}\nNoch offener Betrag: {{balance_due}}\n\nWir freuen uns darauf, Sie begrüßen zu dürfen.",
+        "variables": [
+          "customer_name",
+          "booking_reference",
+          "tour_name",
+          "tour_date",
+          "pickup_time",
+          "balance_due"
+        ],
+        "channel": "Both",
+        "template_key": "tour_reminder"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "ea7c52e1-5b5e-40a4-8e70-6144b9ae141c",
+      "source_slug": "ticket_created",
+      "translated_slug": "vorlage-ticket-created",
+      "title": "Eingang Ihrer Supportanfrage",
+      "summary": "Wir haben Ihre Supportanfrage erhalten {{ticket_reference}}",
+      "content": {
+        "name": "Eingang Ihrer Supportanfrage",
+        "subject": "Wir haben Ihre Supportanfrage erhalten {{ticket_reference}}",
+        "body_text": "Hallo {{customer_name}},\n\nwir haben Ihre Supportanfrage ({{ticket_reference}}) erhalten. Unser Team wird sie prüfen und Ihnen so bald wie möglich antworten.",
+        "variables": [
+          "customer_name",
+          "ticket_reference"
+        ],
+        "channel": "Email",
+        "template_key": "ticket_created"
+      }
+    },
+    {
+      "entity_type": "communication_template",
+      "entity_key": "f2916b63-45b6-49aa-94a0-180c4ac026dc",
+      "source_slug": "inquiry_response",
+      "translated_slug": "vorlage-inquiry-response",
+      "title": "Antwort auf Ihre Anfrage",
+      "summary": "Zu Ihrer Anfrage – Awesome Adventure Tours",
+      "content": {
+        "name": "Antwort auf Ihre Anfrage",
+        "subject": "Zu Ihrer Anfrage – Awesome Adventure Tours",
+        "body_text": "Guten Tag {{customer_name}},\n\nvielen Dank für Ihr Interesse an Awesome Adventure Tours. Unser Team prüft Ihre Anfrage und hilft Ihnen gerne weiter.\n\nMit freundlichen Grüßen\nAwesome Adventure Tours – Gästeservice",
+        "variables": [
+          "customer_name"
+        ],
+        "channel": "Both",
+        "template_key": "inquiry_response"
+      }
+    }
+  ]
+}

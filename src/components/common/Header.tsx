@@ -26,7 +26,7 @@ import { useWishlist } from '../../contexts/WishlistContext';
 import { useComparison } from '../../contexts/ComparisonContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { LanguageCode, SUPPORTED_LANGUAGES } from '../../types/i18n';
+import { LanguageCode } from '../../types/i18n';
 
 interface HeaderProps {
   currentCurrency?: CurrencyConfig;
@@ -753,7 +753,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                     className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-inherit outline-none cursor-pointer"
                   >
-                    {Object.values(SUPPORTED_LANGUAGES).map((langItem) => (
+                    {supportedLanguages.map((langItem) => (
                       <option key={langItem.code} value={langItem.code}>
                         {langItem.flag} {langItem.localName}
                       </option>

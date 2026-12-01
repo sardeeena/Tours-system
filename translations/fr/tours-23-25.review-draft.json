@@ -6,13 +6,16 @@
     {
       "entity_type": "tour",
       "entity_key": "74bfe543-678a-470f-958b-34087125a56b",
-      "source_slug": "sinai-adventure-colored-canyon-blue-hole-dahab",
+      "locale": "fr",
       "translated_slug": "aventure-sinai-colored-canyon-blue-hole-dahab",
       "title": "Aventure dans le Sinaï : Colored Canyon, Blue Hole et Dahab",
       "summary": "Des canyons sinueux du désert aux eaux cristallines de Dahab, profitez d’une journée riche en merveilles naturelles, en découvertes locales et en moments inoubliables dans le Sinaï.",
+      "seo_title": "Aventure dans le Sinaï : Colored Canyon, Blue Hole et Dahab",
+      "seo_description": "Découvrez le Colored Canyon, le Blue Hole et Dahab lors d’une excursion dans le Sinaï avec paysages désertiques, côte et déjeuner local.",
       "content": {
-        "short_description": "Des canyons sinueux du désert aux eaux cristallines de Dahab, profitez d’une journée riche en merveilles naturelles, en découvertes locales et en moments inoubliables dans le Sinaï.",
+        "title": "Aventure dans le Sinaï : Colored Canyon, Blue Hole et Dahab",
         "description": "Certains lieux se découvrent mieux en prenant son temps, avec une touche d’aventure et de nombreuses occasions d’admirer les paysages. Ce voyage à travers le Sinaï réunit la beauté spectaculaire du Colored Canyon, le littoral paisible de Dahab et le remarquable monde sous-marin de la mer Rouge.\n\nQuittez les rues animées de Charm el-Cheikh et partez dans le désert, où des couches de grès naturellement colorées composent un paysage unique. Marchez entre les parois du canyon, observez les nuances changeantes de la roche et profitez de la sensation d’être entouré par la nature.\n\nL’aventure se poursuit au Blue Hole de Dahab, où la mer offre une beauté tout à fait différente. Prenez le temps de profiter du bord de l’eau, faites du snorkeling si vous le souhaitez et détendez-vous autour d’un déjeuner face au paysage côtier.\n\nVous aurez également le temps de découvrir le côté plus simple de Dahab. Profitez d’une balade traditionnelle à dos de chameau le long de la côte, parcourez les boutiques locales et imprégnez-vous de l’atmosphère décontractée qui rend cette ville si particulière. Selon la formule choisie, vous pourrez également ajouter une sortie en quad pour encore plus de sensations.\n\nQue vous voyagiez en couple, entre amis ou en famille, cette excursion vous permet de sortir du programme habituel des vacances et de découvrir une autre facette de l’Égypte, entre grands espaces, air marin et souvenirs mémorables.",
+        "durationLabel": "8 heures",
         "highlights": [
           "Parcourez le canyon de grès naturellement sculpté du Sinaï",
           "Profitez d’une aventure hors piste à travers les paysages désertiques",
@@ -23,109 +26,235 @@
           "Parcourez les petites boutiques et les étals du marché local de Dahab",
           "Ajoutez une sortie en quad pour encore plus d’aventure, selon disponibilité"
         ],
+        "itinerary": [
+          {
+            "time": "8:00 AM",
+            "title": "Prise en charge à l’hôtel",
+            "description": "Retrouvez votre guide à votre hôtel et partez tôt le matin.",
+            "sort_order": 1
+          },
+          {
+            "time": "09:00 AM",
+            "title": "Route à travers le Sinaï",
+            "description": "Traversez l’intérieur du Sinaï par la route en profitant des vues sur les montagnes.",
+            "sort_order": 2
+          },
+          {
+            "time": "9:45 AM",
+            "title": "Randonnée dans le Colored Canyon",
+            "description": "Parcourez ce canyon de 800 mètres aux parois dorées et violettes.",
+            "sort_order": 3
+          },
+          {
+            "time": "11:15 AM",
+            "title": "Snorkeling au Blue Hole",
+            "description": "Explorez les récifs coralliens de la réserve du Blue Hole avec masque et tuba.",
+            "sort_order": 4
+          },
+          {
+            "time": "12:45 PM",
+            "title": "Balade à dos de chameau",
+            "description": "Profitez d’une balade à dos de chameau incluse le long du rivage.",
+            "sort_order": 5
+          },
+          {
+            "time": "1:00 PM ",
+            "title": "Déjeuner",
+            "description": "Profitez d’une heure pour déguster un déjeuner grillé dans une tente bédouine sur la plage ou dans un restaurant local à Dahab, selon les disponibilités.",
+            "sort_order": 6
+          },
+          {
+            "time": "2:00 PM",
+            "title": "Arrêt dans la ville de Dahab",
+            "description": "Profitez de temps libre à Dahab pour boire un thé à la menthe et acheter des souvenirs.",
+            "sort_order": 7
+          },
+          {
+            "time": "4:30 PM ",
+            "title": "Retour à Charm el-Cheikh",
+            "description": "Détendez-vous pendant le trajet de retour vers votre hôtel.",
+            "sort_order": 8
+          },
+          {
+            "time": "6:00 PM",
+            "title": "Arrivée à Charm el-Cheikh",
+            "description": "Dépose à votre hôtel.",
+            "sort_order": 9
+          }
+        ],
         "included": [
-          "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
-          "Visite guidée du Colored Canyon",
-          "Safari en Jeep dans le désert du Sinaï",
-          "Visite du Blue Hole, selon la formule sélectionnée",
-          "Balade à dos de chameau, si incluse dans l’option sélectionnée",
-          "Temps libre pour découvrir Dahab",
-          "Assistance du guide tout au long de l’excursion",
-          "Déjeuner dans un restaurant local"
+          {
+            "item": "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
+            "sort_order": 1
+          },
+          {
+            "item": "Visite guidée du Colored Canyon",
+            "sort_order": 2
+          },
+          {
+            "item": "Safari en Jeep dans le désert du Sinaï",
+            "sort_order": 3
+          },
+          {
+            "item": "Visite du Blue Hole, selon la formule sélectionnée",
+            "sort_order": 4
+          },
+          {
+            "item": "Balade à dos de chameau, si incluse dans l’option sélectionnée",
+            "sort_order": 5
+          },
+          {
+            "item": "Temps libre pour découvrir Dahab",
+            "sort_order": 6
+          },
+          {
+            "item": "Assistance du guide tout au long de l’excursion",
+            "sort_order": 7
+          },
+          {
+            "item": "Déjeuner dans un restaurant local",
+            "sort_order": 8
+          }
         ],
         "excluded": [
-          "Location de l’équipement de snorkeling",
-          "Frais d’entrée au Blue Hole, s’ils ne sont pas inclus dans votre formule",
-          "Sortie en quad, sauf si sélectionnée et réglée",
-          "Boissons et nourriture supplémentaires",
-          "Achats personnels et souvenirs",
-          "Pourboires",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Location de l’équipement de snorkeling",
+            "sort_order": 1
+          },
+          {
+            "item": "Frais d’entrée au Blue Hole, s’ils ne sont pas inclus dans votre formule",
+            "sort_order": 2
+          },
+          {
+            "item": "Sortie en quad, sauf si sélectionnée et réglée",
+            "sort_order": 3
+          },
+          {
+            "item": "Boissons et nourriture supplémentaires",
+            "sort_order": 4
+          },
+          {
+            "item": "Achats personnels et souvenirs",
+            "sort_order": 5
+          },
+          {
+            "item": "Pourboires",
+            "sort_order": 6
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 7
+          }
         ],
         "faqs": [
           {
             "question": "Informations importantes",
             "answer": "Cette excursion ne convient pas aux femmes enceintes.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 1
           },
           {
             "question": "Que dois-je apporter pendant l’excursion ?",
             "answer": "Des vêtements confortables, des chaussures fermées, des lunettes de soleil, de la crème solaire, un foulard ou un châle léger contre la poussière, un appareil photo ou un téléphone, un peu d’argent liquide pour les dépenses supplémentaires, ainsi que de l’eau et des encas.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 2
           },
           {
             "question": "À apporter",
             "answer": "Des vêtements confortables.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 3
           },
           {
             "question": "À apporter",
             "answer": "Des chaussures fermées.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 4
           },
           {
             "question": "Quel canyon allons-nous visiter ?",
             "answer": "Nous visitons le Colored Canyon, également connu sous le nom de Red Canyon, dans le désert du Sinaï.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 5
           },
           {
             "question": "Informations importantes",
             "answer": "Cette excursion est déconseillée aux personnes de plus de 70 ans souffrant de problèmes de dos.",
-            "section": "important_information"
+            "section": "important_information",
+            "sort_order": 6
           },
           {
             "question": "Cette excursion convient-elle aux personnes âgées et aux femmes enceintes ?",
             "answer": "Nous ne recommandons pas cette excursion aux personnes âgées ni aux femmes enceintes, car elle comprend un long trajet en voiture et une randonnée dans le canyon.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 7
           },
           {
             "question": "À apporter",
             "answer": "Des lunettes de soleil.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 8
           },
           {
             "question": "À apporter",
             "answer": "De la crème solaire.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 9
           },
           {
             "question": "À apporter",
             "answer": "Un foulard ou un châle léger pour vous protéger de la poussière.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 10
           },
           {
             "question": "À apporter",
             "answer": "Un appareil photo ou un téléphone.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 11
           },
           {
             "question": "À apporter",
             "answer": "Un peu d’argent liquide pour les dépenses supplémentaires.",
-            "section": "what_to_bring"
+            "section": "what_to_bring",
+            "sort_order": 12
           }
         ],
-        "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
-        "cancellationPolicy": "Veuillez contacter notre équipe de réservation pour confirmer les conditions d’annulation et de remboursement de cette excursion avant de réserver."
+        "pickupInfo": "La prise en charge à l’hôtel est incluse depuis tous les hôtels de la ville de Charm el-Cheikh.",
+        "cancellationPolicy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+        "ageRestrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+        "labels": {
+          "highlights": "Points forts",
+          "itinerary": "Itinéraire",
+          "included": "Inclus",
+          "excluded": "Non inclus",
+          "faqs": "Questions fréquentes",
+          "pickupInfo": "Informations sur la prise en charge",
+          "cancellationPolicy": "Politique d’annulation",
+          "ageRestrictions": "Restrictions d’âge",
+          "bookNow": "Réserver",
+          "browseMore": "Voir plus d’excursions"
+        }
       },
-      "seo_title": "Aventure dans le Sinaï : Colored Canyon, Blue Hole et Dahab",
-      "seo_description": "Découvrez le Colored Canyon, le Blue Hole et Dahab lors d’une excursion dans le Sinaï avec paysages désertiques, côte et déjeuner local.",
-      "duration": "8 heures",
-      "duration_type": "Journée complète",
-      "departure_time": "08:30 AM",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "pickup_info": "Prise en charge et retour à votre hôtel inclus.",
-      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant l’heure de début de l’excursion."
+      "notes": [],
+      "source_slug": "sinai-adventure-colored-canyon-blue-hole-dahab",
+      "pickup_info": "La prise en charge à l’hôtel est incluse depuis tous les hôtels de la ville de Charm el-Cheikh.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
       "entity_key": "56fdd9fc-3a63-4faf-89b4-ac9e7332b86d",
-      "source_slug": "st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh",
+      "locale": "fr",
       "translated_slug": "monastere-sainte-catherine-dahab-excursion-depuis-charm",
       "title": "Monastère Sainte-Catherine et Dahab : excursion à la journée depuis Charm el-Cheikh",
       "summary": "Découvrez l’histoire et l’atmosphère paisible du monastère Sainte-Catherine, niché au milieu des montagnes spectaculaires du Sinaï, puis rejoignez le littoral de la mer Rouge pour un après-midi de détente à Dahab. Profitez d’une visite guidée du monastère, d’un délicieux déjeuner et de temps libre pour découvrir cette charmante ville côtière.",
+      "seo_title": "Monastère Sainte-Catherine et Dahab : excursion à la",
+      "seo_description": "Visitez le monastère Sainte-Catherine avec un égyptologue, puis profitez d’un déjeuner et de temps libre à Dahab lors d’une excursion depuis Charm el-Cheikh.",
       "content": {
-        "short_description": "Découvrez l’histoire et l’atmosphère paisible du monastère Sainte-Catherine, niché au milieu des montagnes du Sinaï, puis rejoignez le littoral de la mer Rouge pour un après-midi de détente à Dahab. Profitez d’une visite guidée du monastère, d’un déjeuner et de temps libre dans cette charmante ville côtière.",
-        "description": "Quittez l’ambiance animée des resorts de Charm el-Cheikh et partez à la découverte de deux des destinations les plus fascinantes du Sinaï lors d’un voyage mémorable d’une journée.\n\nVotre journée commence tôt par une prise en charge à votre hôtel et un trajet confortable à travers les paysages spectaculaires du Sinaï. En direction des montagnes, vous traverserez des paysages désertiques accidentés et des formations naturelles remarquables avant d’arriver au monastère Sainte-Catherine, l’un des plus anciens monastères chrétiens encore en activité au monde.\n\nSitué au pied du mont Sinaï, le monastère est un lieu remarquable par son histoire, sa spiritualité et son architecture. Accompagné d’un égyptologue qualifié, découvrez son patrimoine fascinant, admirez des icônes et des manuscrits religieux vieux de plusieurs siècles et visitez la chapelle traditionnellement associée au Buisson ardent.\n\nAprès la découverte du monastère, poursuivez vers le littoral de la mer Rouge et la ville décontractée de Dahab. L’atmosphère passe alors de la tranquillité des montagnes au charme du bord de mer. Profitez du déjeuner, admirez les vues côtières et prenez du temps libre pour vous promener à Dahab à votre rythme.\n\nEn associant découverte culturelle, magnifiques paysages montagneux et escapade côtière reposante, cette excursion vous offre une autre perspective sur le Sinaï, au-delà des plages de Charm el-Cheikh.",
+        "title": "Monastère Sainte-Catherine et Dahab : excursion à la journée depuis Charm el-Cheikh",
+        "description": "Quittez l’ambiance animée des resorts de Charm el-Cheikh et partez à la découverte de deux des destinations les plus fascinantes du Sinaï lors d’un voyage mémorable d’une journée.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. En direction des montagnes, vous traverserez des paysages désertiques accidentés et des formations naturelles remarquables avant d’arriver au monastère Sainte-Catherine, l’un des plus anciens monastères chrétiens encore en activité au monde.\n\nSitué au pied du mont Sinaï, le monastère est un lieu remarquable par son histoire, sa spiritualité et son architecture. Accompagné d’un égyptologue qualifié, découvrez son patrimoine fascinant, admirez des icônes et des manuscrits religieux vieux de plusieurs siècles et visitez la chapelle traditionnellement associée au Buisson ardent.\n\nAprès la découverte du monastère, poursuivez vers le littoral de la mer Rouge et la ville décontractée de Dahab. L’atmosphère passe alors de la tranquillité des montagnes au charme du bord de mer. Profitez du déjeuner, admirez les vues côtières et prenez du temps libre pour vous promener à Dahab à votre rythme.\n\nEn associant découverte culturelle, magnifiques paysages montagneux et escapade côtière reposante, cette excursion vous offre une autre perspective sur le Sinaï, au-delà des plages de Charm el-Cheikh.",
+        "durationLabel": "Journée complète (environ 9 heures)",
         "highlights": [
           "Explorez le monastère Sainte-Catherine, site inscrit au patrimoine mondial de l’UNESCO",
           "Découvrez l’histoire remarquable du monastère avec un égyptologue qualifié",
@@ -135,45 +264,95 @@
           "Rejoignez Dahab pour déjeuner et profiter de temps libre au bord de la mer Rouge",
           "Voyagez confortablement avec des transferts aller-retour depuis votre hôtel à Charm el-Cheikh"
         ],
+        "itinerary": [],
         "included": [
-          "Prise en charge et retour à l’hôtel à Charm el-Cheikh",
-          "Transport aller-retour dans un véhicule moderne et climatisé",
-          "Guide égyptologue qualifié",
-          "Visite guidée du monastère Sainte-Catherine",
-          "Déjeuner à Dahab",
-          "Temps libre pour découvrir Dahab",
-          "Toutes les taxes et frais de service"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport aller-retour dans un véhicule moderne et climatisé",
+            "sort_order": 2
+          },
+          {
+            "item": "Guide égyptologue qualifié",
+            "sort_order": 3
+          },
+          {
+            "item": "Visite guidée du monastère Sainte-Catherine",
+            "sort_order": 4
+          },
+          {
+            "item": "Déjeuner à Dahab",
+            "sort_order": 5
+          },
+          {
+            "item": "Temps libre pour découvrir Dahab",
+            "sort_order": 6
+          },
+          {
+            "item": "Toutes les taxes et frais de service",
+            "sort_order": 7
+          }
         ],
         "excluded": [
-          "Entrée au musée du monastère (sacristie sacrée), disponible en option",
-          "Boissons pendant le déjeuner",
-          "Dépenses personnelles et achats",
-          "Pourboires",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Entrée au musée du monastère (sacristie sacrée), disponible en option",
+            "sort_order": 1
+          },
+          {
+            "item": "Boissons pendant le déjeuner",
+            "sort_order": 2
+          },
+          {
+            "item": "Dépenses personnelles et achats",
+            "sort_order": 3
+          },
+          {
+            "item": "Pourboires",
+            "sort_order": 4
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 5
+          }
         ],
         "faqs": [],
-        "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
-        "cancellationPolicy": "Veuillez contacter notre équipe de réservation pour confirmer les conditions d’annulation et de remboursement de cette excursion avant de réserver."
+        "pickupInfo": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+        "cancellationPolicy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+        "ageRestrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+        "labels": {
+          "highlights": "Points forts",
+          "itinerary": "Itinéraire",
+          "included": "Inclus",
+          "excluded": "Non inclus",
+          "faqs": "Questions fréquentes",
+          "pickupInfo": "Informations sur la prise en charge",
+          "cancellationPolicy": "Politique d’annulation",
+          "ageRestrictions": "Restrictions d’âge",
+          "bookNow": "Réserver",
+          "browseMore": "Voir plus d’excursions"
+        }
       },
-      "seo_title": "Monastère Sainte-Catherine et Dahab : excursion à la journée depuis Charm el-Cheikh",
-      "seo_description": "Visitez le monastère Sainte-Catherine avec un égyptologue, puis profitez d’un déjeuner et de temps libre à Dahab lors d’une excursion depuis Charm el-Cheikh.",
-      "duration": "Journée complète (environ 9 heures)",
-      "duration_type": "Journée complète",
-      "departure_time": "05:00 AM",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "pickup_info": "Prise en charge gratuite dans le hall de votre hôtel et retour inclus dans toute la zone de Charm el-Cheikh.",
-      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant l’heure de début de l’excursion."
+      "notes": [],
+      "source_slug": "st-catherine-monastery-dahab-day-trip-from-sharm-el-sheikh",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
       "entity_key": "2f2ca1a1-f0c7-4737-9700-57e801a08d99",
-      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure",
+      "locale": "fr",
       "translated_slug": "super-safari-desert-sinai-quad-chameau-barbecue",
       "title": "Super safari dans le désert du Sinaï : quad, chameau et aventure barbecue",
       "summary": "Profitez d’un safari de 5 heures dans le désert de Charm el-Cheikh, combinant quad, balade traditionnelle à dos de chameau, culture bédouine et dîner barbecue. Découvrez les spectacles orientaux et profitez d’une soirée mémorable dans le désert du Sinaï.",
+      "seo_title": "Super safari dans le désert du Sinaï : quad, chameau et",
+      "seo_description": "Vivez une aventure dans le désert du Sinaï avec quad, balade à dos de chameau, camp bédouin, dîner barbecue et spectacles orientaux.",
       "content": {
-        "short_description": "Profitez d’un safari de cinq heures dans le désert de Charm el-Cheikh, combinant quad, balade à dos de chameau, culture bédouine et dîner barbecue. Découvrez les spectacles orientaux et profitez d’une soirée mémorable dans le désert du Sinaï.",
-        "description": "Échappez à la ville et découvrez la beauté du désert du Sinaï lors d’une aventure safari inoubliable au départ de Charm el-Cheikh.\n\nProfitez d’une passionnante randonnée en quad à travers le désert, découvrez l’hospitalité bédouine traditionnelle, faites une balade à dos de chameau et passez une soirée dans un camp bédouin autour d’un délicieux dîner barbecue et de spectacles orientaux divertissants.\n\nAvec la prise en charge et le retour confortables à l’hôtel, l’accompagnement de professionnels et une combinaison d’aventure et de découvertes culturelles, ce safari est une excellente façon de découvrir le désert au cours d’une excursion mémorable.",
+        "title": "Super safari dans le désert du Sinaï : quad, chameau et aventure barbecue",
+        "description": "Échappez à la ville et découvrez la beauté du désert du Sinaï lors d’une aventure safari inoubliable au départ de Charm el-Cheikh.\n\nProfitez d’une passionnante randonnée en quad à travers le désert, découvrez l’hospitalité bédouine traditionnelle, faites une balade à dos de chameau et passez une soirée dans un camp bédouin autour d’un délicieux dîner barbecue et de spectacles orientaux divertissants.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+        "durationLabel": "5 heures",
         "highlights": [
           "Faire du quad dans le désert du Sinaï",
           "Balade à dos de chameau",
@@ -182,40 +361,99 @@
           "Echo Valley",
           "Dîner barbecue",
           "Spectacles orientaux et animations en direct",
-          "Prise en charge et retour à l’hôtel"
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
+        "itinerary": [],
         "included": [
-          "Prise en charge et retour à l’hôtel",
-          "Transport climatisé",
-          "Guide professionnel de safari",
-          "Casque de sécurité et lunettes de protection",
-          "Randonnée en quad",
-          "Balade à dos de chameau",
-          "Thé bédouin et pain traditionnel",
-          "Dîner barbecue / buffet à volonté",
-          "Une bouteille d’eau minérale",
-          "Spectacles de divertissement oriental"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport climatisé",
+            "sort_order": 2
+          },
+          {
+            "item": "Guide professionnel de safari",
+            "sort_order": 3
+          },
+          {
+            "item": "Casque de sécurité et lunettes de protection",
+            "sort_order": 4
+          },
+          {
+            "item": "Randonnée en quad",
+            "sort_order": 5
+          },
+          {
+            "item": "Balade à dos de chameau",
+            "sort_order": 6
+          },
+          {
+            "item": "Thé bédouin et pain traditionnel",
+            "sort_order": 7
+          },
+          {
+            "item": "Dîner barbecue / buffet à volonté",
+            "sort_order": 8
+          },
+          {
+            "item": "Une bouteille d’eau minérale",
+            "sort_order": 9
+          },
+          {
+            "item": "Spectacles de divertissement oriental",
+            "sort_order": 10
+          }
         ],
         "excluded": [
-          "Chicha",
-          "Services de photographie",
-          "Huiles",
-          "Dépenses personnelles",
-          "Transfert retour privé en option",
-          "Parcours privé en véhicule en option"
+          {
+            "item": "Chicha",
+            "sort_order": 1
+          },
+          {
+            "item": "Services de photographie",
+            "sort_order": 2
+          },
+          {
+            "item": "Huiles",
+            "sort_order": 3
+          },
+          {
+            "item": "Dépenses personnelles",
+            "sort_order": 4
+          },
+          {
+            "item": "Transfert retour privé en option",
+            "sort_order": 5
+          },
+          {
+            "item": "Parcours privé en véhicule en option",
+            "sort_order": 6
+          }
         ],
         "faqs": [],
-        "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
-        "cancellationPolicy": "Veuillez contacter notre équipe de réservation pour confirmer les conditions d’annulation et de remboursement de cette excursion avant de réserver."
+        "pickupInfo": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+        "cancellationPolicy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+        "ageRestrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
+        "labels": {
+          "highlights": "Points forts",
+          "itinerary": "Itinéraire",
+          "included": "Inclus",
+          "excluded": "Non inclus",
+          "faqs": "Questions fréquentes",
+          "pickupInfo": "Informations sur la prise en charge",
+          "cancellationPolicy": "Politique d’annulation",
+          "ageRestrictions": "Restrictions d’âge",
+          "bookNow": "Réserver",
+          "browseMore": "Voir plus d’excursions"
+        }
       },
-      "seo_title": "Super safari dans le désert du Sinaï avec quad, chameau et barbecue",
-      "seo_description": "Vivez une aventure dans le désert du Sinaï avec quad, balade à dos de chameau, camp bédouin, dîner barbecue et spectacles orientaux.",
-      "duration": "5 heures",
-      "duration_type": "Demi-journée",
-      "departure_time": "15:30",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "pickup_info": "La prise en charge et le retour sont inclus dans des véhicules modernes et climatisés.",
-      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant l’heure de début de l’excursion."
+      "notes": [],
+      "source_slug": "ultimate-sinai-desert-safari-quad-camel-bbq-adventure",
+      "pickup_info": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+      "cancellation_policy": "Veuillez contacter notre équipe de réservation avant de réserver afin de confirmer les conditions d’annulation et de remboursement de cette excursion.",
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     }
   ]
 }

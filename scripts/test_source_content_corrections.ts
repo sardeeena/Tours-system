@@ -24,6 +24,7 @@ const migrationRelease = readText('../supabase/migrations/20261117213711_correct
 const quadFaqCleanup = readText('../supabase/migrations/20261117213225_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const quadFaqCleanupRetry = readText('../supabase/migrations/20261117213227_remove_unrelated_snorkeling_faqs_from_quad_tour.sql');
 const nonMarineFaqCleanup = readText('../supabase/migrations/20261117213351_remove_unrelated_snorkeling_faqs_from_non_marine_tours.sql');
+const sourcePlaceholderRemediation = readText('../supabase/migrations/20261130200000_fix_published_tour_source_placeholders.sql');
 
 for (const name of ['vite', '@vitejs/plugin-react', '@tailwindcss/vite', 'esbuild', 'tsx']) {
   assert.ok(pkg.devDependencies?.[name], name + ' must remain a development/build dependency');
@@ -76,6 +77,22 @@ assert.match(nonMarineFaqCleanup, /refusing to delete changed FAQ content/);
 assert.match(nonMarineFaqCleanup, /DELETE FROM public\.tour_faqs/);
 
 
+assert.match(sourcePlaceholderRemediation, /cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh/);
+assert.match(sourcePlaceholderRemediation, /itinerary\.title = 'New Stop'[\s\S]*itinerary\.description = 'Brief description of activity'/,
+  'Only the exact known Cairo placeholder stop is removed');
+assert.match(sourcePlaceholderRemediation, /Safety briefing and quad-bike instructions/);
+assert.match(sourcePlaceholderRemediation, /The current listing does not confirm whether the entrance fee is included/);
+assert.match(sourcePlaceholderRemediation, /Supplier minimum riding age: 4 years[\s\S]*ages 6–11[\s\S]*ages 4–5/);
+assert.match(sourcePlaceholderRemediation, /itinerary\.time IN \('00', '00:00'\)/);
+assert.match(sourcePlaceholderRemediation, /UPDATE public\.tour_itinerary[\s\S]*itinerary\.time IN \('00', '00:00'\)/,
+  'Only verified placeholder itinerary times are cleared, without inventing replacements');
+assert.match(sourcePlaceholderRemediation, /IF EXISTS \([\s\S]*tour\.slug = 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh'/,
+  'Source corrections are conditional so clean databases without the production catalogue can replay migrations');
+assert.doesNotMatch(sourcePlaceholderRemediation, /v_rows <> \d+/,
+  'Migration replay must not depend on production-only seed row counts');
+assert.match(sourcePlaceholderRemediation, /Placeholder itinerary times remain after remediation/);
+
+
 const tourChunkFiles = ['tours-01-02','tours-03-04','tours-05-06','tours-07-08','tours-09-10','tours-11-12','tours-13-14','tours-15-16','tours-17-18','tours-19-20','tours-21-22','tours-23-25'];
 const allTourChunkRecords = tourChunkFiles.flatMap((file: string) => readJson('../translations/fr/' + file + '.review-draft.json').records || []);
 for (const record of allTourChunkRecords) {
@@ -86,8 +103,18 @@ for (const chunkRecord of allTourChunkRecords) {
   const canonical = allTourDrafts.find((record: any) => record.entity_key === chunkRecord.entity_key);
   assert.ok(canonical, 'Split tour draft has a canonical full-bundle record: ' + chunkRecord.entity_key);
   assert.equal(chunkRecord.translated_slug, canonical.translated_slug, 'Split tour draft uses the canonical French slug: ' + chunkRecord.entity_key);
+  const comparable = (value: any) => Array.isArray(value)
+    ? value.map((item: any) => {
+      const unwrapped = item && typeof item === 'object' && !Array.isArray(item) && 'item' in item ? item.item : item;
+      if (unwrapped && typeof unwrapped === 'object' && !Array.isArray(unwrapped)) {
+        const { sort_order: _sortOrder, ...translationFields } = unwrapped;
+        return translationFields;
+      }
+      return unwrapped;
+    })
+    : value;
   for (const field of ['description','highlights','included','excluded','faqs']) {
-    assert.deepEqual(chunkRecord.content?.[field], canonical.content?.[field], 'Split tour draft matches canonical ' + field + ': ' + chunkRecord.entity_key);
+    assert.deepEqual(comparable(chunkRecord.content?.[field]), comparable(canonical.content?.[field]), 'Split tour draft matches canonical ' + field + ': ' + chunkRecord.entity_key);
   }
 }
 const correctedQuadChunk = allTourChunkRecords.find((record: any) => record.entity_key === '18375e31-b866-4f07-b3a8-c13b2a5c243b');

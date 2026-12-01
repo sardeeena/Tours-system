@@ -1,0 +1,362 @@
+{
+  "locale": "de",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "tour",
+      "entity_key": "c343a962-c9b3-4789-8a2d-a260e1d4c2ce",
+      "source_slug": "horse-riding-in-hurghada-sea-desert-adventure",
+      "translated_slug": "ausritt-in-hurghada-meer-und-wueste",
+      "title": "Reiten in Hurghada – Abenteuer am Meer und in der Wüste",
+      "summary": "Entdecken Sie die Naturschönheit Hurghadas vom Pferderücken aus! Genießen Sie einen unvergesslichen Ausritt entlang der Küste des Roten Meeres und durch die umliegende Wüstenlandschaft. Wählen Sie ein ein- oder zweistündiges Erlebnis; Hoteltransfers und professionelle Betreuung sind inbegriffen. Bei der zweistündigen Option haben Sie außerdem die besondere Möglichkeit, mit Ihrem Pferd im Roten Meer zu schwimmen.",
+      "content": {
+        "short_description": "Entdecken Sie die Naturschönheit Hurghadas vom Pferderücken aus! Genießen Sie einen Ausritt entlang der Küste des Roten Meeres und durch die umliegende Wüstenlandschaft. Wählen Sie ein ein- oder zweistündiges Erlebnis; Hoteltransfers und professionelle Betreuung sind inbegriffen. Bei der zweistündigen Option können Sie außerdem mit Ihrem Pferd im Roten Meer schwimmen.",
+        "description": "Hurghada zu Pferd erleben – zwischen Rotem Meer und Wüste\n\nMöchten Sie während Ihres Urlaubs in Hurghada etwas anderes erleben? Lassen Sie die geschäftige Atmosphäre der Ferienorte hinter sich und entdecken Sie die Schönheit der ägyptischen Küste des Roten Meeres aus einer ganz neuen Perspektive.\n\nUnser Reiterlebnis verbindet die ruhige Atmosphäre der Wüste mit der beeindruckenden Landschaft der Küste. Reiten Sie durch offene Sandlandschaften, genießen Sie den Blick auf das Meer und erleben Sie die besondere Verbindung zwischen Pferd und Reiter.\n\nEin Reiterlebnis für unterschiedliche Erfahrungsstufen\n\nOb Sie erfahren reiten oder zum ersten Mal auf einem Pferd sitzen – dieses Erlebnis ist für unterschiedliche Könnensstufen gedacht. Ein professioneller Trainer begleitet Sie, erklärt die Sicherheitsregeln und hilft Ihnen, sich vor dem Ausritt sicher zu fühlen.\n\nZweistündiges Erlebnis mit Meer, Wüste und Pferdeschwimmen: Verlängern Sie Ihr Abenteuer mit einem längeren Ausritt, der mit dem besonderen Erlebnis endet, Ihr Pferd zum Schwimmen ins Rote Meer zu führen.\n\nTransferoptionen vom Hotel\n\nAbhol- und Rücktransfer für Hotels im Zentrum von Hurghada sind nur enthalten, wenn sie für Ihre Unterkunft während der Buchung bestätigt werden. Für umliegende Gebiete können zusätzliche Gebühren anfallen. Nach dem Ausritt können Sie sich auf der Rückfahrt entspannen, sofern der Transfer bestätigt wurde.\n\nOb als Paar, mit Freunden oder mit der Familie – ein Ausritt ist eine unvergessliche Möglichkeit, die Naturlandschaften Hurghadas zu genießen.\n\nBuchen Sie Ihr Erlebnis bei Awesome Adventure Tours und schaffen Sie eine Urlaubserinnerung der besonderen Art!",
+        "itinerary": [
+          {
+            "time": "11:00",
+            "title": "Abhol- und Transferdetails",
+            "description": "Abholoptionen für Hotels im Zentrum von Hurghada werden während der Buchung angezeigt. Sofern bestätigt, erfolgt der Transfer in einem klimatisierten Fahrzeug.",
+            "sort_order": 1
+          },
+          {
+            "time": "11:45",
+            "title": "Ankunft im Reitzentrum",
+            "description": "Lernen Sie das Reitteam und Ihr Pferd kennen und erhalten Sie Ihre Reitausrüstung.",
+            "sort_order": 2
+          },
+          {
+            "time": "11:50",
+            "title": "Sicherheitshinweise",
+            "description": "Ihr professioneller Trainer erklärt die grundlegenden Reitanweisungen, hilft Ihnen beim Anlegen des Schutzhelms und stellt sicher, dass Sie für das Erlebnis bereit sind.",
+            "sort_order": 3
+          },
+          {
+            "time": "12:00",
+            "title": "Ausritt entlang des Roten Meeres",
+            "description": "Beginnen Sie Ihr Abenteuer in der wunderschönen Küstenlandschaft und genießen Sie den offenen Sandstrand und die Aussicht auf das Rote Meer.",
+            "sort_order": 4
+          },
+          {
+            "time": "13:00",
+            "title": "Erkundung der Wüste",
+            "description": "Setzen Sie Ihren Ausritt durch die ruhige Wüstenlandschaft fort und erleben Sie eine andere Seite Hurghadas abseits der belebten Resorts.",
+            "sort_order": 5
+          },
+          {
+            "time": "14:00",
+            "title": "Rücktransfer",
+            "description": "Nach dem Ausritt kehren Sie zum Zentrum zurück. Der Rücktransfer zu Ihrem Hotel erfolgt gemäß den für Ihre Buchung bestätigten Angaben.",
+            "sort_order": 6
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Entdecken Sie die Küste Hurghadas auf dem Pferderücken.",
+            "sort_order": 1
+          },
+          {
+            "item": "Genießen Sie einen einzigartigen Ausritt zwischen dem Roten Meer und der Wüste.",
+            "sort_order": 2
+          },
+          {
+            "item": "Geeignet für Anfänger und erfahrene Reiter.",
+            "sort_order": 3
+          },
+          {
+            "item": "Ein professioneller Trainer begleitet das Erlebnis.",
+            "sort_order": 4
+          },
+          {
+            "item": "Schutzhelm und Reitanweisungen werden bereitgestellt.",
+            "sort_order": 5
+          },
+          {
+            "item": "Die Abholoptionen werden während der Buchung angezeigt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Gemeinsame und private Reitoptionen verfügbar.",
+            "sort_order": 7
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer im Zentrum von Hurghada, sofern sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Klimatisierter Hin- und Rücktransport gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Geführter Ausritt für die gewählte Dauer (1 oder 2 Stunden).",
+            "sort_order": 3
+          },
+          {
+            "item": "Professioneller Reittrainer und Guide.",
+            "sort_order": 4
+          },
+          {
+            "item": "Schutzhelm.",
+            "sort_order": 5
+          },
+          {
+            "item": "Sicherheitseinweisung und grundlegende Anweisungen vor dem Ausritt.",
+            "sort_order": 6
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Speisen und Getränke.",
+            "sort_order": 1
+          },
+          {
+            "item": "Trinkgelder und persönliche Zuwendungen.",
+            "sort_order": 2
+          },
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 3
+          },
+          {
+            "item": "Transportzuschläge für Gebiete außerhalb des Zentrums von Hurghada.",
+            "sort_order": 4
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Vom Anbieter angegebenes Mindestalter zum Reiten: 4 Jahre.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Kleidung, die zum Reiten geeignet ist.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Benötige ich Vorerfahrung im Reiten?",
+            "answer": "Nein. Anfänger sind willkommen. Ein professioneller Trainer gibt Ihnen Anweisungen und begleitet Sie während des Ausritts.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Lange Hosen zum Schutz der Beine beim Reiten.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Wie lange dauert der Ausritt?",
+            "answer": "Sie können zwischen einem ein- oder zweistündigen Reiterlebnis wählen.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Kleinkinder sind nicht zugelassen.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Kinderpreise sind für das Alter von 6 bis 11 Jahren aufgeführt; die Regeln zum Mindestalter und Kinderpreis müssen jedoch bestätigt werden.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Geschlossene Schuhe oder bequeme Sportschuhe.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Kann ich mit meinem Pferd im Roten Meer schwimmen?",
+            "answer": "Ja. Das Schwimmen mit dem Pferd ist in der zweistündigen Option enthalten. Bei einem einstündigen Ausritt kann es gegen Aufpreis hinzugefügt werden.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Ist der Hoteltransfer inbegriffen?",
+            "answer": "Ein klimatisierter Hin- und Rücktransfer ist für Hotels im Zentrum von Hurghada enthalten, sofern er für Ihre Unterkunft im Buchungsvorgang bestätigt wird. Für bestimmte umliegende Gebiete können zusätzliche Gebühren anfallen.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille und Sonnenschutzmittel.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Alle Reitniveaus sind willkommen.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Schutzhelm und Unterstützung durch den Trainer werden bereitgestellt.",
+            "section": "important_information",
+            "sort_order": 5
+          },
+          {
+            "question": "Was ist das Mindestalter für Kinder?",
+            "answer": "Der Anbieter nennt ein Mindestalter von 4 Jahren zum Reiten; Kleinkinder sind nicht zugelassen. Bitte bestätigen Sie vor der Buchung die geltenden Kinderpreise.",
+            "section": "faq",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Hut oder Kappe als Sonnenschutz.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Trinkwasser, damit Sie ausreichend hydriert bleiben.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Was sollte ich anziehen?",
+            "answer": "Wir empfehlen bequeme lange Hosen und geschlossene Schuhe. Bringen Sie außerdem Sonnenbrille, Sonnenschutzmittel und einen Hut mit.",
+            "section": "faq",
+            "sort_order": 6
+          },
+          {
+            "question": "Was sollte ich mitbringen?",
+            "answer": "Wir empfehlen ein Handtuch, eine Kamera, Sonnenschutzmittel und etwas Bargeld für optionale Extras oder Trinkgelder.",
+            "section": "faq",
+            "sort_order": 7
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Mobiltelefon, um schöne Erinnerungen festzuhalten.",
+            "section": "what_to_bring",
+            "sort_order": 7
+          },
+          {
+            "question": "Sind private Ausritte möglich?",
+            "answer": "Ja. Für die ein- und zweistündigen Erlebnisse sind private Optionen verfügbar, jeweils mit privatem Transfer und persönlichem Guide.",
+            "section": "faq",
+            "sort_order": 8
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für optionale Extras oder persönliche Ausgaben.",
+            "section": "what_to_bring",
+            "sort_order": 8
+          },
+          {
+            "question": "Welche Startzeiten sind verfügbar?",
+            "answer": "Die aufgeführten Startzeiten sind unter anderem 11:00, 12:00 und 15:00 Uhr. Die genaue Abholzeit wird, sofern eine Abholung für Ihr Hotel bestätigt ist, abhängig von Ihrem Standort mitgeteilt.",
+            "section": "faq",
+            "sort_order": 9
+          }
+        ]
+      },
+      "duration": "2 Stunden",
+      "pickup_info": "Abholort: Ihre Hotelunterkunft in Hurghada.\n\nInbegriffene Abholzone:\nZentrales Hurghada.\n\nZusätzliche Transferzonen:\n- Makadi Bay\n- Sahl Hasheesh\n- El Gouna\n- Soma Bay\n- Safaga",
+      "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt.\nBei Stornierungen 12 Stunden vor Abfahrt werden 50 % erstattet.\nStornierungen 6 Stunden vor Abfahrt sind nicht erstattungsfähig; das Datum kann jedoch gegen eine zusätzliche Gebühr geändert werden.",
+      "seo_title": "Reiten in Hurghada: Ausritt am Roten Meer und in der Wüste",
+      "seo_description": "Erleben Sie einen geführten Ausritt in Hurghada entlang der Küste und durch die Wüste. Wählen Sie ein oder zwei Stunden; optional mit Pferdeschwimmen im Roten Meer.",
+      "review_note": "Abhol- und Transferleistungen wurden an die für die Unterkunft im Buchungsvorgang bestätigten Optionen gebunden. Abhol- und Rücktransfer sind auf Hotels im Zentrum von Hurghada beschränkt und müssen während der Buchung für die Unterkunft bestätigt werden; umliegende Gebiete können Zuschläge verursachen.",
+      "age_restrictions": "Mindestalter laut Anbieter: 4 Jahre; Säuglinge sind nicht zugelassen. Der Kinderpreis gilt laut Angabe für 6–11-Jährige. Bitte bestätigen Sie vor der Buchung den Preis für Kinder von 4–5 Jahren."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "87f5ab47-2499-4511-9a68-39a279e5bb85",
+      "source_slug": "hurghada-airport-to-hotel-private-arrival-transfer",
+      "translated_slug": "privater-ankunftstransfer-flughafen-hurghada-zum-hotel",
+      "title": "Flughafen Hurghada zum Hotel – privater Ankunftstransfer",
+      "summary": "Beginnen Sie Ihren Urlaub in Hurghada mit einer entspannten und unkomplizierten Abholung am Flughafen. Ihr privater Fahrer erwartet Sie in der Ankunftshalle mit einem Namensschild und bringt Sie in einem modernen, klimatisierten Fahrzeug direkt zu Ihrem Hotel. Der Service ist rund um die Uhr verfügbar – ohne weitere Fahrgäste und ohne Warteschlange am Taxi.",
+      "content": {
+        "short_description": "Beginnen Sie Ihren Urlaub in Hurghada mit einer entspannten Abholung am Flughafen. Ihr privater Fahrer erwartet Sie in der Ankunftshalle mit einem Namensschild und bringt Sie in einem modernen, klimatisierten Fahrzeug direkt zu Ihrem Hotel. Rund um die Uhr verfügbar, ohne weitere Fahrgäste oder Taxiwarteschlange.",
+        "description": "Gestalten Sie Ihre Ankunft in Hurghada einfach und angenehm mit einem vorab organisierten privaten Flughafentransfer.\n\nNachdem Sie Ihr Gepäck abgeholt und die Zollkontrolle passiert haben, wartet Ihr Fahrer in der Ankunftshalle des Flughafens auf Sie und hält ein Schild mit Ihrem Namen. Sie müssen weder nach einem Taxi suchen noch einen Fahrpreis verhandeln oder auf andere Fahrgäste warten.\n\nGenießen Sie die direkte Fahrt zu Ihrem Hotel in einem privaten, klimatisierten Fahrzeug. Ihr Fahrer hilft Ihnen mit dem Gepäck und bringt Sie direkt zu Ihrer Unterkunft, damit Ihr Urlaub entspannt beginnen kann.\n\nDer Transferservice ist rund um die Uhr verfügbar. Ganz gleich, ob Ihr Flug früh am Morgen, am Nachmittag oder spät in der Nacht landet – die Abholung kann auf Ihre Ankunftszeit abgestimmt werden.\n\nVor Ihrer Reise erhalten Sie außerdem einen WhatsApp-Kontakt. So können Sie sich bei Bedarf leichter mit Ihrem Fahrer abstimmen. Wenn Sie vor der Ankunft im Hotel kurz in einem Geschäft Wasser oder andere wichtige Dinge kaufen möchten, können Sie unterwegs um einen kurzen Halt bitten.\n\nBuchen Sie Ihren Ankunftstransfer im Voraus und genießen Sie eine bequeme private Fahrt vom Flughafen Hurghada zu Ihrem Hotel – ganz ohne unnötige Verzögerungen.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Privater Transfer in eine Richtung vom Flughafen Hurghada zu Ihrem Hotel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Begrüßung und Abholung in der Ankunftshalle.",
+            "sort_order": 2
+          },
+          {
+            "item": "Modernes, klimatisiertes Fahrzeug, das ausschließlich Ihrer Gruppe zur Verfügung steht.",
+            "sort_order": 3
+          },
+          {
+            "item": "Unterstützung mit dem Gepäck durch Ihren Fahrer.",
+            "sort_order": 4
+          },
+          {
+            "item": "24-Stunden-Service, auch bei späten Nacht- und frühen Morgenankünften.",
+            "sort_order": 5
+          },
+          {
+            "item": "Keine Mitreisenden, Taxischlangen oder Preisverhandlungen.",
+            "sort_order": 6
+          }
+        ],
+        "included": [
+          {
+            "item": "Privater Transfer in eine Richtung vom Flughafen Hurghada zu Ihrem Hotel.",
+            "sort_order": 1
+          },
+          {
+            "item": "Privates, klimatisiertes Fahrzeug ausschließlich für Ihre Gruppe.",
+            "sort_order": 2
+          },
+          {
+            "item": "Begrüßung in der Ankunftshalle des Flughafens.",
+            "sort_order": 3
+          },
+          {
+            "item": "Gepäckhilfe.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle anfallenden Servicegebühren.",
+            "sort_order": 5
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Rücktransfer von Ihrem Hotel zum Flughafen Hurghada.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transfers zu Resorts außerhalb der Stadt Hurghada.",
+            "sort_order": 2
+          },
+          {
+            "item": "Zusätzliche Stopps oder verlängerte Einkaufszeit.",
+            "sort_order": 3
+          },
+          {
+            "item": "Speisen, Getränke und persönliche Einkäufe.",
+            "sort_order": 4
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 5
+          }
+        ],
+        "faqs": []
+      },
+      "duration": "30 Minuten",
+      "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
+      "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Transfer zu bestätigen.",
+      "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
+      "seo_title": "Privater Flughafentransfer Hurghada: Flughafen zum Hotel",
+      "seo_description": "Buchen Sie einen privaten Transfer vom Flughafen Hurghada zum Hotel mit Namensschild, Gepäckhilfe und klimatisiertem Fahrzeug rund um die Uhr."
+    }
+  ]
+}

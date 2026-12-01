@@ -2,18 +2,18 @@ import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
-import { EuropeanLocaleCode } from '../src/types/i18n';
+import { LanguageCode } from '../src/types/i18n';
 import { INITIAL_STATIC_PAGES } from '../src/data/staticPages';
 import { TRANSLATIONS } from '../src/i18n/translations';
 import { collectPrivateUiMessages } from './generate_private_ui_catalog';
 
-type Locale = Exclude<EuropeanLocaleCode, 'en'>;
+type Locale = Exclude<LanguageCode, 'en'>;
 type Draft = {
   entity_type: string; entity_key: string; locale: Locale; translated_slug?: string;
   title?: string; summary?: string; seo_title?: string; seo_description?: string;
   content: Record<string, unknown>; source_checksum: string;
 };
-const LOCALES = new Set<Locale>(['de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es']);
+const LOCALES = new Set<Locale>(['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl']);
 const ENTITY_TYPES = new Set(['tour','destination','blog_post','static_page','communication_template','ui_catalog']);
 const stable = (value: any): string => {
   if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
@@ -78,7 +78,7 @@ async function exportBundle(path: string) {
       rows('tour_exclusions', q => q.eq('tour_id',tour.id)),
       rows('tour_faqs', q => q.eq('tour_id',tour.id)),
     ]);
-    const source = { ...tour, itinerary: related[0].sort(sortRows), highlights: related[1].sort(sortRows), included: related[2].sort(sortRows), excluded: related[3].sort(sortRows), faqs: related[4].sort(sortRows) };
+    const source = applyPlannedSourceRemediation({ ...tour, itinerary: related[0].sort(sortRows), highlights: related[1].sort(sortRows), included: related[2].sort(sortRows), excluded: related[3].sort(sortRows), faqs: related[4].sort(sortRows) });
     bundle.push({ entity_type:'tour', entity_key:String(tour.id), source_checksum:checksum(source), source });
   }
   const destinations = await rows('destinations', q => q.eq('status','published'));
@@ -105,6 +105,50 @@ async function exportBundle(path: string) {
   console.log('Exported '+bundle.length+' source records to '+path+' (tours '+tours.length+', blog '+posts.length+', destinations '+destinations.length+', CMS pages '+pages.length+').');
 }
 function sortRows(a:any,b:any) { return Number(a.sort_order||0)-Number(b.sort_order||0) || String(a.id||'').localeCompare(String(b.id||'')); }
+
+// Project the exact source-data cleanup migration in this PR onto the read-only
+// export. This lets CI validate translations against the post-migration source
+// snapshot without writing to production or publishing any translation.
+function applyPlannedSourceRemediation(source: any) {
+  const slug = String(source.slug || '');
+  const itinerary = (source.itinerary || []).map((row: any) => ({ ...row }));
+  const highlights = (source.highlights || []).map((row: any) => ({ ...row }));
+  const faqs = (source.faqs || []).map((row: any) => ({ ...row }));
+  const normalized: any = { ...source, itinerary, highlights, faqs };
+
+  if (slug === 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh') {
+    normalized.itinerary = itinerary.filter((row: any) =>
+      !(row.title === 'New Stop' && row.description === 'Brief description of activity'));
+  }
+  if (slug === 'afternoon-desert-safari-with-echo-mountains-bedouin-village') {
+    normalized.highlights = highlights.map((row: any) =>
+      row.item === 'Safety briefing and quad-bike instructio'
+        ? { ...row, item: 'Safety briefing and quad-bike instructions' }
+        : row);
+  }
+  if (slug === 'orange-bay-island-boat-trip-from-hurghada') {
+    normalized.faqs = faqs.map((row: any) =>
+      row.question === 'Q: Is the Orange Bay Island entrance fee included?' &&
+      row.answer === row.question + '\n'
+        ? { ...row, answer: 'The current listing does not confirm whether the entrance fee is included. Please contact our team before booking so we can confirm the latest details.' }
+        : row);
+  }
+  if (slug === 'horse-riding-in-hurghada-sea-desert-adventure' && normalized.age_restrictions == null) {
+    normalized.age_restrictions = 'Supplier minimum riding age: 4 years; infants are not permitted. Child pricing is listed for ages 6–11. Please confirm the applicable price for ages 4–5 before booking.';
+  }
+  const timesAreBeingCorrected = new Set([
+    'afternoon-desert-safari-with-echo-mountains-bedouin-village',
+    'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh',
+    'luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
+    'orange-bay-island-boat-trip-from-hurghada',
+    'valley-of-the-kings-full-day-tour-in-luxor',
+  ]);
+  if (timesAreBeingCorrected.has(slug)) {
+    normalized.itinerary = normalized.itinerary.map((row: any) =>
+      row.time === '00' || row.time === '00:00' ? { ...row, time: '' } : row);
+  }
+  return normalized;
+}
 async function currentSource(entityType:string, entityKey:string):Promise<any|null> {
   if (entityType==='ui_catalog' && entityKey==='site-ui') {
     return { id:'site-ui', slug:'site-ui', title:'Interface messages', content:{ ...TRANSLATIONS.en, ...collectPrivateUiMessages() } };
@@ -148,7 +192,8 @@ async function importDrafts(path: string, apply: boolean, strict: boolean = fals
     if (!LOCALES.has(item.locale) || !ENTITY_TYPES.has(item.entity_type) || !item.entity_key || !/^[a-f0-9]{64}$/i.test(item.source_checksum||'') || !item.content || typeof item.content !== 'object' || Array.isArray(item.content)) {
       skipped++; console.warn('Skipped invalid record', item?.entity_type, item?.entity_key, item?.locale); continue;
     }
-    const source = await currentSource(item.entity_type,item.entity_key);
+    const rawSource = await currentSource(item.entity_type,item.entity_key);
+    const source = rawSource && item.entity_type === 'tour' ? applyPlannedSourceRemediation(rawSource) : rawSource;
     if (!source || checksum(source)!==item.source_checksum) {
       skipped++; console.warn('Skipped missing or changed source (re-export and retranslate):',item.entity_type,item.entity_key,item.locale); continue;
     }

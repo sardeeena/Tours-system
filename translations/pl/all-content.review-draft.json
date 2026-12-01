@@ -5,15 +5,16 @@
   "source_project": "uvtbtpxtrrmaublrztgv",
   "coverage": {
     "tour": 28,
-    "blog_post": 50,
-    "destination": 7,
+    "blog_post": 51,
+    "destination": 5,
     "communication_template": 18,
     "static_page": 10,
     "ui_catalog": 1,
-    "public_ui_messages": 81,
+    "public_ui_messages": 105,
     "private_ui_messages": 1097,
-    "ui_catalog_messages": 1178,
-    "source_records": 114
+    "ui_catalog_messages": 1202,
+    "source_records": 113,
+    "total_records": 113
   },
   "records": [
     {
@@ -27,8 +28,8 @@
       "seo_title": "Wyjątkowe safari po pustyni Synaj: quady, przejażdżka na",
       "seo_description": "Zarezerwuj 5-godzinne safari z Sharm el-Sheikh: quady, przejażdżka na wielbłądzie, obóz beduiński, grill i orientalne występy.",
       "duration": "5 godzin",
-      "pickup_info": "Odbiór z hotelu i powrót są wliczone w cenę; transfer odbywa się nowoczesnymi pojazdami z klimatyzacją.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Wyjątkowe safari po pustyni Synaj: quady, przejażdżka na wielbłądzie i grill",
@@ -155,7 +156,7 @@
             "description": "Przygotuj się do wyjazdu i skorzystaj z transferu powrotnego do hotelu."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Bardzo ważna informacja",
             "description": "Wszystkie godziny i aktywności są orientacyjne i mogą się zmienić w zależności od harmonogramu wycieczki."
           }
@@ -284,8 +285,8 @@
       "seo_title": "Ras Mohamed i White Island: rejs łodzią z nurkowaniem i",
       "seo_description": "Zarezerwuj całodniowy rejs z Sharm el-Sheikh do Ras Mohamed i White Island: dwa przystanki na snorkeling, opcjonalne nurkowanie, bufet lunchowy i napoje.",
       "duration": "7 godzin",
-      "pickup_info": "Odbiór z hotelu i powrót są wliczone w cenę; transfer odbywa się nowoczesnymi pojazdami z klimatyzacją.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Ras Mohamed i White Island: rejs łodzią z nurkowaniem i snorkelingiem",
@@ -367,8 +368,8 @@
       "seo_title": "Sharm: Super Safari z ATV, przejażdżką na wielbłądzie",
       "seo_description": "Zarezerwuj 5-godzinne safari na Synaju z Sharm el-Sheikh: quady, wielbłąd, obóz beduiński, grill, pokazy i obserwacja gwiazd.",
       "duration": "5 godzin",
-      "pickup_info": "Odbiór z hotelu i powrót są wliczone w cenę; transfer odbywa się nowoczesnymi pojazdami z klimatyzacją.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Sharm: Super Safari z ATV, przejażdżką na wielbłądzie, obserwacją gwiazd i kolacją z grilla",
@@ -436,8 +437,8 @@
       "seo_title": "Z Sharm: rejs na snorkeling do White Island i Ras Mohamed",
       "seo_description": "Odkryj Ras Mohamed i White Island podczas rejsu z Sharm el-Sheikh: dwa postoje na snorkeling, opcjonalne nurkowanie, bufet lunchowy i napoje.",
       "duration": "7 godzin",
-      "pickup_info": "Odbiór z hotelu i powrót są wliczone w cenę; transfer odbywa się nowoczesnymi pojazdami z klimatyzacją.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Z Sharm: rejs na snorkeling do White Island i Ras Mohamed",
@@ -750,7 +751,7 @@
             "description": "Transfer powrotny do hotelu."
           },
           {
-            "time": "00",
+            "time": "",
             "title": "Bardzo ważna uwaga",
             "description": "Wszystkie godziny i atrakcje są orientacyjne i mogą ulec zmianie w zależności od harmonogramu wycieczki."
           }
@@ -811,7 +812,7 @@
           },
           {
             "question": "Czy opłata za wstęp na wyspę Orange Bay jest wliczona w cenę?",
-            "answer": "Czy opłata za wstęp na wyspę Orange Bay jest wliczona w cenę?\n",
+            "answer": "Aktualna oferta nie potwierdza, czy opłata za wstęp na wyspę Orange Bay jest wliczona. Przed rezerwacją skontaktuj się z naszym zespołem, abyśmy mogli potwierdzić najnowsze informacje.",
             "section": "faq"
           },
           {
@@ -868,8 +869,8 @@
       "seo_title": "Rejs z Hurghady: obserwacja delfinów i snorkeling",
       "seo_description": "Wyrusz z Hurghady na poszukiwanie dzikich delfinów w Dolphin House, odwiedź dwie rafy na snorkeling i zjedz lunch oraz napij się na pokładzie.",
       "duration": "Cały dzień (około 7 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót do lobby hotelowego w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Rejs z Hurghady: obserwacja delfinów i snorkeling",
@@ -946,8 +947,8 @@
       "seo_title": "Safari po pustyni z Hurghady: jeep, kolacja beduińska i",
       "seo_description": "Przeżyj wieczorne safari z Hurghady: jeep 4x4, wioska Beduinów, przejażdżka na wielbłądzie, kolacja i obserwacja gwiazd przez teleskop.",
       "duration": "5 godzin",
-      "pickup_info": "Bezpłatny odbiór i powrót do lobby hotelowego w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Safari po pustyni z Hurghady: jeep, kolacja beduińska i obserwacja gwiazd przez teleskop",
@@ -1011,8 +1012,8 @@
       "seo_title": "Hurghada: safari quadami po pustyni, przejażdżka na",
       "seo_description": "Zarezerwuj safari po pustyni z Hurghady quadem lub buggy, z wizytą w wiosce Beduinów, przejażdżką na wielbłądzie i transferem z hotelu.",
       "duration": "Pół dnia (około 3 godziny)",
-      "pickup_info": "Bezpłatny odbiór i powrót z hoteli w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Hurghada: safari quadami po pustyni, przejażdżka na wielbłądzie i wioska Beduinów",
@@ -1079,8 +1080,8 @@
       "seo_title": "Sharm el-Sheikh: Ras Mohamed, Magic Lake i przygoda ze",
       "seo_description": "Odkryj Ras Mohamed z Sharm el-Sheikh: snorkeling w Coral Gardens, Brama Allaha, namorzyny i Magic Lake.",
       "duration": "Pół dnia (około 5 godzin)",
-      "pickup_info": "Odbiór i powrót do wszystkich hoteli w Sharm el-Sheikh.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Sharm el-Sheikh: Ras Mohamed, Magic Lake i przygoda ze snorkelingiem",
@@ -1179,8 +1180,8 @@
       "seo_title": "Hurghada: rejs jachtem na Hula Hula Island ze",
       "seo_description": "Zarezerwuj rejs jachtem z Hurghady na Hula Hula Island: dwa postoje na snorkeling, czas na plaży, bufet lunchowy i transfer z hotelu.",
       "duration": "Cały dzień (około 7 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Hurghada: rejs jachtem na Hula Hula Island ze snorkelingiem i lunchem",
@@ -1260,8 +1261,8 @@
       "seo_title": "El Gouna: safari quadami po pustyni, wioska Beduinów i",
       "seo_description": "Zarezerwuj safari po pustyni z El Gouny: około 55 km jazdy quadem, wioska Beduinów, tradycyjna herbata i krótka przejażdżka na wielbłądzie.",
       "duration": "Pół dnia (około 3 godziny)",
-      "pickup_info": "Bezpłatny odbiór i powrót z hoteli w całej El Gounie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "El Gouna: safari quadami po pustyni, wioska Beduinów i przejażdżka na wielbłądzie",
@@ -1356,8 +1357,8 @@
       "seo_title": "El Gouna: safari jeepem po pustyni, grill i obserwacja",
       "seo_description": "Przeżyj safari jeepem z El Gouny: zachód słońca, obóz beduiński, przejażdżka na wielbłądzie, grill i obserwacja gwiazd przez teleskop.",
       "duration": "Cały dzień (około 5 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót z hoteli w całej El Gounie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "El Gouna: safari jeepem po pustyni, grill i obserwacja gwiazd",
@@ -1427,8 +1428,8 @@
       "seo_title": "Z Hurghady: jednodniowa wycieczka do Luksoru, świątynia",
       "seo_description": "Zarezerwuj wycieczkę z Hurghady do Luksoru: świątynia Karnak, trzy królewskie grobowce w Dolinie Królów, świątynia Hatszepsut i lunch.",
       "duration": "Cały dzień",
-      "pickup_info": "Bezpłatny odbiór i powrót do lobby hotelowego w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Z Hurghady: jednodniowa wycieczka do Luksoru, świątynia Karnak i Dolina Królów",
@@ -1501,8 +1502,8 @@
       "seo_title": "Prywatna wycieczka po Sharm el-Sheikh: Stary Rynek",
       "seo_description": "Odkryj Sharm el-Sheikh z prywatnym przewodnikiem: odwiedź meczet Al Sahaba, Niebiańską Katedrę, Stary Rynek i panoramiczne punkty widokowe.",
       "duration": "Pół dnia (około 3 godziny)",
-      "pickup_info": "Bezpłatny odbiór i powrót do wszystkich hoteli w Sharm el-Sheikh.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Prywatna wycieczka po Sharm el-Sheikh: Stary Rynek, meczet i katedra",
@@ -1570,8 +1571,8 @@
       "seo_title": "Jednodniowa wycieczka z Sharm el-Sheikh do klasztoru św.",
       "seo_description": "Odwiedź klasztor św. Katarzyny na Synaju i odkryj Dahab podczas jednodniowej wycieczki z Sharm el-Sheikh z przewodnikiem i lunchem.",
       "duration": "Cały dzień (około 9 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w całym Sharm el-Sheikh.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Jednodniowa wycieczka z Sharm el-Sheikh do klasztoru św. Katarzyny i Dahab",
@@ -1632,8 +1633,8 @@
       "seo_title": "Wędrówka na wschód słońca na górę Synaj i wizyta w",
       "seo_description": "Wejdź nocą na szczyt góry Synaj, aby zobaczyć wschód słońca, a następnie zwiedź klasztor św. Katarzyny z przewodnikiem z Sharm el-Sheikh.",
       "duration": "Cały dzień",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w całym Sharm el-Sheikh.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Wędrówka na wschód słońca na górę Synaj i wizyta w klasztorze św. Katarzyny",
@@ -1696,8 +1697,8 @@
       "seo_title": "Parasailing i banan w Hurghadzie z transferem hotelowym",
       "seo_description": "Zarezerwuj parasailing, przejażdżkę na bananie i pontonie nad Morzem Czerwonym w Hurghadzie, z odbiorem i powrotem do hotelu.",
       "duration": "2 godziny",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Hurghada: parasailing i przejażdżka na bananie z odbiorem z hotelu",
@@ -1763,7 +1764,7 @@
       "seo_description": "Zarezerwuj prywatny transfer z lotniska w Hurghadzie do hotelu z powitaniem w hali przylotów, pomocą z bagażem i dostępnością 24 godziny na dobę.",
       "duration": "30 minut",
       "pickup_info": "Prywatny odbiór z hali przylotów lotniska w Hurghadzie i bezpośredni transfer do hotelu.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem transferu.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Lotnisko w Hurghadzie – prywatny transfer do hotelu po przylocie",
@@ -1821,8 +1822,8 @@
       "seo_title": "Rejs jachtem na wyspę Giftun i Orange Bay ze",
       "seo_description": "Zarezerwuj rejs jachtem z Hurghady na Orange Bay i wyspę Giftun z dwoma postojami na snorkeling, lunchem w formie bufetu, napojami i transferem hotelowym.",
       "duration": "Cały dzień (około 7 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Rejs jachtem na wyspę Giftun i Orange Bay ze snorkelingiem i lunchem",
@@ -1961,14 +1962,9 @@
             "description": "Powrót do Szarm el-Szejk; po przyjeździe późnym wieczorem odwieziemy Cię do hotelu."
           },
           {
-            "time": "00",
+            "time": "",
             "title": "Bardzo ważna uwaga",
             "description": "Wszystkie godziny i atrakcje są orientacyjne i mogą ulec zmianie w zależności od harmonogramu wycieczki."
-          },
-          {
-            "time": "11:00",
-            "title": "Nowy przystanek",
-            "description": "Krótki opis atrakcji."
           }
         ],
         "included": [
@@ -2096,8 +2092,8 @@
       "seo_title": "Safari quadem po pustyni w Hurghadzie: przygoda ATV",
       "seo_description": "Zarezerwuj safari quadem w Hurghadzie z 45-minutową jazdą ATV, wizytą w wiosce Beduinów, herbatą ziołową i przejażdżką na wielbłądzie. Wybierz godzinę wyjazdu.",
       "duration": "Pół dnia (około 3 godziny)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hotelowego lobby w całej Hurghadzie.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Safari quadem po pustyni w Hurghadzie: przygoda ATV, przejażdżka na wielbłądzie i wioska Beduinów",
@@ -2165,8 +2161,8 @@
       "seo_title": "Zwiedzanie Wielkiego Muzeum Egipskiego z biletem wstępu",
       "seo_description": "Zarezerwuj zwiedzanie Wielkiego Muzeum Egipskiego w Kairze z profesjonalnym egiptologiem, biletem wstępu i opcjonalnym transferem hotelowym.",
       "duration": "Pół dnia (około 3 godziny)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hotelowego lobby w Kairze i Gizie wliczony w wybrane opcje.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Zwiedzanie Wielkiego Muzeum Egipskiego z biletem wstępu",
@@ -2228,8 +2224,8 @@
       "seo_title": "Stary Kair: całodniowa wycieczka po dziedzictwie",
       "seo_description": "Odkryj Stary Kair podczas prywatnej wycieczki obejmującej Cytadelę Saladyna, zabytkowe meczety, kościoły koptyjskie, Khan El Khalili i egipski lunch.",
       "duration": "Cały dzień (około 7 godzin)",
-      "pickup_info": "Bezpłatny odbiór i powrót do hoteli w Kairze i Gizie wliczony w cenę.",
-      "cancellation_policy": "Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.",
+      "pickup_info": "Dostępność odbioru, zatwierdzone miejsca i ewentualne dopłaty są wyświetlane podczas rezerwacji.",
+      "cancellation_policy": "Przed dokonaniem rezerwacji skontaktuj się z naszym zespołem rezerwacji, aby potwierdzić warunki anulowania i zwrotu kosztów tej wycieczki.",
       "age_restrictions": "Odpowiednie dla wszystkich grup wiekowych. Dzieci poniżej 2 lat uczestniczą bezpłatnie.",
       "content": {
         "title": "Stary Kair: całodniowa wycieczka po dziedzictwie islamskim i koptyjskim z lunchem",
@@ -3600,46 +3596,6 @@
         "title": "Kair",
         "description": "Poznaj Kair, tętniącą życiem stolicę Egiptu, w której starożytne cuda łączą się z nowoczesnym życiem miasta. Odwiedź słynne piramidy w Gizie, Wielkiego Sfinksa, Wielkie Muzeum Egipskie, zabytkowe meczety i gwarne bazary. Poznaj historię Egiptu, lokalną kuchnię i niezapomniane doświadczenia kulturowe.",
         "tagline": "Piramidy, starożytna historia i kultura Egiptu",
-        "paragraphs": [],
-        "labels": {
-          "browseMore": "Odkryj więcej"
-        }
-      }
-    },
-    {
-      "entity_type": "destination",
-      "entity_key": "16e32986-869a-4bf1-aa2f-aa7552e46b05",
-      "locale": "pl",
-      "source_slug": "sahl-hasheesh",
-      "translated_slug": "sahl-hasheesh",
-      "title": "Sahl Hasheesh",
-      "summary": "Luksusowe kurorty nad Morzem Czerwonym i dziewicze plaże",
-      "seo_title": "Sahl Hasheesh",
-      "seo_description": "Zatrzymaj się w Sahl Hasheesh na południe od Hurghady i korzystaj z dziewiczych plaż, hoteli przy morzu, snorkelingu i nurkowania.",
-      "content": {
-        "title": "Sahl Hasheesh",
-        "description": "Odkryj Sahl Hasheesh, elegancki kurort nad Morzem Czerwonym na południe od Hurghady. Ciesz się krystalicznie czystą wodą, pięknymi piaszczystymi plażami, luksusowymi hotelami przy plaży, snorkelingiem, nurkowaniem i romantycznymi spacerami wzdłuż wybrzeża. To idealne miejsce dla par, rodzin i podróżnych szukających relaksu oraz wysokiego standardu wypoczynku.",
-        "tagline": "Luksusowe kurorty nad Morzem Czerwonym i dziewicze plaże",
-        "paragraphs": [],
-        "labels": {
-          "browseMore": "Odkryj więcej"
-        }
-      }
-    },
-    {
-      "entity_type": "destination",
-      "entity_key": "ebf085ec-ebaa-4b73-ac66-ebedb34c74f0",
-      "locale": "pl",
-      "source_slug": "makadi-bay",
-      "translated_slug": "makadi-bay",
-      "title": "Makadi Bay",
-      "summary": "Rodzinne kurorty, rafy koralowe i morskie przygody",
-      "seo_title": "Makadi Bay: plaże, rafy i wycieczki",
-      "seo_description": "Odkryj Makadi Bay: hotele all-inclusive, snorkeling, nurkowanie, rejsy łodzią, safari na pustyni i atrakcje dla całej rodziny.",
-      "content": {
-        "title": "Makadi Bay",
-        "description": "Odpocznij w Makadi Bay, popularnym kurorcie nad Morzem Czerwonym, znanym z hoteli all-inclusive, pięknego wybrzeża i kolorowych raf koralowych. Odkryj snorkeling, nurkowanie, rejsy łodzią, safari na pustyni i atrakcje dla całej rodziny. Makadi Bay to spokojne miejsce na wakacje dla par, rodzin i miłośników przygód.",
-        "tagline": "Rodzinne kurorty, rafy koralowe i morskie przygody",
         "paragraphs": [],
         "labels": {
           "browseMore": "Odkryj więcej"
@@ -5171,7 +5127,7 @@
         "private.text.fff7de5b": "Asystent podróży",
         "private.text.ffff4c4e": "Propozycje wycieczek",
         "pwa.installApp": "Zainstaluj aplikację",
-        "pwa.installSubtitle": "Szybki dostęp offline do voucherów i rezerwacji",
+        "pwa.installSubtitle": "Szybki dostęp do voucherów i rezerwacji",
         "pwa.saveToPhone": "Zapisz w telefonie",
         "search.activity": "Atrakcja",
         "search.adults": "Dorośli",
@@ -5211,7 +5167,31 @@
         "private.text.f7e926a6": "Odkryj wszystkie atrakcje",
         "private.text.4708a42c": "Przeglądaj wycieczki ",
         "private.text.b0661084": "Nie mogliśmy znaleźć wybranej wycieczki. Mogła zostać wycofana z publikacji lub jej link do rezerwacji jest nieaktualny. Wróć do katalogu wycieczek i wybierz dostępną wycieczkę. ",
-        "private.text.cd41b3d5": "Ta wycieczka jest niedostępna do rezerwacji"
+        "private.text.cd41b3d5": "Ta wycieczka jest niedostępna do rezerwacji",
+        "category.boat-trips-island-tours.name": "Wycieczki łodzią i wyprawy na wyspy",
+        "category.boat-trips-island-tours.description": "Odkryj piękno Morza Czerwonego podczas rejsów, wycieczek na wyspy, rejsów jachtem i relaksu na plaży.",
+        "category.boat-trips-island-tours.aria": "Zobacz wycieczki łodzią i wyprawy na wyspy",
+        "category.snorkeling-diving.name": "Snorkeling i nurkowanie",
+        "category.snorkeling-diving.description": "Odkrywaj podwodny świat Morza Czerwonego, podziwiaj kolorowe rafy koralowe, pływaj wśród tropikalnych ryb i przeżyj niezapomniane chwile podczas snorkelingu i nurkowania.",
+        "category.snorkeling-diving.aria": "Zobacz wycieczki snorkelingowe i nurkowe",
+        "category.water-sports.name": "Sporty wodne",
+        "category.water-sports.description": "Dodaj swoim wakacjom dawkę emocji dzięki sportom wodnym, takim jak parasailing, przejażdżki na bananie, holowane atrakcje dmuchane i inne rozrywki na Morzu Czerwonym.",
+        "category.water-sports.aria": "Zobacz atrakcje i sporty wodne",
+        "category.desert-safaris.name": "Safari na pustyni",
+        "category.desert-safaris.description": "Poznaj pustynne krajobrazy Egiptu podczas safari, wizyt w wioskach beduińskich, przejażdżek na wielbłądach, wycieczek o zachodzie słońca i tradycyjnych kolacji pod gwiazdami.",
+        "category.desert-safaris.aria": "Zobacz safari na pustyni",
+        "category.quad-biking-buggy-tours.name": "Wycieczki quadami i buggy",
+        "category.quad-biking-buggy-tours.description": "Poczuj dreszczyk emocji, prowadząc quada lub buggy po pustyni. Odkrywaj malownicze trasy, podziwiaj górskie widoki i przeżyj przygodę w terenie.",
+        "category.quad-biking-buggy-tours.aria": "Zobacz wycieczki quadami i buggy",
+        "category.city-tours-sightseeing.name": "Wycieczki po miastach i zwiedzanie",
+        "category.city-tours-sightseeing.description": "Poznaj egipskie miasta, lokalną kulturę, słynne zabytki, tradycyjne targi i mniej znane miejsca podczas wycieczek z przewodnikiem.",
+        "category.city-tours-sightseeing.aria": "Zobacz wycieczki po miastach i atrakcje turystyczne",
+        "category.cultural-historical-tours.name": "Wycieczki kulturalne i historyczne",
+        "category.cultural-historical-tours.description": "Odkryj bogatą historię i dziedzictwo Egiptu, odwiedzając starożytne świątynie, klasztory, muzea, stanowiska archeologiczne i miejsca związane z kulturą.",
+        "category.cultural-historical-tours.aria": "Zobacz wycieczki kulturalne i historyczne",
+        "category.private-tours.name": "Wycieczki prywatne",
+        "category.private-tours.description": "Odkrywaj Egipt we własnym tempie podczas prywatnych wycieczek. Zwiedzaj zabytki, Morze Czerwone lub pustynię, korzystając z indywidualnych tras, prywatnego transportu i dedykowanej obsługi dopasowanej do Twoich preferencji.",
+        "category.private-tours.aria": "Zobacz wycieczki prywatne"
       },
       "private_ui_message_count": 1097
     },
@@ -5397,7 +5377,7 @@
         ],
         "pickupInfo": "**Miejsce odbioru:** hotel w Hurghadzie.\n\n**Strefy odbioru w cenie:**\n- Centralna Hurghada.\n\n**Strefy transferu za dodatkową opłatą:**\n- Makadi Bay.\n- Sahl Hasheesh.\n- El Gouna.\n- Soma Bay.\n- Safaga.",
         "cancellationPolicy": "Bezpłatne anulowanie do 24 godzin przed wyjazdem.\nAnulowanie na 12 godzin przed wyjazdem uprawnia do zwrotu 50% kosztów.\nAnulowanie na 6 godzin przed wyjazdem nie podlega zwrotowi, ale termin można zmienić za dodatkową opłatą.",
-        "ageRestrictions": "",
+        "ageRestrictions": "Minimalny wiek wymagany przez organizatora do jazdy konnej to 4 lata; niemowlęta nie mogą uczestniczyć. Cena dla dzieci jest podana dla wieku 6–11 lat. Przed rezerwacją potwierdź cenę dla dzieci w wieku 4–5 lat.",
         "labels": {
           "highlights": "Najważniejsze atrakcje",
           "itinerary": "Plan wycieczki",
@@ -5442,32 +5422,32 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "",
             "title": "Odbiór z hotelu",
             "description": "Spotkaj się z prywatnym przewodnikiem i kierowcą w hotelu w Luksorze, a następnie przejedź klimatyzowanym samochodem na zachodni brzeg."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królów",
             "description": "Zwiedź królewską nekropolię i odkryj zdobione grobowce faraonów starożytnego Egiptu."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królowych",
             "description": "Odwiedź miejsce pochówku królewskich małżonek i poznaj słynny grobowiec Nefertari."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Świątynia Hatszepsut",
             "description": "Podziwiaj imponujące tarasy świątyni i poznaj życie oraz dziedzictwo królowej Hatszepsut."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Kolosy Memnona",
             "description": "Zatrzymaj się przy dwóch monumentalnych posągach i zrób wyjątkowe zdjęcia."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Lunch i powrót",
             "description": "Zjedz egipski lunch w lokalnej restauracji, a następnie prywatnym transportem wróć do hotelu."
           }
@@ -5624,47 +5604,47 @@
         ],
         "itinerary": [
           {
-            "time": "00:00",
+            "time": "",
             "title": "Odbiór z hotelu w Luksorze",
             "description": "Dzień rozpocznie się odbiorem z hotelu w Luksorze. Spotkaj się z kierowcą i wygodnym, klimatyzowanym samochodem udaj się na pierwszą atrakcję."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Pierwszy przystanek – świątynia Karnak",
             "description": "Odwiedź jeden z najbardziej imponujących starożytnych kompleksów religijnych w Egipcie. Zobacz monumentalne kolumny, historyczne dziedzińce i niezwykłe detale architektoniczne, poznając znaczenie tego miejsca dla starożytnej cywilizacji egipskiej."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Przerwa na lunch",
             "description": "Zatrzymaj się w lokalnej restauracji w Luksorze i zjedz lunch przed dalszym zwiedzaniem."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Opcjonalny rejs feluką po Nilu",
             "description": "Wybierz tradycyjny rejs feluką po Nilu. Odpocznij na wodzie i podziwiaj piękne okolice Luksoru."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Dolina Królów",
             "description": "Odkryj starożytną nekropolię faraonów Egiptu. Zwiedź wybrane grobowce i podziwiaj kolorowe malowidła ścienne oraz szczegółowe hieroglify."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Świątynia królowej Hatszepsut",
             "description": "Poznaj niezwykłą świątynię wzniesioną w klifach Deir el-Bahari. Odkryj jej wyjątkową architekturę i historię niezwykłej władczyni, która zleciła jej budowę."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Kolosy Memnona",
             "description": "Zatrzymaj się przy dwóch ogromnych posągach Amenhotepa III. Przewodnik opowie o ich historii i roli, jaką niegdyś pełniły przy królewskim kompleksie."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Powrót do hotelu",
             "description": "Po zakończeniu programu zwiedzania wygodnym transportem wrócisz do hotelu w Luksorze."
           },
           {
-            "time": "00:00",
+            "time": "",
             "title": "Ważna uwaga",
             "description": "Kolejność programu może ulec zmianie w zależności od lokalnych warunków i ustaleń operacyjnych. Rejs feluką po Nilu jest opcjonalny i nie jest wliczony w cenę wycieczki."
           }
@@ -5673,7 +5653,6 @@
           "Bezpłatny odbiór z hotelu i powrót do hotelu w Luksorze.",
           "Transfery w obie strony wygodnym, klimatyzowanym samochodem.",
           "Profesjonalny przewodnik-egiptolog.",
-          "Bilety wstępu do atrakcji uwzględnionych w programie.",
           "Bilety wstępu do atrakcji uwzględnionych w programie.",
           "Lunch w lokalnej restauracji w Luksorze.",
           "Woda lub napoje bezalkoholowe na pokładzie.",
@@ -5704,7 +5683,7 @@
           },
           {
             "question": "Jakie są zasady anulowania?",
-            "answer": "Możesz bezpłatnie anulować rezerwację do 12 godzin przed planowanym rozpoczęciem wycieczki.",
+            "answer": "Bezpłatne anulowanie jest możliwe do 24 godzin przed rozpoczęciem wycieczki. Anulowanie 12 godzin przed odjazdem uprawnia do zwrotu 50% ceny. Anulowanie 6 godzin przed odjazdem nie podlega zwrotowi; termin można zmienić za opłatą.",
             "section": "faq"
           },
           {
@@ -5814,6 +5793,21 @@
           "browseMore": "Zobacz więcej wycieczek"
         }
       }
+    },
+    {
+      "entity_type": "blog_post",
+      "entity_key": "4f715f75-aea5-4eb9-8cc7-fc2e58e25871",
+      "source_slug": "how-were-the-egyptian-pyramids-built-history-construction",
+      "translated_slug": "jak-zbudowano-egipskie-piramidy-historia-i-techniki",
+      "title": "Jak zbudowano egipskie piramidy? Historia i techniki budowy",
+      "summary": "Poznaj historię budowy egipskich piramid: od pierwszych grobowców i piramidy schodkowej Dżesera po Wielką Piramidę w Gizie. Dowiedz się, jak wydobywano i transportowano kamień, organizowano pracowników oraz wykorzystywano rampy i wiedzę inżynieryjną.",
+      "seo_title": "Jak zbudowano egipskie piramidy? | Historia i budowa",
+      "seo_description": "Odkryj, jak starożytni Egipcjanie budowali piramidy: rozwój architektury, wydobycie i transport kamienia, rampy, organizacja pracy oraz Wielka Piramida w Gizie.",
+      "content": {
+        "title": "Jak zbudowano egipskie piramidy? Historia i techniki budowy",
+        "excerpt": "Poznaj historię budowy egipskich piramid: od pierwszych grobowców i piramidy schodkowej Dżesera po Wielką Piramidę w Gizie. Dowiedz się, jak wydobywano i transportowano kamień, organizowano pracowników oraz wykorzystywano rampy i wiedzę inżynieryjną.",
+        "content": "# Jak zbudowano egipskie piramidy? Historia i techniki budowy\n\n## Wprowadzenie: marzenie, które zmieniło historię\n\nOd ponad 4,500 lat egipskie piramidy należą do największych osiągnięć architektury w dziejach ludzkości. Górują nad pustynnym krajobrazem Gizy i nadal przyciągają podróżnych z całego świata. Ich budowa nie była wyłącznie zadaniem polegającym na układaniu kamieni. Wymagała wiedzy, planowania, matematyki, organizacji pracy i umiejętności całej cywilizacji.\n\nJak starożytni Egipcjanie wpadli na pomysł wznoszenia tak ogromnych grobowców? Kto je projektował, kto pracował przy ich budowie i ile czasu zajęło ukończenie Wielkiej Piramidy? Odpowiedzi prowadzą do początków egipskiej tradycji grobowej.\n\n## 1. Dlaczego starożytni Egipcjanie budowali piramidy?\n\nPoczątki piramid są związane z egipskimi wierzeniami dotyczącymi śmierci i życia pozagrobowego. Egipcjanie wierzyli, że śmierć nie oznacza końca istnienia, a zachowanie ciała i odpowiednie obrzędy pomagają zmarłemu w dalszej podróży. Dlatego królowie i członkowie rodziny królewskiej otrzymywali rozbudowane grobowce.\n\nWcześniejsze grobowce królewskie nazywano mastabami. Były to prostokątne budowle z płaskim dachem i podziemną komorą grobową. Z czasem architekci zaczęli tworzyć większe i bardziej ambitne konstrukcje. Kształt piramidy wiązano również z symboliką słońca, stworzenia świata i podróży władcy do zaświatów.\n\n## 2. Dżeser i Imhotep: pierwsza wielka piramida\n\nW okresie III dynastii, około 27. wieku p.n.e., faraon Dżeser zlecił budowę niezwykłego kompleksu w Sakkarze. Jego architekt Imhotep zaprojektował konstrukcję złożoną z kolejnych poziomów przypominających mastaby. Tak powstała słynna Piramida Schodkowa Dżesera, mająca 6 poziomów.\n\nUważa się ją za pierwszą wielką piramidę Egiptu i jeden z najwcześniejszych monumentalnych budynków wzniesionych z kamienia. Był to przełom: kamień stał się głównym materiałem ogromnego królewskiego monumentu, a nie tylko dodatkiem do mniejszych konstrukcji.\n\n## 3. Od piramid schodkowych do gładkich ścian\n\nPrzejście od piramid schodkowych do piramid o gładkich ścianach trwało kilka pokoleń. Ważną rolę odegrał faraon Snofru, założyciel IV dynastii i ojciec Cheopsa. Z jego panowaniem wiążą się piramida w Meidum, Piramida Łamana i Czerwona Piramida w Dahszur.\n\nPiramida Łamana zmienia kąt nachylenia w połowie wysokości. Badacze często uznają to za ślad zmian wprowadzonych podczas budowy, prawdopodobnie z powodów konstrukcyjnych. Czerwona Piramida jest powszechnie uznawana za pierwszą ukończoną egipską piramidę o gładkich ścianach. Te projekty pozwoliły zdobyć doświadczenie w geometrii, obróbce kamienia i stabilności konstrukcji.\n\n## 4. Wielki projekt: piramida Cheopsa\n\nOkoło 2550 r. p.n.e. faraon Cheops zlecił budowę monumentu, który stał się największą piramidą starożytnego Egiptu. Wielka Piramida w Gizie była częścią rozległego kompleksu obejmującego świątynie, mniejsze piramidy, drogi procesyjne i budowle związane z królewskim pochówkiem.\n\nPierwotnie piramida miała około 146.6 metra wysokości. Obecnie, po utracie znacznej części zewnętrznej okładziny i wierzchołka, mierzy około 138.5 metra. Każdy bok podstawy ma około 230 metrów. Szacuje się, że do budowy wykorzystano około 2.3 miliona bloków kamiennych; dokładna liczba pozostaje przedmiotem szacunków.\n\nPrzed rozpoczęciem prac trzeba było wybrać i przygotować teren, wyznaczyć orientację budowli, zaplanować komory i korytarze, zapewnić kamień oraz zorganizować transport, narzędzia, żywność i wodę.\n\n## 5. Kto zaprojektował Wielką Piramidę?\n\nZ budową Wielkiej Piramidy tradycyjnie łączy się Hemona, królewskiego urzędnika i administratora, którego często uważa się za głównego architekta lub nadzorcę projektu Cheopsa. Tak ogromnego przedsięwzięcia nie mogła jednak zrealizować jedna osoba.\n\nPracowali przy nim architekci, mierniczy, inżynierowie, kamieniarze, murarze, rzemieślnicy, przewoźnicy, administratorzy i liczne zespoły robotników. Sukces zależał od koordynacji wielu specjalistów oraz sprawnego systemu zaopatrzenia.\n\n## 6. Skąd pochodził kamień?\n\nWiększość wapiennych bloków tworzących rdzeń piramidy pochodziła z kamieniołomów na płaskowyżu w Gizie, niedaleko placu budowy. Lepszej jakości biały wapień na zewnętrzną okładzinę sprowadzano z Tury, po wschodniej stronie Nilu. Granit wykorzystywany w niektórych ważnych komorach wewnętrznych pochodził z Asuanu, setki kilometrów na południe.\n\nEgipscy robotnicy używali narzędzi z miedzi, kamiennych młotów i drewnianych przyrządów. Musieli odłupać skałę, oddzielić bloki, nadać im odpowiedni kształt i przygotować je do przewozu.\n\n## 7. Jak transportowano ogromne bloki?\n\nKamienne bloki przesuwano na drewnianych saniach ciągniętych przez zespoły robotników. Zwilżanie piasku przed saniami mogło zmniejszać tarcie i ułatwiać przesuwanie ciężaru. W transporcie na większe odległości kluczową rolę odgrywał Nil i połączone z nim kanały.\n\nWażnym świadectwem jest dziennik Merera, starożytny dokument papirusowy odkryty w Wadi al-Dżarf nad Morzem Czerwonym. Merer kierował zespołem przewożącym wysokiej jakości wapień z Tury do Wielkiej Piramidy za panowania Cheopsa. Dokument pokazuje, jak istotna była logistyka i żegluga w organizacji budowy.\n\n## 8. Jak podnoszono kamienie na wysokość?\n\nPrzesuwanie bloków po ziemi było tylko częścią wyzwania. Wraz ze wzrostem piramidy trzeba było podnosić kamienie coraz wyżej. Jednym z najczęściej rozważanych wyjaśnień jest użycie ramp.\n\nBadacze proponowali kilka rozwiązań: długie rampy proste, rampy zygzakowate prowadzone wzdłuż ścian, rampy spiralne okalające budowlę oraz systemy łączące różne metody na kolejnych etapach. Nie ma jednej powszechnie zaakceptowanej rekonstrukcji wyjaśniającej każdy szczegół budowy Wielkiej Piramidy. Dowody wskazują jednak na praktyczne rozwiązania oparte na rampach, transporcie i zorganizowanej pracy.\n\n## 9. Kim byli ludzie budujący piramidy?\n\nPopularne opowieści przez lata przedstawiały piramidy jako dzieło wyłącznie niewolników. Odkrycia archeologiczne zmieniły ten obraz. W okolicach Gizy znaleziono pozostałości osiedli, piekarni, warsztatów, magazynów i miejsc pochówku związanych z ekipami budowlanymi.\n\nDostępne dowody wskazują na udział wykwalifikowanych pracowników zatrudnionych na stałe oraz większych grup robotników mobilizowanych rotacyjnie lub sezonowo. Wśród nich byli kamieniarze, budowniczowie, rzemieślnicy, załogi łodzi, kucharze i administratorzy. Zapewnienie im żywności, wody, mieszkań, narzędzi i opieki było osobnym wielkim zadaniem organizacyjnym.\n\n## 10. Ile trwała budowa Wielkiej Piramidy?\n\nNajczęściej przyjmuje się, że budowa Wielkiej Piramidy Cheopsa trwała około 20 lat. Szacunek ten jest zgodny z tradycyjnie podawanym okresem panowania Cheopsa, wynoszącym około 23 lat. Należy jednak odróżnić samą budowę od wcześniejszego planowania, przygotowania kamieniołomów, dróg transportowych i zaplecza.\n\nDokładna liczba robotników pozostaje przedmiotem dyskusji. Współczesne szacunki często mówią o dziesiątkach tysięcy osób, a nie o 100,000 robotników wspomnianych w znacznie późniejszej relacji Herodota. Piramida była wynikiem wieloletniego planowania, inżynierii i współpracy.\n\n## 11. Skąd taka precyzja?\n\nCztery ściany Wielkiej Piramidy są bardzo dokładnie ustawione względem stron świata: północy, południa, wschodu i zachodu. Egipscy mierniczy prawdopodobnie korzystali z obserwacji astronomicznych, narzędzi pomiarowych i technik wyznaczania kierunków. Musieli również przygotować stabilne podłoże i kontrolować wymiary kolejnych poziomów.\n\nWewnętrzne korytarze i komory świadczą o imponującej znajomości obróbki kamienia i projektowania konstrukcji. Nie znamy wszystkich szczegółów zastosowanych metod, ale rezultat pokazuje wysoki poziom praktycznej wiedzy matematycznej i inżynieryjnej.\n\n## 12. Co wydarzyło się po ukończeniu Wielkiej Piramidy?\n\nWielka Piramida była częścią królewskiego kompleksu grobowego. Następcy Cheopsa kontynuowali tradycję budowy piramid w Gizie. Jego syn Chefren zbudował drugą wielką piramidę, a wnuk Mykerinos zlecił budowę trzeciej, mniejszej.\n\nPrzez tysiąclecia budowle ulegały erozji, część kamiennej okładziny została zabrana, a miejsce odwiedzali podróżnicy i badacze. Mimo tych zmian piramidy przetrwały i nadal inspirują historyków, architektów, inżynierów oraz turystów.\n\n## 13. Piramidy dziś: żywy symbol Egiptu\n\nPiramidy w Gizie należą do najbardziej rozpoznawalnych zabytków świata i zajmują ważne miejsce w dziedzictwie kulturowym Egiptu. Przyciągają osoby zainteresowane starożytną historią, architekturą i archeologią. Wizyta na płaskowyżu pozwala zobaczyć skalę przedsięwzięcia, które zmieniło historię budownictwa.\n\n### Najczęściej zadawane pytania\n\n**Ile lat mają piramidy w Gizie?**  \nWielka Piramida powstała około 2550 r. p.n.e., ma więc około 4,500 lat.\n\n**Kto zbudował Wielką Piramidę?**  \nZlecił ją faraon Cheops. Wznosiły ją liczne, zorganizowane zespoły wykwalifikowanych robotników i rzemieślników.\n\n**Ile trwała budowa?**  \nNajczęściej przyjmuje się około 20 lat.\n\n**Ile kamieni wykorzystano?**  \nSzacuje się, że około 2.3 miliona bloków.\n\n**Czy piramidy zbudowali niewolnicy?**  \nOdkrycia archeologiczne wskazują na zorganizowane zespoły wykwalifikowanych robotników, pracowników stałych i grup sezonowych. Obraz budowy prowadzonej wyłącznie przez niewolników nie znajduje potwierdzenia w dostępnych dowodach.\n\n**Jak transportowano kamienie?**  \nUżywano sań i łodzi. Nil oraz połączone z nim drogi wodne ułatwiały przewóz materiałów.\n\n**Czy można dziś zwiedzać piramidy w Gizie?**  \nTak. Można odwiedzić płaskowyż w Gizie, zobaczyć trzy wielkie piramidy i Wielkiego Sfinksa, a dostęp do wybranych wnętrz zależy od aktualnych biletów i zasad obowiązujących na miejscu.\n\n## Odkryj starożytny Egipt z Awesome Adventure Tours\n\nEgipt to kraj, w którym historia staje się namacalna: od monumentalnych piramid w Kairze po świątynie w Luksorze i zabytki wzdłuż Nilu. Poznawanie tych miejsc to nie tylko oglądanie słynnych budowli, lecz także odkrywanie historii, kultury i ludzi, którzy je stworzyli.\n\nJeśli wypoczywasz w Hurghadzie lub Szarm el-Szejk, możesz poznać starożytne dziedzictwo Egiptu podczas zorganizowanych wycieczek do Kairu i innych historycznych miejsc. Zobacz nasze [wycieczki po Egipcie](https://awesomeadventure.tours/excursions) i odkrywaj fascynujący świat faraonów.\n\n**Awesome Adventure Tours – odkrywaj Egipt, poznawaj jego historię i twórz niezapomniane wspomnienia.**"
+      }
     }
   ],
   "source_data_warnings": [
@@ -5840,23 +5834,11 @@
       "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
     },
     {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "faqs.cancellation",
-      "source_value": "Free cancellation up to 12 hours before departure",
-      "observed_values": [
-        "Free cancellation up to 24 hours",
-        "50% refund at 12 hours",
-        "no refund at 6 hours"
-      ],
-      "issue": "The cancellation FAQ conflicts with the tour cancellation_policy. The source FAQ is preserved in this draft; align it with the authoritative policy before publication."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "included",
-      "source_value": "Entrance fees to the sightseeing sites included in the programme.",
-      "issue": "The exact same inclusion appears twice. Both source rows are preserved in the review draft; remove the duplicate only after confirming the intended inclusions."
+      "entity_type": "blog_post",
+      "entity_key": "4f715f75-aea5-4eb9-8cc7-fc2e58e25871",
+      "field": "content.content",
+      "source_value": "English source article",
+      "issue": "The Polish article is a structured translated editorial draft covering the same 13 main sections and key facts, but it is shorter than the English source. Compare section by section and expand any omitted detail before human approval or publication."
     }
   ]
 }

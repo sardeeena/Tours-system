@@ -1,0 +1,858 @@
+{
+  "locale": "de",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "records": [
+    {
+      "entity_type": "tour",
+      "entity_key": "b3524f6e-ef5a-4585-ae5a-d6569e3a1468",
+      "source_slug": "afternoon-desert-safari-with-echo-mountains-bedouin-village",
+      "translated_slug": "nachmittags-wuestensafari-echo-berge-beduinendorf",
+      "title": "Wüstensafari am Nachmittag mit Echo-Bergen und Beduinendorf",
+      "summary": "Erleben Sie eine aufregende Quad-Tour ab Sharm El Sheikh. Fahren Sie durch die Sinai-Wüste, besuchen Sie die Echo-Berge und ein Beduinendorf, genießen Sie traditionellen Tee und wählen Sie optional einen Kamelritt, ein Abendessen und eine Beduinenshow.",
+      "content": {
+        "short_description": "Erleben Sie ein aufregendes Quad-Abenteuer ab Sharm El Sheikh. Durchqueren Sie die Sinai-Wüste, entdecken Sie die Echo-Berge und ein Beduinendorf, genießen Sie traditionellen Tee und ergänzen Sie Ihr Erlebnis optional um einen Kamelritt, ein Abendessen und eine Beduinenshow.",
+        "description": "Entfliehen Sie dem lebhaften Treiben der Ferienorte und tauchen Sie bei einem aufregenden Quad-Abenteuer ab Sharm El Sheikh tief in die beeindruckende Sinai-Wüste ein.\n\nNach der Abholung an Ihrem Hotel fahren Sie zum Ausgangspunkt in der Wüste. Ihr professioneller Guide stellt Ihnen das Quad vor, erklärt die grundlegende Bedienung und die Sicherheitsregeln und gibt Ihnen Zeit zum Üben, bevor die Tour beginnt.\n\nSobald alle bereit sind, beginnt das Abenteuer. Folgen Sie ausgewählten Wüstenwegen durch die weiten Landschaften, umgeben von den zerklüfteten Bergen des südlichen Sinai. Die wechselnden Landschaften, Felsformationen und die ruhige Atmosphäre der Wüste bieten eine ganz andere Möglichkeit, diese Region kennenzulernen.\n\nWährend der Fahrt erreichen Sie die faszinierenden Echo-Berge. Diese natürliche Felsformation erzeugt einen bemerkenswerten Echoeffekt. Nehmen Sie sich Zeit, das Echo auszuprobieren, die Aussicht zu genießen und Fotos zu machen, bevor Sie weiterfahren.\n\nAnschließend geht es weiter zu einem traditionellen Beduinendorf. Dort können Sie eine entspannte Pause einlegen, authentischen Beduinentee genießen und einen Einblick in das Leben in der Wüste erhalten.\n\nWenn Sie das Abendpaket wählen, wird das Erlebnis nach der Quad-Tour mit Ausblicken auf den Sonnenuntergang, einem Abendessen und einer traditionellen Beduinenshow fortgesetzt.\n\nOb Sie sich für ein gemeinschaftlich genutztes Quad, ein eigenes ATV oder ein privates Erlebnis entscheiden: Diese Tour verbindet Abenteuer, Wüstenlandschaften, lokale Kultur und Bergpanoramen zu einem unvergesslichen Ausflug.",
+        "itinerary": [
+          {
+            "time": "13:30",
+            "title": "Abholung am Hotel",
+            "description": "Die Abholzeit hängt von der Lage Ihres Hotels ab.",
+            "sort_order": 1
+          },
+          {
+            "time": "14:45",
+            "title": "Safari-Zentrum",
+            "description": "Ankunft im Safari-Zentrum, Vorbereitung und Sicherheitseinweisung.",
+            "sort_order": 2
+          },
+          {
+            "time": "15:00",
+            "title": "Beginn der Quad-Tour",
+            "description": "Start der Quadfahrt mit etwa 25 Minuten Fahrzeit durch die Wüste.",
+            "sort_order": 3
+          },
+          {
+            "time": "15:30",
+            "title": "Beduinenzelt",
+            "description": "Ankunft am Beduinenzelt und Genuss eines traditionellen Beduinentees.",
+            "sort_order": 4
+          },
+          {
+            "time": "16:00",
+            "title": "Echo-Berge",
+            "description": "Fahrt zu den Echo-Bergen (Jabal El Sout) für Fotos und das besondere Echo-Erlebnis.",
+            "sort_order": 5
+          },
+          {
+            "time": "16:20",
+            "title": "Optionaler Kamelritt",
+            "description": "Optionaler Kamelritt von etwa 10 Minuten (nur enthalten, wenn Sie das Extra auswählen).",
+            "sort_order": 6
+          },
+          {
+            "time": "16:30",
+            "title": "Rückkehr zum Safari-Zentrum",
+            "description": "Rückfahrt zum Safari-Zentrum mit einer weiteren Quadfahrt von etwa 25 Minuten.",
+            "sort_order": 7
+          },
+          {
+            "time": "17:00",
+            "title": "Transfer zurück zum Hotel",
+            "description": "Vorbereitung auf die Abfahrt und Rücktransfer zu Ihrem Hotel.",
+            "sort_order": 8
+          },
+          {
+            "time": "",
+            "title": "Wichtiger Hinweis",
+            "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
+            "sort_order": 9
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Fahren Sie mit einem ATV-Quad durch die Sinai-Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Erkunden Sie etwa 30 km Wüstenwege.",
+            "sort_order": 2
+          },
+          {
+            "item": "Erleben Sie den natürlichen Echoeffekt.",
+            "sort_order": 3
+          },
+          {
+            "item": "Legen Sie an landschaftlich reizvollen Orten Fotostopps ein.",
+            "sort_order": 4
+          },
+          {
+            "item": "Besuchen Sie ein traditionelles Beduinendorf.",
+            "sort_order": 5
+          },
+          {
+            "item": "Probieren Sie traditionellen Beduinentee.",
+            "sort_order": 6
+          },
+          {
+            "item": "Optionaler Kamelritt.",
+            "sort_order": 7
+          },
+          {
+            "item": "Abholung am Hotel und Rücktransfer.",
+            "sort_order": 8
+          },
+          {
+            "item": "Sicherheitseinweisung und Einweisung in die Quad-Bedienung.",
+            "sort_order": 9
+          },
+          {
+            "item": "Private Tour als Option verfügbar.",
+            "sort_order": 10
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von allen Hotels in Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "ATV-Quad.",
+            "sort_order": 2
+          },
+          {
+            "item": "Professioneller Wüstenguide.",
+            "sort_order": 3
+          },
+          {
+            "item": "Sicherheitseinweisung.",
+            "sort_order": 4
+          },
+          {
+            "item": "Übungsrunde vor der Fahrt.",
+            "sort_order": 5
+          },
+          {
+            "item": "Besuch der Echo-Berge.",
+            "sort_order": 6
+          },
+          {
+            "item": "Besuch eines Beduinendorfs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Traditioneller Beduinentee.",
+            "sort_order": 8
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Schutzbrille, sofern nicht ausgewählt.",
+            "sort_order": 1
+          },
+          {
+            "item": "Wüstenschal, sofern nicht ausgewählt.",
+            "sort_order": 2
+          },
+          {
+            "item": "Kamelritt, sofern nicht ausgewählt.",
+            "sort_order": 3
+          },
+          {
+            "item": "Professionelle Fotos.",
+            "sort_order": 4
+          },
+          {
+            "item": "Persönliche Ausgaben.",
+            "sort_order": 5
+          },
+          {
+            "item": "Trinkgelder.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich in der gewählten Option genannt sind.",
+            "sort_order": 7
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Was sollte ich auf die Tour mitbringen?",
+            "answer": "Bequeme Kleidung, geschlossene Schuhe, Sonnenbrille, Sonnenschutz, einen Schal oder ein leichtes Tuch gegen Staub, eine Kamera oder ein Smartphone sowie etwas Bargeld für Extras.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Kleidung.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Nicht für Schwangere geeignet.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Wie lange dauert die gesamte Tour?",
+            "answer": "Die Tour dauert etwa 3 Stunden.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Das Mindestalter zum Fahren eines Quads beträgt 15 Jahre.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Geschlossene Schuhe.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Findet die Tour täglich statt?",
+            "answer": "Ja, die Tour wird täglich angeboten.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Für Gäste über 70 Jahre mit Rückenproblemen wird die Tour nicht empfohlen.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenschutz.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Gibt es eine private Tour-Option?",
+            "answer": "Ja, eine private Tour ist gegen Aufpreis verfügbar. Kontaktieren Sie uns, um sie zu vereinbaren.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Schal oder leichtes Tuch gegen Staub.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Wie alt muss man mindestens sein, um ein Quad zu fahren?",
+            "answer": "Das Mindestalter zum Fahren eines Quads beträgt 15 Jahre.",
+            "section": "faq",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Kamera oder Smartphone.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Bargeld für Extras.",
+            "section": "what_to_bring",
+            "sort_order": 7
+          }
+        ]
+      },
+      "duration": "3 Stunden",
+      "pickup_info": "Die Abholung vom Hotel ist in allen Hotels innerhalb der Stadt Sharm El Sheikh inbegriffen.",
+      "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt.\nBei Stornierungen 12 Stunden vor Abfahrt werden 50 % erstattet.\nStornierungen 6 Stunden vor Abfahrt sind nicht erstattungsfähig; das Datum kann jedoch gegen eine zusätzliche Gebühr geändert werden.",
+      "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
+      "seo_title": "Wüstensafari in Sharm El Sheikh: Echo-Berge und Beduinendorf",
+      "seo_description": "Erkunden Sie die Sinai-Wüste mit dem Quad, besuchen Sie die Echo-Berge und ein Beduinendorf und wählen Sie optionale Erlebnisse wie Kamelritt und Abendessen.",
+      "review_note": "Ein Highlight-Quelltext endet abgeschnitten bei „instructio“; die deutsche Fassung gibt den erkennbaren Sinn wieder. Vor Veröffentlichung den englischen Quelltext korrigieren."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "17e6cedc-b281-4528-a42b-35faee49ac57",
+      "source_slug": "cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh",
+      "translated_slug": "kairo-pyramiden-sphinx-aegyptisches-museum-tagesausflug-ab-sharm-el-sheikh",
+      "title": "Tagesausflug von Sharm El Sheikh nach Kairo: Pyramiden, Sphinx und Ägyptisches Museum",
+      "summary": "Reisen Sie von Sharm El Sheikh nach Kairo und entdecken Sie an einem unvergesslichen Tag die Geschichte des alten Ägyptens. Besichtigen Sie die legendären Pyramiden von Gizeh, stehen Sie vor der Großen Sphinx und erkunden Sie mit einem qualifizierten Ägyptologen die Schätze des Ägyptischen Museums. Mittagessen und Hoteltransfers sind inbegriffen.",
+      "content": {
+        "short_description": "Unternehmen Sie von Sharm El Sheikh aus einen unvergesslichen Tagesausflug in die historische Hauptstadt Ägyptens. Entdecken Sie die berühmten Pyramiden von Gizeh, bewundern Sie die Große Sphinx und erkunden Sie mit einem qualifizierten Ägyptologen die Schätze des Ägyptischen Museums. Mittagessen und Hoteltransfers sind inbegriffen.",
+        "description": "Nutzen Sie Ihren Aufenthalt in Sharm El Sheikh für eine unvergessliche Reise in die historische Hauptstadt Ägyptens. Dieser Ganztagesausflug führt Sie von der Küste des Roten Meeres ins Zentrum der altägyptischen Zivilisation, wo einige der außergewöhnlichsten Monumente der Welt auf Sie warten.\n\nIhr Abenteuer beginnt mit einer späten nächtlichen Abholung an Ihrem Hotel in Sharm El Sheikh. Machen Sie es sich auf der Fahrt nach Kairo bequem. Dort begrüßt Sie Ihr Ägyptologen-Guide und gibt Ihnen eine Einführung in die faszinierende Geschichte der Stadt und ihre antiken Schätze.\n\nIhr erster großer Halt ist das Ägyptische Museum in Kairo. Es beherbergt eine außergewöhnliche Sammlung antiker Artefakte aus mehreren Jahrtausenden. Gehen Sie durch die Ausstellungsräume und entdecken Sie bemerkenswerte Statuen, königliche Objekte und archäologische Schätze, die die Geschichte der großen Zivilisationen Ägyptens erzählen.\n\nAnschließend fahren Sie zum Plateau von Gizeh, wo sich die beeindruckenden Pyramiden von Cheops, Chephren und Mykerinos über der Wüstenlandschaft erheben. Bewundern Sie diese außergewöhnlichen Bauwerke, erfahren Sie mehr über ihre Errichtung und historische Bedeutung und nutzen Sie die Zeit für unvergessliche Fotos.\n\nAußerdem stehen Sie der Großen Sphinx gegenüber. Das legendäre Monument mit dem Körper eines Löwen und dem Gesicht eines Königs wacht seit Jahrtausenden über das Plateau von Gizeh.\n\nNach der Besichtigung der antiken Sehenswürdigkeiten genießen Sie das Mittagessen in einem lokalen Restaurant in Gizeh und haben etwas Zeit, die Atmosphäre der Umgebung aufzunehmen. Einkaufsmöglichkeiten sind ebenfalls Teil des Programms.\n\nAm Ende dieses erlebnisreichen Tages treten Sie die Rückfahrt nach Sharm El Sheikh an und kehren nach einem außergewöhnlichen Einblick in die Geschichte und das Erbe Kairos zu Ihrem Hotel zurück.\n\nVon den Schätzen der antiken Könige bis zu den zeitlosen Pyramiden von Gizeh vereint dieser Ausflug einige der bekanntesten Sehenswürdigkeiten Ägyptens an einem einzigen Tag.",
+        "itinerary": [
+          {
+            "time": "12:30",
+            "title": "Abholung am Hotel",
+            "description": "Unser Team holt Sie an Ihrem Hotel in Sharm El Sheikh ab.",
+            "sort_order": 1
+          },
+          {
+            "time": "01:30",
+            "title": "Treffpunkt und Abfahrt",
+            "description": "Treffen am vereinbarten Sammelpunkt und Abfahrt nach Kairo in einem klimatisierten Fahrzeug.",
+            "sort_order": 2
+          },
+          {
+            "time": "02:00",
+            "title": "Fahrt nach Kairo",
+            "description": "Lange Nachtfahrt. Ruhen Sie sich unterwegs aus; die Ankunft in Kairo ist gegen 09:00 Uhr geplant.",
+            "sort_order": 3
+          },
+          {
+            "time": "09:00",
+            "title": "Ägyptisches Museum (altes Museum in Kairo)",
+            "description": "Besuchen Sie das Ägyptische Museum mit Ihrem Ägyptologen-Guide. Eintrittskarten sind enthalten.",
+            "sort_order": 4
+          },
+          {
+            "time": "12:00",
+            "title": "Pyramiden von Gizeh und Große Sphinx",
+            "description": "Erkunden Sie das Gebiet der Pyramiden von Gizeh und sehen Sie die Große Sphinx aus nächster Nähe. Eintrittskarten sind enthalten.",
+            "sort_order": 5
+          },
+          {
+            "time": "14:30",
+            "title": "Mittagessen in Gizeh",
+            "description": "Mittagessen in einem lokalen Restaurant in Gizeh.",
+            "sort_order": 6
+          },
+          {
+            "time": "15:50",
+            "title": "Einkaufsstopp",
+            "description": "Ein Einkaufsstopp als Teil des Tourprogramms.",
+            "sort_order": 7
+          },
+          {
+            "time": "17:00",
+            "title": "Rückfahrt nach Sharm El Sheikh",
+            "description": "Rückfahrt nach Sharm El Sheikh mit Rücktransfer zum Hotel bei der späten Ankunft in der Nacht.",
+            "sort_order": 8
+          },
+          {
+            "time": "",
+            "title": "Wichtiger Hinweis",
+            "description": "Alle Zeiten und Aktivitäten sind ungefähre Angaben und können sich je nach Tourplan ändern.",
+            "sort_order": 9
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Entdecken Sie Kairo bei einem Ganztagesausflug ab Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "Erkunden Sie das Ägyptische Museum und seine bemerkenswerte Sammlung altägyptischer Artefakte.",
+            "sort_order": 2
+          },
+          {
+            "item": "Besuchen Sie die legendären Pyramiden von Gizeh, eines der berühmtesten antiken Wahrzeichen der Welt.",
+            "sort_order": 3
+          },
+          {
+            "item": "Sehen Sie die Große Pyramide des Cheops sowie die Pyramiden von Chephren und Mykerinos.",
+            "sort_order": 4
+          },
+          {
+            "item": "Stehen Sie vor der beeindruckenden Großen Sphinx.",
+            "sort_order": 5
+          },
+          {
+            "item": "Genießen Sie ein Mittagessen in einem lokalen Restaurant in Gizeh.",
+            "sort_order": 6
+          },
+          {
+            "item": "Erfahren Sie mit einem qualifizierten Ägyptologen mehr über die altägyptische Geschichte.",
+            "sort_order": 7
+          },
+          {
+            "item": "Nutzen Sie Einkaufsmöglichkeiten während Ihres Besuchs in Kairo.",
+            "sort_order": 8
+          },
+          {
+            "item": "Hotelabholung und Rücktransfer von Sharm El Sheikh.",
+            "sort_order": 9
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer von Hotels in Sharm El Sheikh.",
+            "sort_order": 1
+          },
+          {
+            "item": "Hin- und Rücktransport zwischen Sharm El Sheikh und Kairo.",
+            "sort_order": 2
+          },
+          {
+            "item": "Klimatisierter Transport.",
+            "sort_order": 3
+          },
+          {
+            "item": "Qualifizierter Ägyptologen-Guide.",
+            "sort_order": 4
+          },
+          {
+            "item": "Eintrittskarten für das Ägyptische Museum.",
+            "sort_order": 5
+          },
+          {
+            "item": "Eintrittskarten für das Gebiet der Pyramiden von Gizeh und die Große Sphinx.",
+            "sort_order": 6
+          },
+          {
+            "item": "Mittagessen in einem lokalen Restaurant in Gizeh.",
+            "sort_order": 7
+          },
+          {
+            "item": "Einkaufsstopps als Teil des Tourprogramms.",
+            "sort_order": 8
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Optionale Bootsfahrt auf dem Nil.",
+            "sort_order": 1
+          },
+          {
+            "item": "Eintritt in die Cheops-Pyramide, sofern als zusätzliches Ticket verfügbar.",
+            "sort_order": 2
+          },
+          {
+            "item": "Einreisevisum für Ägypten oder erforderliche Visaformalitäten.",
+            "sort_order": 3
+          },
+          {
+            "item": "Staatliche Steuern und Servicegebühren (10 € pro Person laut Angaben des Anbieters).",
+            "sort_order": 4
+          },
+          {
+            "item": "Getränke während des Mittagessens.",
+            "sort_order": 5
+          },
+          {
+            "item": "Persönliche Ausgaben und Einkäufe.",
+            "sort_order": 6
+          },
+          {
+            "item": "Trinkgelder.",
+            "sort_order": 7
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 8
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Wie lange dauert die gesamte Tour?",
+            "answer": "Es handelt sich um einen Ganztagesausflug. Wir verlassen Sharm El Sheikh gegen Mitternacht und kehren spät in der Nacht zurück.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Ihr Originalreisepass mit einem Visum, das Sie zum Besuch von Kairo berechtigt, ist für die Teilnahme zwingend erforderlich.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Bequeme Kleidung und bequeme Schuhe.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Sonnenbrille.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Umfasst die Tour das Große Ägyptische Museum oder das alte Ägyptische Museum?",
+            "answer": "Dieser Ausflug umfasst das alte Ägyptische Museum am Tahrir-Platz. Auf unserer Website gibt es einen separaten Ausflug zum Großen Ägyptischen Museum mit einem anderen Programm.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Dies ist ein Ganztagesausflug mit einer langen Nachtfahrt von etwa 7 Stunden pro Strecke.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Wasser und Saft nach Wunsch.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Ist das Mittagessen inbegriffen?",
+            "answer": "Ja, das Mittagessen in einem lokalen Restaurant in Gizeh ist enthalten.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Bitte tragen Sie bequeme Kleidung und Schuhe, da Sie im Museum und im Gebiet der Pyramiden von Gizeh zu Fuß unterwegs sein werden.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Was sollte ich auf die Tour mitbringen?",
+            "answer": "Bitte bringen Sie Folgendes mit:\n- Bequeme Kleidung und Schuhe\n- Sonnenbrille\n- Wasser und Saft nach Wunsch\n- Leichte Snacks\n- Ihren Originalreisepass mit einem Visum, das Sie zum Besuch von Kairo berechtigt. Dies ist für die Teilnahme zwingend erforderlich.\n- Etwas Geld für persönliche Ausgaben.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Leichte Snacks.",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Nehmen Sie Wasser, Saft und leichte Snacks für die Fahrt mit.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Wichtige Informationen",
+            "answer": "Bringen Sie etwas Geld für persönliche Ausgaben mit.",
+            "section": "important_information",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Ihren Originalreisepass mit einem Visum, das Sie zum Besuch von Kairo berechtigt. Dies ist für die Teilnahme zwingend erforderlich.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Was Sie mitbringen sollten",
+            "answer": "Etwas Geld für persönliche Ausgaben.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          }
+        ]
+      },
+      "duration": "Ganztägig (ca. 24 Stunden)",
+      "pickup_info": "Abholung und Rücktransfer zum Hotel sind von allen Hotels in Sharm El Sheikh inbegriffen.",
+      "cancellation_policy": "Kostenlose Stornierung bis 24 Stunden vor Abfahrt.\nBei Stornierungen 12 Stunden vor Abfahrt werden 50 % erstattet.\nStornierungen 6 Stunden vor Abfahrt sind nicht erstattungsfähig; das Datum kann jedoch gegen eine zusätzliche Gebühr geändert werden.",
+      "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
+      "seo_title": "Kairo ab Sharm El Sheikh: Pyramiden, Sphinx und Ägyptisches Museum",
+      "seo_description": "Entdecken Sie die Pyramiden von Gizeh, die Große Sphinx und das Ägyptische Museum auf einem Tagesausflug ab Sharm El Sheikh mit Ägyptologen-Guide.",
+      "review_note": "Die Quellreiseroute enthält einen Platzhalter („New Stop“ / „Brief description of activity“). Vor Veröffentlichung mit dem Anbieter klären und korrigieren."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "18375e31-b866-4f07-b3a8-c13b2a5c243b",
+      "source_slug": "el-gouna-desert-quad-safari-bedouin-village-camel-ride",
+      "translated_slug": "el-gouna-quad-wuestensafari-beduinendorf-kamelritt",
+      "title": "El Gouna: Quad-Wüstensafari, Beduinendorf und Kamelritt",
+      "summary": "Ein professioneller Wüsten-Guide begleitet den Ausflug; die Abholoptionen werden während der Buchung angezeigt.",
+      "content": {
+        "short_description": "Die Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.",
+        "description": "### Tauschen Sie den Strand gegen ein Abenteuer in der ägyptischen Wüste\n\nLust auf einen Tapetenwechsel? Lassen Sie die Küste von El Gouna für einige Stunden hinter sich und fahren Sie hinaus in die offene Wüste. Dort erwarten Sie zerklüftete Berge, weite Sandlandschaften und eine Portion Abenteuer.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nSobald Sie bereit sind, beginnt die Fahrt. Folgen Sie Ihrem Guide über die Wüstenpfade und durch offene Sandflächen, während sich in der Ferne die beeindruckende Bergkette des Roten Meeres erhebt. Genießen Sie den Nervenkitzel auf den Wegen, die frische Wüstenluft und die Landschaft entlang der Strecke.\n\nNach etwa einer Stunde Fahrt erreichen Sie ein traditionelles Beduinendorf. Hier wird es ruhiger und Sie erhalten einen Einblick in eine andere Lebensweise. Nehmen Sie Platz, genießen Sie eine Tasse traditionellen Beduinentee und erfahren Sie mehr über die örtlichen Bräuche und den Alltag in der Wüste.\n\nZu einem Besuch gehört natürlich auch die Begegnung mit einem Kamel. Unternehmen Sie einen kurzen Kamelritt und machen Sie ein paar Erinnerungsfotos, bevor Sie sich auf die Rückfahrt vorbereiten.\n\nFür den Rückweg steigen Sie wieder auf Ihr Quad und folgen den Wüstenpfaden zum Ausgangspunkt. Anschließend bringt Sie Ihr Transfer bequem zurück zu Ihrem Hotel in El Gouna.\n\nOb Sie zu zweit, mit Freunden oder auf der Suche nach einem besonderen Urlaubserlebnis unterwegs sind: Diese Wüstensafari zeigt Ihnen die abenteuerliche Seite Ägyptens jenseits der Strände.",
+        "itinerary": [
+          {
+            "time": "Abholung am Hotel",
+            "title": "Abholoptionen ab El Gouna",
+            "description": "Die Abholoptionen für Hotels in El Gouna werden während der Buchung angezeigt. Sofern bestätigt, erfolgt der klimatisierte Transfer zur Quad-Station im Wüstengebiet von Hurghada.",
+            "sort_order": 1
+          },
+          {
+            "time": "Vor der Fahrt",
+            "title": "Sicherheitseinweisung und Übung",
+            "description": "Treffen Sie das Wüstenteam, machen Sie sich mit dem Quad vertraut und erhalten Sie vor der Abfahrt eine Sicherheitseinweisung.",
+            "sort_order": 2
+          },
+          {
+            "time": "Wüstenfahrt",
+            "title": "Geführte Quad-Tour durch die Wüste",
+            "description": "Folgen Sie Ihrem Guide auf Wüstenwegen; in der Ferne sehen Sie das Gebirge am Roten Meer.",
+            "sort_order": 3
+          },
+          {
+            "time": "Beduinendorf",
+            "title": "Beduinendorf und Kamelritt",
+            "description": "Besuchen Sie ein traditionelles Beduinendorf, genießen Sie Beduinentee, erfahren Sie mehr über lokale Bräuche und unternehmen Sie einen kurzen Kamelritt.",
+            "sort_order": 4
+          },
+          {
+            "time": "Rückfahrt",
+            "title": "Rücktransfer nach El Gouna",
+            "description": "Fahren Sie mit dem Quad zum Ausgangspunkt zurück. Der anschließende Transfer nach El Gouna erfolgt gemäß den für Ihre Buchung bestätigten Angaben.",
+            "sort_order": 5
+          }
+        ],
+        "highlights": [
+          {
+            "item": "Erleben Sie ein aufregendes Quad-Abenteuer in der beeindruckenden ägyptischen Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fahren Sie etwa 55 km durch Wüstenlandschaften, umgeben vom Gebirge am Roten Meer.",
+            "sort_order": 2
+          },
+          {
+            "item": "Spüren Sie den Nervenkitzel auf offenen Sandflächen und rauen Wüstenwegen.",
+            "sort_order": 3
+          },
+          {
+            "item": "Besuchen Sie ein traditionelles Beduinendorf und erfahren Sie mehr über das Leben in der Wüste.",
+            "sort_order": 4
+          },
+          {
+            "item": "Entspannen Sie bei einer frisch zubereiteten Tasse traditionellem Beduinentee.",
+            "sort_order": 5
+          },
+          {
+            "item": "Unternehmen Sie einen kurzen Kamelritt und machen Sie unvergessliche Wüstenfotos.",
+            "sort_order": 6
+          },
+          {
+            "item": "Genießen Sie die eindrucksvolle Landschaft der östlichen Wüste.",
+            "sort_order": 7
+          },
+          {
+            "item": "Abholoptionen für El Gouna werden während der Buchung angezeigt.",
+            "sort_order": 8
+          },
+          {
+            "item": "Wählen Sie zwischen einem gemeinsamen Doppel-Quad, einem Einzel-Quad oder einem privaten Safari-Erlebnis.",
+            "sort_order": 9
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport zur und von der Wüstensafari-Station gemäß Buchungsbestätigung.",
+            "sort_order": 2
+          },
+          {
+            "item": "Etwa 55 km Quad-Safari.",
+            "sort_order": 3
+          },
+          {
+            "item": "Doppel- oder Einzel-Quad entsprechend der gewählten Option.",
+            "sort_order": 4
+          },
+          {
+            "item": "Professioneller Wüstenguide und Fahranweisungen.",
+            "sort_order": 5
+          },
+          {
+            "item": "Schutzhelm während der Quadfahrt.",
+            "sort_order": 6
+          },
+          {
+            "item": "Besuch eines traditionellen Beduinendorfs.",
+            "sort_order": 7
+          },
+          {
+            "item": "Kurzer Kamelritt (etwa 5 Minuten).",
+            "sort_order": 8
+          },
+          {
+            "item": "Traditioneller Beduinentee.",
+            "sort_order": 9
+          },
+          {
+            "item": "Trinkwasser in Flaschen.",
+            "sort_order": 10
+          },
+          {
+            "item": "Grundlegende Sicherheitseinweisung vor dem Abenteuer.",
+            "sort_order": 11
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Beduinenschal (als optionales Extra erhältlich).",
+            "sort_order": 1
+          },
+          {
+            "item": "Schutzbrille (als optionales Extra erhältlich).",
+            "sort_order": 2
+          },
+          {
+            "item": "Upgrade auf privaten Transfer (als optionales Extra erhältlich).",
+            "sort_order": 3
+          },
+          {
+            "item": "Staatliche Touristensteuer von 1 US-Dollar pro Person.",
+            "sort_order": 4
+          },
+          {
+            "item": "Persönliche Ausgaben und Souvenirs.",
+            "sort_order": 5
+          },
+          {
+            "item": "Trinkgelder für Wüstenguide und Fahrer.",
+            "sort_order": 6
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 7
+          }
+        ],
+        "faqs": []
+      },
+      "duration": "Halbtägig (ca. 3 Stunden)",
+      "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
+      "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Ausflug zu bestätigen.",
+      "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
+      "seo_title": "Quad-Wüstensafari ab El Gouna mit Beduinendorf und Kamelritt",
+      "seo_description": "Erleben Sie eine Quad-Tour ab El Gouna, besuchen Sie ein Beduinendorf, trinken Sie traditionellen Tee und unternehmen Sie einen kurzen Kamelritt.",
+      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "5a15257b-d664-4957-be77-c2cb87bd174a",
+      "source_slug": "el-gouna-jeep-desert-safari-bbq-dinner-stargazing-experience",
+      "translated_slug": "el-gouna-jeep-wuestensafari-bbq-abendessen-sternenbeobachtung",
+      "title": "El Gouna: Jeep-Wüstensafari mit BBQ-Abendessen und Sternenbeobachtung",
+      "summary": "Entfliehen Sie den Lichtern von El Gouna und verbringen Sie einen unvergesslichen Abend inmitten der ägyptischen Wüste. Erleben Sie eine aufregende 4x4-Jeep-Safari durch die Berge am Roten Meer, beobachten Sie den Sonnenuntergang und genießen Sie traditionelle Beduinen-Gastfreundschaft bei einem köstlichen BBQ-Abendessen. Nach Einbruch der Dunkelheit entdecken Sie mit einem professionellen Teleskop und einem Astronomie-Guide die Magie des Sternenhimmels und erfahren mehr über Sterne und Planeten.",
+      "content": {
+        "short_description": "Entfliehen Sie den Lichtern von El Gouna und verbringen Sie einen unvergesslichen Abend inmitten der ägyptischen Wüste. Erleben Sie eine aufregende 4x4-Jeep-Safari durch die Berge am Roten Meer, beobachten Sie den Sonnenuntergang und genießen Sie traditionelle Beduinen-Gastfreundschaft bei einem köstlichen BBQ-Abendessen. Nach Einbruch der Dunkelheit entdecken Sie mit einem professionellen Teleskop und einem Astronomie-Guide die Magie des Sternenhimmels und erfahren mehr über Sterne und Planeten.",
+        "description": "Ein Abend voller Wüstenabenteuer, Beduinen-Gastfreundschaft und einem Himmel voller Sterne\n\nManche Erlebnisse entfalten ihren besonderen Zauber erst nach Sonnenuntergang – diese Wüstentour gehört dazu.\n\nLassen Sie die lebhafte Atmosphäre von El Gouna hinter sich und fahren Sie für einen Abend voller Abenteuer, lokaler Traditionen und faszinierender Eindrücke in die wunderschöne östliche Wüste. Von der aufregenden Fahrt im Geländewagen bis zur friedlichen Schönheit eines sternenklaren Himmels erleben Sie eine Seite Ägyptens, die vielen Besuchern verborgen bleibt.\n\nDie Abholoptionen, genehmigten Abholorte und mögliche Zuschläge werden während der Buchung angezeigt.\n\nNach einer Fahrt von ungefähr 26 Kilometern in die Wüste erreichen Sie einen Aussichtspunkt, an dem Sie den Sonnenuntergang genießen können. Beobachten Sie, wie sich die Farben des Himmels verändern und die Sonne langsam hinter den Bergen verschwindet. Nutzen Sie den Moment für Fotos, atmen Sie die frische Wüstenluft ein und genießen Sie die Umgebung.\n\nAnschließend geht es weiter zu einem traditionellen Beduinencamp, wo Sie herzlich empfangen werden. Nehmen Sie Platz, genießen Sie eine Tasse Kräuter-Beduinentee und erhalten Sie einen Einblick in die Traditionen und Lebensweise der Wüstengemeinschaften. Außerdem haben Sie die Möglichkeit zu einem kurzen Kamelritt und zu Erinnerungsfotos.\n\nWenn der Abend hereinbricht, erwartet Sie ein köstliches BBQ-Buffet. Genießen Sie frisch zubereitete Speisen, traditionelle Aromen und Erfrischungsgetränke in entspannter Beduinenatmosphäre, umgeben von der Ruhe der Wüste.\n\nDoch der magischste Teil des Abends steht noch bevor.\n\nSobald es dunkel ist und Sie sich fernab der hellen Stadtlichter befinden, eröffnet sich Ihnen ein ganz anderer Blick auf den Nachthimmel. Mit Unterstützung eines professionellen Astronomie-Guides erkunden Sie die Sterne, erfahren Wissenswertes über die Galaxie und lernen, verschiedene Himmelsobjekte zu erkennen.\n\nBlicken Sie durch ein professionelles Teleskop und entdecken Sie sichtbare Planeten sowie andere faszinierende Objekte am Nachthimmel – abhängig vom Wetter und den astronomischen Bedingungen.\n\nDieses Erlebnis verbindet Abenteuer, Kultur und Astronomie zu einem unvergesslichen Abend.\n\nNach Ihrer Zeit unter dem Sternenhimmel lehnen Sie sich zurück und genießen die Jeep-Fahrt zurück nach El Gouna. Dabei nehmen Sie die Erinnerungen an eine ganz besondere Nacht in der Wüste mit.",
+        "itinerary": [],
+        "highlights": [
+          {
+            "item": "Erleben Sie eine aufregende 4x4-Jeep-Safari durch die beeindruckende östliche Wüste.",
+            "sort_order": 1
+          },
+          {
+            "item": "Fahren Sie etwa 26 km in die Wüste, umgeben von den imposanten Bergen am Roten Meer.",
+            "sort_order": 2
+          },
+          {
+            "item": "Beobachten Sie einen wunderschönen Sonnenuntergang von einem malerischen Aussichtspunkt in der Wüste.",
+            "sort_order": 3
+          },
+          {
+            "item": "Erleben Sie traditionelle Beduinengastfreundschaft in einem Wüstencamp.",
+            "sort_order": 4
+          },
+          {
+            "item": "Unternehmen Sie einen kurzen Kamelritt und machen Sie unvergessliche Fotos.",
+            "sort_order": 5
+          },
+          {
+            "item": "Probieren Sie frisch zubereiteten Beduinentee und traditionelles Brot.",
+            "sort_order": 6
+          },
+          {
+            "item": "Genießen Sie ein köstliches BBQ-Buffet-Abendessen mit alkoholfreien Getränken.",
+            "sort_order": 7
+          },
+          {
+            "item": "Erkunden Sie den Nachthimmel mit einem professionellen Astronomie-Guide.",
+            "sort_order": 8
+          },
+          {
+            "item": "Beobachten Sie sichtbare Planeten und Himmelsobjekte durch ein professionelles Teleskop.",
+            "sort_order": 9
+          },
+          {
+            "item": "Erfahren Sie Wissenswertes über Sterne, Planeten und die Galaxie.",
+            "sort_order": 10
+          },
+          {
+            "item": "Die Abholoptionen für El Gouna werden während der Buchung angezeigt.",
+            "sort_order": 11
+          }
+        ],
+        "included": [
+          {
+            "item": "Abholung und Rücktransfer sind nur enthalten, wenn sie für Ihre Unterkunft im Buchungsvorgang bestätigt werden.",
+            "sort_order": 1
+          },
+          {
+            "item": "4x4-Jeep-Wüstensafari.",
+            "sort_order": 2
+          },
+          {
+            "item": "Etwa 26 km lange Wüstenfahrt.",
+            "sort_order": 3
+          },
+          {
+            "item": "Eine Flasche Mineralwasser während der Jeepfahrt.",
+            "sort_order": 4
+          },
+          {
+            "item": "Malerischer Sonnenuntergangsstopp in der Wüste.",
+            "sort_order": 5
+          },
+          {
+            "item": "Kurzer Kamelritt mit Fotomöglichkeiten.",
+            "sort_order": 6
+          },
+          {
+            "item": "Traditioneller Beduinentee und frisch gebackenes Brot.",
+            "sort_order": 7
+          },
+          {
+            "item": "BBQ-Buffet-Abendessen in einem Beduinen-Wüstencamp.",
+            "sort_order": 8
+          },
+          {
+            "item": "Alkoholfreie Getränke und Wasser in Flaschen zum Abendessen.",
+            "sort_order": 9
+          },
+          {
+            "item": "Professionelles Teleskop-Erlebnis zur Sternenbeobachtung.",
+            "sort_order": 10
+          },
+          {
+            "item": "Professioneller Astronomie-Guide.",
+            "sort_order": 11
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Staatliche Touristensteuer von 1 US-Dollar pro Person.",
+            "sort_order": 1
+          },
+          {
+            "item": "Persönliche Ausgaben und Souvenirs.",
+            "sort_order": 2
+          },
+          {
+            "item": "Zusätzliche Speisen und Getränke, die nicht unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 3
+          },
+          {
+            "item": "Trinkgelder für Guide und Fahrer.",
+            "sort_order": 4
+          },
+          {
+            "item": "Professionelle Fotodienstleistungen.",
+            "sort_order": 5
+          },
+          {
+            "item": "Alle Leistungen, die nicht ausdrücklich unter „Inklusive“ aufgeführt sind.",
+            "sort_order": 6
+          }
+        ],
+        "faqs": []
+      },
+      "duration": "Ganztägig (ca. 5 Stunden)",
+      "pickup_info": "Die Verfügbarkeit der Abholung, genehmigte Abholorte und gegebenenfalls anfallende Zuschläge werden während der Buchung angezeigt.",
+      "cancellation_policy": "Bitte kontaktieren Sie vor der Buchung unser Reservierungsteam, um die Stornierungs- und Erstattungsbedingungen für diesen Ausflug zu bestätigen.",
+      "age_restrictions": "Für alle Altersgruppen geeignet. Kinder unter 2 Jahren nehmen kostenlos teil.",
+      "seo_title": "Jeep-Wüstensafari ab El Gouna mit BBQ und Sternenbeobachtung",
+      "seo_description": "Erleben Sie eine 4x4-Jeep-Safari ab El Gouna mit Sonnenuntergang, Beduinencamp, BBQ-Abendessen und Sternenbeobachtung per Teleskop.",
+      "review_note": "Abholhinweise wurden an die Buchungsregelung angepasst: genehmigte Abholorte und mögliche Zuschläge werden während der Buchung bestätigt."
+    }
+  ]
+}

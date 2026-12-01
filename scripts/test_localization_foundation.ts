@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildHreflangAlternates, buildLocalizedPath, detectPreferredLocale, parseLocalePath } from '../src/i18n/localeRouting';
+import { buildHreflangAlternates, buildLocalizedPath, detectPreferredLocale, parseLocalePath, ROUTABLE_LOCALE_CODES } from '../src/i18n/localeRouting';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const server = read('../server.ts');
@@ -11,12 +11,17 @@ const bookingLocaleMigration = read('../supabase/migrations/20261116160000_booki
 const expandedBookingLocaleMigration = read('../supabase/migrations/20261116170000_expand_booking_customer_locale_languages.sql');
 const allCustomerLocalesMigration = read('../supabase/migrations/20261117230000_expand_all_customer_locales.sql');
 const approvedLocaleMigration = read('../supabase/migrations/20261124100000_restrict_customer_locale_allowlist.sql');
+const eightLocaleMigration = read('../supabase/migrations/20261130190000_restrict_booking_locale_to_eight_managed_languages.sql');
 const bookingRepository = read('../src/services/bookingRepository.ts');
 const bookingPage = read('../src/pages/BookingPage.tsx');
 const appNavigation = read('../src/App.tsx');
 const bookingNotificationWorker = read('../src/server/bookingNotificationWorker.ts');
 const languageContext = read('../src/contexts/LanguageContext.tsx');
+const header = read('../src/components/common/Header.tsx');
 const localizedPage = read('../src/pages/LocalizedContentPage.tsx');
+const experienceCategories = read('../src/components/home/ExperienceCategories.tsx');
+const translationCatalog = read('../src/i18n/translations.ts');
+const translationWorkspace = read('../src/components/admin/AdminTranslationManager.tsx');
 
 assert.match(server, /currentTour = data && data\.slug === slug \? data : null/, 'SSR refuses a tour record whose slug differs from the requested URL');
 assert.match(server, /CDN-Cache-Control', 'no-store'/, 'Tour detail HTML bypasses intermediary CDN caches');
@@ -33,20 +38,41 @@ assert.equal(buildLocalizedPath('de', '/excursions/ras-mohammed', ['de']), '/de/
 assert.equal(buildLocalizedPath('fr', '/excursions/ras-mohammed', ['de']), null, 'Unpublished locales never receive public URLs');
 assert.deepEqual(buildHreflangAlternates('/excursions/ras-mohammed', ['de']).map((item) => item.hreflang), ['en', 'x-default', 'de']);
 assert.match(app, /key=\{tourDetailSlug\}/, 'Tour detail component state is reset when the route slug changes');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.name`/, 'Database-driven category names use the active locale catalogue.');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.description`/, 'Database-driven category descriptions use the active locale catalogue.');
+assert.match(experienceCategories, /t\(`category\.\$\{cat\.slug\}\.aria`/, 'Category card accessible names use the active locale catalogue.');
+const germanLocaleBlock = translationCatalog.match(/de:\s*\{([\s\S]*?)\n  \},/);
+const frenchLocaleBlock = translationCatalog.match(/fr:\s*\{([\s\S]*?)\n  \},/);
+const italianLocaleBlock = translationCatalog.match(/it:\s*\{([\s\S]*?)\n  \},/);
+assert.ok(germanLocaleBlock, 'German translation catalogue exists');
+assert.ok(frenchLocaleBlock, 'French translation catalogue exists');
+assert.ok(italianLocaleBlock, 'Italian translation catalogue exists');
+for (const categorySlug of ['boat-trips-island-tours', 'snorkeling-diving', 'water-sports', 'desert-safaris', 'quad-biking-buggy-tours', 'city-tours-sightseeing', 'cultural-historical-tours', 'private-tours']) {
+  assert.ok(translationCatalog.includes(`'category.${categorySlug}.name'`), 'English source catalogue includes category ' + categorySlug);
+  assert.ok(translationCatalog.includes(`'category.${categorySlug}.description'`), 'English source catalogue includes category description ' + categorySlug);
+  for (const [locale, block] of [['de', germanLocaleBlock![1]], ['fr', frenchLocaleBlock![1]], ['it', italianLocaleBlock![1]]] as const) {
+    assert.ok(block.includes(`'category.${categorySlug}.name'`), locale + ' catalogue includes category ' + categorySlug);
+    assert.ok(block.includes(`'category.${categorySlug}.description'`), locale + ' catalogue includes category description ' + categorySlug);
+    assert.ok(block.includes(`'category.${categorySlug}.aria'`), locale + ' catalogue includes category accessible label ' + categorySlug);
+  }
+}
 
-for (const locale of ['fr', 'nl', 'pl', 'cs', 'sv', 'es']) {
+for (const locale of ['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl']) {
   assert.match(locales, new RegExp(`code: '${locale}'`), `Locale registry includes ${locale}`);
 }
 assert.match(locales, /rollout: 'planned'/, 'New languages are explicitly planned rather than falsely marked translated');
-assert.match(locales, /code: 'cs'/, 'Czech is in the approved language catalogue');
-assert.match(locales, /code: 'sv'/, 'Swedish is in the approved language catalogue');
-assert.match(locales, /code: 'es'/, 'Spanish is in the approved language catalogue');
-assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr|ar)'/, 'Unapproved locales are excluded from the catalogue');
-assert.match(languageContext, /document\.documentElement\.dir = 'ltr'/, 'All approved public locales use left-to-right layout.');
+assert.match(translationWorkspace, /German, Italian, Arabic, Russian, French, Dutch, Polish and Spanish/, 'Bulk translation confirmation names exactly the eight requested non-English locales');
+assert.doesNotMatch(translationWorkspace, /Romanian|Czech|Swedish/, 'Retired locale names are absent from the bulk translation confirmation');
+assert.deepEqual(ROUTABLE_LOCALE_CODES, ['en', 'de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl'], 'Only English and the eight requested locales are routable.');
+assert.match(locales, /code: 'ar',[\s\S]*direction: 'rtl'/, 'Arabic is explicitly configured for right-to-left layout.');
+assert.doesNotMatch(locales, /code: '(?:pt|da|nb|fi|el|bg|hr|sk|sl|hu|et|lv|lt|uk|sr|sq|tr|ro|cs|sv)'/, 'Unrequested legacy locales are excluded from the catalogue.');
+assert.match(languageContext, /document\.documentElement\.dir = currentLanguageConfig\.direction \|\| 'ltr'/, 'The document direction follows the active locale configuration.');
+assert.match(header, /supportedLanguages\.map\(\(langItem\) => \(/, 'The language selector only exposes server-published locales.');
+assert.doesNotMatch(header, /Object\.values\(SUPPORTED_LANGUAGES\)/, 'Unpublished draft locales are not exposed in the language selector.');
 assert.match(migration, /CREATE TABLE IF NOT EXISTS public\.content_translations/, 'Translation content schema exists');
 assert.match(server, /app\.get\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation listing API requires Super Admin AAL2');
 assert.match(server, /app\.post\('\/api\/admin\/translations'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Translation writes require Super Admin AAL2');
-assert.match(server, /const rolloutLocales = Object\.keys\(BULK_TRANSLATION_LOCALES\)/, 'Translation workspace counts cover all ten approved non-English locales');
+assert.match(server, /const rolloutLocales = Object\.keys\(BULK_TRANSLATION_LOCALES\)/, 'Translation workspace counts cover all eight requested non-English locales');
 assert.match(server, /app\.get\('\/api\/admin\/translations\/source'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'Authoritative source checksum endpoint requires Super Admin AAL2');
 assert.match(server, /app\.get\('\/api\/content-translations\/resolve'[\s\S]*translation_state', 'published'[\s\S]*current\.checksum === data\.source_checksum/, 'Public resolver requires published state and a current source checksum');
 assert.match(server, /app\.get\('\/api\/content-translations\/ui'[\s\S]*complete = englishKeys\.every/, 'Public UI catalog is delivered only when every source message is translated');
@@ -97,7 +123,7 @@ assert.match(languageContext, /window\.location\.replace/, 'Automatic locale sel
 assert.match(languageContext, /LANGUAGE_PREFERENCE_KEY/, 'A manually selected language is remembered');
 assert.equal(detectPreferredLocale(['es-ES', 'en-US'], ['en', 'es']), 'es', 'Browser region tags map to the available base language');
 assert.equal(detectPreferredLocale(['pl-PL'], ['en', 'de']), 'en', 'Unavailable browser languages safely fall back to English');
-assert.equal(detectPreferredLocale(['sv-SE'], ['en', 'sv']), 'sv', 'Swedish is detected when its full locale is published');
+assert.equal(detectPreferredLocale(['ar-EG'], ['en', 'ar']), 'ar', 'Arabic is detected when its full locale is published');
 assert.match(localizedPage, /cache: 'no-store'/, 'Public translation resolution bypasses stale browser caches');
 assert.match(localizedPage, /translation\.entity_type === 'tour'/, 'Translated tour routes retain a booking handoff');
 assert.match(localizedPage, /labels\.bookNow/, 'Localized page actions require translated UI labels');
@@ -117,10 +143,12 @@ assert.match(bookingLocaleMigration, /preferred_locale = p_customer_locale/, 'Cu
 assert.match(bookingLocaleMigration, /NOT IN \('en', 'de', 'it', 'ro', 'ru'\)/, 'Original locale migration establishes the initial allowlist');
 assert.match(expandedBookingLocaleMigration, /NOT IN \('en', 'de', 'it', 'ro', 'ru', 'fr', 'es', 'nl', 'pl', 'pt'\)/, 'Historical migration records the initial ten-locale allowlist');
 assert.match(allCustomerLocalesMigration, /NOT IN/, 'Historical migration expands the booking locale allowlist.');
-assert.match(approvedLocaleMigration, /'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'/, 'Forward migration restricts booking locale writes to the eleven approved languages.');
-assert.match(approvedLocaleMigration, /position\('''ar''' IN v_definition\) > 0/, 'Forward migration removes Arabic from the customer locale allowlist.');
-for (const locale of ['en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es']) {
-  assert.ok(allCustomerLocalesMigration.includes(`'${locale}'`), `Forward migration allows booking locale ${locale}`);
+assert.match(approvedLocaleMigration, /'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es'/, 'Historical migration records the previous eleven-language allowlist.');
+assert.match(approvedLocaleMigration, /position\('''ar''' IN v_definition\) > 0/, 'Historical migration removes Arabic before the new approved-scope migration.');
+assert.match(eightLocaleMigration, /'en', 'de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl'/, 'Latest migration enables exactly the eight requested customer locales plus English.');
+assert.match(eightLocaleMigration, /position\('''ro''' IN v_definition\) > 0[\s\S]*position\('''cs''' IN v_definition\) > 0[\s\S]*position\('''sv''' IN v_definition\) > 0/, 'Latest migration removes the legacy Romanian, Czech and Swedish locales.');
+for (const locale of ['en', 'de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl']) {
+  assert.ok(eightLocaleMigration.includes(`'${locale}'`), `Latest migration allows requested booking locale ${locale}`);
 }
 
 assert.match(server, /app\.post\('\/api\/admin\/translations\/generate-batch'[\s\S]*requireSuperAdminAal2\(req, res\)/, 'AI bulk generation requires Super Admin AAL2');
@@ -142,7 +170,7 @@ assert.match(server, /select\('entity_type,entity_key,translated_slug,translatio
 const adminTranslations = read('../src/components/admin/AdminTranslationManager.tsx');
 assert.match(adminTranslations, /aria-label="Language to translate"[\s\S]*Generate selected language/, 'Super Admin has a dedicated language dropdown and one-language generation action');
 assert.match(adminTranslations, /generateSelectedLocale\(singleLanguageLocale\)/, 'One-language action passes the selected locale only');
-assert.match(adminTranslations, /const ROLLOUT_LOCALES = EUROPEAN_LOCALE_ROLLOUT\.filter\(\(item\) => item\.code !== 'en'\)/, 'Workspace offers exactly the ten agreed non-English locales');
+assert.match(adminTranslations, /const ROLLOUT_LOCALES = EUROPEAN_LOCALE_ROLLOUT\.filter\(\(item\) => item\.code !== 'en'\)/, 'Workspace offers exactly the eight requested non-English locales');
 assert.match(adminTranslations, /const generateSelectedLocale = async \(targetLocale: string = singleLanguageLocale\)/, 'Draft generation follows the explicitly selected locale rather than being pinned to French');
 assert.match(adminTranslations, /JSON\.stringify\(\{ locale: targetLocale, offset, limit: 10 \}\)/, 'Each generation batch carries the selected locale');
 assert.match(adminTranslations, /'communication_template'/, 'Super Admin can review communication template translations');

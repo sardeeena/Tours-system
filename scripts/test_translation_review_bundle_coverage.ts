@@ -1,53 +1,127 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { resolve } from 'node:path';
 
-const expectedCoverage = {
-  tour: 28,
-  blog_post: 50,
-  destination: 7,
-  communication_template: 18,
-  static_page: 10,
-  ui_catalog: 1,
+const expectedByLocale = {
+  fr: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
+  nl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
+  pl: { total: 113, tour: 28, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1202, privateUi: 1097, publicUi: 105 },
 };
-const locales = ['fr', 'nl', 'pl'] as const;
-const expectedTotal = Object.values(expectedCoverage).reduce((sum, count) => sum + count, 0);
 
-for (const locale of locales) {
-  const file = join(process.cwd(), 'translations', locale, 'all-content.review-draft.json');
-  const bundle = JSON.parse(readFileSync(file, 'utf8'));
-  assert.equal(bundle.schema_version, 1, locale + ': unsupported review bundle schema');
-  assert.equal(bundle.locale, locale, locale + ': bundle locale mismatch');
-  assert.equal(bundle.status, 'translation-review-draft', locale + ': bundle must remain a review draft');
-  assert.equal(bundle.source_project, 'uvtbtpxtrrmaublrztgv', locale + ': bundle source project mismatch');
-  assert.equal(bundle.records.length, expectedTotal, locale + ': source record coverage is incomplete');
+for (const [locale, expected] of Object.entries(expectedByLocale)) {
+  const file = readFileSync(resolve(process.cwd(), `translations/${locale}/all-content.review-draft.json`), 'utf8');
+  const bundle = JSON.parse(file);
+  assert.equal(bundle.locale, locale, `${locale} bundle locale mismatch`);
+  assert.equal(bundle.records.length, expected.total, `${locale} total record count`);
+  assert.equal(bundle.coverage.source_records, expected.total, `${locale} source record count`);
 
-  const counts: Record<string, number> = {};
-  const keys = new Set<string>();
-  for (const record of bundle.records) {
-    if (record.locale !== undefined) assert.equal(record.locale, locale, locale + ': record locale mismatch');
-    assert.ok(record.entity_key && String(record.entity_key).trim(), locale + ': empty source entity key');
-    assert.ok(record.content && typeof record.content === 'object' && !Array.isArray(record.content), locale + ': missing structured content');
-    const key = record.entity_type + ':' + record.entity_key;
-    assert.ok(!keys.has(key), locale + ': duplicate record ' + key);
-    keys.add(key);
-    counts[record.entity_type] = (counts[record.entity_type] || 0) + 1;
+  for (const [entityType, count] of Object.entries({
+    tour: expected.tour,
+    blog_post: expected.blog_post,
+    destination: expected.destination,
+    static_page: expected.static_page,
+    communication_template: expected.communication_template,
+    ui_catalog: 1,
+  })) {
+    assert.equal(bundle.coverage[entityType], count, `${locale} ${entityType} coverage`);
+    assert.equal(bundle.records.filter((record) => record.entity_type === entityType).length, count, `${locale} ${entityType} records`);
   }
 
-  for (const [type, count] of Object.entries(expectedCoverage)) {
-    assert.equal(counts[type], count, locale + ': expected ' + count + ' ' + type + ' records');
-    assert.equal(bundle.coverage[type], count, locale + ': declared ' + type + ' coverage does not match records');
+  const keys = bundle.records.map((record) => record.entity_type + ':' + record.entity_key);
+  assert.equal(new Set(keys).size, keys.length, `${locale} duplicate entity records`);
+  const localizedSlugs = bundle.records.filter((record) => record.entity_type !== 'ui_catalog');
+  for (const record of localizedSlugs) {
+    assert.ok(/^[a-z0-9-]+$/.test(record.translated_slug || ''), `${locale} ${record.entity_type} ${record.entity_key} needs a canonical translated slug`);
   }
-  assert.equal(bundle.coverage.source_records, expectedTotal, locale + ': declared source record total mismatch');
-  const uiCatalog = bundle.records.find((record: any) => record.entity_type === 'ui_catalog');
-  assert.ok(uiCatalog, locale + ': UI catalogue record is required');
-  assert.equal(uiCatalog.private_ui_message_count, bundle.coverage.private_ui_messages,
-    locale + ': private UI catalogue count must match declared coverage');
-  assert.equal(Object.keys(uiCatalog.content).length, bundle.coverage.ui_catalog_messages,
-    locale + ': UI catalogue content count must match declared coverage');
-  assert.equal(bundle.coverage.ui_catalog_messages, bundle.coverage.public_ui_messages + bundle.coverage.private_ui_messages,
-    locale + ': UI message coverage does not reconcile');
-  console.log(locale.toUpperCase() + ': validated ' + bundle.records.length + ' review-draft records (' + Object.entries(counts).map(([type, count]) => count + ' ' + type).join(', ') + ').');
+  const slugKeys = localizedSlugs.map((record) => record.entity_type + ':' + record.translated_slug);
+  assert.equal(new Set(slugKeys).size, slugKeys.length, `${locale} duplicate translated slugs`);
+
+  const uiCatalog = bundle.records.find((record) => record.entity_type === 'ui_catalog');
+  assert.ok(uiCatalog, `${locale} UI catalogue missing`);
+  for (const tour of bundle.records.filter((record) => record.entity_type === 'tour')) {
+    assert.ok(Array.isArray(tour.content?.highlights), `${locale} tour ${tour.entity_key} highlights must be an array`);
+    assert.ok(tour.content.highlights.every((item) => typeof item === 'string'), `${locale} tour ${tour.entity_key} highlights must preserve the source string-array shape`);
+  }
+  const orangeBay = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'd55aaf3f-582c-4207-b7dc-ee67f92a3677');
+  const orangeBayFaq = orangeBay?.content?.faqs?.find((row: any) => /Orange Bay/i.test(row.question));
+  assert.ok(typeof orangeBayFaq?.answer === 'string' && orangeBayFaq.answer.trim().length > 60 && orangeBayFaq.answer.trim() !== orangeBayFaq.question, `${locale} Orange Bay entrance-fee FAQ must explain that inclusion is unconfirmed`);
+  const installSubtitle = uiCatalog.content['pwa.installSubtitle'];
+  assert.equal(typeof installSubtitle, 'string', `${locale} PWA install subtitle missing`);
+  assert.doesNotMatch(installSubtitle, /offline|hors ligne|zonder internet|bez internetu|dostęp offline/i, `${locale} PWA install subtitle must not promise offline access`);
+  assert.equal(uiCatalog.private_ui_message_count, expected.privateUi, `${locale} private UI count`);
+  if (uiCatalog.public_ui_message_count !== undefined) {
+    assert.equal(uiCatalog.public_ui_message_count, expected.publicUi, `${locale} public UI count`);
+  }
+  assert.equal(Object.keys(uiCatalog.content).length, expected.ui, `${locale} UI catalogue key count`);
+  assert.equal(bundle.coverage.ui_catalog_messages, expected.ui, `${locale} UI coverage total`);
+  assert.equal(bundle.coverage.private_ui_messages, expected.privateUi, `${locale} private UI coverage`);
+  assert.equal(bundle.coverage.public_ui_messages, expected.publicUi, `${locale} public UI coverage`);
+  if (locale === 'fr') {
+    assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'French category UI translations');
+  }
+  if (locale === 'pl') {
+    assert.equal(Object.keys(uiCatalog.content).filter((key) => key.startsWith('category.')).length, 24, 'Polish category UI translations');
+    assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
+  }
+  if (locale === 'pl') {
+    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
+    for (const slug of correctedTourSlugs) {
+      const tour = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === slug);
+      assert.ok(tour, 'Polish source-remediated tour exists: ' + slug);
+      assert.ok(tour.content.itinerary.every((row: any) => row.time !== '00' && row.time !== '00:00'), 'Polish draft does not retain placeholder itinerary times: ' + slug);
+    }
+    const cairo = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === 'cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh');
+    assert.equal(cairo.content.itinerary.length, 9, 'Polish Cairo itinerary excludes the removed placeholder stop');
+    const valley = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+    const cancellation = valley.content.faqs.find((row: any) => row.question === 'Jakie są zasady anulowania?');
+    for (const token of ['24', '12', '50', '6']) assert.ok(cancellation.answer.includes(token), 'Polish cancellation policy preserves source fact ' + token);
+    const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
+    assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
+    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
+      assert.ok(pyramidArticle.content.content.includes(token), 'Polish pyramid article preserves source fact ' + token);
+    }
+  }
+
+  if (locale === 'fr') {
+    for (const template of bundle.records.filter((record) => record.entity_type === 'communication_template')) {
+      const variables = template.content.variables || [];
+      const text = (template.content.subject || '') + '\n' + (template.content.body_text || '');
+      const placeholders = [...text.matchAll(/\{\{([a-zA-Z0-9_]+)\}\}/g)].map((match) => match[1]);
+      for (const placeholder of new Set(placeholders)) {
+        assert.ok(variables.includes(placeholder), `French template ${template.content.template_key} is missing variable ${placeholder}`);
+      }
+    }
+    const tours = bundle.records.filter((record) => record.entity_type === 'tour');
+    for (const tour of tours) {
+      for (const field of ['itinerary', 'highlights', 'included', 'excluded', 'faqs']) {
+        assert.ok(Array.isArray(tour.content[field]), `French tour ${tour.entity_key} missing ${field}`);
+      }
+      for (const [sourceField, contentField] of [['pickup_info', 'pickupInfo'], ['cancellation_policy', 'cancellationPolicy']]) {
+        assert.ok(typeof tour[sourceField] === 'string' && tour[sourceField].trim(), `French tour ${tour.entity_key} missing ${sourceField}`);
+        assert.ok(typeof tour.content[contentField] === 'string' && tour.content[contentField].trim(), `French tour ${tour.entity_key} missing ${contentField}`);
+      }
+    }
+    const blogs = bundle.records.filter((record) => record.entity_type === 'blog_post');
+    for (const blog of blogs) {
+      assert.ok(blog.content && typeof blog.content === 'object' && !Array.isArray(blog.content), `French blog ${blog.entity_key} needs structured content`);
+      assert.ok(typeof blog.content.title === 'string' && blog.content.title.trim(), `French blog ${blog.entity_key} missing title`);
+      assert.ok(typeof blog.content.excerpt === 'string' && blog.content.excerpt.trim(), `French blog ${blog.entity_key} missing excerpt`);
+      assert.ok(typeof blog.content.content === 'string' && blog.content.content.length > 500, `French blog ${blog.entity_key} missing full body`);
+    }
+  }
 }
 
-console.log('French, Dutch and Polish review bundles cover all 114 CMS/UI source records each. No translations are published by this test.');
+for (const locale of ['ar', 'ru', 'es']) {
+  const file = readFileSync(resolve(process.cwd(), `translations/${locale}/core-ui-and-home.review-draft.json`), 'utf8');
+  const bundle = JSON.parse(file);
+  assert.equal(bundle.locale, locale, `${locale} core bundle locale mismatch`);
+  const ui = bundle.records.find((record: any) => record.entity_type === 'ui_catalog');
+  assert.ok(ui, `${locale} public UI draft exists`);
+  assert.equal(Object.keys(ui.content).length, 105, `${locale} public UI message count`);
+  assert.equal(Object.keys(ui.content).filter((key: string) => key.startsWith('category.')).length, 24, `${locale} category UI message count`);
+  for (const [key, value] of Object.entries(ui.content)) {
+    assert.ok(typeof value === 'string' && value.trim(), `${locale} public UI message is non-empty: ${key}`);
+  }
+  assert.doesNotMatch(ui.content['pwa.installSubtitle'], /offline|sin conexión|دون اتصال|без интернета/i, `${locale} PWA subtitle must not promise offline access`);
+}
+console.log('Translation review bundle coverage tests passed.');

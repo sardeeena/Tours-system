@@ -1,10 +1,10 @@
 /**
- * Locale-prefixed URL helpers for the fixed 11-language public catalogue.
+ * Locale-prefixed URL helpers for English and the eight requested managed locales.
  * A prefix is recognized independently from publication state; public URLs and
  * hreflang targets are generated only for locales confirmed by the server.
  */
 export const ROUTABLE_LOCALE_CODES = [
-  'en', 'de', 'it', 'ro', 'ru', 'fr', 'nl', 'pl', 'cs', 'sv', 'es',
+  'en', 'de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl',
 ] as const;
 
 export type RoutableLocaleCode = typeof ROUTABLE_LOCALE_CODES[number];

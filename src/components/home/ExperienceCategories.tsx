@@ -12,6 +12,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { Category } from '../../types';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { getResponsiveImageSource } from '../../utils/responsiveImage';
 import { getPublishedCategories, NEUTRAL_CATEGORY_PLACEHOLDER } from '../../services/tourService';
 
@@ -30,6 +31,7 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
   error: propError,
   onRetry,
 }) => {
+  const { t } = useLanguage();
   const [internalCategories, setInternalCategories] = useState<Category[]>([]);
   const [internalLoading, setInternalLoading] = useState<boolean>(propCategories === undefined);
   const [internalError, setInternalError] = useState<string | null>(null);
@@ -178,7 +180,7 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
               return (
               <motion.button
                 type="button"
-                aria-label={`Browse ${cat.name} excursions`}
+                aria-label={t(`category.${cat.slug}.aria`, `Browse ${cat.name} excursions`)}
                 key={cat.id || cat.slug || index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -217,7 +219,7 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
                   </div>
 
                   <h3 className="font-display text-xl font-bold text-white group-hover:text-[#60C3CC] transition-colors flex items-center justify-between">
-                    <span>{cat.name}</span>
+                    <span>{t(`category.${cat.slug}.name`, cat.name)}</span>
                     <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all text-[#60C3CC]">
                       <ArrowRight className="w-4 h-4" />
                     </div>
@@ -225,7 +227,7 @@ export const ExperienceCategories: React.FC<ExperienceCategoriesProps> = ({
 
                   {cat.description && (
                     <p className="text-xs text-stone-300 line-clamp-2 leading-relaxed">
-                      {cat.description}
+                      {t(`category.${cat.slug}.description`, cat.description)}
                     </p>
                   )}
                 </div>
