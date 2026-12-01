@@ -60,6 +60,17 @@ async function runSecurityTests() {
     'Ordinary user with customer role correctly recognized as non-admin'
   );
 
+  assert(
+    'Manager role is recognized as an admin-console role',
+    isUserAdmin({ id: 'manager-test', email: 'manager@example.test', fullName: 'Manager', role: 'customer', roles: ['manager'] }),
+    'Manager access is protected by the admin-console MFA boundary'
+  );
+  assert(
+    'Staff role is recognized as an admin-console role',
+    isUserAdmin({ id: 'staff-test', email: 'staff@example.test', fullName: 'Staff', role: 'customer', roles: ['staff'] }),
+    'Staff access is protected by the admin-console MFA boundary'
+  );
+
   // ----------------------------------------------------------------------------
   // TEST 2: Attempted Privilege Escalation via Client user_metadata
   // ----------------------------------------------------------------------------
@@ -309,6 +320,12 @@ async function runSecurityTests() {
     serverSource.includes("ban_duration: '876000h'") &&
     serverSource.includes("ban_duration: 'none'"),
     'Suspended accounts are downgraded to Customer in canonical RBAC and restore saved roles on reactivation'
+  );
+  assert(
+    'Every role admitted to the admin console requires MFA',
+    authContextSource.includes('const requiresAdministratorMfa = (candidate: AppUser | null): boolean =>') &&
+    authContextSource.includes('isUserAdmin(candidate);'),
+    'MFA applies to admin, super_admin, manager, staff, and other authorized console roles'
   );
   assert(
     'Browser UI never contains a Supabase service-role credential',
