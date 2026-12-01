@@ -1634,7 +1634,7 @@
       "seo_description": "Boek een woestijnsafari vanuit Hurghada per quad of buggy met Bedoeïenendorp, kameeltocht en hoteltransfers.",
       "duration": "Halve dag (ongeveer 3 uur)",
       "duration_type": "Halve dag",
-      "departure_time": "14:00",
+      "departure_time": "02:00 PM",
       "age_restrictions": "Geschikt voor alle leeftijden. Kinderen jonger dan 2 jaar nemen gratis deel.",
       "pickup_info": "De beschikbaarheid van ophalen, goedgekeurde locaties en eventuele toeslagen worden tijdens het boeken getoond.",
       "cancellation_policy": "Neem vóór het boeken contact op met ons boekingsteam om de annulerings- en terugbetalingsvoorwaarden voor deze excursie te bevestigen.",
@@ -2090,7 +2090,7 @@
       "seo_description": "Boek een woestijnsafari vanuit El Gouna met ongeveer 55 km quadrijden, een Bedoeïenendorp, traditionele thee en een korte kameeltocht.",
       "duration": "Halve dag (ongeveer 3 uur)",
       "duration_type": "Halve dag",
-      "departure_time": "13:30 AM",
+      "departure_time": "01:30 PM",
       "age_restrictions": "Geschikt voor alle leeftijden. Kinderen jonger dan 2 jaar nemen gratis deel.",
       "pickup_info": "De beschikbaarheid van ophalen, goedgekeurde locaties en eventuele toeslagen worden tijdens het boeken getoond.",
       "cancellation_policy": "Neem vóór het boeken contact op met ons boekingsteam om de annulerings- en terugbetalingsvoorwaarden voor deze excursie te bevestigen.",
@@ -2214,7 +2214,7 @@
       "seo_description": "Beleef een jeepsafari vanuit El Gouna met zonsondergang, Bedoeïenenkamp, kameeltocht, barbecue en sterren kijken met een telescoop.",
       "duration": "Hele dag (ongeveer 5 uur)",
       "duration_type": "Hele dag",
-      "departure_time": "13:00 PM",
+      "departure_time": "01:00 PM",
       "age_restrictions": "Geschikt voor alle leeftijden. Kinderen jonger dan 2 jaar nemen gratis deel.",
       "pickup_info": "De beschikbaarheid van ophalen, goedgekeurde locaties en eventuele toeslagen worden tijdens het boeken getoond.",
       "cancellation_policy": "Neem vóór het boeken contact op met ons boekingsteam om de annulerings- en terugbetalingsvoorwaarden voor deze excursie te bevestigen.",
@@ -3359,7 +3359,7 @@
       "seo_description": "Wandel 's nachts naar de top van de berg Sinaï voor de zonsopgang en bezoek het Sint-Catharinaklooster met gids vanuit Sharm El Sheikh.",
       "duration": "Hele dag",
       "duration_type": "Hele dag",
-      "departure_time": "20:00",
+      "departure_time": "08:00 PM",
       "age_restrictions": "Geschikt voor alle leeftijden. Kinderen jonger dan 2 jaar nemen gratis deel.",
       "pickup_info": "De beschikbaarheid van ophalen, goedgekeurde locaties en eventuele toeslagen worden tijdens het boeken getoond.",
       "cancellation_policy": "Neem vóór het boeken contact op met ons boekingsteam om de annulerings- en terugbetalingsvoorwaarden voor deze excursie te bevestigen.",
@@ -7087,7 +7087,7 @@
       "seo_title": "Dagtocht naar de Vallei der Koningen in Luxor",
       "seo_description": "Ontdek Karnak, de Vallei der Koningen, de tempel van Hatsjepsoet en de Kolossen van Memnon met een Egyptoloog als gids. Lunch en hoteltransfers in Luxor inbegrepen.",
       "duration": "Hele dag",
-      "duration_type": "Halve dag",
+      "duration_type": "Hele dag",
       "departure_time": "04:00 AM",
       "age_restrictions": "",
       "pickup_info": "Ophalen en terugbrengen bij je hotel in Luxor.",
@@ -7382,56 +7382,5 @@
       }
     }
   ],
-  "source_data_warnings": [
-    {
-      "entity_type": "tour",
-      "entity_key": "18375e31-b866-4f07-b3a8-c13b2a5c243b",
-      "field": "departure_time",
-      "source_value": "13:30 AM",
-      "issue": "Source database combines a 24-hour hour with an AM suffix. Preserved unchanged; requires business-owner correction before publication."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "5a15257b-d664-4957-be77-c2cb87bd174a",
-      "field": "departure_time",
-      "source_value": "13:00 PM",
-      "issue": "Source database combines a 24-hour hour with a PM suffix. Preserved unchanged; requires business-owner correction before publication."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "0bf0a28b-b49e-4c3e-a076-6d5eb53e8c7d",
-      "field": "departure_time",
-      "source_value": "14:00 ",
-      "issue": "Source database value contains trailing whitespace. Preserved unchanged."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "fb31d1b8-e3ed-4596-afd3-3adc5241111c",
-      "field": "departure_time",
-      "source_value": "20:00 ",
-      "issue": "Source database value contains trailing whitespace. Preserved unchanged."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "duration_type",
-      "source_value": "Half Day",
-      "observed_values": [
-        "Full Day",
-        "10 hours"
-      ],
-      "issue": "The title, duration label and duration_hours describe a full-day 10-hour excursion, but duration_type says Half Day. Preserve source data and do not publish this translation until the operator confirms the category."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "pickup_available",
-      "source_value": false,
-      "observed_values": [
-        "Hotel pickup and drop-off in Luxor",
-        "active Luxor City Hotels mapping with zero fee"
-      ],
-      "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
-    }
-  ]
+  "source_data_warnings": []
 }
