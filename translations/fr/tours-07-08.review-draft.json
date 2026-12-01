@@ -12,7 +12,7 @@
       "summary": "Passez une magnifique journée sur la mer Rouge lors d’une sortie en yacht depuis Hurghada vers Orange Bay et l’île Giftun. Découvrez les récifs coralliens lors de deux arrêts snorkeling, détendez-vous sur une superbe plage de sable blanc et profitez d’un déjeuner buffet accompagné de boissons rafraîchissantes à bord.",
       "content": {
         "short_description": "Passez une magnifique journée à découvrir la mer Rouge lors d’une sortie en yacht depuis Hurghada vers Orange Bay et l’île Giftun. Admirez les récifs coralliens colorés lors de deux arrêts snorkeling, détendez-vous sur une superbe plage de sable blanc et savourez un déjeuner buffet avec des boissons rafraîchissantes à bord.",
-        "description": "Échappez au continent et découvrez la beauté de la mer Rouge lors d’une excursion en bateau d’une journée vers Orange Bay et l’île Giftun.\n\nVotre journée commence par une prise en charge à votre hôtel de Hurghada et un transfert confortable jusqu’à la marina. Montez à bord d’un yacht spacieux et profitez d’une croisière panoramique sur les eaux bleu clair, avec de magnifiques vues sur le littoral tout au long du trajet.\n\nL’excursion comprend deux arrêts snorkeling sur des sites récifaux différents. Explorez les formations coralliennes colorées et observez la fascinante vie marine de la mer Rouge. Un moniteur professionnel de snorkeling vous accompagnera pour rendre l’expérience agréable aussi bien aux débutants qu’aux nageurs plus expérimentés.\n\nVous rejoindrez ensuite Orange Bay, célèbre pour son sable blanc et ses eaux turquoise peu profondes. Profitez d’environ deux heures de détente sur l’île : baignade, bain de soleil, photos ou simple moment de tranquillité sur la plage.\n\nDe retour à bord, savourez un déjeuner buffet fraîchement préparé, accompagné de fruits de saison, d’eau minérale, de boissons sans alcool, de thé et de café à volonté. Vous aurez tout le temps de vous détendre sur le pont et d’admirer le paysage avant le retour du yacht à la marina de Hurghada.\n\nAvec les transferts depuis l’hôtel, l’équipement de snorkeling, l’accès à l’île, le déjeuner et les boissons inclus, cette excursion est une merveilleuse façon de découvrir le meilleur de la mer Rouge en une journée inoubliable.\n\nEnvie d’aller plus loin ? Vous pouvez enrichir votre expérience avec une plongée sous-marine d’initiation, une séance de parachute ascensionnel ou une sortie privée en hors-bord vers Orange Bay.",
+        "description": "Échappez au continent et découvrez la beauté de la mer Rouge lors d’une excursion en bateau d’une journée vers Orange Bay et l’île Giftun.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation. Montez à bord d’un yacht spacieux et profitez d’une croisière panoramique sur les eaux bleu clair, avec de magnifiques vues sur le littoral tout au long du trajet.\n\nL’excursion comprend deux arrêts snorkeling sur des sites récifaux différents. Explorez les formations coralliennes colorées et observez la fascinante vie marine de la mer Rouge. Un moniteur professionnel de snorkeling vous accompagnera pour rendre l’expérience agréable aussi bien aux débutants qu’aux nageurs plus expérimentés.\n\nVous rejoindrez ensuite Orange Bay, célèbre pour son sable blanc et ses eaux turquoise peu profondes. Profitez d’environ deux heures de détente sur l’île : baignade, bain de soleil, photos ou simple moment de tranquillité sur la plage.\n\nDe retour à bord, savourez un déjeuner buffet fraîchement préparé, accompagné de fruits de saison, d’eau minérale, de boissons sans alcool, de thé et de café à volonté. Vous aurez tout le temps de vous détendre sur le pont et d’admirer le paysage avant le retour du yacht à la marina de Hurghada.\n\nAvec les transferts depuis l’hôtel, l’équipement de snorkeling, l’accès à l’île, le déjeuner et les boissons inclus, cette excursion est une merveilleuse façon de découvrir le meilleur de la mer Rouge en une journée inoubliable.\n\nEnvie d’aller plus loin ? Vous pouvez enrichir votre expérience avec une plongée sous-marine d’initiation, une séance de parachute ascensionnel ou une sortie privée en hors-bord vers Orange Bay.",
         "highlights": [
           "Naviguez sur la mer Rouge jusqu’à Orange Bay et l’île Giftun",
           "Profitez de deux arrêts snorkeling guidés sur de magnifiques sites de récifs coralliens",
@@ -20,41 +20,100 @@
           "Passez environ deux heures à vous détendre sur la plage de sable blanc d’Orange Bay",
           "Rafraîchissez-vous avec de l’eau minérale, des boissons sans alcool, du thé et du café à volonté",
           "Savourez un déjeuner buffet fraîchement préparé à bord du yacht",
-          "Voyagez confortablement avec prise en charge et retour à l’hôtel à Hurghada"
+          "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation."
         ],
         "included": [
-          "Prise en charge et retour à l’hôtel à Hurghada",
-          "Transport aller-retour dans un véhicule moderne et climatisé",
-          "Croisière en yacht d’une journée vers Orange Bay et l’île Giftun",
-          "Frais d’entrée au parc national de l’île Giftun et à Orange Bay",
-          "Deux arrêts snorkeling avec un moniteur professionnel",
-          "Équipement de snorkeling : masque, palmes et gilet de sauvetage",
-          "Déjeuner buffet servi à bord",
-          "Fruits frais de saison",
-          "Eau minérale et boissons sans alcool à volonté",
-          "Thé et café",
-          "Douche d’eau douce à bord",
-          "Tous les frais de service applicables"
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport aller-retour dans un véhicule moderne et climatisé",
+            "sort_order": 2
+          },
+          {
+            "item": "Croisière en yacht d’une journée vers Orange Bay et l’île Giftun",
+            "sort_order": 3
+          },
+          {
+            "item": "Frais d’entrée au parc national de l’île Giftun et à Orange Bay",
+            "sort_order": 4
+          },
+          {
+            "item": "Deux arrêts snorkeling avec un moniteur professionnel",
+            "sort_order": 5
+          },
+          {
+            "item": "Équipement de snorkeling : masque, palmes et gilet de sauvetage",
+            "sort_order": 6
+          },
+          {
+            "item": "Déjeuner buffet servi à bord",
+            "sort_order": 7
+          },
+          {
+            "item": "Fruits frais de saison",
+            "sort_order": 8
+          },
+          {
+            "item": "Eau minérale et boissons sans alcool à volonté",
+            "sort_order": 9
+          },
+          {
+            "item": "Thé et café",
+            "sort_order": 10
+          },
+          {
+            "item": "Douche d’eau douce à bord",
+            "sort_order": 11
+          },
+          {
+            "item": "Tous les frais de service applicables",
+            "sort_order": 12
+          }
         ],
         "excluded": [
-          "Transfert depuis la baie de Makadi, Sahl Hasheesh ou El Gouna (disponible en supplément)",
-          "Transfert depuis Safaga ou Soma Bay (disponible en supplément)",
-          "Plongée sous-marine d’initiation (disponible avec le forfait plongée)",
-          "Parachute ascensionnel (disponible avec le forfait parachute ascensionnel)",
-          "Photos et vidéos",
-          "Gâteau d’anniversaire et autres options supplémentaires",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Transfert depuis la baie de Makadi, Sahl Hasheesh ou El Gouna (disponible en supplément)",
+            "sort_order": 1
+          },
+          {
+            "item": "Transfert depuis Safaga ou Soma Bay (disponible en supplément)",
+            "sort_order": 2
+          },
+          {
+            "item": "Plongée sous-marine d’initiation (disponible avec le forfait plongée)",
+            "sort_order": 3
+          },
+          {
+            "item": "Parachute ascensionnel (disponible avec le forfait parachute ascensionnel)",
+            "sort_order": 4
+          },
+          {
+            "item": "Photos et vidéos",
+            "sort_order": 5
+          },
+          {
+            "item": "Gâteau d’anniversaire et autres options supplémentaires",
+            "sort_order": 6
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 7
+          }
         ],
         "faqs": [
           {
             "question": "L’équipement de snorkeling est-il fourni ou dois-je apporter le mien ?",
             "answer": "Des masques, tubas et palmes désinfectés, en tailles adulte et enfant, sont fournis gratuitement à bord.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 1
           },
           {
             "question": "Les personnes qui ne savent pas nager peuvent-elles participer en toute sécurité ?",
             "answer": "Oui. Des gilets de flottaison homologués par les garde-côtes sont fournis et des moniteurs de plongée certifiés accompagnent les participants dans l’eau.",
-            "section": "faq"
+            "section": "faq",
+            "sort_order": 2
           }
         ],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
@@ -78,7 +137,7 @@
       "summary": "Découvrez les merveilles de l’Égypte antique lors d’une visite guidée du Grand Musée égyptien au Caire. Admirez la statue colossale de Ramsès II, parcourez le magnifique Grand Escalier et découvrez l’histoire fascinante de Toutânkhamon avec un égyptologue professionnel. Choisissez entre un rendez-vous directement au musée ou un transfert pratique depuis votre hôtel au Caire ou à Gizeh.",
       "content": {
         "short_description": "Découvrez les merveilles de l’Égypte antique lors d’une visite guidée du Grand Musée égyptien au Caire. Explorez les trésors pharaoniques, admirez la statue colossale de Ramsès II, parcourez le magnifique Grand Escalier et découvrez l’histoire de Toutânkhamon avec un égyptologue professionnel. Choisissez entre un rendez-vous au musée ou un transfert depuis votre hôtel au Caire ou à Gizeh.",
-        "description": "### Entrez dans l’univers de l’Égypte antique au Grand Musée égyptien\n\nImaginez-vous face à des monuments qui ont traversé des milliers d’années, entouré d’histoires de rois, de reines, de dieux et de l’une des civilisations les plus fascinantes de l’histoire humaine.\n\nLe Grand Musée égyptien est bien plus qu’un lieu où admirer des objets anciens. C’est l’occasion de vous rapprocher du passé de l’Égypte et de découvrir les histoires qui se cachent derrière certains de ses trésors les plus remarquables.\n\nVotre expérience commence au musée, où vous rencontrerez votre égyptologue professionnel avant de partir à la découverte de ses collections impressionnantes. L’un des premiers monuments qui vous accueillera est l’immense statue de Ramsès II, fièrement dressée dans le magnifique atrium d’entrée.\n\nVous poursuivrez votre visite le long du Grand Escalier, entouré de statues et de monuments antiques qui témoignent de la puissance et des réalisations artistiques des pharaons d’Égypte. Les galeries du musée vous feront traverser différentes périodes de l’histoire égyptienne antique, grâce à des objets fascinants et à des récits qui donnent vie au passé.\n\nL’un des moments les plus mémorables de la visite est la découverte des trésors de Toutânkhamon. Des bijoux magnifiquement décorés aux objets royaux et aux extraordinaires pièces funéraires, chaque élément offre un aperçu de la vie et de l’héritage du jeune roi.\n\nTout au long de la visite, votre égyptologue partagera des détails intéressants, des explications historiques et des récits moins connus qui rendent l’expérience bien plus enrichissante qu’une simple promenade dans les salles d’exposition.\n\nVous pouvez choisir de retrouver votre guide directement au musée ou de faciliter votre journée grâce à une prise en charge et un retour à votre hôtel au Caire ou à Gizeh, dans un véhicule confortable et climatisé.\n\nÀ la fin de la visite guidée, nul besoin de partir précipitamment. Prenez votre temps, retournez voir vos expositions préférées, profitez de l’atmosphère du musée ou arrêtez-vous pour prendre quelques photos mémorables.\n\nQue vous visitiez l’Égypte pour la première fois ou que vous souhaitiez simplement en apprendre davantage sur son histoire exceptionnelle, cette expérience est une merveilleuse façon de passer quelques heures au Caire.",
+        "description": "### Entrez dans l’univers de l’Égypte antique au Grand Musée égyptien\n\nImaginez-vous face à des monuments qui ont traversé des milliers d’années, entouré d’histoires de rois, de reines, de dieux et de l’une des civilisations les plus fascinantes de l’histoire humaine.\n\nLe Grand Musée égyptien est bien plus qu’un lieu où admirer des objets anciens. C’est l’occasion de vous rapprocher du passé de l’Égypte et de découvrir les histoires qui se cachent derrière certains de ses trésors les plus remarquables.\n\nVotre expérience commence au musée, où vous rencontrerez votre égyptologue professionnel avant de partir à la découverte de ses collections impressionnantes. L’un des premiers monuments qui vous accueillera est l’immense statue de Ramsès II, fièrement dressée dans le magnifique atrium d’entrée.\n\nVous poursuivrez votre visite le long du Grand Escalier, entouré de statues et de monuments antiques qui témoignent de la puissance et des réalisations artistiques des pharaons d’Égypte. Les galeries du musée vous feront traverser différentes périodes de l’histoire égyptienne antique, grâce à des objets fascinants et à des récits qui donnent vie au passé.\n\nL’un des moments les plus mémorables de la visite est la découverte des trésors de Toutânkhamon. Des bijoux magnifiquement décorés aux objets royaux et aux extraordinaires pièces funéraires, chaque élément offre un aperçu de la vie et de l’héritage du jeune roi.\n\nTout au long de la visite, votre égyptologue partagera des détails intéressants, des explications historiques et des récits moins connus qui rendent l’expérience bien plus enrichissante qu’une simple promenade dans les salles d’exposition.\n\nLes options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.\n\nÀ la fin de la visite guidée, nul besoin de partir précipitamment. Prenez votre temps, retournez voir vos expositions préférées, profitez de l’atmosphère du musée ou arrêtez-vous pour prendre quelques photos mémorables.\n\nQue vous visitiez l’Égypte pour la première fois ou que vous souhaitiez simplement en apprendre davantage sur son histoire exceptionnelle, cette expérience est une merveilleuse façon de passer quelques heures au Caire.",
         "highlights": [
           "Explorez le remarquable Grand Musée égyptien avec un égyptologue professionnel",
           "Admirez la magnifique statue de Ramsès II dans le grand atrium du musée",
@@ -89,21 +148,60 @@
           "Choisissez entre un rendez-vous directement au musée ou un transfert pratique depuis votre hôtel"
         ],
         "included": [
-          "Billet d’entrée au Grand Musée égyptien avec créneau horaire réservé à l’avance",
-          "Visite guidée du musée avec un égyptologue professionnel",
-          "Guide accompagnateur en direct dans la langue disponible sélectionnée",
-          "Audioguide dans les langues sélectionnées, selon disponibilité",
-          "Prise en charge et retour à l’hôtel au Caire ou à Gizeh (uniquement avec les options comprenant le transfert)",
-          "Transport confortable dans un véhicule moderne et climatisé (pour les options avec transfert)",
-          "Toutes les taxes et frais de service applicables"
+          {
+            "item": "Billet d’entrée au Grand Musée égyptien avec créneau horaire réservé à l’avance",
+            "sort_order": 1
+          },
+          {
+            "item": "Visite guidée du musée avec un égyptologue professionnel",
+            "sort_order": 2
+          },
+          {
+            "item": "Guide accompagnateur en direct dans la langue disponible sélectionnée",
+            "sort_order": 3
+          },
+          {
+            "item": "Audioguide dans les langues sélectionnées, selon disponibilité",
+            "sort_order": 4
+          },
+          {
+            "item": "Les options de prise en charge, les lieux approuvés et les éventuels suppléments sont indiqués au moment de la réservation.",
+            "sort_order": 5
+          },
+          {
+            "item": "Transport confortable dans un véhicule moderne et climatisé (pour les options avec transfert)",
+            "sort_order": 6
+          },
+          {
+            "item": "Toutes les taxes et frais de service applicables",
+            "sort_order": 7
+          }
         ],
         "excluded": [
-          "Exposition immersive Toutânkhamon (disponible en option)",
-          "Déjeuner, boissons et collations",
-          "Dépenses personnelles et souvenirs",
-          "Pourboires pour le guide et le chauffeur",
-          "Autorisations de photographie ou de tournage professionnel",
-          "Tout service non expressément mentionné dans les prestations incluses"
+          {
+            "item": "Exposition immersive Toutânkhamon (disponible en option)",
+            "sort_order": 1
+          },
+          {
+            "item": "Déjeuner, boissons et collations",
+            "sort_order": 2
+          },
+          {
+            "item": "Dépenses personnelles et souvenirs",
+            "sort_order": 3
+          },
+          {
+            "item": "Pourboires pour le guide et le chauffeur",
+            "sort_order": 4
+          },
+          {
+            "item": "Autorisations de photographie ou de tournage professionnel",
+            "sort_order": 5
+          },
+          {
+            "item": "Tout service non expressément mentionné dans les prestations incluses",
+            "sort_order": 6
+          }
         ],
         "faqs": [],
         "pickupInfo": "Les options de prise en charge, les lieux approuvés et tout supplément applicable sont indiqués pendant la réservation.",
