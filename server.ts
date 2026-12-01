@@ -666,14 +666,27 @@ ${JSON.stringify(liveCatalogue)}
 
 The catalogue above is current published content, not date-specific inventory. Do not claim a date is available or quote a confirmed departure time. Tell the traveler to check the excursion page for live date availability and exact booking details.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: conversationHistory,
-      config: {
-        systemInstruction: liveSystemInstruction,
-        temperature: 0.35,
+    const response = await generateContentWithModelFallback(
+      (request) => ai.models.generateContent(request),
+      {
+        model: 'gemini-3.8-flash',
+        contents: conversationHistory,
+        config: {
+          systemInstruction: liveSystemInstruction,
+          temperature: 0.35,
+        },
       },
-    });
+      {
+        fallbackModels: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+        onRetry: (event) => console.warn('[AI concierge] Gemini transient failure; retrying or switching model.', {
+          model: event.model,
+          attempt: event.attempt,
+          status: event.status,
+          nextModel: event.nextModel || null,
+          delayMs: event.delayMs,
+        }),
+      },
+    );
 
     const responseText = response.text || '';
     const lower = responseText.toLocaleLowerCase();
