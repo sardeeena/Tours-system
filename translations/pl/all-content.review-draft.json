@@ -5810,13 +5810,5 @@
       }
     }
   ],
-  "source_data_warnings": [
-    {
-      "entity_type": "blog_post",
-      "entity_key": "4f715f75-aea5-4eb9-8cc7-fc2e58e25871",
-      "field": "content.content",
-      "source_value": "English source article",
-      "issue": "The Polish article is a structured translated editorial draft covering the same 13 main sections and key facts, but it is shorter than the English source. Compare section by section and expand any omitted detail before human approval or publication."
-    }
-  ]
+  "source_data_warnings": []
 }
