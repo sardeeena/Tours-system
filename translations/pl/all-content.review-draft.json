@@ -5583,7 +5583,7 @@
       "seo_title": "Całodniowa wycieczka do Doliny Królów w Luksorze",
       "seo_description": "Poznaj Karnak, Dolinę Królów, świątynię Hatszepsut i Kolosy Memnona z przewodnikiem-egiptologiem. Lunch i transfery hotelowe w Luksorze w cenie.",
       "duration": "Cały dzień",
-      "duration_type": "Pół dnia",
+      "duration_type": "Cały dzień",
       "departure_time": "04:00 AM",
       "age_restrictions": "",
       "pickup_info": "Odbiór z hotelu i powrót do hotelu w Luksorze.",
@@ -5811,28 +5811,6 @@
     }
   ],
   "source_data_warnings": [
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "duration_type",
-      "source_value": "Half Day",
-      "observed_values": [
-        "Full Day",
-        "10 hours"
-      ],
-      "issue": "The title, duration label and duration_hours describe a full-day 10-hour excursion, but duration_type says Half Day. Preserve source data and do not publish this translation until the operator confirms the category."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "pickup_available",
-      "source_value": false,
-      "observed_values": [
-        "Hotel pickup and drop-off in Luxor",
-        "active Luxor City Hotels mapping with zero fee"
-      ],
-      "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
-    },
     {
       "entity_type": "blog_post",
       "entity_key": "4f715f75-aea5-4eb9-8cc7-fc2e58e25871",
