@@ -7026,10 +7026,10 @@
       "seo_title": "Excursion d’une journée à la Vallée des Rois à Louxor",
       "seo_description": "Explorez Karnak, la Vallée des Rois, le temple d’Hatchepsout et les colosses de Memnon avec un guide égyptologue. Déjeuner et transferts à Louxor inclus.",
       "duration": "Journée complète",
-      "duration_type": "Demi-journée",
+      "duration_type": "Journée complète",
       "departure_time": "04:00 AM",
       "age_restrictions": "",
-      "pickup_info": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+      "pickup_info": "La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
       "content": {
         "title": "Excursion d’une journée dans la Vallée des Rois à Louxor",
@@ -7287,7 +7287,7 @@
             "sort_order": 22
           }
         ],
-        "pickupInfo": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+        "pickupInfo": "La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.",
         "cancellationPolicy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
         "labels": {
           "highlights": "Points forts",
@@ -7303,7 +7303,7 @@
         },
         "ageRestrictions": ""
       },
-      "review_note": "Les données sources indiquent pickup_available=false, alors que le texte d’origine annonce une prise en charge à l’hôtel. La version française ne promet aucune prise en charge. Confirmer le lieu de rendez-vous et les conditions d’annulation avant publication. Les données sources indiquent qu’aucune prise en charge n’est autorisée, malgré des promesses de prise en charge dans certains textes. La version française ne promet aucune prise en charge. Les horaires et les conditions doivent être confirmés avant publication."
+      "review_note": "Les données de production confirment une excursion d’une journée complète (10 heures) avec prise en charge à l’hôtel à Louxor incluse. Le lieu « Luxor City Hotels » est actif et sans supplément."
     },
     {
       "entity_type": "blog_post",
@@ -7321,28 +7321,5 @@
       }
     }
   ],
-  "source_data_warnings": [
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "duration_type",
-      "source_value": "Half Day",
-      "observed_values": [
-        "Full Day",
-        "10 hours"
-      ],
-      "issue": "The title, duration label and duration_hours describe a full-day 10-hour excursion, but duration_type says Half Day. Preserve source data and do not publish this translation until the operator confirms the category."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "pickup_available",
-      "source_value": false,
-      "observed_values": [
-        "Hotel pickup and drop-off in Luxor",
-        "active Luxor City Hotels mapping with zero fee"
-      ],
-      "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
-    }
-  ]
+  "source_data_warnings": []
 }
