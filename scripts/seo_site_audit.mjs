@@ -216,7 +216,7 @@ export function isSafeSameSiteUrl(value, baseHost) {
   }
 }
 
-async function fetchWithRedirect(url, baseHost, robotsRules = []) {
+async function fetchWithRedirect(url, baseHost, robotsRules = [], fetcher = fetch) {
   let current = url;
   const redirects = [];
   // Sitemap entries are remote input. Never let the crawler fetch another host,
@@ -225,7 +225,7 @@ async function fetchWithRedirect(url, baseHost, robotsRules = []) {
     return { response: null, finalUrl: current, redirects, invalidInitialUrl: true };
   }
   for (let attempt = 0; attempt <= 5; attempt += 1) {
-    const response = await fetch(current, {
+    const response = await fetcher(current, {
       redirect: 'manual',
       headers: {
         'User-Agent': AUDIT_USER_AGENT,
@@ -254,6 +254,30 @@ async function fetchWithRedirect(url, baseHost, robotsRules = []) {
     return { response, finalUrl: current, redirects, externalRedirect: null };
   }
   return { response: null, finalUrl: current, redirects, externalRedirect: null, redirectLoop: true };
+}
+
+export function isRetryableNetworkError(error) {
+  const name = error && typeof error === 'object' && 'name' in error ? String(error.name) : '';
+  const message = error instanceof Error ? error.message : String(error || '');
+  return name === 'TimeoutError' || name === 'AbortError'
+    || /timed? out|timeout|aborted|network request failed|fetch failed/i.test(message);
+}
+
+export async function fetchWithNetworkRetry(url, baseHost, robotsRules = [], {
+  crawlDelayMs = 10_000,
+  fetcher = fetch,
+  wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+} = {}) {
+  try {
+    return await fetchWithRedirect(url, baseHost, robotsRules, fetcher);
+  } catch (error) {
+    // Retry only transport timeouts/network failures once, after the published
+    // crawl delay. HTTP 403/429 responses are returned untouched and never retried.
+    if (!isRetryableNetworkError(error)) throw error;
+    console.warn(`[SEO audit] Transient network failure for ${url}; retrying once after ${crawlDelayMs}ms.`);
+    await wait(crawlDelayMs);
+    return fetchWithRedirect(url, baseHost, robotsRules, fetcher);
+  }
 }
 
 function addIssue(issues, severity, url, message) {
@@ -426,7 +450,7 @@ export async function runSiteAudit(options = {}) {
 
     let result;
     try {
-      result = await fetchWithRedirect(url, baseHost, robotsRules);
+      result = await fetchWithNetworkRetry(url, baseHost, robotsRules, { crawlDelayMs });
     } catch (error) {
       addIssue(issues, 'critical', url, `Network request failed: ${error instanceof Error ? error.message : 'unknown error'}.`);
       pages.push({ url, status: null, redirectCount: 0, title: '', canonical: '', h1Count: null, jsonLdCount: null });
