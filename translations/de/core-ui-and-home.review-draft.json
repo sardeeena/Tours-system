@@ -701,7 +701,6 @@
         "private.text.9c700350": "Das Bild wurde hochgeladen, aber Ihr Profil konnte nicht aktualisiert werden.",
         "private.text.9cadc3a2": "Hotel-Abholort ",
         "private.text.9cb53085": "Gästebewertungen und Feedback ",
-        "private.text.9ce46382": "KS-",
         "private.text.9d25ec05": "z. B. Zimmer 412 (kann später angegeben werden)",
         "private.text.9d4ecbc5": "Makadi Bay und Sahl Hasheesh ",
         "private.text.9da41bcd": "Konto registrieren ",
@@ -1228,7 +1227,8 @@
         "private.text.a1265c38": ". Ich verstehe, dass die Zahlung bei der Abholung am Hotel vereinbart und eingezogen wird, nicht online.",
         "private.text.ce8967a8": "Online-Zahlung nicht verfügbar",
         "private.text.d996c6cc": "Bitte wähle „Zahlung bei Abholung am Hotel“, um zu reservieren. Es wird keine Online-Kartenzahlung vorgenommen.",
-        "private.text.f6f925c3": "Online-Zahlungen nicht verfügbar"
+        "private.text.f6f925c3": "Online-Zahlungen nicht verfügbar",
+        "private.text.17c3d25c": "AAT-"
       },
       "private_ui_message_count": 1097,
       "public_ui_message_count": 105
