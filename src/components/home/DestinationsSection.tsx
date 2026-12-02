@@ -181,8 +181,6 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                         image.srcset = '';
                       }}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
-                      loading="lazy"
-                      decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
