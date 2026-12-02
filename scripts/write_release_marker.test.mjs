@@ -23,34 +23,54 @@ test('returns unknown instead of reusing a stale marker when no commit can be re
   assert.equal(resolveReleaseCommit({}, () => { throw new Error('no git checkout'); }), 'unknown');
 });
 
-test('writes the exact build commit into dist robots.txt and embeds the complete policy in the server module', async (t) => {
+test('stamps both Hostinger publishing paths and embeds the complete policy in the server module', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'release-marker-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const robotsPath = path.join(dir, 'robots.txt');
-  const releaseModulePath = path.join(dir, 'hostingerRelease.ts');
-  await writeFile(robotsPath, '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n', 'utf8');
+  const robotsPath = path.join(dir, 'dist', 'robots.txt');
+  const sourceRobotsPath = path.join(dir, 'public', 'robots.txt');
+  const releaseModulePath = path.join(dir, 'src', 'hostingerRelease.ts');
+  const policy = '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n';
+  await Promise.all([
+    writeFile(robotsPath, policy, 'utf8'),
+    writeFile(sourceRobotsPath, policy, 'utf8'),
+  ]);
 
-  const commit = await writeReleaseMarker({ robotsPath, releaseModulePath, env: { GITHUB_SHA: SHA } });
-  const result = await readFile(robotsPath, 'utf8');
-  const moduleContent = await readFile(releaseModulePath, 'utf8');
+  const commit = await writeReleaseMarker({
+    robotsPath,
+    sourceRobotsPath,
+    releaseModulePath,
+    env: { GITHUB_SHA: SHA },
+  });
+  const [builtResult, sourceResult, moduleContent] = await Promise.all([
+    readFile(robotsPath, 'utf8'),
+    readFile(sourceRobotsPath, 'utf8'),
+    readFile(releaseModulePath, 'utf8'),
+  ]);
 
   assert.equal(commit, SHA);
-  assert.match(result, new RegExp('^# Hostinger-Release-Marker: ' + SHA + '$', 'm'));
-  assert.match(result, /User-agent: \*/);
-  assert.match(result, /Allow: \//);
+  for (const result of [builtResult, sourceResult]) {
+    assert.match(result, new RegExp('^# Hostinger-Release-Marker: ' + SHA + '$', 'm'));
+    assert.match(result, /User-agent: \*/);
+    assert.match(result, /Allow: \//);
+    assert.doesNotMatch(result, /BUILD_COMMIT/);
+  }
   assert.match(moduleContent, new RegExp('HOSTINGER_RELEASE_COMMIT = "' + SHA + '"'));
   assert.match(moduleContent, /HOSTINGER_ROBOTS_CONTENT = /);
-  assert.ok(moduleContent.includes(JSON.stringify(result)), 'Generated server module embeds the complete marker-bearing robots policy');
+  assert.ok(moduleContent.includes(JSON.stringify(builtResult)), 'Generated server module embeds the complete built robots policy');
 });
 
-test('fails closed if the built robots.txt has no release-marker placeholder', async (t) => {
+test('fails closed if either publishing copy has no release-marker placeholder', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'release-marker-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  const robotsPath = path.join(dir, 'robots.txt');
-  const releaseModulePath = path.join(dir, 'hostingerRelease.ts');
-  await writeFile(robotsPath, 'User-agent: *\nAllow: /\n', 'utf8');
+  const robotsPath = path.join(dir, 'dist', 'robots.txt');
+  const sourceRobotsPath = path.join(dir, 'public', 'robots.txt');
+  const releaseModulePath = path.join(dir, 'src', 'hostingerRelease.ts');
+  await Promise.all([
+    writeFile(robotsPath, '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n', 'utf8'),
+    writeFile(sourceRobotsPath, 'User-agent: *\nAllow: /\n', 'utf8'),
+  ]);
   await assert.rejects(
-    () => writeReleaseMarker({ robotsPath, releaseModulePath, env: { GITHUB_SHA: SHA } }),
-    /missing its Hostinger release-marker placeholder/,
+    () => writeReleaseMarker({ robotsPath, sourceRobotsPath, releaseModulePath, env: { GITHUB_SHA: SHA } }),
+    /source and built robots.txt must both contain the Hostinger release-marker placeholder/,
   );
 });
