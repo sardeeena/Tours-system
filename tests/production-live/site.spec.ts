@@ -80,6 +80,7 @@ test('live guest can open the review form without an admin session or submitting
 
 test('release audit verifies the full published blog index and seasickness article canonical', async ({ page }) => {
   test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const indexResponse = await page.goto('/blog', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(indexResponse?.status()).toBe(200);
   const blogPaths = await page.locator('a[href^="/blog/"]').evaluateAll((anchors) =>
@@ -100,6 +101,7 @@ test('release audit verifies the full published blog index and seasickness artic
 
 test('release audit verifies Luxor destination and excursion self-canonicals', async ({ page }) => {
   test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const urls = [
     'https://awesomeadventure.tours/destinations/luxor',
     'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
