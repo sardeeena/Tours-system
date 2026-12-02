@@ -147,6 +147,7 @@ const luxor = records.find((record) => record.entity_type === 'tour' && record.e
 assert.equal(luxor.duration_type, 'Journée complète');
 assert.equal(luxor.pickup_info, 'La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.');
 assert.doesNotMatch(JSON.stringify(luxor.content), /Aucune prise en charge|retour à confirmer|lieu de rendez-vous avant de réserver/i, 'French Luxor copy must not contradict the active production pickup mapping');
+assert.match(luxor.content.description, /prise en charge à votre hôtel à Louxor/i, 'French Luxor overview confirms hotel pickup');
 assert.match(luxor.content.itinerary[0].title, /Prise en charge à l’hôtel à Louxor/);
 assert.match(luxor.content.itinerary[7].description, /retour à votre hôtel à Louxor/);
 assert.match(luxor.content.faqs.find((faq: any) => faq.question === 'Où commence l’excursion ?')?.answer || '', /prise en charge et le retour sont inclus/i);
