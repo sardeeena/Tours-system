@@ -145,7 +145,7 @@ assert.match(lighthouseWorkflow, /schedule:[\s\S]*?cron: '17 4 \* \* 1'/, 'Produ
 assert.match(lighthouseWorkflow, /Hostinger-Release-Marker: \$GITHUB_SHA/, 'Production Lighthouse waits for the exact deployed commit');
 assert.match(availabilityWorkflow, /github.event_name != 'pull_request'/, 'production availability waits for the deployed commit only on main and scheduled runs');
 assert.match(availabilityWorkflow, /production-availability-check-\$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.number \|\| 'main' \}\}/, 'PR availability checks use an independent concurrency lane from main deployment waits');
-assert.match(availabilityWorkflow, /AwesomeAdventureSiteAudit\\/1\\.0/, 'Production availability probes identify themselves with the transparent site-audit user agent');
+assert.match(availabilityWorkflow, /AwesomeAdventureSiteAudit\/1\.0/, 'Production availability probes identify themselves with the transparent site-audit user agent');
 assert.match(availabilityWorkflow, /Private booking flow must not be included in the public sitemap/, 'production availability rejects private booking URLs in the public sitemap');
 assert.match(lighthouseWorkflow, /node scripts\/seo_site_audit\.mjs/, 'Weekly production audit runs the sitemap crawler before Lighthouse');
 assert.match(lighthouseWorkflow, /steps\.seo_crawl\.outputs\.blocked/, 'Lighthouse is skipped if the sitemap crawler is blocked by the production edge');
