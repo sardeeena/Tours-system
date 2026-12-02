@@ -20,6 +20,7 @@ import { EXPECTED_AWESOME_ADVENTURE_TOURS_SUPABASE_PROJECT_REF, isExpectedAwesom
 import { parseLocalePath, ROUTABLE_LOCALE_CODES } from './src/i18n/localeRouting';
 import { getTourAdultRateEur } from './src/services/pricingService';
 import { HERO_IMAGE_URL } from './src/config/media';
+import { getResponsiveImageSource } from './src/utils/responsiveImage';
 import { APP_CONFIG } from './src/config/appConfig';
 import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
@@ -5848,14 +5849,40 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   if (path === '/') {
     pageKind = 'home';
     const cards = tours.slice(0, 6).map(seoTourCard).filter(Boolean).join('');
-    body = `<main id="seo-initial-content"><h1>Explore Egypt’s Boat Trips, Island Tours & Safaris</h1>
+    const heroImageSource = getResponsiveImageSource(HERO_IMAGE_URL, 1600);
+    // Render the visual LCP element in the first HTML response. The React app
+    // replaces this lightweight shell after its bundle loads, but visitors and
+    // crawlers no longer wait for client-side React before seeing the hero.
+    const initialHero = [
+      '<div class="h-14 sm:h-[72px]" aria-hidden="true"></div>',
+      '<section class="relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#E2F1F3] via-[#EFF7F8] to-[#FAF8F5] text-stone-900 dark:bg-[#0E1B2A] dark:text-white">',
+      '<div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">',
+      '<img src="' + seoHtmlEscape(heroImageSource.src) + '"' +
+        (heroImageSource.srcSet ? ' srcset="' + seoHtmlEscape(heroImageSource.srcSet) + '"' : '') +
+        ' sizes="100vw" alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" class="h-full w-full object-cover object-center" />',
+      '</div>',
+      '<div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0E1B2A]/10 via-[#0E1B2A]/[0.04] to-[#FAF8F5]/45 dark:from-[#0E1B2A]/35 dark:via-[#0E1B2A]/20 dark:to-[#0E1B2A]/75"></div>',
+      '<div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#FAF8F5]/10 via-transparent to-[#FAF8F5]/10 dark:from-black/10 dark:via-transparent dark:to-black/10"></div>',
+      '<div class="relative mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-12">',
+      '<div class="mb-5 ml-0 mr-auto min-h-[100px] max-w-3xl rounded-2xl border border-white/35 bg-white/30 px-4 py-4 text-left shadow-lg shadow-black/10 backdrop-blur-sm sm:mb-6 sm:rounded-3xl sm:px-6 sm:py-5 [direction:ltr] dark:bg-[#0E1B2A]/40">',
+      '<h1 class="mb-3 text-left font-display text-3xl font-normal leading-[1.12] tracking-tight text-stone-900 drop-shadow-[0_1px_1px_rgba(255,255,255,0.12)] sm:text-5xl lg:text-6xl dark:text-white [text-wrap:balance]">Orange Bay &amp; <span class="bg-gradient-to-r from-[#0A6C74] via-[#0D838C] to-[#0A6C74] bg-clip-text font-serif italic text-transparent dark:from-[#60C3CC] dark:via-[#91E4EB] dark:to-[#A3E8ED]">Giftun Island</span></h1>',
+      '<p class="ml-0 mr-auto max-w-2xl text-left text-sm font-medium leading-relaxed text-stone-800 drop-shadow-sm sm:text-base lg:text-lg dark:text-white">Visit Orange Bay and Paradise Island, swim in clear water and snorkel over Red Sea reefs. Dolphins live here too, but sightings are never guaranteed.</p>',
+      '</div>',
+      '<div class="relative z-20 ml-0 mr-auto mt-6 w-full max-w-5xl pb-1 hero-search-enter sm:mt-8">',
+      '<div id="search-section" class="w-full min-h-[340px] sm:min-h-[110px]" aria-hidden="true"></div>',
+      '</div>',
+      '</div>',
+      '</section>',
+    ].join('');
+    body = initialHero + `<main id="seo-initial-content">
+      <h2>Explore Egypt’s Boat Trips, Island Tours & Safaris</h2>
       <p>Discover the excursions currently published on Awesome Adventure Tours. Compare available boat trips, island experiences, snorkeling activities and other Red Sea tours using the individual excursion details.</p>
       <h2>Explore destinations</h2>
       <div class="seo-grid">${(visibleDestinations || []).map(seoDestinationCard).filter(Boolean).join('')}</div>
       <h2>Explore published excursions</h2><p><a href="/excursions">Browse all excursions</a></p>
       <div class="seo-grid">${cards || '<p>Explore the excursions catalogue for currently published experiences and details.</p>'}</div>
       <h2>About Awesome Adventure Tours</h2><p>Explore our <a href="/about">about page</a>, learn about <a href="/booking-conditions">booking terms and conditions</a>, or <a href="/contact">contact our Hurghada team</a>.</p>
-      <p>Phone: <a href="tel:${APP_CONFIG.SUPPORT_PHONE.replace(/\s/g, '')}">${seoHtmlEscape(APP_CONFIG.SUPPORT_PHONE)}</a></p></main>`;
+      <p>Phone: <a href="tel:${APP_CONFIG.SUPPORT_PHONE.replace(/\\s/g, '')}">${seoHtmlEscape(APP_CONFIG.SUPPORT_PHONE)}</a></p></main>`;
   } else if (path === '/destinations') {
     pageKind = 'destinations';
     seoIdentifier = 'destinations';
