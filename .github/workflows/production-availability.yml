@@ -13,7 +13,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-availability-check
+  # Keep PR validation independent from a slow main-branch deployment wait.
+  # Main push and scheduled checks still share one serialized production lane.
+  group: production-availability-check-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
