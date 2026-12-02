@@ -1,3 +1,6 @@
+-- ARCHIVAL SNAPSHOT ONLY — NOT AUTHORITATIVE AND NOT SAFE FOR FRESH DEPLOYMENT.
+-- The ordered supabase/migrations/ history is the sole deployable source of truth.
+-- See docs/database-schema-authority.md for known drift and verification requirements.
 -- ==============================================================================
 -- RED SEA VOYAGES & MARITIME EXCURSIONS - CANONICAL COMPLETE DATABASE SCHEMA
 -- Authoritative Supabase Database Schema: "complete_schema.sql"
