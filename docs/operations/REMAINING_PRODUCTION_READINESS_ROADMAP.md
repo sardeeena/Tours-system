@@ -151,3 +151,8 @@ The earlier 21 November migration-drift counts are historical and are superseded
 Hostinger is deployed at `64812a3f1c48b887b34156a863cdd4ee2164764f`. Production marker, availability and readiness checks passed. Mobile LCP is 1.824 s and desktop LCP is 1.256 s. Live Luxor booking navigation passed; no production booking was submitted.
 
 Still open: fresh Google URL Inspection, full SEO crawl findings, owner approval for a controlled production booking/review test if needed, leaked-password protection plan/owner action, and workload-aware review of informational unused-index advisories. See [the 2 December verification report](../reports/audits/2026-12-02-production-verification.md).
+
+
+## SEO crawl status — 2 December 2026
+
+The first full production crawl after the release-marker fix discovered 96 sitemap URLs and crawled 98 pages. No 403/429 edge block was detected. One request to `/blog/prevent-seasickness-red-sea-boat-trip` timed out. The 21 internal-link warnings map to 51 published blog posts versus a server-rendered index limit of 30. PR #345 addresses the source issue by raising the limit to 100 and adding one timeout-only retry after the published crawl delay. It keeps 403/429 protections intact. Re-run the crawl after merge/deploy before closing the SEO readiness issue.
