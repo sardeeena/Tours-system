@@ -133,7 +133,7 @@ assert.match(categorySeoResolver, /category\?\.seoDescription\?\.trim\(\)/, 'Cat
 assert.match(categorySeoResolver, /category\?\.seoKeywords/, 'Category SEO keywords are used when supplied');
 
 assert.match(robots, /^User-agent: OpenSEO-Audit\nCrawl-delay: 10\n/m, 'OpenSEO audit crawler uses a conservative ten-second request delay');
-assert.match(robots, /^# Hostinger-Release-Marker: BUILD_COMMIT$/m, 'robots.txt contains a build-time release-marker placeholder');
+assert.match(robots, /^# Hostinger-Release-Marker: (?:BUILD_COMMIT|[a-f0-9]{40})$/m, 'robots.txt contains either the source placeholder or an exact generated release commit');
 const packageJson = JSON.parse(read('../package.json'));
 const releaseMarkerScript = read('../scripts/write_release_marker.mjs');
 const lighthouseWorkflow = read('../.github/workflows/lighthouse-production.yml');
