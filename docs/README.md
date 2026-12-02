@@ -28,10 +28,20 @@ Reports are point-in-time records. The current code, migrations, production envi
 - [Owner action checklist](./operations/OWNER_ACTION_CHECKLIST.md)
 
 
-## Current release evidence — 29 November 2026
+## Historical release evidence — 29 November 2026
 
 - [PR #312](https://github.com/sardeeena/Tours-system/pull/312) is the active draft remediation PR. It is not merged and has not been deployed.
 - Current branch checks must be read against the latest PR head SHA. Do not reuse a prior commit's green checks as evidence for a newer commit.
 - The PR's public-route smoke tests are a limited route-level gate, not a full acceptance test of bookings, guest reviews, payments, admin permissions, SEO indexing, translations or performance.
 - Production database changes and migration application remain separately gated; documentation or CI success does not authorize production data changes.
 - Preserve older audit and phase reports as historical evidence. Append dated findings and corrections rather than overwriting their original conclusions.
+
+
+## Current release evidence — 2 December 2026
+
+- PR #343 and PR #344 are merged to `main`; there are no open PRs as of this update.
+- Hostinger is deployed at commit `64812a3f1c48b887b34156a863cdd4ee2164764f`. The exact `robots.txt` marker and production availability check passed.
+- The homepage hero is server-rendered in the initial HTML. Live mobile LCP is 1.824 s; desktop LCP is 1.256 s; mobile CLS is 0.0747.
+- Live Luxor booking navigation passed in desktop and mobile browsers. Guest-review persistence passed in isolated CI; no production booking or review was submitted.
+- The production migration ledger and repository each contain 189 migrations through `20261202010000`.
+- See [the dated production verification report](./reports/audits/2026-12-02-production-verification.md). Historical phase reports remain unchanged.
