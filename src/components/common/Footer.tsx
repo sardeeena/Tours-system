@@ -7,7 +7,6 @@ import {
   Clock, 
   ShieldCheck, 
   MessageCircle,
-  CreditCard,
   CheckCircle2,
   HelpCircle,
   Sun,
