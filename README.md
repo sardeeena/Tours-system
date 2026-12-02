@@ -62,7 +62,7 @@
 - Live Luxor booking navigation and booking-page selection passed in desktop/mobile browser tests. No live booking or guest review was submitted; no production records were created by the tests.
 - Clean migration/RLS CI and guest-review persistence integration passed. The production migration ledger and repository both contain 189 versions through `20261202010000`.
 - No open PRs were found after these merges. Tracking issues #315–#317 remain open for the full SEO crawl report, fresh Google URL Inspection and any remaining owner-controlled actions.
-- Full evidence: [2 December production verification report](./reports/audits/2026-12-02-production-verification.md).
+- Full evidence: [2 December production verification report](./docs/reports/audits/2026-12-02-production-verification.md).
 
 ## 🆕 Recent Updates & Enhancements
 
