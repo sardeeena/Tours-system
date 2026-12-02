@@ -83,6 +83,13 @@ test('release audit verifies the full published blog index and seasickness artic
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const indexResponse = await page.goto('/blog', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(indexResponse?.status()).toBe(200);
+  // The blog index loads its published catalogue asynchronously from Supabase.
+  // Wait for hydration/data loading before asserting the full published list; a
+  // domcontentloaded snapshot can legitimately contain zero article anchors.
+  await expect.poll(
+    () => page.locator('a[href^="/blog/"]').count(),
+    { timeout: 45_000, intervals: [250, 500, 1_000, 2_000] },
+  ).toBeGreaterThanOrEqual(51);
   const blogPaths = await page.locator('a[href^="/blog/"]').evaluateAll((anchors) =>
     anchors.map((anchor) => new URL((anchor as HTMLAnchorElement).href).pathname)
   );
