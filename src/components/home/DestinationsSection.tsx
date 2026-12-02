@@ -172,6 +172,9 @@ export const DestinationsSection: React.FC<DestinationsSectionProps> = ({
                       alt={dest.name}
                       width={1600}
                       height={900}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       onError={(e) => {
                         const image = e.currentTarget;
                         image.src = NEUTRAL_DESTINATION_PLACEHOLDER;
