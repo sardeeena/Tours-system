@@ -22,7 +22,7 @@ export const ExclusiveTripsPage: React.FC<Props> = () => {
   const [country, setCountry] = useState('');
   const [hotel, setHotel] = useState('');
   const [requests, setRequests] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup'|'pay_online'>('pay_at_pickup');
+  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup'>('pay_at_pickup');
   const [loading, setLoading] = useState(true);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
