@@ -320,7 +320,8 @@ const auditMedia = section(storage, 'export async function auditOrphanedStorageF
 assert.match(auditMedia, /listAllStorageFiles\(safeFolder\)/, 'Storage audits must paginate all objects');
 assert.match(auditMedia, /like\('storage_path', safeFolder \+ '\/%'\)/, 'Storage audits must compare only metadata in the selected folder');
 const cleanMedia = section(storage, 'export async function cleanOrphanedStorageFiles(', '/**\n * Generates an optimized image URL');
-assert.match(cleanMedia, /from\('user_roles'\)[\s\S]*?access_roles\(slug\)/, 'Storage cleanup must use the current RBAC role assignments');
+assert.match(cleanMedia, /from\('user_roles'\)[\s\S]*?access_roles\(slug,role_permissions\(access_permissions\(permission_key\)\)\)/, 'Storage cleanup must load normalized RBAC permissions');
+assert.match(cleanMedia, /permissionKeys\.includes\('content\.delete'\)/, 'Storage cleanup must enforce the same content.delete permission as media metadata RLS');
 
 const reporting = read('src/services/reportingService.ts');
 const salesReport = section(reporting, 'export async function fetchSalesReport(', '// ------------------------------------------------------------------------------\n// 3. CUSTOMER REPORT');
