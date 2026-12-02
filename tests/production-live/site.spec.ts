@@ -165,6 +165,8 @@ test('release audit checks the remaining core public routes render and self-cano
     '/terms',
     '/cancellation-policy',
     '/cookie-policy',
+    '/marine-safety',
+    '/booking-conditions',
     '/exclusive',
     '/destinations',
     '/experiences',
@@ -179,6 +181,15 @@ test('release audit checks the remaining core public routes render and self-cano
     ).toBe('https://awesomeadventure.tours' + route);
   }
 });
+test('release audit permanently redirects the www host to the preferred non-www origin', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const response = await page.request.get('https://www.awesomeadventure.tours/', { maxRedirects: 0, timeout: 30_000 });
+  expect(response.status(), 'www hostname should use a permanent redirect').toBe(308);
+  expect(response.headers().location).toBe('https://awesomeadventure.tours/');
+});
+
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;
