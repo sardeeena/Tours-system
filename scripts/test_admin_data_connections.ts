@@ -311,10 +311,14 @@ const storage = read('src/services/storageService.ts');
 const uploadMedia = section(storage, 'export async function uploadTourMedia(', '/**\n * Removes an image or video');
 assert.match(uploadMedia, /from\('media_assets'\)[\s\S]*?\.select\('id,created_at'\)/, 'Media uploads must create an authoritative metadata record');
 assert.match(uploadMedia, /rollbackError|uploaded object was rolled back/, 'Media uploads must roll back storage objects if metadata persistence fails');
-const listMedia = section(storage, 'export async function listStorageMedia(', '/**\n * Audits Supabase Storage bucket');
-assert.match(listMedia, /if \(dbError\) throw/, 'Media listing must surface database failures');
-assert.match(listMedia, /if \(storageError\) throw/, 'Media listing must surface storage failures');
+const listMedia = section(storage, 'export async function listStorageMedia(', '/**\n * Audits only the selected folder');
+assert.match(listMedia, /if \(dbRes\.error\) throw/, 'Media listing must surface database failures');
+assert.match(listMedia, /listAllStorageFiles\(safeFolder\)/, 'Media listing must enumerate every storage page for the selected folder');
+assert.match(listMedia, /metadataByPath|itemsByPath/, 'Media listing must merge metadata with unindexed legacy storage objects');
 assert.match(listMedia, /if \(!import\.meta\.env\.DEV\) throw new Error[\s\S]*?return getLocalAssets\(\)/, 'Local media fallback must be limited to development');
+const auditMedia = section(storage, 'export async function auditOrphanedStorageFiles(', '/**\n * Automatically cleans and purges');
+assert.match(auditMedia, /listAllStorageFiles\(safeFolder\)/, 'Storage audits must paginate all objects');
+assert.match(auditMedia, /like\('storage_path', safeFolder \+ '\/%'\)/, 'Storage audits must compare only metadata in the selected folder');
 const cleanMedia = section(storage, 'export async function cleanOrphanedStorageFiles(', '/**\n * Generates an optimized image URL');
 assert.match(cleanMedia, /from\('user_roles'\)[\s\S]*?access_roles\(slug\)/, 'Storage cleanup must use the current RBAC role assignments');
 
