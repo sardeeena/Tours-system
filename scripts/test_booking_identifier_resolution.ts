@@ -70,12 +70,12 @@ assert.notEqual(bookingLookupEnd, -1, 'booking lookup route has a clear boundary
 const bookingLookupRoute = serverSource.slice(bookingLookupStart, bookingLookupEnd);
 assert.match(
   bookingLookupRoute,
-  /isValidBookingReference\\(cleanRef\\)/,
+  /isValidBookingReference\(cleanRef\)/,
   'server booking lookup must use the shared validator for current and historical booking references',
 );
 assert.doesNotMatch(
   bookingLookupRoute,
-  /\\^RST-/,
+  /\^RST-/,
   'server booking lookup must not reject current AWE references with the retired RST-only format',
 );
 
