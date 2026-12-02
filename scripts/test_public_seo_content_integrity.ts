@@ -133,7 +133,7 @@ assert.match(categorySeoResolver, /category\?\.seoDescription\?\.trim\(\)/, 'Cat
 assert.match(categorySeoResolver, /category\?\.seoKeywords/, 'Category SEO keywords are used when supplied');
 
 assert.match(robots, /^User-agent: OpenSEO-Audit\nCrawl-delay: 10\n/m, 'OpenSEO audit crawler uses a conservative ten-second request delay');
-assert.match(robots, /^# Hostinger-Release-Marker: BUILD_COMMIT$/m, 'robots.txt contains a build-time release-marker placeholder');
+assert.match(robots, /^# Hostinger-Release-Marker: (?:BUILD_COMMIT|[a-f0-9]{40})$/m, 'robots.txt contains either the source placeholder or an exact generated release commit');
 const packageJson = JSON.parse(read('../package.json'));
 const releaseMarkerScript = read('../scripts/write_release_marker.mjs');
 const lighthouseWorkflow = read('../.github/workflows/lighthouse-production.yml');
@@ -144,6 +144,8 @@ assert.match(releaseMarkerScript, /git.*rev-parse.*HEAD/, 'release marker can re
 assert.match(lighthouseWorkflow, /schedule:[\s\S]*?cron: '17 4 \* \* 1'/, 'Production Lighthouse audits run weekly');
 assert.match(lighthouseWorkflow, /Hostinger-Release-Marker: \$GITHUB_SHA/, 'Production Lighthouse waits for the exact deployed commit');
 assert.match(availabilityWorkflow, /github.event_name != 'pull_request'/, 'production availability waits for the deployed commit only on main and scheduled runs');
+assert.match(availabilityWorkflow, /production-availability-check-\$\{\{ github\.event_name == 'pull_request' && github\.event\.pull_request\.number \|\| 'main' \}\}/, 'PR availability checks use an independent concurrency lane from main deployment waits');
+assert.match(availabilityWorkflow, /AwesomeAdventureSiteAudit\/1\.0/, 'Production availability probes identify themselves with the transparent site-audit user agent');
 assert.match(availabilityWorkflow, /Private booking flow must not be included in the public sitemap/, 'production availability rejects private booking URLs in the public sitemap');
 assert.match(lighthouseWorkflow, /node scripts\/seo_site_audit\.mjs/, 'Weekly production audit runs the sitemap crawler before Lighthouse');
 assert.match(lighthouseWorkflow, /steps\.seo_crawl\.outputs\.blocked/, 'Lighthouse is skipped if the sitemap crawler is blocked by the production edge');

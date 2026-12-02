@@ -13,7 +13,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-availability-check
+  # Keep PR validation independent from a slow main-branch deployment wait.
+  # Main push and scheduled checks still share one serialized production lane.
+  group: production-availability-check-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
@@ -27,9 +29,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          AUDIT_USER_AGENT='AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)'
           deployed=0
           for attempt in $(seq 1 40); do
-            robots="$(curl --fail --silent --show-error --max-time 10 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' "https://awesomeadventure.tours/robots.txt?release=$GITHUB_SHA" || true)"
+            robots="$(curl --fail --silent --show-error --user-agent "$AUDIT_USER_AGENT" --max-time 10 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' "https://awesomeadventure.tours/robots.txt?release=$GITHUB_SHA" || true)"
             if printf '%s' "$robots" | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA"; then
               echo "Production is serving commit $GITHUB_SHA."
               deployed=1
@@ -48,7 +51,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/)"
+          AUDIT_USER_AGENT='AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)'
+          status="$(curl --silent --show-error --user-agent "$AUDIT_USER_AGENT" --output /dev/null --write-out '%{http_code}' --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/)"
           if [ "$status" != "200" ]; then
             echo "::error::Homepage returned HTTP $status (expected 200)."
             exit 1
@@ -59,8 +63,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          AUDIT_USER_AGENT='AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)'
           for path in /terms /robots.txt /sitemap.xml; do
-            status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --location --max-time 25 --retry 2 --retry-delay 2 "https://awesomeadventure.tours$path")"
+            status="$(curl --silent --show-error --user-agent "$AUDIT_USER_AGENT" --output /dev/null --write-out '%{http_code}' --location --max-time 25 --retry 2 --retry-delay 2 "https://awesomeadventure.tours$path")"
             if [ "$status" != "200" ]; then
               echo "::error::$path returned HTTP $status (expected 200)."
               exit 1
@@ -68,7 +73,7 @@ jobs:
             echo "$path returned HTTP 200."
           done
 
-          robots="$(curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/robots.txt)"
+          robots="$(curl --fail --silent --show-error --user-agent "$AUDIT_USER_AGENT" --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/robots.txt)"
           if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
             printf '%s' "$robots" | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA" || {
               echo "::error::robots.txt does not contain the exact deployed commit marker."
@@ -80,7 +85,7 @@ jobs:
             exit 1
           }
 
-          sitemap="$(curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/sitemap.xml)"
+          sitemap="$(curl --fail --silent --show-error --user-agent "$AUDIT_USER_AGENT" --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/sitemap.xml)"
           printf '%s' "$sitemap" | GITHUB_EVENT_NAME="$GITHUB_EVENT_NAME" node -e '
             const fs = require("node:fs");
             const xml = fs.readFileSync(0, "utf8");
@@ -105,7 +110,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body="$(curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/api/health)"
+          AUDIT_USER_AGENT='AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)'
+          body="$(curl --fail --silent --show-error --user-agent "$AUDIT_USER_AGENT" --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/api/health)"
           printf '%s' "$body" | node -e '
             const fs = require("node:fs");
             const data = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -119,7 +125,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          body="$(curl --fail --silent --show-error --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/api/health/ready)"
+          AUDIT_USER_AGENT='AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)'
+          body="$(curl --fail --silent --show-error --user-agent "$AUDIT_USER_AGENT" --location --max-time 25 --retry 2 --retry-delay 2 https://awesomeadventure.tours/api/health/ready)"
           printf '%s' "$body" | node -e '
             const fs = require("node:fs");
             const data = JSON.parse(fs.readFileSync(0, "utf8"));
