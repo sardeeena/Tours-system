@@ -52,3 +52,14 @@ The latest OpenSEO crawl budget was 50 pages per run and left additional URLs un
 ## Static-page indexing disposition — 29 November 2026
 
 The latest URL inspection batch found /contact, /cancellation-policy, /cookie-policy and four of five published destination pages indexed; /luxor is unknown, and /terms is discovered-not-indexed. Google still reports /about and /privacy as noindex from 12 November crawls, before their current source updates (About 15 November, Privacy 28 November). Current static-page source treats Privacy as indexable and marks /why-us, /marine-safety and /booking-conditions explicitly noindex; keep those three excluded. Draft PR #313 adds source-backed lastmod for static pages and a permanent redirect from /privacy-policy to /privacy. Reinspect after the next Google crawl rather than changing correct current metadata to match stale GSC observations.
+
+
+## Release-marker and audit update — 2 December 2026
+
+The production build now stamps both `public/robots.txt` and Vite's `dist/robots.txt` with the exact commit SHA and embeds the same policy in the Express server. Do not manually edit the marker in either file or maintain a separate expected SHA in the workflow; the build is the source of truth. The production availability and browser workflows wait for the exact deployed marker on main. PR availability checks use a separate concurrency lane so a slow main deployment wait cannot block pull-request validation.
+
+The production availability probe identifies itself as `AwesomeAdventureSiteAudit/1.0`. The SEO crawler continues to honor robots rules and at least a ten-second delay, and it stops on 403/429 without bypassing protections. The 2 December full crawl is still running; append its inventory and findings after the workflow artifact is available.
+
+The homepage now emits its single responsive hero image in the initial HTML. Live production browser verification measured mobile LCP 1.824 s and desktop LCP 1.256 s after deployment. This is a lab result, not Google field CrUX data.
+
+See [the 2 December production verification report](./reports/audits/2026-12-02-production-verification.md) for the release marker, performance, migration and database evidence.
