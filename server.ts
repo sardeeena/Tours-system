@@ -6455,6 +6455,19 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
 // Server Lifecycle
 // ------------------------------------------------------------------------------
 async function startServer() {
+  // Hostinger's Express runtime must serve the release marker generated during
+  // the production build even if NODE_ENV is missing or misconfigured. Prefer
+  // dist/robots.txt whenever the build exists; otherwise let Vite serve the
+  // source public/robots.txt during local development.
+  const releaseRobotsPath = path.resolve(process.cwd(), 'dist', 'robots.txt');
+  app.get('/robots.txt', (_req: Request, res: Response, next: NextFunction) => {
+    if (!fs.existsSync(releaseRobotsPath)) return next();
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('CDN-Cache-Control', 'no-store');
+    res.setHeader('Surrogate-Control', 'no-store');
+    return res.type('text/plain').send(fs.readFileSync(releaseRobotsPath, 'utf8'));
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -6469,20 +6482,6 @@ async function startServer() {
     if (!fs.existsSync(indexHtmlPath)) {
       console.warn(`WARNING: Production build not found at ${distPath}. Running "npm run build" is required for production.`);
     }
-
-    const robotsPath = path.resolve(distPath, 'robots.txt');
-    // Serve the release marker directly from the build output before the static
-    // middleware. This prevents a stale document-root/CDN copy from masking the
-    // commit marker that Hostinger injected during the build.
-    app.get('/robots.txt', (_req: Request, res: Response) => {
-      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.setHeader('CDN-Cache-Control', 'no-store');
-      res.setHeader('Surrogate-Control', 'no-store');
-      if (!fs.existsSync(robotsPath)) {
-        return res.status(503).type('text/plain').send('Production robots.txt is unavailable.');
-      }
-      return res.type('text/plain').send(fs.readFileSync(robotsPath, 'utf8'));
-    });
 
     app.use(
       express.static(distPath, {
