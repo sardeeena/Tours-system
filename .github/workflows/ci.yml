@@ -193,6 +193,9 @@ jobs:
       - name: Verify booking payment status is ledger-authoritative
         run: npm run test:booking-finance-boundary
 
+      - name: Verify online payment gateway remains disabled
+        run: npm run test:payment-gateway-disabled
+
       - name: Verify finance dashboards use settled payments and processed refunds
         run: npm run test:finance-reporting
       - name: Verify legal billing settings and explicit invoice issuance

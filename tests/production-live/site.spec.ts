@@ -165,6 +165,8 @@ test('release audit checks the remaining core public routes render and self-cano
     '/terms',
     '/cancellation-policy',
     '/cookie-policy',
+    '/marine-safety',
+    '/booking-conditions',
     '/exclusive',
     '/destinations',
     '/experiences',
@@ -179,6 +181,37 @@ test('release audit checks the remaining core public routes render and self-cano
     ).toBe('https://awesomeadventure.tours' + route);
   }
 });
+test('release audit permanently redirects the www host to the preferred non-www origin', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const response = await page.request.get('https://www.awesomeadventure.tours/', { maxRedirects: 0, timeout: 30_000 });
+  expect(response.status(), 'www hostname should use a permanent redirect').toBe(308);
+  expect(response.headers().location).toBe('https://awesomeadventure.tours/');
+});
+
+test('release audit verifies key trust and legal pages render on mobile', async ({ page }) => {
+  test.skip((page.viewportSize()?.width || 0) > 768, 'Run only on mobile to add coverage without duplicating desktop requests');
+
+  const routes = [
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/cancellation-policy',
+    '/cookie-policy',
+    '/marine-safety',
+    '/booking-conditions',
+    '/exclusive',
+  ];
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    expect(response?.status(), route + ' should return HTTP 200 on mobile').toBe(200);
+    await expect(page.getByRole('heading', { level: 1 }).first(), route + ' should show its page heading on mobile').toBeVisible();
+    expect((await page.locator('body').innerText()).trim().length, route + ' should not render an empty mobile page').toBeGreaterThan(150);
+  }
+});
+
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;

@@ -248,3 +248,8 @@ These items supplement the earlier checklist; historical entries remain intact.
 - [ ] Capture exact response headers and request IDs for public crawler 429 responses before changing any CDN/WAF protection.
 - [ ] Review German full-coverage draft bundle first, then continue one language at a time. No locale is currently published in `content_translations`; repository drafts still require manual review and source-checksum validation.
 - [ ] Keep the 27-tour pickup approval matrix and explicit operator sign-off as a separate gate; active mappings are not automatically approved.
+
+
+## Superseding owner decision — 2 December 2026: keep payment gateway disabled
+
+The owner has chosen not to enable online payments. This supersedes the earlier checklist item requesting a provider and merchant credentials; no provider selection or credentials are required. Do not implement or configure a gateway, create online checkout sessions/webhooks, or claim that Visa, Mastercard, Apple Pay or other online methods are accepted. Keep the existing pay-at-hotel-pickup path. PR #351 removes misleading public payment claims and adds regression checks; merge/deploy only after required checks pass. The earlier checklist item is preserved as historical context.
