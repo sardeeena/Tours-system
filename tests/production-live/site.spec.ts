@@ -94,8 +94,8 @@ test('release audit verifies the full published blog index and seasickness artic
   await expect(page.getByRole('heading', { level: 1, name: 'How to Prevent Seasickness on a Red Sea Boat Trip' })).toBeVisible();
   expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(articleUrl);
   const robots = (await page.locator('meta[name="robots"]').getAttribute('content')) || '';
-  expect(robots).toMatch(/\\bindex\\b/i);
-  expect(robots).toMatch(/\\bfollow\\b/i);
+  expect(robots).toMatch(/\bindex\b/i);
+  expect(robots).toMatch(/\bfollow\b/i);
 });
 
 test('release audit verifies Luxor destination and excursion self-canonicals', async ({ page }) => {
@@ -110,8 +110,8 @@ test('release audit verifies Luxor destination and excursion self-canonicals', a
     expect(response?.status()).toBe(200);
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(url);
     const robots = (await page.locator('meta[name="robots"]').getAttribute('content')) || '';
-    expect(robots).toMatch(/\\bindex\\b/i);
-    expect(robots).toMatch(/\\bfollow\\b/i);
+    expect(robots).toMatch(/\bindex\b/i);
+    expect(robots).toMatch(/\bfollow\b/i);
   }
 });
 
