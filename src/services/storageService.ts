@@ -384,7 +384,7 @@ export async function updateMediaAssetMetadata(
  */
 async function listAllStorageFiles(folder: string) {
   const pageSize = 100;
-  const allFiles: Array<{ id?: string; name: string; created_at?: string; metadata?: Record<string, unknown> }> = [];
+  const allFiles: Array<{ id?: string | null; name: string; created_at?: string | null; metadata?: Record<string, unknown> | null }> = [];
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await supabase.storage.from(MEDIA_BUCKET).list(folder, {
       limit: pageSize,
