@@ -10,6 +10,7 @@ on:
       - "package.json"
       - "scripts/write_release_marker.mjs"
       - "scripts/seo_site_audit.mjs"
+      - "server.ts"
   workflow_dispatch:
   schedule:
     - cron: '17 4 * * 1'
@@ -37,7 +38,7 @@ jobs:
           set -euo pipefail
           deployed=0
           for attempt in $(seq 1 60); do
-            if curl --fail --silent --show-error --max-time 15 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' https://awesomeadventure.tours/robots.txt | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA"; then
+            if curl --fail --silent --show-error --user-agent 'AwesomeAdventureSiteAudit/1.0 (+https://awesomeadventure.tours/)' --max-time 15 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' https://awesomeadventure.tours/robots.txt | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA"; then
               echo "The production release marker is live."
               deployed=1
               break
