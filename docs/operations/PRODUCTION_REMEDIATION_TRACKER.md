@@ -175,3 +175,15 @@ The public header's Book Now button intentionally navigates to /excursions so vi
 
  
 The same retired-wording scan found zero published customer reviews containing those phrases. The two database matches identified above are the only current public catalogue/SEO records found in the reviewed content tables; user-generated review content is not modified.
+
+
+## Latest production verification — 2 December 2026
+
+- PR #343 (release marker) and PR #344 (initial server-rendered homepage hero) merged after CI, migration/RLS and browser checks passed. Hostinger deployed commit `64812a3f1c48b887b34156a863cdd4ee2164764f`; the exact production marker, availability and readiness checks passed.
+- Live Luxor booking navigation passed in desktop/mobile browser tests. Guest-review persistence passed in isolated CI. No production booking or review was submitted, and no customer/booking/payment/review rows were changed.
+- Mobile LCP improved from 3.86 s to 1.824 s; desktop LCP is 1.256 s; mobile CLS is 0.0747. Continue monitoring CLS.
+- Read-only migration reconciliation: 189 repository SQL migrations and 189 production ledger entries, latest `20261202010000`. The two December PRs contain no database migrations.
+- Supabase currently reports 119 informational unused-index advisories, one RLS-enabled server-only table without a policy (`booking_lifecycle_events`, granted only to `service_role`), and leaked-password protection disabled. No indexes were dropped; the index candidates require workload-aware review.
+- Postgres application error logs excluding diagnostic MCP queries showed zero errors in the last 24 hours. A one-hour burst of 46 invalid-key 401s occurred on 1 December at 22:48 UTC; none recurred in the last hour checked.
+- Fresh Google URL Inspection for the Luxor URLs and the reported blog canonical is still required. The source currently emits self-canonicals; do not change them based only on the stale 29 November inspection.
+- Full evidence: [2 December production verification report](../reports/audits/2026-12-02-production-verification.md).
