@@ -29,12 +29,14 @@ jobs:
           set -euo pipefail
           deployed=0
           for attempt in $(seq 1 40); do
-            if curl --fail --silent --show-error --max-time 10 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' https://awesomeadventure.tours/robots.txt | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA"; then
+            robots="$(curl --fail --silent --show-error --max-time 10 --header 'Cache-Control: no-cache' --header 'Pragma: no-cache' "https://awesomeadventure.tours/robots.txt?release=$GITHUB_SHA" || true)"
+            if printf '%s' "$robots" | grep -Fq "# Hostinger-Release-Marker: $GITHUB_SHA"; then
               echo "Production is serving commit $GITHUB_SHA."
               deployed=1
               break
             fi
             echo "Waiting for Hostinger to serve commit $GITHUB_SHA (attempt $attempt/40)..."
+              printf 'Observed robots.txt prefix: %.200s\n' "$robots"
             sleep 15
           done
           if [ "$deployed" -ne 1 ]; then
