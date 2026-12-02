@@ -45,7 +45,7 @@ export interface ExclusiveReservationInput {
   phone: string;
   country?: string;
   hotel?: string;
-  paymentMethod: 'pay_at_pickup' | 'pay_online';
+  paymentMethod: 'pay_at_pickup';
   specialRequests?: string;
   idempotencyKey: string;
 }
