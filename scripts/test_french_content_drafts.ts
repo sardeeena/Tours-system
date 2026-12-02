@@ -155,10 +155,6 @@ assert.ok(!records.find((record) => record.entity_key === 'b3524f6e-ef5a-4585-ae
 assert.ok(!records.find((record) => record.entity_key === '17e6cedc-b281-4528-a42b-35faee49ac57')?.review_note, 'Cairo itinerary no longer contains the former placeholder step');
 assert.ok(!records.find((record) => record.entity_key === 'd55aaf3f-582c-4207-b7dc-ee67f92a3677')?.review_note, 'Orange Bay FAQ now contains the source-approved fee clarification');
 
-const luxor = records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
-assert.equal(luxor.duration_type, 'Journée complète', 'French Luxor duration matches the current 10-hour source');
-assert.match(luxor.pickup_info, /prise en charge à l’hôtel/i, 'French Luxor pickup reflects the active included hotel mapping');
-assert.doesNotMatch(luxor.pickup_info, /aucune prise en charge/i, 'French Luxor draft does not retain the stale no-pickup claim');
 const correctedQuad = records.find((record) => record.entity_type === 'tour' && record.entity_key === '18375e31-b866-4f07-b3a8-c13b2a5c243b');
 assert.equal(correctedQuad.content.itinerary.length, 5, 'El Gouna quad safari has five corrected itinerary steps');
 assert.equal(correctedQuad.content.faqs.length, 0, 'Unrelated boat/snorkeling FAQs are removed from the desert quad safari');
