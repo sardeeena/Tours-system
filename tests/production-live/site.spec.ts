@@ -124,6 +124,55 @@ test('release audit verifies Luxor destination and excursion self-canonicals', a
   }
 });
 
+
+test('release audit verifies Luxor URLs are present in sitemap and linked from public indexes', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const luxorUrls = [
+    'https://awesomeadventure.tours/destinations/luxor',
+    'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
+    'https://awesomeadventure.tours/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
+  ];
+  const sitemapResponse = await page.request.get('https://awesomeadventure.tours/sitemap.xml');
+  expect(sitemapResponse.status()).toBe(200);
+  const sitemap = await sitemapResponse.text();
+  for (const url of luxorUrls) expect(sitemap).toContain('<loc>' + url + '</loc>');
+
+  const destinationResponse = await page.goto('/destinations', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(destinationResponse?.status()).toBe(200);
+  await expect(page.locator('a[href="/destinations/luxor"]').first()).toBeVisible({ timeout: 45_000 });
+
+  const excursionResponse = await page.goto('/excursions', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(excursionResponse?.status()).toBe(200);
+  await expect(page.locator('a[href="/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings"]').first()).toBeVisible({ timeout: 45_000 });
+});
+
+test('release audit checks the remaining core public routes render and self-canonicalize', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const routes = [
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/cancellation-policy',
+    '/cookie-policy',
+    '/exclusive',
+    '/destinations',
+    '/experiences',
+  ];
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    expect(response?.status(), route + ' should return HTTP 200').toBe(200);
+    await expect(page.getByRole('heading', { level: 1 }).first(), route + ' should render a visible H1').toBeVisible();
+    expect(
+      await page.locator('link[rel="canonical"]').getAttribute('href'),
+      route + ' should self-canonicalize',
+    ).toBe('https://awesomeadventure.tours' + route);
+  }
+});
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;
