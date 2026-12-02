@@ -1679,7 +1679,7 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
 }
 
 .aat-initial-search-space {
-  min-height: 340px;
+  min-height: 360px;
 }
 
 @media (min-width: 640px) {
