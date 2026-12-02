@@ -49,7 +49,22 @@ test('every sitemap URL returns complete server-rendered HTML', async ({ request
 });
 
 test('key public routes hydrate to non-empty visible content', async ({ page }) => {
-  const paths = ['/', '/excursions', '/destinations', '/destinations/luxor', '/exclusive', '/blog', '/contact'];
+  const paths = [
+    '/',
+    '/excursions',
+    '/destinations',
+    '/destinations/luxor',
+    '/exclusive',
+    '/blog',
+    '/contact',
+    '/about',
+    '/privacy',
+    '/terms',
+    '/cancellation-policy',
+    '/cookie-policy',
+    '/marine-safety',
+    '/booking-conditions',
+  ];
 
   for (const path of paths) {
     await page.goto(new URL(path, previewUrl).toString(), { waitUntil: 'domcontentloaded', timeout: 60_000 });
