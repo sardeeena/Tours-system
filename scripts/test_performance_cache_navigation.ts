@@ -73,6 +73,7 @@ assert.match(app, /rootMargin: '200px 0px'/, 'below-the-fold sections load short
 assert.match(app, /const PopularTours = lazy\(/, 'tour-card code is split from the initial homepage bundle');
 assert.match(app, /const ReviewsSection = lazy\(/, 'review content is split from the initial homepage bundle');
 const hero = read('../src/components/home/Hero.tsx');
+const destinationsSection = read('../src/components/home/DestinationsSection.tsx');
 const compareBar = read('../src/components/common/CompareFloatingBar.tsx');
 const notFound = read('../src/components/common/NotFoundPage.tsx');
 const css = read('../src/index.css');
@@ -89,6 +90,7 @@ assert.ok(motionAssetTags.length === 0, `initial production HTML does not preloa
 assert.match(app, /resolvedTourDetailSlug !== tourDetailSlug/, 'tour detail routes remain in a loading state until their own detail request resolves, rather than trusting catalogue loading');
 assert.match(app, /\[tourDetailSlug, isAdmin\]/, 'tour detail data is not re-fetched when the unrelated catalogue list changes');
 assert.match(hero, /loading="eager"[\s\S]*?fetchPriority="high"/, 'the single hero image receives high priority');
+assert.match(destinationsSection, /loading="lazy"[\s\S]*?decoding="async"[\s\S]*?fetchPriority="low"/, 'below-the-fold destination images are deferred and do not compete with the hero image');
 assert.doesNotMatch(hero, /nextSlide|new Image\(|setInterval|CINEMATIC_SLIDES/, 'the static hero never preloads additional slide images');
 assert.ok(exclusivePage.includes('Private charters by request') && exclusivePage.includes('href="/contact"'), 'an empty Exclusive catalogue provides a direct contact path instead of a dead-end empty state');
 assert.ok(html.includes('1794701564858-yfp2o4-White_island.webp') && !html.includes('images.unsplash.com'), 'static social metadata reuses the first-party hero image without a third-party image dependency');
