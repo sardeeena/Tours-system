@@ -1671,3 +1671,23 @@ html.dark :where(a, button, input, select, textarea, summary, [role="button"], [
     animation: none !important;
   }
 }
+
+
+/* Reserve the real header and search-panel footprint before React mounts. */
+.aat-initial-header-space {
+  height: 56px;
+}
+
+.aat-initial-search-space {
+  min-height: 360px;
+}
+
+@media (min-width: 640px) {
+  .aat-initial-header-space {
+    height: 72px;
+  }
+
+  .aat-initial-search-space {
+    min-height: 110px;
+  }
+}

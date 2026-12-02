@@ -134,6 +134,10 @@ assert.match(categorySeoResolver, /category\?\.seoKeywords/, 'Category SEO keywo
 
 assert.match(robots, /^User-agent: OpenSEO-Audit\nCrawl-delay: 10\n/m, 'OpenSEO audit crawler uses a conservative ten-second request delay');
 assert.match(robots, /^# Hostinger-Release-Marker: (?:BUILD_COMMIT|[a-f0-9]{40})$/m, 'robots.txt contains either the source placeholder or an exact generated release commit');
+assert.ok(server.includes("getResponsiveImageSource(HERO_IMAGE_URL, 1600)"), 'Homepage SSR selects the same responsive hero image as the React component');
+assert.ok(server.includes('fetchpriority="high" decoding="async"'), 'Homepage SSR emits the hero image as a high-priority LCP candidate before React loads');
+assert.ok(server.includes("body = initialHero + `<main id=\"seo-initial-content\">"), 'Homepage initial HTML paints the hero before the SEO catalogue content');
+assert.ok(server.includes('id="search-section" class="aat-initial-search-space w-full"'), 'Homepage initial HTML reserves the interactive search module space to avoid a layout jump');
 const packageJson = JSON.parse(read('../package.json'));
 const releaseMarkerScript = read('../scripts/write_release_marker.mjs');
 const lighthouseWorkflow = read('../.github/workflows/lighthouse-production.yml');
