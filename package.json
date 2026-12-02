@@ -87,7 +87,8 @@
     "test:payment-gateway-disabled": "tsx scripts/test_payment_gateway_disabled.ts",
     "translations:assemble-review": "tsx scripts/assemble_translation_review_bundle.ts",
     "test:translation-review-assembler": "tsx scripts/test_translation_review_bundle_assembler.ts",
-    "test:german-translation": "tsx scripts/test_german_translation_coverage.ts"
+    "test:german-translation": "tsx scripts/test_german_translation_coverage.ts",
+    "test:cancelled-booking-state": "tsx scripts/test_cancelled_booking_operational_state.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
