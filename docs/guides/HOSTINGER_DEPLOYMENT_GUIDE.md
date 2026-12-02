@@ -161,3 +161,16 @@ The production Node process starts the database-backed staff notification scanne
 ## Production remediation addendum — 29 November 2026
 
 Current production hosting is the Awesome Adventure Tours Hostinger application, not the legacy Vercel setup described in any historical sections above. The active release path is GitHub-reviewed changes merged to the configured production branch followed by Hostinger's configured deployment automation. For this remediation, do not merge or deploy. Before a future release, verify the intended branch and commit, Node runtime, build command, server entry point, required environment variable names (without printing values), health checks, domain/SSL, and rollback target. Never apply Supabase migrations as an incidental part of a hosting deployment without a separately reviewed database release plan.
+
+
+## Current production build pipeline — 2 December 2026
+
+Hostinger's current application settings are Node.js 22, Express, repository root, no separate output directory, build command `npm run build`, and entry file `server.js`. The package build pipeline is:
+
+1. Generate the private UI translation catalogue.
+2. Run `vite build`.
+3. Run `scripts/write_release_marker.mjs`, which stamps both `public/robots.txt` and `dist/robots.txt` with the exact Git commit and generates `src/lib/hostingerRelease.ts` for the server bundle.
+4. Bundle `server.ts` to `server.js` with esbuild.
+5. Prune development dependencies for production.
+
+Do not edit the release marker manually. Verify the deployed SHA using the GitHub production availability/browser workflows, which wait for the exact marker in the public `/robots.txt` response. The 2 December deployment of `64812a3f1c48b887b34156a863cdd4ee2164764f` completed successfully. See [the dated production verification report](../reports/audits/2026-12-02-production-verification.md).
