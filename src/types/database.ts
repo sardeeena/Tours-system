@@ -236,7 +236,7 @@ export interface DbBooking {
   customer_locale?: string | null;
   status: 'pending' | 'confirmed' | 'cancellation_requested' | 'cancelled' | 'completed' | 'no_show';
   payment_status: 'pending' | 'paid' | 'partially_paid' | 'refunded' | 'failed';
-  payment_method: 'pay_at_pickup' | 'pay_online';
+  payment_method: 'pay_at_pickup';
   adult_count: number;
   child_count: number;
   infant_count: number;
