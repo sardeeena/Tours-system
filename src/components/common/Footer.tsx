@@ -394,11 +394,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 text-stone-600 dark:text-slate-400 text-[11px]">
-            <span className="text-stone-500 dark:text-slate-500">Accepted:</span>
-            <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300 shadow-2xs">Visa</span>
-            <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300 shadow-2xs">Mastercard</span>
-            <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300 shadow-2xs">Apple Pay</span>
-            <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300 shadow-2xs">Cash on Pickup</span>
+            <span className="text-stone-500 dark:text-slate-500">Payment:</span>
+            <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 text-stone-700 dark:text-slate-300 shadow-2xs">At hotel pickup</span>
+            <span className="text-stone-500 dark:text-slate-500">Online checkout unavailable</span>
           </div>
         </div>
 
