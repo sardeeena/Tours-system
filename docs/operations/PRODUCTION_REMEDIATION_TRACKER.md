@@ -187,3 +187,8 @@ The same retired-wording scan found zero published customer reviews containing t
 - Postgres application error logs excluding diagnostic MCP queries showed zero errors in the last 24 hours. A one-hour burst of 46 invalid-key 401s occurred on 1 December at 22:48 UTC; none recurred in the last hour checked.
 - Fresh Google URL Inspection for the Luxor URLs and the reported blog canonical is still required. The source currently emits self-canonicals; do not change them based only on the stale 29 November inspection.
 - Full evidence: [2 December production verification report](../reports/audits/2026-12-02-production-verification.md).
+
+
+## SEO crawl follow-up — 2 December 2026
+
+The production crawl found 96 sitemap URLs and crawled 98 pages; no edge 403/429 block was detected. One request to the seasickness blog article timed out. It also reported 21 raw-HTML internal-link warnings. Read-only database inspection found 51 published blog posts while the server-rendered blog index queried only 30. PR #345 raises that query limit to 100, adds one retry for transient network timeouts after the published delay, and adds production release assertions for blog links and the affected article/Luxor canonicals. It never retries 403/429. Recrawl and final canonical verification remain pending deployment of PR #345.
