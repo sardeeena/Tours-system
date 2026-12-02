@@ -27,6 +27,33 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     assert.equal(bundle.records.filter((record) => record.entity_type === entityType).length, count, `${locale} ${entityType} records`);
   }
 
+
+  const luxor = bundle.records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+  assert.ok(luxor, `${locale} Luxor translation exists`);
+  if (locale === 'fr') {
+    assert.equal(luxor.duration_type, 'Journée complète', 'French Luxor duration matches the current 10-hour source');
+    assert.match(luxor.pickup_info, /prise en charge à l’hôtel/i, 'French Luxor pickup matches the active included pickup');
+    assert.doesNotMatch(luxor.pickup_info, /aucune prise en charge/i, 'French Luxor draft does not retain the stale no-pickup claim');
+    assert.ok(!bundle.source_data_warnings.some((warning) => warning.entity_key === luxor.entity_key), 'French Luxor source warnings are cleared after live-source verification');
+  }
+  if (locale === 'nl') {
+    assert.equal(luxor.duration_type, 'Hele dag', 'Dutch Luxor duration matches the current 10-hour source');
+    assert.deepEqual(bundle.source_data_warnings, [], 'Dutch source warnings are cleared after live-source verification');
+    const currentTimes = {
+      '18375e31-b866-4f07-b3a8-c13b2a5c243b': '01:30 PM',
+      '5a15257b-d664-4957-be77-c2cb87bd174a': '01:00 PM',
+      '0bf0a28b-b49e-4c3e-a076-6d5eb53e8c7d': '02:00 PM',
+      'fb31d1b8-e3ed-4596-afd3-3adc5241111c': '08:00 PM',
+    };
+    for (const [id, time] of Object.entries(currentTimes)) {
+      assert.equal(bundle.records.find((record) => record.entity_key === id)?.departure_time, time, 'Dutch departure time matches the current source for ' + id);
+    }
+  }
+  if (locale === 'pl') {
+    assert.equal(luxor.duration_type, 'Cały dzień', 'Polish Luxor duration matches the current 10-hour source');
+    assert.ok(bundle.source_data_warnings.every((warning) => warning.entity_type === 'blog_post'), 'Polish tour source warnings are cleared; only editorial article review remains');
+  }
+
   const keys = bundle.records.map((record) => record.entity_type + ':' + record.entity_key);
   assert.equal(new Set(keys).size, keys.length, `${locale} duplicate entity records`);
   const localizedSlugs = bundle.records.filter((record) => record.entity_type !== 'ui_catalog');
@@ -77,9 +104,13 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     for (const token of ['24', '12', '50', '6']) assert.ok(cancellation.answer.includes(token), 'Polish cancellation policy preserves source fact ' + token);
     const pyramidArticle = bundle.records.find((record) => record.entity_type === 'blog_post' && record.entity_key === '4f715f75-aea5-4eb9-8cc7-fc2e58e25871');
     assert.ok(pyramidArticle?.content?.content?.includes('Wielka Piramida'), 'Polish pyramid article draft exists');
-    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000']) {
-      assert.ok(pyramidArticle.content.content.includes(token), 'Polish pyramid article preserves source fact ' + token);
+    const pyramidBody = pyramidArticle.content.content as string;
+    assert.equal((pyramidBody.match(/^## \d+\./gm) || []).length, 13, 'Polish pyramid article preserves all 13 source sections');
+    assert.equal((pyramidBody.match(/^\*\*[^*\n]+\?\*\*/gm) || []).length, 7, 'Polish pyramid article preserves all seven source FAQs');
+    for (const token of ['4,500', '27', '2550', '146.6', '138.5', '230', '2.3', '20', '23', '100,000', 'Imhotep', 'Snofru', 'Cheops', 'Tury', 'Asuanu', 'Merera', 'Herodota', 'rampy']) {
+      assert.ok(pyramidBody.includes(token), 'Polish pyramid article preserves source fact or topic ' + token);
     }
+    assert.ok(!bundle.source_data_warnings.some((warning) => warning.entity_key === pyramidArticle.entity_key), 'Polish article section and fact coverage has been manually checked; no stale length-only warning remains');
   }
 
   if (locale === 'fr') {

@@ -10,6 +10,15 @@ type ReviewRecord = {
 const IMPORTABLE_TYPES = new Set(['tour', 'destination', 'blog_post', 'static_page', 'communication_template', 'ui_catalog']);
 const LOCALES = new Set(['de', 'fr', 'it', 'ar', 'ru', 'es', 'pl', 'nl']);
 
+
+export function selectTranslationReviewInputFiles(names: string[]): string[] {
+  const aggregate = 'all-content.review-draft.json';
+  if (names.includes(aggregate)) return [aggregate];
+  return names
+    .filter(name => name.endsWith('.review-draft.json') && !name.includes('import-bundle'))
+    .sort();
+}
+
 export function assembleTranslationReviewBundle(sourceBundle: any, draftBundles: any[], locale: string) {
   if (!LOCALES.has(locale)) throw new Error('Unsupported rollout locale: ' + locale);
   if (sourceBundle?.schema_version !== 1 || !Array.isArray(sourceBundle.records)) throw new Error('Invalid source export bundle.');
@@ -146,7 +155,7 @@ async function main() {
   if (!locale || !sourcePath || !outputPath) throw new Error('Usage: npm run translations:assemble-review -- <locale> <source-export.json> <output.json>');
   const source = JSON.parse(await readFile(sourcePath, 'utf8'));
   const directory = join(process.cwd(), 'translations', locale);
-  const names = (await readdir(directory)).filter(name => name.endsWith('.review-draft.json') && !name.includes('import-bundle'));
+  const names = selectTranslationReviewInputFiles(await readdir(directory));
   const drafts = await Promise.all(names.map(async name => JSON.parse(await readFile(join(directory, name), 'utf8'))));
   const bundle = assembleTranslationReviewBundle(source, drafts, locale);
   await writeFile(outputPath, JSON.stringify(bundle, null, 2) + '\n');

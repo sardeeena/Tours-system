@@ -106,10 +106,17 @@ for (const record of records.filter((item) => item.entity_type === 'communicatio
     assert.deepEqual(placeholders(record.content[field] || ''), placeholders(source.content[field] || ''), key(record) + ' preserves ' + field + ' placeholders');
   }
 }
-assert.equal(nl.source_data_warnings.length, 6, 'Remaining schedule and Valley of the Kings duration/pickup defects stay documented');
-assert.ok(nl.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'));
-assert.ok(!nl.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'faqs.cancellation'), 'Resolved cancellation wording is no longer reported as a source conflict');
-assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:30 AM'));
-assert.ok(nl.source_data_warnings.some((warning: any) => warning.source_value === '13:00 PM'));
+assert.deepEqual(nl.source_data_warnings, [], 'All Dutch tour source warnings are resolved against current production records');
+const dutchLuxor = records.find((record) => record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+assert.equal(dutchLuxor.duration_type, 'Hele dag', 'Dutch Luxor duration matches the current 10-hour source');
+assert.equal(dutchLuxor.pickup_info, 'Ophalen en terugbrengen bij je hotel in Luxor.', 'Dutch Luxor pickup reflects the active included hotel mapping');
+for (const [id, time] of Object.entries({
+  '18375e31-b866-4f07-b3a8-c13b2a5c243b': '01:30 PM',
+  '5a15257b-d664-4957-be77-c2cb87bd174a': '01:00 PM',
+  '0bf0a28b-b49e-4c3e-a076-6d5eb53e8c7d': '02:00 PM',
+  'fb31d1b8-e3ed-4596-afd3-3adc5241111c': '08:00 PM',
+})) {
+  assert.equal(records.find((record) => record.entity_key === id)?.departure_time, time, 'Dutch departure time matches production source: ' + id);
+}
 
 console.log('Dutch review bundle checks passed: 113 content records, 1,202 UI messages, complete IDs and schema, unique slugs, and preserved placeholders.');

@@ -141,9 +141,21 @@ for (const source of staticSources) {
 }
 assert.equal(staticSources.length, 10, 'Home plus all nine fallback static pages are covered');
 assert.equal(records.length, 113, 'The full French review bundle contains every current source candidate');
-assert.equal(bundle.source_data_warnings?.length, 2, 'Only unresolved Valley of the Kings duration and pickup conflicts remain documented');
-assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'pickup_available'), 'Pickup flag and public pickup copy conflict is documented');
-assert.ok(bundle.source_data_warnings.some((warning: any) => warning.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb' && warning.field === 'duration_type'), 'Duration category conflict is documented');
+assert.deepEqual(bundle.source_data_warnings, [], 'French tour source warnings are resolved against current production records');
+
+const luxor = records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');
+assert.equal(luxor.duration_type, 'Journée complète');
+assert.equal(luxor.pickup_info, 'La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.');
+assert.doesNotMatch(JSON.stringify(luxor.content), /Aucune prise en charge|retour à confirmer|lieu de rendez-vous avant de réserver/i, 'French Luxor copy must not contradict the active production pickup mapping');
+assert.match(luxor.content.description, /prise en charge à votre hôtel à Louxor/i, 'French Luxor overview confirms hotel pickup');
+assert.match(luxor.content.itinerary[0].title, /Prise en charge à l’hôtel à Louxor/);
+assert.match(luxor.content.itinerary[7].description, /retour à votre hôtel à Louxor/);
+assert.match(luxor.content.faqs.find((faq: any) => faq.question === 'Où commence l’excursion ?')?.answer || '', /prise en charge et le retour sont inclus/i);
+assert.equal(bundle.records.filter((record) => record.review_note).length, 2, 'Only the confirmed horse-riding age-price gap and unscheduled West Bank itinerary remain flagged');
+assert.ok(!records.find((record) => record.entity_key === 'b3524f6e-ef5a-4585-ae5a-d6569e3a1468')?.review_note, 'Desert safari truncated-highlight warning is stale; production and translation now contain the full safety instruction');
+assert.ok(!records.find((record) => record.entity_key === '17e6cedc-b281-4528-a42b-35faee49ac57')?.review_note, 'Cairo itinerary no longer contains the former placeholder step');
+assert.ok(!records.find((record) => record.entity_key === 'd55aaf3f-582c-4207-b7dc-ee67f92a3677')?.review_note, 'Orange Bay FAQ now contains the source-approved fee clarification');
+
 const correctedQuad = records.find((record) => record.entity_type === 'tour' && record.entity_key === '18375e31-b866-4f07-b3a8-c13b2a5c243b');
 assert.equal(correctedQuad.content.itinerary.length, 5, 'El Gouna quad safari has five corrected itinerary steps');
 assert.equal(correctedQuad.content.faqs.length, 0, 'Unrelated boat/snorkeling FAQs are removed from the desert quad safari');

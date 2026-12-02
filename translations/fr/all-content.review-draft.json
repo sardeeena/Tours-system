@@ -1195,8 +1195,7 @@
       "source_slug": "afternoon-desert-safari-with-echo-mountains-bedouin-village",
       "pickup_info": "La prise en charge à l’hôtel est incluse pour tous les hôtels situés dans la ville de Charm el-Cheikh.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "review_note": "Un texte source de la liste des points forts est tronqué à « instructio ». La version française restitue le sens identifiable, mais le texte anglais doit être corrigé avant publication."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -1458,8 +1457,7 @@
       "source_slug": "cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh",
       "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus depuis tous les hôtels de Charm el-Cheikh.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "review_note": "L’itinéraire source contient une étape provisoire (« New Stop » / « Brief description of activity »). Confirmer et remplacer cette étape avant publication."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -3511,8 +3509,7 @@
       "source_slug": "orange-bay-island-boat-trip-from-hurghada",
       "pickup_info": "La prise en charge et le retour à l’hôtel sont inclus pour tous les hôtels de la ville de Hurghada. Des frais de transfert supplémentaires s’appliquent pour les hôtels situés à El Gouna, Safaga, dans la baie de Makadi, à Sahl Hasheesh, à Marsa Alam et dans toute autre zone en dehors de la ville de Hurghada.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement.",
-      "review_note": "La FAQ source sur les frais d’entrée à Orange Bay ne contient pas de réponse. Confirmer si ces frais sont inclus dans l’option choisie avant publication."
+      "age_restrictions": "Convient à tous les âges. Les enfants de moins de 2 ans participent gratuitement."
     },
     {
       "entity_type": "tour",
@@ -6786,7 +6783,7 @@
       },
       "pickup_info": "Lieu de prise en charge : votre hôtel à Hurghada.\n\nZone de prise en charge incluse :\nCentre de Hurghada.\n\nZones de transfert avec supplément :\n- Baie de Makadi\n- Sahl Hasheesh\n- El Gouna\n- Baie de Soma\n- Safaga",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. Les annulations effectuées 6 heures avant le départ ne sont pas remboursables ; la date peut toutefois être modifiée moyennant des frais supplémentaires.",
-      "review_note": "La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication. La source indique un âge minimum de 4 ans pour monter à cheval, mais les tarifs enfants concernent les 6–11 ans. Confirmer la règle tarifaire avant publication. La prise en charge et le retour sont limités aux hôtels du centre de Hurghada et doivent être confirmés lors de la réservation; les zones voisines peuvent entraîner un supplément.",
+      "review_note": "Le prestataire indique un âge minimum de 4 ans, tandis que le tarif enfant est défini pour les 6–11 ans. Le tarif applicable aux enfants de 4–5 ans doit être confirmé avant réservation. Les transferts inclus concernent uniquement les hôtels du centre de Hurghada ; des suppléments s’appliquent aux zones voisines.",
       "age_restrictions": "Âge minimum indiqué par le prestataire : 4 ans ; les nourrissons ne sont pas autorisés. Le tarif enfant est indiqué pour les 6–11 ans. Veuillez confirmer le tarif applicable aux enfants de 4–5 ans avant de réserver."
     },
     {
@@ -7013,7 +7010,7 @@
         },
         "ageRestrictions": ""
       },
-      "review_note": "Tous les horaires de l’itinéraire source sont indiqués à 00:00. Confirmer les horaires réels avant publication."
+      "review_note": "Les six étapes de l’itinéraire n’ont pas d’horaire dans la source de production ; les horaires restent volontairement non renseignés. Confirmer les horaires réels avant publication."
     },
     {
       "entity_type": "tour",
@@ -7026,14 +7023,14 @@
       "seo_title": "Excursion d’une journée à la Vallée des Rois à Louxor",
       "seo_description": "Explorez Karnak, la Vallée des Rois, le temple d’Hatchepsout et les colosses de Memnon avec un guide égyptologue. Déjeuner et transferts à Louxor inclus.",
       "duration": "Journée complète",
-      "duration_type": "Demi-journée",
+      "duration_type": "Journée complète",
       "departure_time": "04:00 AM",
       "age_restrictions": "",
-      "pickup_info": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+      "pickup_info": "La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.",
       "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
       "content": {
         "title": "Excursion d’une journée dans la Vallée des Rois à Louxor",
-        "description": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+        "description": "Passez une journée à découvrir l’histoire exceptionnelle de Louxor, souvent décrite comme le plus grand musée à ciel ouvert du monde. Des grands complexes de temples aux anciennes nécropoles royales, cette excursion vous plonge dans les récits, les traditions et les réalisations des pharaons de l’Égypte antique. Votre journée commence par une prise en charge à votre hôtel à Louxor. Voyagez confortablement en véhicule climatisé avec un guide égyptologue professionnel qui vous présentera l’histoire fascinante de l’ancienne cité. Visitez le temple de Karnak, déjeunez dans un restaurant local, profitez éventuellement d’une promenade en felouque sur le Nil, puis découvrez la Vallée des Rois, le temple d’Hatchepsout et les colosses de Memnon. À la fin de la visite, votre chauffeur vous ramènera à votre hôtel à Louxor.",
         "durationLabel": "Journée complète",
         "highlights": [
           "Explorez le magnifique temple de Karnak et ses impressionnantes structures antiques.",
@@ -7043,13 +7040,13 @@
           "Découvrez l’univers des anciens pharaons avec un guide égyptologue professionnel.",
           "Profitez d’un déjeuner dans un restaurant local à Louxor.",
           "Choisissez une promenade traditionnelle en felouque sur le Nil, en option.",
-          "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver."
+          "Prise en charge et retour à l’hôtel à Louxor inclus."
         ],
         "itinerary": [
           {
             "time": "",
-            "title": "Point de rendez-vous à Louxor",
-            "description": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+            "title": "Prise en charge à l’hôtel à Louxor",
+            "description": "Prise en charge à votre hôtel à Louxor, puis trajet vers la première étape de l’excursion.",
             "sort_order": 1
           },
           {
@@ -7090,8 +7087,8 @@
           },
           {
             "time": "",
-            "title": "Fin de l’excursion – retour à confirmer",
-            "description": "Aucun transfert de retour vers l’hôtel n’est actuellement confirmé. Veuillez vérifier les modalités du retour et le lieu de rendez-vous avant de réserver.",
+            "title": "Retour à l’hôtel",
+            "description": "Transfert de retour à votre hôtel à Louxor à la fin de l’excursion.",
             "sort_order": 8
           },
           {
@@ -7210,7 +7207,7 @@
           },
           {
             "question": "Où commence l’excursion ?",
-            "answer": "L’excursion commence à Louxor, avec prise en charge et retour gratuits depuis les hôtels de la ville.",
+            "answer": "L’excursion commence à Louxor. La prise en charge et le retour sont inclus pour les hôtels de la ville de Louxor.",
             "section": "faq",
             "sort_order": 10
           },
@@ -7287,7 +7284,7 @@
             "sort_order": 22
           }
         ],
-        "pickupInfo": "Aucune prise en charge n’est actuellement autorisée pour cette excursion. Veuillez confirmer le lieu de rendez-vous avant de réserver.",
+        "pickupInfo": "La prise en charge à l’hôtel et le retour à l’hôtel à Louxor sont inclus.",
         "cancellationPolicy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
         "labels": {
           "highlights": "Points forts",
@@ -7302,8 +7299,7 @@
           "browseMore": "Voir d’autres excursions"
         },
         "ageRestrictions": ""
-      },
-      "review_note": "Les données sources indiquent pickup_available=false, alors que le texte d’origine annonce une prise en charge à l’hôtel. La version française ne promet aucune prise en charge. Confirmer le lieu de rendez-vous et les conditions d’annulation avant publication. Les données sources indiquent qu’aucune prise en charge n’est autorisée, malgré des promesses de prise en charge dans certains textes. La version française ne promet aucune prise en charge. Les horaires et les conditions doivent être confirmés avant publication."
+      }
     },
     {
       "entity_type": "blog_post",
@@ -7321,28 +7317,5 @@
       }
     }
   ],
-  "source_data_warnings": [
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "duration_type",
-      "source_value": "Half Day",
-      "observed_values": [
-        "Full Day",
-        "10 hours"
-      ],
-      "issue": "The title, duration label and duration_hours describe a full-day 10-hour excursion, but duration_type says Half Day. Preserve source data and do not publish this translation until the operator confirms the category."
-    },
-    {
-      "entity_type": "tour",
-      "entity_key": "b4ef01ac-9971-441f-a8af-fcea73e4a0cb",
-      "field": "pickup_available",
-      "source_value": false,
-      "observed_values": [
-        "Hotel pickup and drop-off in Luxor",
-        "active Luxor City Hotels mapping with zero fee"
-      ],
-      "issue": "Structured pickup is disabled although the public copy, inclusions and one active zero-fee Luxor mapping describe hotel pickup. Operator confirmation is required before publication."
-    }
-  ]
+  "source_data_warnings": []
 }

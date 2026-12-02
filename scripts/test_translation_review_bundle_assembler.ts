@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
-import { assembleTranslationReviewBundle } from './assemble_translation_review_bundle';
+import { assembleTranslationReviewBundle, selectTranslationReviewInputFiles } from './assemble_translation_review_bundle';
+
+assert.deepEqual(
+  selectTranslationReviewInputFiles(['tours-01-02.review-draft.json', 'all-content.review-draft.json', 'import-bundle.json']),
+  ['all-content.review-draft.json'],
+  'A complete aggregate bundle takes precedence over overlapping chunk files',
+);
+assert.deepEqual(
+  selectTranslationReviewInputFiles(['tours-03-04.review-draft.json', 'tours-01-02.review-draft.json', 'import-bundle.json']),
+  ['tours-01-02.review-draft.json', 'tours-03-04.review-draft.json'],
+  'Chunk-only locales retain a deterministic sorted source-file list',
+);
 
 const checksum = 'a'.repeat(64);
 const uiChecksum = 'b'.repeat(64);
