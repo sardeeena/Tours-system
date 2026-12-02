@@ -31,6 +31,10 @@ test('stamps both Hostinger publishing paths and embeds the complete policy in t
   const releaseModulePath = path.join(dir, 'src', 'hostingerRelease.ts');
   const policy = '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n';
   await Promise.all([
+    mkdir(path.dirname(robotsPath), { recursive: true }),
+    mkdir(path.dirname(sourceRobotsPath), { recursive: true }),
+  ]);
+  await Promise.all([
     writeFile(robotsPath, policy, 'utf8'),
     writeFile(sourceRobotsPath, policy, 'utf8'),
   ]);
