@@ -379,7 +379,29 @@ export async function updateMediaAssetMetadata(
 }
 
 /**
- * Lists media files: queries 'media_assets' table, falling back to direct storage listing if table not yet seeded.
+ * Lists every direct object in a bucket folder. Supabase Storage list() is paginated;
+ * exhausting pages avoids silently hiding older assets once a folder exceeds one page.
+ */
+async function listAllStorageFiles(folder: string) {
+  const pageSize = 100;
+  const allFiles: Array<{ id?: string; name: string; created_at?: string; metadata?: Record<string, unknown> }> = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await supabase.storage.from(MEDIA_BUCKET).list(folder, {
+      limit: pageSize,
+      offset,
+      sortBy: { column: 'created_at', order: 'desc' },
+    });
+    if (error) throw new Error(formatSupabaseError(error));
+    const page = data || [];
+    allFiles.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return allFiles.filter((item) => item.name !== '.emptyFolderPlaceholder');
+}
+
+/**
+ * Lists media from both metadata and Storage. Metadata enriches indexed objects;
+ * Storage remains authoritative for legacy/unindexed objects, even when other rows exist.
  */
 export async function listStorageMedia(folder: string = 'tours'): Promise<StorageFileItem[]> {
   if (!isSupabaseConfigured()) {
@@ -387,57 +409,70 @@ export async function listStorageMedia(folder: string = 'tours'): Promise<Storag
     return getLocalAssets();
   }
 
-  const { data: dbAssets, error: dbError } = await supabase
-    .from('media_assets')
-    .select('*')
-    .order('created_at', { ascending: false });
-  if (dbError) throw new Error(formatSupabaseError(dbError));
+  const safeFolder = sanitizeStorageFolder(folder);
+  const [dbRes, storageFiles] = await Promise.all([
+    supabase.from('media_assets').select('*').like('storage_path', safeFolder + '/%').order('created_at', { ascending: false }),
+    listAllStorageFiles(safeFolder),
+  ]);
+  if (dbRes.error) throw new Error(formatSupabaseError(dbRes.error));
 
-  if (dbAssets && dbAssets.length > 0) {
-    return dbAssets.map((asset: DbMediaAsset) => ({
+  const metadataByPath = new Map((dbRes.data || []).map((asset: DbMediaAsset) => [asset.storage_path, asset]));
+  const itemsByPath = new Map<string, StorageFileItem>();
+
+  for (const file of storageFiles) {
+    const storagePath = safeFolder + '/' + file.name;
+    const asset = metadataByPath.get(storagePath);
+    const { data: publicData } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(storagePath);
+    itemsByPath.set(storagePath, asset ? {
       id: asset.id,
       name: asset.file_name,
       url: asset.public_url,
-      storagePath: asset.storage_path,
+      storagePath,
       sizeBytes: Number(asset.file_size_bytes) || 0,
       mimeType: asset.mime_type,
-      title: asset.title || asset.file_name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+      title: asset.title || asset.file_name.replace(/\\.[^/.]+$/, '').replace(/[-_]/g, ' '),
       altText: asset.alt_text || '',
       tourId: asset.tour_id,
       createdAt: asset.created_at,
-    }));
+    } : {
+      id: file.id || storagePath,
+      name: file.name,
+      url: publicData.publicUrl,
+      storagePath,
+      sizeBytes: Number(file.metadata?.size) || 0,
+      mimeType: String(file.metadata?.mimetype || 'image/jpeg'),
+      title: file.name.replace(/\\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+      altText: '',
+      tourId: null,
+      createdAt: file.created_at || new Date().toISOString(),
+      metadata: file.metadata,
+    });
   }
 
-  // The storage bucket remains authoritative for files uploaded before metadata indexing was enabled.
-  const { data: storageList, error: storageError } = await supabase.storage
-    .from(MEDIA_BUCKET)
-    .list(folder, { limit: 150, sortBy: { column: 'created_at', order: 'desc' } });
-  if (storageError) throw new Error(formatSupabaseError(storageError));
-  if (!storageList) throw new Error('Storage returned no media listing.');
+  // Keep metadata records visible if a transient Storage listing cannot see the object.
+  for (const asset of dbRes.data || []) {
+    if (!itemsByPath.has(asset.storage_path)) {
+      itemsByPath.set(asset.storage_path, {
+        id: asset.id,
+        name: asset.file_name,
+        url: asset.public_url,
+        storagePath: asset.storage_path,
+        sizeBytes: Number(asset.file_size_bytes) || 0,
+        mimeType: asset.mime_type,
+        title: asset.title || asset.file_name.replace(/\\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+        altText: asset.alt_text || '',
+        tourId: asset.tour_id,
+        createdAt: asset.created_at,
+      });
+    }
+  }
 
-  return storageList
-    .filter((item) => item.name !== '.emptyFolderPlaceholder')
-    .map((item) => {
-      const storagePath = `${folder}/${item.name}`;
-      const { data: publicData } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(storagePath);
-      return {
-        id: item.id || storagePath,
-        name: item.name,
-        url: publicData.publicUrl,
-        storagePath,
-        sizeBytes: Number((item.metadata as any)?.size) || 0,
-        mimeType: (item.metadata as any)?.mimetype || 'image/jpeg',
-        title: item.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
-        altText: '',
-        tourId: null,
-        createdAt: item.created_at || new Date().toISOString(),
-        metadata: item.metadata as Record<string, unknown> | undefined,
-      };
-    });
+  return [...itemsByPath.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 /**
- * Audits Supabase Storage bucket vs 'media_assets' database table to detect any orphaned files
+ * Audits only the selected folder against metadata records belonging to that folder.
+ * Both sides are fully paginated to avoid false orphans after the first 200 objects.
  */
 export async function auditOrphanedStorageFiles(folder: string = 'tours'): Promise<MediaAssetAuditResult> {
   if (!isSupabaseConfigured()) {
@@ -445,17 +480,15 @@ export async function auditOrphanedStorageFiles(folder: string = 'tours'): Promi
     return { orphanedInStorage: [], missingFromStorage: [], synchronizedCount: 0, totalStorageFiles: 0, totalDbRecords: 0 };
   }
 
-  const [storageRes, dbRes] = await Promise.all([
-    supabase.storage.from(MEDIA_BUCKET).list(folder, { limit: 200 }),
-    supabase.from('media_assets').select('id, storage_path'),
+  const safeFolder = sanitizeStorageFolder(folder);
+  const [storageFiles, dbRes] = await Promise.all([
+    listAllStorageFiles(safeFolder),
+    supabase.from('media_assets').select('id, storage_path').like('storage_path', safeFolder + '/%'),
   ]);
-  if (storageRes.error) throw new Error(formatSupabaseError(storageRes.error));
   if (dbRes.error) throw new Error(formatSupabaseError(dbRes.error));
 
-  const storagePaths = new Set((storageRes.data || [])
-    .filter((file) => file.name !== '.emptyFolderPlaceholder')
-    .map((file) => `${folder}/${file.name}`));
-  const dbPaths = new Set((dbRes.data || []).map((row: any) => row.storage_path));
+  const storagePaths = new Set(storageFiles.map((file) => safeFolder + '/' + file.name));
+  const dbPaths = new Set((dbRes.data || []).map((row) => row.storage_path));
   const orphanedInStorage = [...storagePaths].filter((path) => !dbPaths.has(path));
   const missingFromStorage = [...dbPaths].filter((path) => !storagePaths.has(path));
 
