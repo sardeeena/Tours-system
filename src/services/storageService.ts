@@ -518,15 +518,26 @@ export async function cleanOrphanedStorageFiles(orphanedPaths: string[]): Promis
 
   const { data: assignedRoles, error: roleError } = await supabase
     .from('user_roles')
-    .select('access_roles(slug)')
+    .select('access_roles(slug,role_permissions(access_permissions(permission_key)))')
     .eq('user_id', user.id);
   if (roleError) throw new Error(formatSupabaseError(roleError));
-  const roleNames = (assignedRoles || []).flatMap((row: any) => {
+  const roleRows = (assignedRoles || []).flatMap((row: any) => {
     const roles = Array.isArray(row.access_roles) ? row.access_roles : [row.access_roles];
-    return roles.filter(Boolean).map((role: any) => role.slug);
+    return roles.filter(Boolean);
   });
-  if (!roleNames.some((role) => role === 'admin' || role === 'super_admin')) {
-    throw new Error('Forbidden: Administrative privileges required to delete storage files.');
+  const roleNames = roleRows.map((role: any) => role.slug);
+  const permissionKeys = roleRows.flatMap((role: any) =>
+    (role.role_permissions || []).flatMap((assignment: any) => {
+      const permissions = Array.isArray(assignment.access_permissions)
+        ? assignment.access_permissions
+        : [assignment.access_permissions];
+      return permissions.filter(Boolean).map((permission: any) => permission.permission_key);
+    })
+  );
+  // Match both the media_assets DELETE policy (content.delete) and the Storage
+  // object policy. Admin roles remain supported through the existing is_admin policy.
+  if (!roleNames.some((role) => role === 'admin' || role === 'super_admin') && !permissionKeys.includes('content.delete')) {
+    throw new Error('Forbidden: Content deletion permission is required to remove media assets.');
   }
 
   const safePaths = orphanedPaths.filter((path) => {
