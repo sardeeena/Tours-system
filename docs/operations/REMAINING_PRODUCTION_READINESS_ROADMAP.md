@@ -167,3 +167,8 @@ The 29 November sequence above is retained as history. The current baseline is m
 10. Review Supabase index candidates using query plans and workload statistics. Do not drop zero-scan indexes solely to silence advisors.
 
 Online payments, Google URL Inspection, edge 429 attribution, production booking/review acceptance and translation publication remain blockers to a full production-readiness sign-off.
+
+
+## Owner decision — 2 December 2026: online payments remain disabled
+
+The owner explicitly chose to keep the payment gateway disabled. This supersedes the earlier roadmap item asking the owner to select a provider and provide merchant credentials. Do not add Stripe, Paymob or another gateway, do not create checkout sessions or payment webhooks, and do not advertise online card/wallet checkout as available. The existing pay-at-hotel-pickup booking path remains. This is a deliberate product state, not a release blocker. PR #351 corrects customer-facing payment wording and adds regression coverage; merge/deploy only after all required checks pass. Historical entries above are retained as the state recorded on their original dates.
