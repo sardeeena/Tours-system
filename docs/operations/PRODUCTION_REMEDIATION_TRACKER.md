@@ -203,3 +203,8 @@ This addendum is the current operational snapshot. Earlier dated entries are pre
 8. Supabase indexes: advisor lists 119 unused-index candidates; 306/513 indexes had zero scans since 3 November, representing about 8 MB of 24 MB total index storage. No index was dropped; use query plans and workload evidence first.
 
 No production schema, booking, review, translation or hosting setting was changed in this continuation. Track remaining work in issues #315, #316 and #317.
+
+
+### Superseding owner decision — 2 December 2026: online gateway intentionally disabled
+
+The owner has explicitly instructed that the payment gateway stays disabled. This supersedes blocker item 1 above that requested a merchant provider and credentials. No online payment gateway is to be implemented or configured; no checkout session, merchant credential, card/wallet claim or payment webhook should be added. Preserve pay-at-hotel-pickup. PR #351 removes misleading card-brand acceptance claims and the ambiguous “Coming Soon” panel, and adds a CI regression test. Treat gateway absence as the intended product state, not a release blocker. The earlier snapshot remains historical and is not deleted.
