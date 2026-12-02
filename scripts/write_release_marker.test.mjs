@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { test } from 'node:test';
@@ -65,6 +65,10 @@ test('fails closed if either publishing copy has no release-marker placeholder',
   const robotsPath = path.join(dir, 'dist', 'robots.txt');
   const sourceRobotsPath = path.join(dir, 'public', 'robots.txt');
   const releaseModulePath = path.join(dir, 'src', 'hostingerRelease.ts');
+  await Promise.all([
+    mkdir(path.dirname(robotsPath), { recursive: true }),
+    mkdir(path.dirname(sourceRobotsPath), { recursive: true }),
+  ]);
   await Promise.all([
     writeFile(robotsPath, '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n', 'utf8'),
     writeFile(sourceRobotsPath, 'User-agent: *\nAllow: /\n', 'utf8'),
