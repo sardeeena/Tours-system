@@ -22,7 +22,7 @@ const slugMigration = read('../supabase/migrations/20261125202009_fix_sharm_safa
 const slugMigrationTest = read('../supabase/tests/seo_slug_and_index_cleanup.test.sql');
 const luxorSeoMigration = read('../supabase/migrations/20261129100000_enable_luxor_destination_indexability.sql');
 const appConfig = read('../src/config/appConfig.ts');
-assert.match(server, /order\\('published_at', \\{ ascending: false \\}\\)\\.limit\\(100\\)/, 'Server-rendered blog index links all published posts rather than truncating at 30');
+assert.match(server, /order\('published_at', \{ ascending: false \}\)\.limit\(100\)/, 'Server-rendered blog index links all published posts rather than truncating at 30');
 assert.ok(seoAudit.includes('fetchWithNetworkRetry(url, baseHost, robotsRules, { crawlDelayMs })'), 'SEO crawler retries one transient page network timeout');
 assert.ok(seoAudit.includes('HTTP 403/429 responses are returned untouched and never retried.'), 'SEO crawler never retries or bypasses explicit edge blocks');
 
