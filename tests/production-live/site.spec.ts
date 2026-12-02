@@ -190,6 +190,28 @@ test('release audit permanently redirects the www host to the preferred non-www 
   expect(response.headers().location).toBe('https://awesomeadventure.tours/');
 });
 
+test('release audit verifies key trust and legal pages render on mobile', async ({ page }) => {
+  test.skip((page.viewportSize()?.width || 0) > 768, 'Run only on mobile to add coverage without duplicating desktop requests');
+
+  const routes = [
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/cancellation-policy',
+    '/cookie-policy',
+    '/marine-safety',
+    '/booking-conditions',
+    '/exclusive',
+  ];
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    expect(response?.status(), route + ' should return HTTP 200 on mobile').toBe(200);
+    await expect(page.getByRole('heading', { level: 1 }).first(), route + ' should show its page heading on mobile').toBeVisible();
+    expect((await page.locator('body').innerText()).trim().length, route + ' should not render an empty mobile page').toBeGreaterThan(150);
+  }
+});
+
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;
