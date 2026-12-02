@@ -52,3 +52,14 @@ The latest OpenSEO crawl budget was 50 pages per run and left additional URLs un
 ## Static-page indexing disposition — 29 November 2026
 
 The latest URL inspection batch found /contact, /cancellation-policy, /cookie-policy and four of five published destination pages indexed; /luxor is unknown, and /terms is discovered-not-indexed. Google still reports /about and /privacy as noindex from 12 November crawls, before their current source updates (About 15 November, Privacy 28 November). Current static-page source treats Privacy as indexable and marks /why-us, /marine-safety and /booking-conditions explicitly noindex; keep those three excluded. Draft PR #313 adds source-backed lastmod for static pages and a permanent redirect from /privacy-policy to /privacy. Reinspect after the next Google crawl rather than changing correct current metadata to match stale GSC observations.
+
+
+## Current production SEO evidence — 2 December 2026
+
+- Search Console reports 95 submitted sitemap URLs; sitemap last fetched 30 November 2026 with zero errors and zero warnings.
+- Production browser checks return HTTP 200, self-canonical and `index, follow` for `/destinations/luxor`, the Hurghada-to-Luxor excursion and the Luxor West Bank private tour.
+- The Hurghada-to-Luxor and Hula Hula Island records have distinct titles and detailed source descriptions; no obvious duplicate source copy or incorrect DB canonical was found. Google previously selected the Hula Hula URL as an alternate canonical, so obtain a fresh URL Inspection result before changing metadata.
+- PR #347 adds sitemap membership and route reachability checks. Its latest production journey passed 14 tests; remaining Playwright browser-smoke validation is still running.
+- The app's Express rate limiter is mounted on `/api`, not public HTML. The crawler waits at least 10 seconds and does not retry/bypass 403/429. Hostinger runtime logs do not expose edge/WAF request IDs; attribute 429s only after capturing response headers/request IDs.
+- Current source renderer explicitly keeps About indexable and excludes selected low-value pages according to policy. Do not blindly enable `/why-us`, `/marine-safety` or `/booking-conditions`; inspect each page's current canonical/robots directive.
+- No canonical, robots, sitemap, database or hosting changes were made in this audit continuation.
