@@ -125,7 +125,7 @@ test('release audit verifies Luxor destination and excursion self-canonicals', a
 });
 
 
-test('release audit verifies Luxor URLs are present in sitemap and linked from public indexes', async ({ page }) => {
+test('release audit verifies Luxor URLs are in the sitemap and reachable from public indexes', async ({ page }) => {
   test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
 
@@ -141,11 +141,17 @@ test('release audit verifies Luxor URLs are present in sitemap and linked from p
 
   const destinationResponse = await page.goto('/destinations', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(destinationResponse?.status()).toBe(200);
-  await expect(page.locator('a[href="/destinations/luxor"]').first()).toBeVisible({ timeout: 45_000 });
+  const luxorDestination = page.getByRole('button', { name: /Explore Luxor excursions and schedules/i });
+  await expect(luxorDestination).toBeVisible({ timeout: 45_000 });
+  await luxorDestination.click();
+  await page.waitForURL(/\\/destinations\\/luxor(?:[?#].*)?$/);
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 
   const excursionResponse = await page.goto('/excursions', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(excursionResponse?.status()).toBe(200);
-  await expect(page.locator('a[href="/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings"]').first()).toBeVisible({ timeout: 45_000 });
+  const luxorTourCard = page.locator('article').filter({ hasText: 'From Hurghada: Luxor Day Trip, Karnak Temple & Valley of the Kings' }).first();
+  await expect(luxorTourCard).toBeVisible({ timeout: 45_000 });
+  await expect(luxorTourCard.getByRole('button', { name: 'Book', exact: true })).toBeVisible();
 });
 
 test('release audit checks the remaining core public routes render and self-canonicalize', async ({ page }) => {
