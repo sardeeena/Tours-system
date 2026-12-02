@@ -45,6 +45,17 @@ function runParityCheck() {
   if (!generatedTypes.includes('export type Database =')) {
     throw new Error('Generated Supabase Database types are missing.');
   }
+  const tableSection = generatedTypes.match(/Tables:\\s*\\{([\\s\\S]*?)\\n\\s*\\}\\n\\s*Views:/);
+  if (!tableSection) throw new Error('Generated Supabase public table types could not be parsed.');
+  const typedTables = tableSection[1].match(/^\\s{6}[a-z0-9_]+:\\s*\\{/gm) || [];
+  if (typedTables.length !== 77) {
+    throw new Error('Generated public table type inventory changed (' + typedTables.length + '); regenerate from the active project and review the schema change.');
+  }
+  for (const required of ['bookings', 'exclusive_trips', 'exclusive_departures', 'exclusive_reservations', 'media_assets', 'support_tickets']) {
+    if (!new RegExp('^\\\\s{6}' + required + ':\\\\s*\\\\{', 'm').test(tableSection[1])) {
+      throw new Error('Generated Database types are missing required production table: ' + required);
+    }
+  }
 
   console.log('Schema authority checks passed.');
   console.log('Migration history: ' + migrationFiles.length + ' ordered files, unique versions.');
