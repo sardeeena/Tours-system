@@ -79,7 +79,7 @@ test('live guest can open the review form without an admin session or submitting
 });
 
 test('release audit verifies the full published blog index and seasickness article canonical', async ({ page }) => {
-  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const indexResponse = await page.goto('/blog', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(indexResponse?.status()).toBe(200);
@@ -107,7 +107,7 @@ test('release audit verifies the full published blog index and seasickness artic
 });
 
 test('release audit verifies Luxor destination and excursion self-canonicals', async ({ page }) => {
-  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const urls = [
     'https://awesomeadventure.tours/destinations/luxor',
@@ -124,6 +124,61 @@ test('release audit verifies Luxor destination and excursion self-canonicals', a
   }
 });
 
+
+test('release audit verifies Luxor URLs are in the sitemap and reachable from public indexes', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const luxorUrls = [
+    'https://awesomeadventure.tours/destinations/luxor',
+    'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
+    'https://awesomeadventure.tours/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
+  ];
+  const sitemapResponse = await page.request.get('https://awesomeadventure.tours/sitemap.xml');
+  expect(sitemapResponse.status()).toBe(200);
+  const sitemap = await sitemapResponse.text();
+  for (const url of luxorUrls) expect(sitemap).toContain('<loc>' + url + '</loc>');
+
+  const destinationResponse = await page.goto('/destinations', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(destinationResponse?.status()).toBe(200);
+  const luxorDestination = page.getByRole('button', { name: /Explore Luxor excursions and schedules/i });
+  await expect(luxorDestination).toBeVisible({ timeout: 45_000 });
+  await luxorDestination.click();
+  await page.waitForURL((url) => url.pathname === '/destinations/luxor');
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+
+  const excursionResponse = await page.goto('/excursions', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(excursionResponse?.status()).toBe(200);
+  const luxorTourCard = page.locator('article').filter({ hasText: 'From Hurghada: Luxor Day Trip, Karnak Temple & Valley of the Kings' }).first();
+  await expect(luxorTourCard).toBeVisible({ timeout: 45_000 });
+  await expect(luxorTourCard.getByRole('button', { name: 'Book', exact: true })).toBeVisible();
+});
+
+test('release audit checks the remaining core public routes render and self-canonicalize', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
+
+  const routes = [
+    '/about',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/cancellation-policy',
+    '/cookie-policy',
+    '/exclusive',
+    '/destinations',
+    '/experiences',
+  ];
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    expect(response?.status(), route + ' should return HTTP 200').toBe(200);
+    await expect(page.getByRole('heading', { level: 1 }).first(), route + ' should render a visible H1').toBeVisible();
+    expect(
+      await page.locator('link[rel="canonical"]').getAttribute('href'),
+      route + ' should self-canonicalize',
+    ).toBe('https://awesomeadventure.tours' + route);
+  }
+});
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;
