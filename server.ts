@@ -26,6 +26,7 @@ import { EUROPEAN_LOCALE_ROLLOUT } from './src/types/i18n';
 import { TRANSLATIONS } from './src/i18n/translations';
 import { PRIVATE_UI_SOURCE_CATALOG } from './src/i18n/privateUiCatalog.generated';
 import { resolveWhatsAppLocaleLanguageMap, selectWhatsAppTemplateLanguage } from './src/lib/whatsappLocaleMapping';
+import { isValidBookingReference } from './src/lib/security';
 
 dotenv.config();
 
@@ -1729,7 +1730,7 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
   }
 
   const cleanRef = reference.trim().toUpperCase();
-  if (!/^RST-\d{4}-[A-Z0-9]{4,32}$/.test(cleanRef)) {
+  if (!isValidBookingReference(cleanRef)) {
     return res.status(400).json({ success: false, found: false, error: 'Invalid booking reference format.' });
   }
 
