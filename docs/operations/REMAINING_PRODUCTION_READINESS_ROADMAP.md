@@ -142,3 +142,12 @@ For every release:
 PR #312 is the active draft for root-level blank-page recovery and selected public-route smoke tests. It remains unmerged and undeployed. Its CI must be green on the latest head SHA before it is used as a baseline for subsequent remediation. A green route smoke test does not certify every feature or page interaction.
 
 After that gate, continue in this order: (1) resolve every failing CI/browser test without weakening security or deleting historical information; (2) verify all public routes and lazy-loaded pages; (3) exercise guest booking, booking lookup, cancellation and guest review submission end to end; (4) audit admin RBAC and critical operations; (5) measure mobile/desktop Core Web Vitals and address confirmed bottlenecks; (6) validate canonical, sitemap, robots, hreflang and Google indexing with fresh evidence; (7) complete managed translation review and locale routing; (8) reconcile documentation against current source, migration ledger and production evidence. Record each finding with reproduction steps, fix commit and test evidence. Production DB changes, merge and deployment remain separately authorized actions.
+
+
+## Current release evidence — 2 December 2026
+
+The earlier 21 November migration-drift counts are historical and are superseded by the latest read-only reconciliation: `supabase_migrations.schema_migrations` contains 189 applied versions through `20261202010000`, matching the 189 SQL files in `supabase/migrations/` on `main`. PRs #343 and #344 contain no migrations. Clean replay and RLS tests also passed in CI. This does not replace the separate owner-controlled backup/restore evidence requirement for future production migrations.
+
+Hostinger is deployed at `64812a3f1c48b887b34156a863cdd4ee2164764f`. Production marker, availability and readiness checks passed. Mobile LCP is 1.824 s and desktop LCP is 1.256 s. Live Luxor booking navigation passed; no production booking was submitted.
+
+Still open: fresh Google URL Inspection, full SEO crawl findings, owner approval for a controlled production booking/review test if needed, leaked-password protection plan/owner action, and workload-aware review of informational unused-index advisories. See [the 2 December verification report](../reports/audits/2026-12-02-production-verification.md).
