@@ -63,3 +63,8 @@ The production availability probe identifies itself as `AwesomeAdventureSiteAudi
 The homepage now emits its single responsive hero image in the initial HTML. Live production browser verification measured mobile LCP 1.824 s and desktop LCP 1.256 s after deployment. This is a lab result, not Google field CrUX data.
 
 See [the 2 December production verification report](./reports/audits/2026-12-02-production-verification.md) for the release marker, performance, migration and database evidence.
+
+
+## Full production crawl findings — 2 December 2026
+
+The production crawl discovered 96 sitemap URLs and crawled 98 pages. It did not detect a 403/429 edge block. One request to `/blog/prevent-seasickness-red-sea-boat-trip` timed out; the other crawled pages returned HTTP 200. It also reported 21 pages without a raw-HTML inbound link. The cause was confirmed: 51 published blog posts exist, but the server-rendered `/blog` index fetched only 30. PR #345 raises the server-side limit to 100 and adds a single retry for transport timeouts after the published crawl delay. It explicitly does not retry 403/429 responses. After merge and deployment, rerun the crawl and confirm all published posts are linked and the seasickness article returns 200 with a self-canonical.
