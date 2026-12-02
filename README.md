@@ -61,7 +61,7 @@
 - The single responsive homepage hero is now in the initial server HTML. Live mobile LCP improved from 3.86 s to **1.824 s**; desktop LCP measured **1.256 s**. Mobile CLS measured 0.0747 (within the 0.1 threshold).
 - Live Luxor booking navigation and booking-page selection passed in desktop/mobile browser tests. No live booking or guest review was submitted; no production records were created by the tests.
 - Clean migration/RLS CI and guest-review persistence integration passed. The production migration ledger and repository both contain 189 versions through `20261202010000`.
-- No open PRs were found after these merges. Tracking issues #315–#317 remain open for the full SEO crawl report, fresh Google URL Inspection and any remaining owner-controlled actions.
+- PR #345 is open to fix the 21 blog internal-link warnings (51 published posts vs a server-rendered index limit of 30) and retry one transient page timeout without retrying 403/429. Tracking issues #315–#317 remain open pending recrawl and fresh Google URL Inspection.
 - Full evidence: [2 December production verification report](./docs/reports/audits/2026-12-02-production-verification.md).
 
 ## 🆕 Recent Updates & Enhancements
