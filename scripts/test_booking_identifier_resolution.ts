@@ -62,6 +62,23 @@ console.log('Booking identifier and production fallback checks passed.');
 
 
 const serverSource = readFileSync(new URL('../server.ts', import.meta.url), 'utf8');
+
+const bookingLookupStart = serverSource.indexOf("app.all(['/api/bookings/lookup'");
+const bookingLookupEnd = serverSource.indexOf('// 6. Availability Check API', bookingLookupStart);
+assert.notEqual(bookingLookupStart, -1, 'public booking lookup route remains explicitly defined');
+assert.notEqual(bookingLookupEnd, -1, 'booking lookup route has a clear boundary');
+const bookingLookupRoute = serverSource.slice(bookingLookupStart, bookingLookupEnd);
+assert.match(
+  bookingLookupRoute,
+  /isValidBookingReference\(cleanRef\)/,
+  'server booking lookup must use the shared validator for current and historical booking references',
+);
+assert.doesNotMatch(
+  bookingLookupRoute,
+  /\^RST-/,
+  'server booking lookup must not reject current AWE references with the retired RST-only format',
+);
+
 const availabilityStart = serverSource.indexOf("app.all('/api/availability/check'");
 const availabilityEnd = serverSource.indexOf('// 7. Inquiries & Concierge Submissions API', availabilityStart);
 assert.notEqual(availabilityStart, -1, 'legacy availability route remains explicitly defined');
