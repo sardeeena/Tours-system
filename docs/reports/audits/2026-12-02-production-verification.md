@@ -60,7 +60,8 @@ Read-only verification on 2 December 2026 found:
 - Production availability confirms `robots.txt` and the sitemap are reachable.
 - The server's current canonical is built from the requested canonical route path. The two published Luxor destination tours are index-eligible under the current two-tour rule. The first Luxor tour has no stored canonical override; the private West Bank tour's stored canonical points to itself. Their descriptions are distinct from the Hula Hula tour.
 - The historical Google Search Console report that selected Hula Hula as canonical still requires a fresh Google URL Inspection after recrawl. The connected Search Console reporting source provides search-performance data, not the URL Inspection verdict; do not change valid self-canonicals without fresh evidence.
-- The production Lighthouse/SEO crawl was started for the release-marker fix and is rate-limited to at least ten seconds between page requests. Its final crawl inventory and Lighthouse artifacts are pending; update this report when that workflow completes.
+- The production Lighthouse/SEO crawl discovered 96 sitemap URLs and crawled 98 pages (including two additional internal pages). It found no 403/429 edge block. 97 pages returned HTTP 200; one request to `/blog/prevent-seasickness-red-sea-boat-trip` timed out once. It reported 21 raw-HTML internal-link warnings: the database has 51 published posts, but the server-rendered `/blog` index was limited to 30, leaving 21 posts without a raw-HTML link from that index.
+- PR [#345](https://github.com/sardeeena/Tours-system/pull/345) is open to raise the server-rendered index limit to 100, retry one transient network timeout after the published crawl delay, and verify the seasickness article plus Luxor self-canonicals after deployment. It does not retry 403/429 responses or bypass edge protection. The recrawl is pending merge/deployment.
 - A 403/429 must stop the crawler. Do not bypass edge protection or weaken general rate limits to accommodate a crawler.
 
 ## Remaining owner / verification actions
@@ -70,10 +71,11 @@ Read-only verification on 2 December 2026 found:
    - `/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch`
    - `/destinations/luxor`
    - `/blog/prevent-seasickness-red-sea-boat-trip`
-2. Do not create a live booking or guest review merely for testing. Use isolated CI data or obtain explicit owner approval for a controlled production test.
-3. Review unused-index candidates individually against query workload and foreign-key use; no index was dropped.
-4. Enable leaked-password protection only when the owner confirms the applicable Supabase plan and setting.
-5. Update the SEO crawl section after the current production Lighthouse/SEO workflow uploads its report.
+2. Merge and deploy PR #345 only after all checks pass, then rerun the production SEO crawl and confirm the 21 orphan-link warnings are gone and the seasickness article returns 200 with a self-canonical.
+3. Do not create a live booking or guest review merely for testing. Use isolated CI data or obtain explicit owner approval for a controlled production test.
+4. Review unused-index candidates individually against query workload and foreign-key use; no index was dropped.
+5. Enable leaked-password protection only when the owner confirms the applicable Supabase plan and setting.
+6. Update the SEO crawl section after the current production Lighthouse/SEO workflow uploads its report.
 
 ## Change safety
 
