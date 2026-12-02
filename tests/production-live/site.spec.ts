@@ -78,6 +78,45 @@ test('live guest can open the review form without an admin session or submitting
   // Intentionally do not submit: this is a read-only production verification.
 });
 
+test('release audit verifies the full published blog index and seasickness article canonical', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
+  const indexResponse = await page.goto('/blog', { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(indexResponse?.status()).toBe(200);
+  const blogPaths = await page.locator('a[href^="/blog/"]').evaluateAll((anchors) =>
+    anchors.map((anchor) => new URL((anchor as HTMLAnchorElement).href).pathname)
+  );
+  expect(new Set(blogPaths).size).toBeGreaterThanOrEqual(51);
+  expect(blogPaths).toContain('/blog/prevent-seasickness-red-sea-boat-trip');
+
+  const articleUrl = 'https://awesomeadventure.tours/blog/prevent-seasickness-red-sea-boat-trip';
+  const articleResponse = await page.goto(articleUrl, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+  expect(articleResponse?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1, name: 'How to Prevent Seasickness on a Red Sea Boat Trip' })).toBeVisible();
+  expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(articleUrl);
+  const robots = (await page.locator('meta[name="robots"]').getAttribute('content')) || '';
+  expect(robots).toMatch(/\bindex\b/i);
+  expect(robots).toMatch(/\bfollow\b/i);
+});
+
+test('release audit verifies Luxor destination and excursion self-canonicals', async ({ page }) => {
+  test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true', 'Run only after the tested release is deployed');
+  test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
+  const urls = [
+    'https://awesomeadventure.tours/destinations/luxor',
+    'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
+    'https://awesomeadventure.tours/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
+  ];
+  for (const url of urls) {
+    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+    expect(response?.status()).toBe(200);
+    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(url);
+    const robots = (await page.locator('meta[name="robots"]').getAttribute('content')) || '';
+    expect(robots).toMatch(/\bindex\b/i);
+    expect(robots).toMatch(/\bfollow\b/i);
+  }
+});
+
 test('measures real production Core Web Vitals and image transfer sizes', async ({ page }) => {
   const viewport = page.viewportSize();
   const isMobile = (viewport?.width || 0) <= 768;

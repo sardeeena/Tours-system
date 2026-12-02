@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import {
   decodeHtml,
   evaluatePageSeoIssues,
+  fetchWithNetworkRetry,
+  isRetryableNetworkError,
   isAllowedByRobots,
   isSafeSameSiteUrl,
   normalizePageUrl,
@@ -53,6 +55,47 @@ test('parses robots rules and honors the longest allow/disallow match', () => {
   assert.equal(isAllowedByRobots('https://example.com/admin/public/help', robots.rules), true);
   assert.equal(isAllowedByRobots('https://example.com/api/health', robots.rules), false);
   assert.equal(isAllowedByRobots('https://example.com/destinations', robots.rules), true);
+});
+
+test('retries one transient network timeout after the published crawl delay', async () => {
+  let calls = 0;
+  const waits = [];
+  const fetcher = async () => {
+    calls += 1;
+    if (calls === 1) {
+      const error = new Error('The operation was aborted due to timeout');
+      error.name = 'TimeoutError';
+      throw error;
+    }
+    return new Response('ok', { status: 200, headers: { 'content-type': 'text/html' } });
+  };
+  const result = await fetchWithNetworkRetry('https://example.com/blog/article', 'example.com', [], {
+    crawlDelayMs: 10_000,
+    fetcher,
+    wait: async (milliseconds) => waits.push(milliseconds),
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [10_000]);
+  assert.equal(result.response.status, 200);
+  assert.equal(isRetryableNetworkError(Object.assign(new Error('timed out'), { name: 'TimeoutError' })), true);
+});
+
+test('does not retry HTTP 403 or 429 responses or bypass edge protection', async () => {
+  for (const status of [403, 429]) {
+    let calls = 0;
+    const waits = [];
+    const result = await fetchWithNetworkRetry('https://example.com/blog/article', 'example.com', [], {
+      crawlDelayMs: 10_000,
+      fetcher: async () => {
+        calls += 1;
+        return new Response('blocked', { status });
+      },
+      wait: async (milliseconds) => waits.push(milliseconds),
+    });
+    assert.equal(result.response.status, status);
+    assert.equal(calls, 1);
+    assert.deepEqual(waits, []);
+  }
 });
 
 test('parses canonical, metadata, heading, hreflang, JSON-LD and internal links', () => {
