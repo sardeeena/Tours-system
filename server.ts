@@ -5854,7 +5854,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     // replaces this lightweight shell after its bundle loads, but visitors and
     // crawlers no longer wait for client-side React before seeing the hero.
     const initialHero = [
-      '<div class="h-14 sm:h-[72px]" aria-hidden="true"></div>',
+      '<div class="aat-initial-header-space" aria-hidden="true"></div>',
       '<section class="relative z-10 w-full overflow-hidden bg-gradient-to-b from-[#E2F1F3] via-[#EFF7F8] to-[#FAF8F5] text-stone-900 dark:bg-[#0E1B2A] dark:text-white">',
       '<div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">',
       '<img src="' + seoHtmlEscape(heroImageSource.src) + '"' +
@@ -5869,7 +5869,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
       '<p class="ml-0 mr-auto max-w-2xl text-left text-sm font-medium leading-relaxed text-stone-800 drop-shadow-sm sm:text-base lg:text-lg dark:text-white">Visit Orange Bay and Paradise Island, swim in clear water and snorkel over Red Sea reefs. Dolphins live here too, but sightings are never guaranteed.</p>',
       '</div>',
       '<div class="relative z-20 ml-0 mr-auto mt-6 w-full max-w-5xl pb-1 hero-search-enter sm:mt-8">',
-      '<div id="search-section" class="w-full min-h-[340px] sm:min-h-[110px]" aria-hidden="true"></div>',
+      '<div id="search-section" class="aat-initial-search-space w-full" aria-hidden="true"></div>',
       '</div>',
       '</div>',
       '</section>',
