@@ -144,7 +144,7 @@ test('release audit verifies Luxor URLs are in the sitemap and reachable from pu
   const luxorDestination = page.getByRole('button', { name: /Explore Luxor excursions and schedules/i });
   await expect(luxorDestination).toBeVisible({ timeout: 45_000 });
   await luxorDestination.click();
-  await page.waitForURL(/\\/destinations\\/luxor(?:[?#].*)?$/);
+  await page.waitForURL((url) => url.pathname === '/destinations/luxor');
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 
   const excursionResponse = await page.goto('/excursions', { waitUntil: 'domcontentloaded', timeout: 45_000 });
