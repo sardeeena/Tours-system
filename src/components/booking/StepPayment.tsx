@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  CreditCard, 
   Banknote, 
   ShieldCheck, 
   Lock, 
@@ -13,7 +12,6 @@ import {
 } from 'lucide-react';
 import { CurrencyConfig } from '../../types';
 import { BookingPricing, PaymentMethod } from '../../types/booking';
-import { APP_CONFIG } from '../../config/appConfig';
 import { BOOKING_LEGAL_TERMS } from '../../data/bookingData';
 
 interface StepPaymentProps {
@@ -92,7 +90,7 @@ export const StepPayment: React.FC<StepPaymentProps> = ({
                     </span>
                   </div>
                   <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                    Pay in cash (EUR, USD, GBP, or EGP) or by card when we pick you up at your hotel. No deposit needed now.
+                    Pay when we pick you up at your hotel. No online payment or deposit is taken when you reserve.
                   </p>
                 </div>
               </div>
@@ -118,30 +116,20 @@ export const StepPayment: React.FC<StepPaymentProps> = ({
             </div>
           </button>
 
-          {/* Pay Online (Gateway Coming Soon) */}
-          <div className="p-4 rounded-sm border border-stone-200 bg-stone-50/80 opacity-85">
-            <div className="flex items-start justify-between">
-              <div className="flex items-start space-x-3">
-                <div className="w-10 h-10 rounded-sm bg-stone-200 text-stone-500 flex items-center justify-center shrink-0 mt-0.5">
-                  <CreditCard className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-bold text-stone-700 text-sm">
-                      Pay Online via Credit / Debit Card
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 bg-stone-200 px-1.5 py-0.5 rounded">
-                      Coming Soon
-                    </span>
-                  </div>
-                  <p className="text-xs text-stone-500 mt-1 leading-relaxed">
-                    {APP_CONFIG.PAYMENT_SETTINGS.ONLINE_PAYMENT_NOTICE}
-                  </p>
-                </div>
+          {/* Online checkout is deliberately unavailable; no payment gateway is configured. */}
+          <div
+            aria-label="Online payments unavailable"
+            className="p-4 rounded-sm border border-stone-200 bg-stone-50/80"
+          >
+            <div className="flex items-start space-x-3">
+              <div className="w-10 h-10 rounded-sm bg-stone-200 text-stone-500 flex items-center justify-center shrink-0 mt-0.5">
+                <Lock className="w-5 h-5" />
               </div>
-
-              <div className="shrink-0 ml-3">
-                <div className="w-5 h-5 rounded-full border border-stone-300 bg-stone-100 cursor-not-allowed" />
+              <div>
+                <span className="font-bold text-stone-700 text-sm">Online payments are currently unavailable</span>
+                <p className="text-xs text-stone-500 mt-1 leading-relaxed">
+                  Please choose Pay on Hotel Pickup to reserve. No online card payment will be taken.
+                </p>
               </div>
             </div>
           </div>
@@ -211,7 +199,7 @@ export const StepPayment: React.FC<StepPaymentProps> = ({
               >
                 Cancellation Policy
               </button>
-              . I understand that payment will be collected in cash or card upon hotel pickup.
+              . I understand that payment will be arranged and collected upon hotel pickup, not online.
             </span>
           </label>
         </div>
