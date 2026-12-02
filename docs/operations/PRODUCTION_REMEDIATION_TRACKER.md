@@ -175,3 +175,31 @@ The public header's Book Now button intentionally navigates to /excursions so vi
 
  
 The same retired-wording scan found zero published customer reviews containing those phrases. The two database matches identified above are the only current public catalogue/SEO records found in the reviewed content tables; user-generated review content is not modified.
+
+
+## Current production remediation snapshot — 2 December 2026
+
+This addendum is the current operational snapshot. Earlier dated entries are preserved as historical findings and must not be read as the latest state.
+
+### Verified complete
+- PR #346 merged as `441aee6838f1d43a498cf42ce6bd3faeb0cffe33`; main-branch production browser journey confirmed Hostinger served that exact commit.
+- Main-branch CI, dependency security, production availability, Playwright smoke and the production browser journey for the merged commit passed.
+- Latest expanded production browser journey on PR #347 passed 14 tests, including blog index hydration, three Luxor self-canonicals/robots, sitemap membership, Luxor destination-card navigation and core public route rendering. Four mobile/release-only tests were intentionally skipped.
+- Latest synthetic performance sample: desktop LCP 316 ms / TTFB 136 ms / CLS 0.0096; mobile LCP 1.84 s / TTFB 188 ms / CLS 0.0747. No failed image responses. Monitor repeated runs and field data; do not extrapolate from one run.
+- Hosted migration history contains 189 versions; repository has 189 SQL migration files; latest version is `20261202010000_staff_aal2_enforcement`. CI migration/RLS checks pass.
+
+### Active PRs — not merged
+- [PR #347](https://github.com/sardeeena/Tours-system/pull/347): test-only production route/sitemap audit. The production journey passes, but the remaining local Playwright browser-smoke workflow must finish green before merge.
+- [PR #348](https://github.com/sardeeena/Tours-system/pull/348): fixes the RST-only guest booking lookup validator. Current AWE references were rejected before reaching the secure lookup RPC. TypeScript/build, migration/RLS and production journey checks pass; Playwright smoke remains pending. No booking records or references were rewritten.
+
+### Confirmed blockers / follow-up
+1. Online payments: `pay_online` is accepted by booking creation, but the database initializes payment as pending and there is no payment gateway checkout/session or webhook route. Select a supported merchant gateway and provide its credentials/webhook configuration before claiming Visa/Mastercard/Apple Pay work.
+2. Guest booking lookup: merge PR #348 only after every required check passes, then verify the exact deployed main SHA and test a controlled non-customer lookup with a synthetic AWE reference (no real customer data).
+3. Google canonical: all three Luxor URLs return 200, self-canonical and `index, follow`; their source content is distinct. Search Console sitemap has 95 submitted URLs, last fetched 30 November with zero errors/warnings. Obtain fresh Google URL Inspection evidence for the selected canonical before altering metadata.
+4. Crawler 429: Express limits apply to `/api`, not public HTML. The crawler respects a 10-second delay. Hostinger runtime logs do not expose CDN/WAF decision IDs; get exact response headers/request IDs before changing edge protection.
+5. Booking and review acceptance: full guest checkout, payment, confirmation, email and lookup is not yet end-to-end verified. Guest review form opens and the isolated persistence contract test passes; no artificial production review has been submitted.
+6. Email: Resend domain/sender are verified. Recent events include deliveries, delays, bounces and suppressions; bounced recipient domains must remain suppressed and should not be blindly retried.
+7. Translation: German/French/Dutch/Polish have full-coverage review-draft bundles; none is certified manually reviewed or published. Italian is partial; Arabic/Russian/Spanish only have core UI/home drafts. The production translation table has 20 unreviewed draft rows (10 de, 10 fr), zero published.
+8. Supabase indexes: advisor lists 119 unused-index candidates; 306/513 indexes had zero scans since 3 November, representing about 8 MB of 24 MB total index storage. No index was dropped; use query plans and workload evidence first.
+
+No production schema, booking, review, translation or hosting setting was changed in this continuation. Track remaining work in issues #315, #316 and #317.

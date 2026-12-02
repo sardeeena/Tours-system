@@ -91,3 +91,15 @@ The French tour sub-content array counts match the current production records. P
 ## Dutch review status — 30 November 2026
 
 The Dutch review bundle has been reconciled to the current source catalogue: 28 tours, 5 destinations, 8 categories represented through the UI catalogue, 51 blog posts, 10 static pages, 18 communication templates and 1,202 UI messages (1,097 private messages, 81 core UI messages and 24 category keys). The missing Egyptian pyramids article has been translated in full, the two destinations no longer present in the published source were removed, and the Dutch category labels, descriptions and accessible names were added. The bundle remains an unpublished review draft and still requires fresh source-checksum assembly and the normal publication review.
+
+## Current localization inventory — 2 December 2026
+
+This is a fresh repository/database reconciliation. Older rollout notes are retained as dated history.
+
+- Approved non-English rollout remains German (`de`), French (`fr`), Italian (`it`), Arabic (`ar`), Russian (`ru`), Spanish (`es`), Polish (`pl`) and Dutch (`nl`).
+- Repository contains full-coverage review-draft bundles for German (28 tours, 5 destinations, 8 categories, 51 blog posts, 10 static pages, 18 communication templates and 1,202 UI messages) and French, Dutch and Polish (113 source records each: 28 tours, 51 blogs, 5 destinations, 10 static pages, 18 communication templates and 1,202 UI messages).
+- Italian currently has five partial bundles (tours, destinations, templates, static pages and core UI/home); blog/private-UI coverage is not complete. Arabic, Russian and Spanish currently have only core UI/home drafts.
+- The production `content_translations` table currently contains 20 rows only: 10 German and 10 French tour drafts. All 20 are unreviewed and unpublished; there are zero published translation rows. Repository bundles and production records are therefore not synchronized.
+- Full draft coverage is not the same as completed translation. Human language review, operational fact checking, SEO slug/metadata review, current source-checksum assembly and Super Admin/AAL2 publication are still required. Do not activate a locale merely because its JSON bundle exists.
+- Continue one locale at a time, starting with German as previously agreed. Manually review and correct source-faithful copy; do not use automatic translation generation or publish machine-generated drafts without explicit human review. Preserve all prices, pickup facts, safety rules, age limits, cancellation terms and legal claims exactly.
+- Latest unrelated PR CI runs skipped the translation-bundle checks because no translation files changed. Run the translation validation suite on a translation-focused PR before any import/publication.

@@ -142,3 +142,28 @@ For every release:
 PR #312 is the active draft for root-level blank-page recovery and selected public-route smoke tests. It remains unmerged and undeployed. Its CI must be green on the latest head SHA before it is used as a baseline for subsequent remediation. A green route smoke test does not certify every feature or page interaction.
 
 After that gate, continue in this order: (1) resolve every failing CI/browser test without weakening security or deleting historical information; (2) verify all public routes and lazy-loaded pages; (3) exercise guest booking, booking lookup, cancellation and guest review submission end to end; (4) audit admin RBAC and critical operations; (5) measure mobile/desktop Core Web Vitals and address confirmed bottlenecks; (6) validate canonical, sitemap, robots, hreflang and Google indexing with fresh evidence; (7) complete managed translation review and locale routing; (8) reconcile documentation against current source, migration ledger and production evidence. Record each finding with reproduction steps, fix commit and test evidence. Production DB changes, merge and deployment remain separately authorized actions.
+
+
+## Addendum — 2 December 2026: verified state and remaining gates
+
+The 29 November sequence above is retained as history. The current baseline is main commit `441aee6838f1d43a498cf42ce6bd3faeb0cffe33`, confirmed served by Hostinger in the production browser journey.
+
+### Completed since the previous addendum
+- PR #346 merged; production browser journey for the exact main commit passed.
+- Expanded production audit PR #347 now checks sitemap inclusion, Luxor destination-card navigation and core public routes. Latest production browser journey passed 14 tests; remaining local browser-smoke check is still pending.
+- Booking lookup defect identified and fixed in PR #348: current AWE booking references were rejected by a server-side RST-only regex. The fix reuses the shared validator and preserves historical formats. Build, migration/RLS and production journey checks passed; Playwright smoke is pending.
+- Supabase migration count matches repository file count: 189 / 189, latest `20261202010000_staff_aal2_enforcement`.
+
+### Remaining release gates (in priority order)
+1. Complete all PR #347 and #348 checks. Merge only after all required workflows are green; verify Hostinger serves the exact resulting main SHA.
+2. After PR #348 deploys, run a controlled booking lookup check using a synthetic reference and non-customer verification details. Do not expose or use a real customer's booking reference.
+3. Decide and configure an actual online payment gateway. Current `pay_online` booking path does not create a gateway session or payment webhook; no card/wallet payment can be accepted as proven.
+4. Verify guest booking creation, confirmation, lookup, Resend email delivery and payment status in a controlled environment. Do not create artificial production customer bookings.
+5. Obtain Google URL Inspection for the three Luxor URLs and compare Google's selected canonical. Do not change canonical metadata based only on historical GSC reports.
+6. Obtain the exact CDN/WAF response headers/request ID for crawler 429s. Do not weaken global rate limits or bot protection.
+7. Finish mobile and public-route acceptance, including Exclusive, About, all legal pages, guest review persistence, and responsive navigation.
+8. Review translation bundles one language at a time, starting with German as previously agreed. Full-coverage draft files are not manually approved or published; compare to current checksums and source facts before publication.
+9. Reconcile operational documentation additively; keep historical reports unchanged and label dated observations.
+10. Review Supabase index candidates using query plans and workload statistics. Do not drop zero-scan indexes solely to silence advisors.
+
+Online payments, Google URL Inspection, edge 429 attribution, production booking/review acceptance and translation publication remain blockers to a full production-readiness sign-off.

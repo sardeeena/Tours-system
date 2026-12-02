@@ -234,3 +234,17 @@ Arrange a measured mobile/desktop Lighthouse or CrUX run when valid credits/tool
 ## Pickup mapping sign-off required — 29 November 2026
 
 Review the complete 27-tour register in PICKUP_ZONE_APPROVAL_MATRIX.md. For each tour, confirm the exact pickup zones, hotel/area boundaries, per-person or flat fee, amount/currency and customer-facing promise. Specifically review the 11 system-generated mappings and the newer operator-created mappings; none has an explicit approval record in the current database schema. Confirm whether Valley of the Kings should have pickup disabled or whether its existing luxor-city mapping is intended. Do not treat this checklist or an active mapping as approval; provide explicit sign-off before any migration marks a mapping approved or the booking flow exposes it as approved.
+
+
+## Current owner actions — 2 December 2026
+
+These items supplement the earlier checklist; historical entries remain intact.
+
+- [ ] Allow PR #347 and PR #348 to finish every required check. Neither is merged yet. PR #348 fixes current AWE guest booking lookup while preserving historical formats.
+- [ ] After the lookup fix is merged and deployed, verify it against a synthetic AWE reference only; never use a customer's real booking reference for testing.
+- [ ] Select the online payment provider and supply the merchant credentials/webhook configuration. Current `pay_online` only creates a pending booking; no gateway session or payment webhook is implemented. Until configured, do not advertise card or wallet payments as operational.
+- [ ] Provide a safe isolated test channel for booking checkout/confirmation/email and guest-review persistence; do not create artificial production bookings or reviews.
+- [ ] Obtain Google Search Console URL Inspection for the three Luxor pages to confirm Google's selected canonical.
+- [ ] Capture exact response headers and request IDs for public crawler 429 responses before changing any CDN/WAF protection.
+- [ ] Review German full-coverage draft bundle first, then continue one language at a time. No locale is currently published in `content_translations`; repository drafts still require manual review and source-checksum validation.
+- [ ] Keep the 27-tour pickup approval matrix and explicit operator sign-off as a separate gate; active mappings are not automatically approved.

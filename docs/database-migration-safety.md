@@ -44,3 +44,12 @@ The local database job then applies the complete migration set to a fresh local 
 ## Production remediation addendum — 29 November 2026
 
 The latest read-only parity check recorded 183 local migration versions and 183 remote versions for the Awesome Adventure Tours production project, with no missing or unapplied versions at the time checked. This is a dated observation, not a permanent guarantee. Before any future schema release, repeat the comparison, inspect the full diff, confirm the target project reference and run clean-database migration plus RLS tests. Stop on any remote-only version; never reset, repair or push migrations as a diagnostic shortcut. No production migration was applied in this remediation.
+
+
+## Current migration and index audit — 2 December 2026
+
+- Read-only parity count: 189 SQL migration files in `supabase/migrations` and 189 hosted rows in `supabase_migrations.schema_migrations`. Both report latest version `20261202010000_staff_aal2_enforcement`. Repeat exact version parity and review the complete diff before each release; equal counts alone are not a permanent guarantee.
+- CI migration/RLS tests passed on the current audit PRs. No production schema migration or data mutation was applied during this continuation.
+- `booking_lifecycle_events` has RLS enabled, no policies and grants only to `postgres` and `service_role`, consistent with a server-only event table.
+- Supabase advisor reports 119 unused-index candidates. Since statistics reset on 3 November, 306 of 513 indexes had zero scans; these represented about 8 MB of 24 MB total index storage. Some candidates are primary/unique or low-volume support/security indexes. No index was dropped. Require query plans, workload evidence and a reviewed migration before any removal.
+- Production `content_translations` currently contains 20 draft rows (10 German, 10 French), all unreviewed and unpublished. This is data state, not migration drift.

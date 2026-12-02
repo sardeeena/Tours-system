@@ -556,3 +556,18 @@ See the repository [LICENSE](./LICENSE) file for licensing terms.
 ## Current remediation status — 29 November 2026
 
 The current recovery and public-route smoke-test work is tracked in [PR #312](https://github.com/sardeeena/Tours-system/pull/312). The PR remains a draft and must not be treated as merged or deployed. Its latest commit is undergoing CI, dependency, production-availability and Playwright checks; a green result on an earlier commit does not validate a later commit. The route smoke test covers selected public routes, not every interactive feature. Guest booking/review acceptance, full performance/Core Web Vitals, Google indexing, managed locale publication and admin workflows still require separate evidence. See the [production remediation tracker](./docs/operations/PRODUCTION_REMEDIATION_TRACKER.md) and [owner checklist](./docs/operations/OWNER_ACTION_CHECKLIST.md). Historical claims and counts elsewhere in this README remain historical unless independently reverified.
+
+
+## Current remediation status — 2 December 2026
+
+This dated addendum supersedes the 29 November draft-PR status above; the earlier note is retained as history.
+
+- PR [#346](https://github.com/sardeeena/Tours-system/pull/346) is merged as `441aee6838f1d43a498cf42ce6bd3faeb0cffe33`. The main-branch production browser journey waited for Hostinger to serve that exact commit and passed.
+- PR [#347](https://github.com/sardeeena/Tours-system/pull/347) adds read-only production sitemap, destination navigation and public-route checks. The latest production journey passed 14 tests; 4 mobile duplicate/release-only tests were intentionally skipped. The remaining local browser-smoke workflow is still running, so do not merge until every required check is green.
+- PR [#348](https://github.com/sardeeena/Tours-system/pull/348) fixes a production booking-lookup validation defect: the API accepted only retired `RST-YYYY-...` references although new bookings use `AWE-YYYYMMDD-123456`. It reuses the shared validator and preserves legacy references. TypeScript/build, migration/RLS and production journey checks passed; Playwright smoke is still running. It is not merged or deployed.
+- Latest production browser measurements: desktop LCP 316 ms, TTFB 136 ms, CLS 0.0096; mobile LCP 1.84 s, TTFB 188 ms, CLS 0.0747. No failed image responses. These are individual synthetic runs, not a guarantee of field performance.
+- Search Console reports 95 submitted sitemap URLs, last fetched 30 November with zero errors/warnings. Live canonical/robots checks pass for the three Luxor URLs; Google's current selected canonical still needs URL Inspection.
+- Supabase has 189 migration versions; the repository has 189 migration files. Latest version is `20261202010000_staff_aal2_enforcement`. Migration/RLS checks pass. No production schema/data changes were made in this continuation.
+- Online card/wallet payments are not yet integrated: `pay_online` only creates a pending booking; no gateway checkout session or payment webhook exists. Visa/Mastercard/Apple Pay must not be described as operational until a gateway is selected and configured.
+- German, French, Dutch and Polish have full-coverage review-draft bundles in the repository; these are not approved or published. Italian is partial; Arabic, Russian and Spanish currently have core UI/home drafts only. Production `content_translations` has 20 draft rows (10 German, 10 French), all unreviewed, and zero published rows.
+- Open production audit issues: [#315](https://github.com/sardeeena/Tours-system/issues/315), [#316](https://github.com/sardeeena/Tours-system/issues/316), [#317](https://github.com/sardeeena/Tours-system/issues/317). Do not claim full production readiness until their blockers are closed.
