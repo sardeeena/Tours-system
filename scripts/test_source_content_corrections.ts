@@ -10,8 +10,9 @@ const robotsRouteIndex = server.indexOf("app.get('/robots.txt'");
 const staticMiddlewareIndex = server.indexOf('express.static(distPath');
 assert.ok(robotsRouteIndex >= 0 && robotsRouteIndex < staticMiddlewareIndex,
   'The release-marker route must run before static middleware can serve a stale robots.txt');
-assert.ok(server.includes("path.resolve(process.cwd(), 'dist', 'robots.txt')") && server.includes("fs.readFileSync(releaseRobotsPath, 'utf8')"),
-  'The release-marker route must serve the exact robots.txt generated in dist');
+assert.ok(server.includes("import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease'") &&
+  server.includes("res.type('text/plain').send(HOSTINGER_ROBOTS_CONTENT)"),
+  'The release-marker route must serve the build-embedded robots policy without depending on Hostinger runtime paths');
 assert.ok(server.indexOf("app.get('/robots.txt'") < server.indexOf("if (process.env.NODE_ENV !== 'production')"),
   'The release-marker route must be registered before the runtime-mode split');
 assert.ok(server.includes("res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')"),

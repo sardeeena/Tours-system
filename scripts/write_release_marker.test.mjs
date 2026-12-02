@@ -23,28 +23,34 @@ test('returns unknown instead of reusing a stale marker when no commit can be re
   assert.equal(resolveReleaseCommit({}, () => { throw new Error('no git checkout'); }), 'unknown');
 });
 
-test('writes the exact build commit into dist robots.txt and preserves other crawler rules', async (t) => {
+test('writes the exact build commit into dist robots.txt and embeds the complete policy in the server module', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'release-marker-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const robotsPath = path.join(dir, 'robots.txt');
+  const releaseModulePath = path.join(dir, 'hostingerRelease.ts');
   await writeFile(robotsPath, '# Hostinger-Release-Marker: BUILD_COMMIT\nUser-agent: *\nAllow: /\n', 'utf8');
 
-  const commit = await writeReleaseMarker({ robotsPath, env: { GITHUB_SHA: SHA } });
+  const commit = await writeReleaseMarker({ robotsPath, releaseModulePath, env: { GITHUB_SHA: SHA } });
   const result = await readFile(robotsPath, 'utf8');
+  const moduleContent = await readFile(releaseModulePath, 'utf8');
 
   assert.equal(commit, SHA);
   assert.match(result, new RegExp('^# Hostinger-Release-Marker: ' + SHA + '$', 'm'));
   assert.match(result, /User-agent: \*/);
   assert.match(result, /Allow: \//);
+  assert.match(moduleContent, new RegExp('HOSTINGER_RELEASE_COMMIT = "' + SHA + '"'));
+  assert.match(moduleContent, /HOSTINGER_ROBOTS_CONTENT = /);
+  assert.ok(moduleContent.includes(JSON.stringify(result)), 'Generated server module embeds the complete marker-bearing robots policy');
 });
 
 test('fails closed if the built robots.txt has no release-marker placeholder', async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), 'release-marker-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const robotsPath = path.join(dir, 'robots.txt');
+  const releaseModulePath = path.join(dir, 'hostingerRelease.ts');
   await writeFile(robotsPath, 'User-agent: *\nAllow: /\n', 'utf8');
   await assert.rejects(
-    () => writeReleaseMarker({ robotsPath, env: { GITHUB_SHA: SHA } }),
+    () => writeReleaseMarker({ robotsPath, releaseModulePath, env: { GITHUB_SHA: SHA } }),
     /missing its Hostinger release-marker placeholder/,
   );
 });

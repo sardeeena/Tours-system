@@ -8,6 +8,7 @@ import { validateTranslationBatchResponse } from './src/server/translationBatchR
 import { rateLimitNetworkKey } from './src/server/rateLimitNetwork';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import path from 'path';
+import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease';
 import fs from 'fs';
 import dotenv from 'dotenv';
 import { CONCIERGE_SYSTEM_PROMPT } from './src/data/chatKnowledge';
@@ -6459,13 +6460,14 @@ async function startServer() {
   // the production build even if NODE_ENV is missing or misconfigured. Prefer
   // dist/robots.txt whenever the build exists; otherwise let Vite serve the
   // source public/robots.txt during local development.
-  const releaseRobotsPath = path.resolve(process.cwd(), 'dist', 'robots.txt');
   app.get('/robots.txt', (_req: Request, res: Response, next: NextFunction) => {
-    if (!fs.existsSync(releaseRobotsPath)) return next();
+    // The build embeds the exact marker-bearing crawler policy into server.js.
+    // This avoids relying on Hostinger's runtime working directory or static-file mount.
+    if (!HOSTINGER_ROBOTS_CONTENT) return next();
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('CDN-Cache-Control', 'no-store');
     res.setHeader('Surrogate-Control', 'no-store');
-    return res.type('text/plain').send(fs.readFileSync(releaseRobotsPath, 'utf8'));
+    return res.type('text/plain').send(HOSTINGER_ROBOTS_CONTENT);
   });
 
   if (process.env.NODE_ENV !== 'production') {
