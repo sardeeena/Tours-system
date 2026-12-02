@@ -1,6 +1,6 @@
 # 📊 Production Readiness Audit & Deployment Assessment Report
 
-**Platform:** Red Sea Excursions & Voyages  
+**Platform:** Awesome Adventure Tours  
 **Audit Date:** October 2026  
 **Auditor:** Senior Software & Security Engineer  
 **Version:** 2.4.0-production-audit  
@@ -8,6 +8,8 @@
 **Full-Stack Engine:** React 19 / Vite 8 / Express 4 / TypeScript 7  
 
 ---
+
+> **Historical snapshot:** This report is dated October 2026 and preserves the audit findings from that period. Some implementation and business details below are no longer current. For the current production state, use [the 2 December 2026 production verification report](./2026-12-02-production-verification.md). Historical content is retained rather than silently rewritten.
 
 ## Executive Summary
 
@@ -20,7 +22,7 @@ The application is built on a resilient two-tier architecture: **direct live Sup
 ## 1. Completed Features
 
 ### 🏖️ Public Guest Discovery & Reservation Architecture
-- **Cinematic Discovery**: Rotating dynamic hero showcase across 5 marine categories with real-time condition badges.
+- **Homepage hero (historical correction)**: This October audit described a rotating five-category showcase. The current production homepage uses one responsive hero image, server-rendered in the initial HTML.
 - **Tour Catalog & Filters**: Parametric filtering by coastal destination (Hurghada, El Gouna, Makadi Bay, Sahl Hasheesh, Safaga/Soma Bay), category, guest count, price, duration, and departure date.
 - **Tour Detail Pages**: Minute-by-minute itineraries, inclusions, exclusions, what to bring, regulations, verified guest reviews, and dynamic pickup surcharges.
 - **End-to-End Booking Lifecycle**:
