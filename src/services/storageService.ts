@@ -445,7 +445,7 @@ export async function listStorageMedia(folder: string = 'tours'): Promise<Storag
       altText: '',
       tourId: null,
       createdAt: file.created_at || new Date().toISOString(),
-      metadata: file.metadata,
+      metadata: file.metadata || undefined,
     });
   }
 
