@@ -298,3 +298,20 @@ test('measures real production Core Web Vitals and image transfer sizes', async 
   }
 });
 
+
+test('deployed guest booking lookup accepts current AWE references before secure verification', async ({ page }) => {
+  test.skip(process.env.GITHUB_EVENT_NAME === 'pull_request', 'Run only after the lookup fix is deployed on main');
+
+  const response = await page.request.post('https://awesomeadventure.tours/api/bookings/lookup', {
+    data: {
+      reference: 'AWE-20261202-999999',
+      contactVerification: 'lookup-smoke-no-record@example.invalid',
+    },
+    timeout: 20_000,
+  });
+  expect(response.status()).toBe(404);
+  const payload = await response.json();
+  expect(payload.success).toBe(false);
+  expect(payload.found).toBe(false);
+  expect(payload.error).not.toMatch(/invalid booking reference format/i);
+});
