@@ -44,7 +44,11 @@ export async function writeReleaseMarker({
   // Hostinger may publish the public source directory as well as Vite's dist
   // output. Stamp both copies so neither static publishing path can expose the
   // literal BUILD_COMMIT placeholder or a stale marker.
-  await Promise.all([\n    mkdir(path.dirname(robotsPath), { recursive: true }),\n    mkdir(path.dirname(sourceRobotsPath), { recursive: true }),\n  ]);\n  const nextBuiltRobots = builtRobots.replace(MARKER_PATTERN, '# Hostinger-Release-Marker: ' + commit);
+  await Promise.all([
+    mkdir(path.dirname(robotsPath), { recursive: true }),
+    mkdir(path.dirname(sourceRobotsPath), { recursive: true }),
+  ]);
+  const nextBuiltRobots = builtRobots.replace(MARKER_PATTERN, '# Hostinger-Release-Marker: ' + commit);
   const nextSourceRobots = sourceRobots.replace(MARKER_PATTERN, '# Hostinger-Release-Marker: ' + commit);
   await Promise.all([
     writeFile(robotsPath, nextBuiltRobots, 'utf8'),
