@@ -54,6 +54,16 @@
 
 ---
 
+## Current verified production release — 2 December 2026
+
+- **Production commit:** `64812a3f1c48b887b34156a863cdd4ee2164764f` (PRs [#343](https://github.com/sardeeena/Tours-system/pull/343) and [#344](https://github.com/sardeeena/Tours-system/pull/344), both merged after required checks passed).
+- Hostinger deployment completed; the exact release marker is live in `/robots.txt`. Production availability, legal/SEO discovery endpoints, application liveness and database readiness passed.
+- The single responsive homepage hero is now in the initial server HTML. Live mobile LCP improved from 3.86 s to **1.824 s**; desktop LCP measured **1.256 s**. Mobile CLS measured 0.0747 (within the 0.1 threshold).
+- Live Luxor booking navigation and booking-page selection passed in desktop/mobile browser tests. No live booking or guest review was submitted; no production records were created by the tests.
+- Clean migration/RLS CI and guest-review persistence integration passed. The production migration ledger and repository both contain 189 versions through `20261202010000`.
+- No open PRs were found after these merges. Tracking issues #315–#317 remain open for the full SEO crawl report, fresh Google URL Inspection and any remaining owner-controlled actions.
+- Full evidence: [2 December production verification report](./reports/audits/2026-12-02-production-verification.md).
+
 ## 🆕 Recent Updates & Enhancements
 
 ### 🔐 1. Super-admin authentication hardening
