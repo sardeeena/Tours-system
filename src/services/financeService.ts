@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError } from './supabaseClient';
-import { Json } from '../types/database';
+import { Json, Tables } from '../types/database';
 import {
   FinancePayment,
   FinancePaymentMethod,
@@ -26,6 +26,33 @@ const nullableRpcNumber = (value: number | null | undefined): number => value as
 
 function toDatabaseJson(value: unknown): NonNullable<Json> {
   return JSON.parse(JSON.stringify(value)) as NonNullable<Json>;
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isPaymentTransaction(value: unknown): value is Tables<'payment_transactions'> {
+  return isPlainRecord(value)
+    && typeof value.id === 'string'
+    && typeof value.booking_id === 'string'
+    && typeof value.amount === 'number'
+    && typeof value.currency === 'string'
+    && typeof value.payment_method === 'string'
+    && typeof value.status === 'string'
+    && typeof value.payment_date === 'string'
+    && typeof value.created_at === 'string';
+}
+
+function isRefundRecord(value: unknown): value is Tables<'refund_records'> {
+  return isPlainRecord(value)
+    && typeof value.id === 'string'
+    && typeof value.booking_id === 'string'
+    && typeof value.amount === 'number'
+    && typeof value.requested_amount === 'number'
+    && typeof value.currency === 'string'
+    && typeof value.status === 'string'
+    && typeof value.created_at === 'string';
 }
 
 const LOCAL_PAYMENTS_KEY = 'rse_fin_payments';
@@ -169,7 +196,7 @@ function requireFinanceBackend(): boolean {
   throw new Error('Finance services are not configured. Financial records are unavailable until the production Supabase connection is configured.');
 }
 
-function mapDbPayment(row: any): FinancePayment {
+function mapDbPayment(row: Tables<'payment_transactions'>): FinancePayment {
   return {
     id: row.id,
     bookingId: row.booking_id,
@@ -197,7 +224,7 @@ function isSettledPayment(payment: FinancePayment): boolean {
   return ['paid', 'partially paid', 'partially_paid'].includes(String(payment.paymentStatus).toLowerCase());
 }
 
-function mapDbRefund(row: any): FinanceRefund {
+function mapDbRefund(row: Tables<'refund_records'>): FinanceRefund {
   const methodMap: Record<string, FinanceRefund['refundMethod']> = {
     'Credit Card': 'Card Reversal',
     Cash: 'Cash Return',
@@ -251,7 +278,7 @@ export async function listPaymentProviders(): Promise<PaymentProvider[]> {
 
   if (error) throw new Error(formatSupabaseError(error));
 
-  const providers: PaymentProvider[] = (data || []).map((row: any) => ({
+  const providers: PaymentProvider[] = (data || []).map((row) => ({
     id: row.id,
     name: row.name,
     providerType: row.provider_type,
@@ -392,8 +419,8 @@ export async function recordPayment(paymentData: {
   });
 
   if (error) throw new Error(formatSupabaseError(error));
-  const result = data as any;
-  if (!result?.success || !result?.payment?.id) {
+  const result = isPlainRecord(data) ? data : null;
+  if (!result || result.success !== true || !isPaymentTransaction(result.payment)) {
     throw new Error('The database did not confirm that the payment was recorded.');
   }
 
@@ -441,7 +468,7 @@ export async function listInvoices(filter?: {
 
     if (error) throw new Error(formatSupabaseError(error));
 
-    const bookingIds = Array.from(new Set((data || []).map((row: any) => row.booking_id).filter(Boolean)));
+    const bookingIds = Array.from(new Set((data || []).map((row) => row.booking_id).filter((id): id is string => typeof id === 'string' && id.length > 0)));
     const bookingDetails = new Map<string, {
       adults: number;
       children: number;
@@ -459,7 +486,7 @@ export async function listInvoices(filter?: {
         .in('id', bookingIds);
 
       if (bookingError) throw new Error(formatSupabaseError(bookingError));
-      (bookingRows || []).forEach((booking: any) => {
+      (bookingRows || []).forEach((booking) => {
         bookingDetails.set(booking.id, {
           adults: Number(booking.adult_count || 0),
           children: Number(booking.child_count || 0),
@@ -470,18 +497,18 @@ export async function listInvoices(filter?: {
         });
       });
 
-      const tourIds = Array.from(new Set((bookingRows || []).map((booking: any) => booking.tour_id).filter(Boolean)));
+      const tourIds = Array.from(new Set((bookingRows || []).map((booking) => booking.tour_id).filter((id): id is string => typeof id === 'string' && id.length > 0)));
       if (tourIds.length > 0) {
         const { data: tours, error: toursError } = await supabase
           .from('tours')
           .select('id,title')
           .in('id', tourIds);
         if (toursError) throw new Error(formatSupabaseError(toursError));
-        (tours || []).forEach((tour: any) => tourTitles.set(tour.id, tour.title || ''));
+        (tours || []).forEach((tour) => tourTitles.set(tour.id, tour.title || ''));
       }
     }
 
-    invoices = (data || []).map((row: any) => ({
+    invoices = (data || []).map((row) => ({
       id: row.id,
       invoiceNumber: row.invoice_number,
       bookingId: row.booking_id,
@@ -547,7 +574,7 @@ export async function generateInvoiceForBooking(bookingReference: string): Promi
       invoiceNumber: `INV-DEV-${Date.now().toString(36).toUpperCase()}`,
       bookingId: booking.bookingId || booking.bookingReference,
       bookingReference,
-      customerId: (booking as any).customerId || null,
+      customerId: booking.customerId || null,
       issueDate: new Date().toISOString().slice(0, 10),
       dueDate: booking.date ? booking.date.split('T')[0] : new Date().toISOString().slice(0, 10),
       customer: {
@@ -779,7 +806,7 @@ export async function issueInvoice(invoiceId: string): Promise<FinanceInvoice> {
   const { data: updated, error: updateError } = await supabase
     .from('invoices')
     .update({
-      company_details: companyDetails as any,
+      company_details: toDatabaseJson(companyDetails),
       status: nextStatus,
       issue_date: issueDate,
       notes: null,
@@ -924,8 +951,8 @@ export async function requestRefund(refundData: {
   });
 
   if (error) return { success: false, error: formatSupabaseError(error) };
-  const result = data as any;
-  if (!result?.success || !result?.refund?.id) {
+  const result = isPlainRecord(data) ? data : null;
+  if (!result || result.success !== true || !isRefundRecord(result.refund)) {
     return { success: false, error: 'The database did not confirm the refund request.' };
   }
   const savedRefund = mapDbRefund(result.refund);
@@ -981,8 +1008,8 @@ export async function approveRefund(
     p_transaction_reference: nullableRpcText(null),
   });
   if (error) return { success: false, error: formatSupabaseError(error) };
-  const result = data as any;
-  if (!result?.success || !result?.refund?.id) {
+  const result = isPlainRecord(data) ? data : null;
+  if (!result || result.success !== true || !isRefundRecord(result.refund)) {
     return { success: false, error: 'The database did not confirm refund approval.' };
   }
   return { success: true, refund: mapDbRefund(result.refund) };
@@ -1029,8 +1056,8 @@ export async function processRefund(
     p_transaction_reference: txRef,
   });
   if (error) return { success: false, error: formatSupabaseError(error) };
-  const result = data as any;
-  if (!result?.success || !result?.refund?.id) {
+  const result = isPlainRecord(data) ? data : null;
+  if (!result || result.success !== true || !isRefundRecord(result.refund)) {
     return { success: false, error: 'The database did not confirm refund disbursement.' };
   }
   return { success: true, refund: mapDbRefund(result.refund) };
