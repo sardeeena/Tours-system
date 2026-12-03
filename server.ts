@@ -37,6 +37,7 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function nullableRpcText(value: string | null | undefined): string { return value as string; }
+function nullableRpcNumber(value: number | null | undefined): number { return value as number; }
 
 function toDatabaseJson(value: unknown): Json {
   return JSON.parse(JSON.stringify(value)) as Json;
