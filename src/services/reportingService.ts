@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabaseClient';
+import { Json } from '../types/database';
 import {
   ReportDateRangeType,
   DateRangeInterval,
@@ -30,6 +31,10 @@ import { listInquiries } from './inquiryService';
 import { listLeads } from './crmService';
 import { getPublishedTours } from './tourService';
 import { serializeSpreadsheetRows } from '../utils/spreadsheetExport';
+
+function toDatabaseJson(value: unknown): Json {
+  return JSON.parse(JSON.stringify(value)) as Json;
+}
 
 /**
  * Calculates normalized date interval boundaries based on range enum
@@ -1070,7 +1075,7 @@ export async function runReportBuilder(filters: ReportBuilderFilters): Promise<R
 
   if (isSupabaseConfigured()) {
     const { data, error } = await supabase.rpc('query_custom_bi_report', {
-      p_filters: filters,
+      p_filters: toDatabaseJson(filters),
     });
     if (error) throw new Error(`The report query failed: ${error.message}`);
     if (data === null || data === undefined) return [];
