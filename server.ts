@@ -1815,13 +1815,25 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
         tour: rawBooking.tour,
         pickup: rawBooking.pickup,
         pricing: rawBooking.pricing,
-        customer: {
-          firstName: rawBooking.customer?.firstName,
-          lastName: rawBooking.customer?.lastName,
-          emailMasked: rawBooking.customer?.emailMasked,
-          phoneMasked: rawBooking.customer?.phoneMasked,
-          country: rawBooking.customer?.country,
-        },
+        customer: (() => {
+
+          const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
+
+          return {
+
+            firstName: customer.firstName,
+
+            lastName: customer.lastName,
+
+            emailMasked: customer.emailMasked,
+
+            phoneMasked: customer.phoneMasked,
+
+            country: customer.country,
+
+          };
+
+        )(),
         extras: rawBooking.extras,
         specialRequests: rawBooking.specialRequests,
       },
@@ -4569,13 +4581,25 @@ app.all('/api/db/query', rateLimit(60, 60_000), async (req: AuthenticatedRequest
             tour: rawBooking.tour,
             pickup: rawBooking.pickup,
             pricing: rawBooking.pricing,
-            customer: {
-              firstName: rawBooking.customer?.firstName,
-              lastName: rawBooking.customer?.lastName,
-              emailMasked: rawBooking.customer?.emailMasked,
-              phoneMasked: rawBooking.customer?.phoneMasked,
-              country: rawBooking.customer?.country,
-            },
+            customer: (() => {
+
+              const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
+
+              return {
+
+                firstName: customer.firstName,
+
+                lastName: customer.lastName,
+
+                emailMasked: customer.emailMasked,
+
+                phoneMasked: customer.phoneMasked,
+
+                country: customer.country,
+
+              };
+
+            )(),
             extras: rawBooking.extras,
             specialRequests: rawBooking.specialRequests,
           },
@@ -5790,8 +5814,8 @@ async function loadAwesomeAdventureToursPages(): Promise<PublicCmsPage[]> {
         title: textValue(page.title, fallback.title),
         heroHeadline: textValue(page.heroHeadline, textValue(page.hero_headline, fallback.heroHeadline)),
         heroSubtitle: textValue(page.heroSubtitle, textValue(page.hero_subtitle, fallback.heroSubtitle)),
-        seoTitle: textValue(page.seoTitle, textValue(page.seo_title, fallback.seoTitle)),
-        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription)),
+        seoTitle: textValue(page.seoTitle, textValue(page.seo_title, fallback.seoTitle || fallback.title)),
+        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription || fallback.title)),
         seoIndexable: typeof page.seoIndexable === 'boolean'
           ? page.seoIndexable
           : typeof page.seo_indexable === 'boolean' ? page.seo_indexable : fallback.seoIndexable,
