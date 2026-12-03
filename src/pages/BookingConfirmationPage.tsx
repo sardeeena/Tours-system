@@ -217,7 +217,7 @@ export const BookingConfirmationPage: React.FC<BookingConfirmationPageProps> = (
             <div className="p-3.5 bg-stone-50 border border-stone-200 rounded space-y-1">
               <span className="text-[10px] uppercase font-bold text-stone-400 block">Payment Terms</span>
               <span className="font-bold text-stone-900 text-sm">
-                {booking.paymentMethod === 'pay_online' ? 'Paid Online' : 'Pay on Hotel Pickup'}
+                Pay on Hotel Pickup
               </span>
               <span className="text-[11px] text-stone-500 block">
                 Amount payable: <strong className="text-emerald-700">{booking.pricing.formattedTotal}</strong>
