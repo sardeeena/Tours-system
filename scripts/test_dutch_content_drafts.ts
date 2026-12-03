@@ -25,8 +25,8 @@ assert.equal(records.length, 113);
 assert.deepEqual(nl.coverage, {
   tour: 28, blog_post: 51, destination: 5, static_page: 10,
   communication_template: 18, ui_catalog: 1,
-  public_ui_messages: 105, private_ui_messages: 1096,
-  ui_catalog_messages: 1201, source_records: 113,
+  public_ui_messages: 105, private_ui_messages: 1091,
+  ui_catalog_messages: 1196, source_records: 113,
 });
 
 const sourceKeys = new Set(refRecords.map(key));
