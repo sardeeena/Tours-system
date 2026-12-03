@@ -14,7 +14,7 @@ export interface BookingDraftState {
   roomNumber: string;
   selectedExtraIds: string[];
   customer: CustomerInfo;
-  paymentMethod: 'pay_at_pickup' | 'pay_online';
+  paymentMethod: 'pay_at_pickup';
   termsAccepted: boolean;
   idempotencyKey: string;
   couponCode: string;
