@@ -3367,7 +3367,7 @@ async function getTranslationSource(entityType: string, entityKey: string): Prom
     if (serverSupabase) {
       const raw = await getCachedSiteSetting(serverSupabase, 'pages_content');
       const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
-      const page = pages.find((item: any) => (item?.slug === entityKey || item?.id === entityKey) && item?.published !== false && item?.status !== 'draft' && item?.status !== 'unpublished');
+      const page = pages.find((item) => (item.slug === entityKey || item.id === entityKey) && item.published !== false && item.status !== 'draft' && item.status !== 'unpublished');
       if (page) return page;
     }
     return INITIAL_STATIC_PAGES.find((page) => page.slug === entityKey || page.id === entityKey) || null;
@@ -6299,7 +6299,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     }
   } else {
     const pages = await loadAwesomeAdventureToursPages();
-    const page = pages.find((item: any) => item && item.slug === path.slice(1));
+    const page = pages.find((item) => item.slug === path.slice(1));
     if (page) {
       pageKind = 'static';
       seoIdentifier = String(page.slug);
