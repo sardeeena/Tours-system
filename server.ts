@@ -2900,11 +2900,14 @@ function safeVisitorMetadata(value: any) {
   const screen = typeof source.screen_bucket === 'string' && /^(small|medium|large|xlarge)$/.test(source.screen_bucket) ? source.screen_bucket : null;
   const localeCandidate = safeShortText(source.locale, 35);
   const locale = localeCandidate && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeCandidate) ? localeCandidate : null;
-  const languagePreferences: string[] = Array.isArray(source.language_preferences)
-    ? Array.from(new Set(source.language_preferences.slice(0, 8).filter((item: unknown): item is string =>
-        typeof item === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(item)
-      ))).slice(0, 8)
-    : [];
+  const languagePreferences: string[] = [];
+  const rawLanguagePreferences: unknown[] = Array.isArray(source.language_preferences) ? source.language_preferences : [];
+  for (const item of rawLanguagePreferences) {
+    if (typeof item === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(item) && !languagePreferences.includes(item)) {
+      languagePreferences.push(item);
+      if (languagePreferences.length === 8) break;
+    }
+  }
   const platformFamily = ['Windows','macOS','Linux','Android','iOS','ChromeOS','Other'].includes(source.platform_family) ? source.platform_family : null;
   const viewportBucket = ['compact','standard','wide'].includes(source.viewport_bucket) ? source.viewport_bucket : null;
   const safeCampaignValue = (input: unknown, max: number) => {
@@ -3040,12 +3043,12 @@ app.post('/api/visitor/events', rateLimit(90, 60_000), async (req: Authenticated
     const duration = Number(req.body?.duration_ms);
     const { data, error } = await serverSupabase.rpc('record_visitor_event', {
       p_session_id: sessionId,
-      ...(req.user?.id ? { p_user_id: req.user.id } : {}),
+      p_user_id: nullableRpcText(req.user?.id ?? null),
       p_event_name: eventName,
       p_page_path: pagePath,
-      ...(safeShortText(req.body?.page_title, 160) ? { p_page_title: safeShortText(req.body?.page_title, 160)! } : {}),
-      ...(Number.isFinite(duration) ? { p_duration_ms: Math.max(0, Math.min(86_400_000, Math.round(duration))) } : {}),
-      p_event_data: safeVisitorEventData(req.body?.event_data),
+      p_page_title: nullableRpcText(safeShortText(req.body?.page_title, 160)),
+      p_duration_ms: nullableRpcNumber(Number.isFinite(duration) ? Math.max(0, Math.min(86_400_000, Math.round(duration))) : null),
+      p_event_data: toDatabaseJson(safeVisitorEventData(req.body?.event_data)),
     });
     if (error) throw error;
     if (data !== true) return res.status(204).end();
@@ -3657,7 +3660,15 @@ async function getBulkTranslationCandidates(): Promise<Array<{ entity_type: stri
   out.push({entity_type:'static_page',entity_key:'home'});
   const raw = results[3].data?.value;
   const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
-  for (const page of pages) if (page?.slug && page.published !== false && page.status !== 'draft' && page.status !== 'unpublished') out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
+  for (const candidate of pages) {
+    if (!isPlainRecord(candidate)) continue;
+    const slug = typeof candidate.slug === 'string' ? candidate.slug : null;
+    const pageId = typeof candidate.id === 'string' ? candidate.id : null;
+    const status = typeof candidate.status === 'string' ? candidate.status : null;
+    if (slug && candidate.published !== false && status !== 'draft' && status !== 'unpublished') {
+      out.push({ entity_type: 'static_page', entity_key: pageId || slug });
+    }
+  }
   for (const page of INITIAL_STATIC_PAGES) if (!out.some(x=>x.entity_type==='static_page' && x.entity_key===String(page.id || page.slug))) out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
   out.push({entity_type:'ui_catalog',entity_key:'site-ui'});
   return out;
