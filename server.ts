@@ -1082,7 +1082,6 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
       const fallbackRecipient = recipient || 'unknown-recipient';
       const externalMessage: TablesInsert<'communication_messages'> = {
           channel: 'Email',
-          channel: 'Email',
           customer_name: fallbackRecipient,
           recipient_address: fallbackRecipient,
           subject: typeof data.subject === 'string' ? data.subject.slice(0, 500) : 'External email',
@@ -4167,7 +4166,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       const { data: roleResult, error: roleError } = await callerSupabase.rpc('admin_assign_user_roles', {
         p_user_id: targetId, p_role_slugs: restoreRoles,
       });
-      if (roleError || !roleResult?.success) {
+      if (roleError || !isPlainRecord(roleResult) || roleResult.success !== true) {
         return res.status(502).json({ success: false, error: 'Could not restore the account role assignments. The account remains suspended.' });
       }
       const nextMetadata = { ...(target.user.app_metadata || {}) };
