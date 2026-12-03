@@ -87,8 +87,8 @@ assert.match(llms, /seoExclusions\.entityIds\.has\('destination:'/,'llms.txt exc
 assert.match(llms, /seoExclusions\.pageSlugs\.has\(slug\)/,'llms.txt excludes noindex blog pages');
 
 assert.match(server, /staticPageBySlug = new Map<[\s\S]*?INITIAL_STATIC_PAGES\.map/, 'Partial CMS pages inherit reviewed static-page defaults');
-assert.match(server, /seoDescription: page\.seoDescription \|\| page\.seo_description \|\| fallback\.seoDescription/, 'CMS pages inherit reviewed SEO descriptions when metadata is missing');
-assert.match(server, /seoTitle: page\.seoTitle \|\| page\.seo_title \|\| fallback\.seoTitle/, 'CMS pages inherit reviewed SEO titles when metadata is missing');
+assert.match(server, /seoDescription: textValue\(page\.seoDescription, textValue\(page\.seo_description, fallback\.seoDescription \|\| ''\)\)/, 'CMS pages inherit reviewed SEO descriptions when metadata is missing without substituting the page title');
+assert.match(server, /seoTitle: textValue\(page\.seoTitle, textValue\(page\.seo_title, fallback\.seoTitle \|\| fallback\.title\)\)/, 'CMS pages inherit reviewed SEO titles when metadata is missing');
 assert.match(robots, /User-agent: OAI-SearchBot\s+Allow: \//, 'OpenAI search crawler is explicitly allowed');
 assert.match(robots, /User-agent: Claude-SearchBot\s+Allow: \//, 'Anthropic search crawler is explicitly allowed');
 assert.match(robots, /User-agent: PerplexityBot\s+Allow: \//, 'Perplexity search crawler is explicitly allowed');
