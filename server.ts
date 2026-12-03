@@ -3288,7 +3288,9 @@ const TRANSLATION_ENTITY_TYPES = new Set([
   'tour_faq','destination','blog_post','static_page','communication_template','ui_catalog',
 ]);
 
-const TRANSLATION_SOURCE_TABLES: Record<string, string> = {
+type TranslationSourceTable = 'tours' | 'tour_itinerary' | 'tour_highlights' | 'tour_inclusions' | 'tour_exclusions' | 'tour_faqs' | 'destinations' | 'blog_posts' | 'communication_templates';
+
+const TRANSLATION_SOURCE_TABLES: Record<string, TranslationSourceTable> = {
   tour: 'tours',
   tour_itinerary: 'tour_itinerary',
   tour_highlight: 'tour_highlights',
@@ -3308,6 +3310,48 @@ function stableTranslationJson(value: any): string {
   return JSON.stringify(value);
 }
 
+async function getTranslationSourceRow(table: TranslationSourceTable, entityKey: string) {
+  switch (table) {
+    case 'tours': {
+      const result = await serverSupabase!.from('tours').select('*').eq('id', entityKey).eq('status', 'published').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'destinations': {
+      const result = await serverSupabase!.from('destinations').select('*').eq('id', entityKey).eq('status', 'published').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'blog_posts': {
+      const result = await serverSupabase!.from('blog_posts').select('*').eq('id', entityKey)
+        .in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString()).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'communication_templates': {
+      const result = await serverSupabase!.from('communication_templates').select('*').eq('id', entityKey).eq('locale', 'en').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_itinerary': {
+      const result = await serverSupabase!.from('tour_itinerary').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_highlights': {
+      const result = await serverSupabase!.from('tour_highlights').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_inclusions': {
+      const result = await serverSupabase!.from('tour_inclusions').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_exclusions': {
+      const result = await serverSupabase!.from('tour_exclusions').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_faqs': {
+      const result = await serverSupabase!.from('tour_faqs').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+  }
+}
+
 async function getTranslationSource(entityType: string, entityKey: string): Promise<any | null> {
   if (entityType === 'ui_catalog') return entityKey === 'site-ui' ? { id: 'site-ui', slug: 'site-ui', title: 'Interface messages', content: ENGLISH_UI_CATALOG } : null;
   if (!serverSupabase) return null;
@@ -3323,35 +3367,35 @@ async function getTranslationSource(entityType: string, entityKey: string): Prom
   }
   const table = TRANSLATION_SOURCE_TABLES[entityType];
   if (!table) return null;
-  let query = serverSupabase.from(table).select('*');
-  if (entityType === 'communication_template') query = query.eq('locale', 'en');
-  if (entityType === 'blog_post') query = query.in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString());
-  else if (entityType === 'tour' || entityType === 'destination') query = query.eq('status', 'published');
-  const { data, error } = await query.eq('id', entityKey).maybeSingle();
+  const { data, error } = await getTranslationSourceRow(table, entityKey);
   if (error) throw error;
   if (!data) return null;
-  if (entityType.startsWith('tour_') && data.tour_id) {
+  if (entityType.startsWith('tour_') && typeof data.tour_id === 'string') {
     const { data: parentTour, error: parentError } = await serverSupabase.from('tours').select('id').eq('id', data.tour_id).eq('status', 'published').maybeSingle();
     if (parentError) throw parentError;
     if (!parentTour) return null;
   }
   if (entityType === 'tour') {
-    const relatedTables = [
-      ['tour_itinerary', 'itinerary'],
-      ['tour_highlights', 'highlights'],
-      ['tour_inclusions', 'included'],
-      ['tour_exclusions', 'excluded'],
-      ['tour_faqs', 'faqs'],
-    ] as const;
-    const related = await Promise.all(relatedTables.map(async ([table, key]) => {
-      const result = await serverSupabase!.from(table).select('*').eq('tour_id', entityKey);
+    const [itineraryResult, highlightsResult, inclusionsResult, exclusionsResult, faqsResult] = await Promise.all([
+      serverSupabase.from('tour_itinerary').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_highlights').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_inclusions').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_exclusions').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_faqs').select('*').eq('tour_id', entityKey),
+    ]);
+    for (const result of [itineraryResult, highlightsResult, inclusionsResult, exclusionsResult, faqsResult]) {
       if (result.error) throw result.error;
-      const rows = (result.data || []).slice().sort((a: any, b: any) =>
-        Number(a.sort_order || 0) - Number(b.sort_order || 0) || String(a.id || '').localeCompare(String(b.id || ''))
-      );
-      return [key, rows] as const;
-    }));
-    return { ...data, ...Object.fromEntries(related) };
+    }
+    const sortRows = <T extends { sort_order: number; id: string }>(rows: T[]) =>
+      [...rows].sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id));
+    return {
+      ...data,
+      itinerary: sortRows(itineraryResult.data || []),
+      highlights: sortRows(highlightsResult.data || []),
+      included: sortRows(inclusionsResult.data || []),
+      excluded: sortRows(exclusionsResult.data || []),
+      faqs: sortRows(faqsResult.data || []),
+    };
   }
   return data;
 }
