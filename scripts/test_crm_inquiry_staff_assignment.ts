@@ -7,7 +7,7 @@ const domainTypes = readFileSync(new URL('../src/types/database.ts', import.meta
 const generatedTypes = readFileSync(new URL('../src/types/database.types.ts', import.meta.url), 'utf8');
 const migration = readFileSync(new URL('../supabase/migrations/20261114180000_crm_inquiry_staff_assignments.sql', import.meta.url), 'utf8');
 
-assert.match(domainTypes, /export interface DbInquiry[\s\S]*?assigned_staff_id: string \| null/);
+assert.match(domainTypes, /export type DbInquiry = GeneratedTables<'inquiries'>;/);
 assert.match(generatedTypes, /inquiries:[\s\S]*?assigned_staff_id: string \| null/);
 assert.match(generatedTypes, /inquiries_assigned_staff_id_fkey/);
 
