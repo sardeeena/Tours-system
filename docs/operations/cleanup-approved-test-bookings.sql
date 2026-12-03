@@ -41,8 +41,21 @@ DECLARE
     '5d368f0a-5720-4de5-8fba-fdb689557c09'
   ]::uuid[];
   found_count integer;
+  total_count integer;
+  expected_child_rows bigint := 0;
+  actual_child_rows bigint := 0;
+  child_count bigint;
   child record;
 BEGIN
+  -- Prevent new bookings or status changes while the explicit cleanup runs.
+  LOCK TABLE public.bookings IN SHARE ROW EXCLUSIVE MODE;
+  PERFORM 1 FROM public.bookings WHERE id = ANY(target_ids) FOR UPDATE;
+
+  SELECT count(*) INTO total_count FROM public.bookings;
+  IF total_count <> cardinality(target_ids) THEN
+    RAISE EXCEPTION 'Cleanup aborted: expected the entire bookings table to contain exactly % approved test records, found %.', cardinality(target_ids), total_count;
+  END IF;
+
   SELECT count(*) INTO found_count
   FROM public.bookings
   WHERE id = ANY(target_ids);
@@ -80,6 +93,10 @@ BEGIN
       AND ccu.table_name = 'bookings'
       AND kcu.column_name = 'booking_id'
   LOOP
+    EXECUTE format('SELECT count(*) FROM public.%I WHERE %I = ANY($1)', child.table_name, child.column_name)
+      INTO child_count USING target_ids;
+    expected_child_rows := expected_child_rows + child_count;
+
     EXECUTE format(
       'INSERT INTO private.booking_test_cleanup_backup_20261203 (source_table, source_id, booking_id, record)
        SELECT %L, COALESCE(to_jsonb(t)->>''id'', md5(to_jsonb(t)::text)), t.%I, to_jsonb(t)
@@ -88,6 +105,18 @@ BEGIN
       child.table_name, child.column_name, child.table_name, child.column_name
     ) USING target_ids;
   END LOOP;
+
+  SELECT count(*) INTO actual_child_rows
+  FROM private.booking_test_cleanup_backup_20261203
+  WHERE source_table <> 'bookings' AND booking_id = ANY(target_ids);
+  IF actual_child_rows <> expected_child_rows THEN
+    RAISE EXCEPTION 'Cleanup aborted: backed up % child records but expected %.', actual_child_rows, expected_child_rows;
+  END IF;
+
+  IF (SELECT count(*) FROM private.booking_test_cleanup_backup_20261203
+      WHERE source_table = 'bookings' AND booking_id = ANY(target_ids)) <> cardinality(target_ids) THEN
+    RAISE EXCEPTION 'Cleanup aborted: the complete booking-row backup could not be verified.';
+  END IF;
 
   -- RESTRICT references must be removed explicitly. Other direct dependents
   -- are preserved as backups and follow their declared CASCADE/SET NULL rules.
