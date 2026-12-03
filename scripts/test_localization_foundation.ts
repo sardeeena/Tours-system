@@ -85,7 +85,18 @@ assert.match(server, /entityType === 'ui_catalog'[\s\S]*interface catalog must t
 assert.match(migration, /'static_page', 'ui_catalog'/, 'Translation schema supports reviewed UI message catalogs');
 assert.match(server, /reviewed_at && data\?\.published_at/, 'Public resolver requires reviewed and published timestamps');
 assert.match(server, /content_translations'[\s\S]*source_checksum[\s\S]*getCurrentTranslationSourceChecksum/, 'Localized sitemap and SSR validate source checksums');
-assert.match(server, /\['tour_itinerary', 'itinerary'\][\s\S]*\['tour_highlights', 'highlights'\][\s\S]*\['tour_inclusions', 'included'\][\s\S]*\['tour_exclusions', 'excluded'\]/, 'Tour source checksums include itinerary, highlights, inclusions and exclusions');
+assert.ok(
+  ['tour_itinerary', 'tour_highlights', 'tour_inclusions', 'tour_exclusions', 'tour_faqs']
+    .every((table) => server.includes(`from('${table}')`))
+    && [
+      'itinerary: sortRows(itineraryResult.data || [])',
+      'highlights: sortRows(highlightsResult.data || [])',
+      'included: sortRows(inclusionsResult.data || [])',
+      'excluded: sortRows(exclusionsResult.data || [])',
+      'faqs: sortRows(faqsResult.data || [])',
+    ].every((mapping) => server.includes(mapping)),
+  'Tour source checksums include all typed itinerary, highlight, inclusion, exclusion and FAQ queries'
+);
 assert.match(server, /alternateLinks\.push[\s\S]*hreflang/, 'Localized SSR emits hreflang alternates');
 assert.match(server, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/, 'Localized sitemap declares the XHTML namespace');
 assert.match(server, /alternatesByUrl\.get\(loc\)[\s\S]*hreflangLinks[\s\S]*hreflang=/, 'Localized sitemap emits reciprocal hreflang links for each translated source record');

@@ -4,6 +4,8 @@ import {
   DbGuide,
   DbWeatherBulletin,
   DbTourAvailability,
+  TablesInsert,
+  TablesUpdate,
 } from '../types/database';
 import {
   OperationalDeparture,
@@ -21,6 +23,12 @@ import {
 } from '../types/operations';
 import { bookingRepository } from './bookingRepository';
 import { getPublishedTours } from './tourService';
+
+
+// PostgREST's generated RPC argument types do not encode SQL NULLability for
+// scalar parameters. Use this only for parameters whose SQL function explicitly
+// treats NULL as an allowed "not supplied" value.
+const nullableRpcText = (value: string | null | undefined): string => value as string;
 
 // Local storage keys for offline/fallback caching only
 const LOCAL_VESSELS_KEY = 'rse_ops_vessels';
@@ -47,6 +55,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     status: 'active',
     maintenance_notes: 'Monthly engine check completed.',
     next_maintenance: '2026-11-15',
+    next_maintenance_date: '2026-11-15',
     crew: 'Captain Tarek + 3 Marine Crew',
     created_at: '2026-01-10T08:00:00Z',
     updated_at: '2026-01-10T08:00:00Z',
@@ -66,6 +75,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     status: 'active',
     maintenance_notes: 'Hull cleaned and inspected.',
     next_maintenance: '2026-12-01',
+    next_maintenance_date: '2026-12-01',
     crew: 'Captain Farouk + 1 Deckhand',
     created_at: '2026-02-15T09:00:00Z',
     updated_at: '2026-02-15T09:00:00Z',
@@ -85,6 +95,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     status: 'active',
     maintenance_notes: 'Sails inspected; rigging verified.',
     next_maintenance: '2026-11-20',
+    next_maintenance_date: '2026-11-20',
     crew: 'Captain Nabil + 2 Stewards',
     created_at: '2026-03-01T10:00:00Z',
     updated_at: '2026-03-01T10:00:00Z',
@@ -104,6 +115,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     status: 'active',
     maintenance_notes: 'Sub-surface glass seals certified watertight.',
     next_maintenance: '2026-12-10',
+    next_maintenance_date: '2026-12-10',
     crew: 'Captain Hossam + 1 Marine Biologist',
     created_at: '2026-03-10T11:00:00Z',
     updated_at: '2026-03-10T11:00:00Z',
@@ -123,6 +135,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     status: 'maintenance',
     maintenance_notes: 'Scheduled drydock overhaul and hull repainting.',
     next_maintenance: '2026-11-30',
+    next_maintenance_date: '2026-11-30',
     crew: 'Shipyard Team',
     created_at: '2026-01-01T08:00:00Z',
     updated_at: '2026-01-01T08:00:00Z',
@@ -144,6 +157,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Senior Yacht Master with 15+ years Red Sea navigation.',
     created_at: '2026-01-05T08:00:00Z',
+    updated_at: '2026-01-05T08:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000002',
@@ -158,6 +172,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Speedboat and marine rescue certified.',
     created_at: '2026-01-05T08:00:00Z',
+    updated_at: '2026-01-05T08:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000003',
@@ -172,6 +187,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'PADI Master Scuba Diver Trainer; reef conservation expert.',
     created_at: '2026-01-12T09:00:00Z',
+    updated_at: '2026-01-12T09:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000004',
@@ -186,6 +202,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Ministry of Tourism licensed guide; Egyptology specialist.',
     created_at: '2026-01-15T10:00:00Z',
+    updated_at: '2026-01-15T10:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000005',
@@ -200,6 +217,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Air-conditioned Mercedes Sprinter VIP transfer driver.',
     created_at: '2026-01-20T10:00:00Z',
+    updated_at: '2026-01-20T10:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000006',
@@ -214,6 +232,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Marine deckhand and first aid responder.',
     created_at: '2026-02-01T11:00:00Z',
+    updated_at: '2026-02-01T11:00:00Z',
   },
 ];
 
@@ -554,17 +573,17 @@ export async function createDeparture(data: Partial<DepartureEntity>): Promise<{
   }
 
   const { data: rpcData, error: rpcError } = await supabase.rpc('upsert_departure_with_availability', {
-    p_departure_id: data.id || null,
+    p_departure_id: nullableRpcText(data.id || null),
     p_tour_id: newDeparture.tour_id,
     p_date: newDeparture.date,
     p_start_time: newDeparture.start_time,
     p_end_time: newDeparture.end_time,
     p_capacity: newDeparture.capacity,
     p_status: newDeparture.status,
-    p_vessel_id: newDeparture.vessel_id ?? null,
-    p_guide_id: newDeparture.guide_id ?? null,
-    p_driver_id: newDeparture.driver_id ?? null,
-    p_notes: newDeparture.notes ?? null,
+    p_vessel_id: nullableRpcText(newDeparture.vessel_id ?? null),
+    p_guide_id: nullableRpcText(newDeparture.guide_id ?? null),
+    p_driver_id: nullableRpcText(newDeparture.driver_id ?? null),
+    p_notes: nullableRpcText(newDeparture.notes ?? null),
   });
 
   if (rpcError) {
@@ -1349,7 +1368,7 @@ export async function updatePickupScheduleStatus(
     throw new Error('A real pickup time, driver, vehicle, customer and pickup location are required before a pickup schedule can be created.');
   }
 
-  const bookingPatch: Record<string, unknown> = {
+  const bookingPatch: TablesUpdate<'bookings'> = {
     pickup_status: normalized,
     updated_at: new Date().toISOString(),
   };
@@ -1389,7 +1408,7 @@ export async function updatePickupScheduleStatus(
       if (error) throw new Error(formatSupabaseError(error));
       if (!data?.id) throw new Error('Pickup schedule creation returned no database record.');
     } else if (scheduleId) {
-      const schedulePatch: Record<string, unknown> = {
+      const schedulePatch: TablesUpdate<'pickup_schedules'> = {
         status: normalized,
         updated_at: new Date().toISOString(),
       };
@@ -1499,13 +1518,30 @@ export async function saveVessel(vessel: Partial<DbVessel>): Promise<DbVessel> {
 
   const status = vessel.status || (vessel.is_active === true ? 'active' : 'inactive');
   const isActive = status === 'active' || status === 'in_service';
-  const payload: Record<string, unknown> = {
-    name: vessel.name?.trim(),
+  const name = vessel.name?.trim();
+  const registrationNumber = vessel.registration_number?.trim() || null;
+  const portMarina = vessel.port_marina?.trim();
+  const passengerCapacity = Number(vessel.passenger_capacity);
+  const crewCapacity = Number(vessel.crew_capacity);
+
+  if (!name) throw new Error('A vessel name is required.');
+  if (!registrationNumber) throw new Error('A verified vessel registration number is required.');
+  if (!portMarina) throw new Error('A verified home port or marina is required.');
+  if (!Number.isInteger(passengerCapacity) || passengerCapacity < 1) {
+    throw new Error('A valid passenger capacity is required.');
+  }
+  if (!Number.isInteger(crewCapacity) || crewCapacity < 1) {
+    throw new Error('A valid crew capacity is required.');
+  }
+
+  const payload: TablesInsert<'vessels'> = {
+    ...(vessel.id ? { id: vessel.id } : {}),
+    name,
     vessel_type: vessel.vessel_type || 'motor_yacht',
-    registration_number: vessel.registration_number?.trim() || null,
-    port_marina: vessel.port_marina?.trim() || null,
-    passenger_capacity: vessel.passenger_capacity,
-    crew_capacity: vessel.crew_capacity,
+    registration_number: registrationNumber,
+    port_marina: portMarina,
+    passenger_capacity: passengerCapacity,
+    crew_capacity: crewCapacity,
     year_built: vessel.year_built || null,
     safety_inspection_expiry: vessel.safety_inspection_expiry || null,
     amenities: vessel.amenities || [],
@@ -1517,16 +1553,6 @@ export async function saveVessel(vessel: Partial<DbVessel>): Promise<DbVessel> {
     next_maintenance_date: maintenanceDate,
     crew: vessel.crew || null,
   };
-
-  if (!payload.name) throw new Error('A vessel name is required.');
-  if (!payload.registration_number) throw new Error('A verified vessel registration number is required.');
-  if (!payload.port_marina) throw new Error('A verified home port or marina is required.');
-  if (!Number.isInteger(payload.passenger_capacity) || Number(payload.passenger_capacity) < 1) {
-    throw new Error('A valid passenger capacity is required.');
-  }
-  if (!Number.isInteger(payload.crew_capacity) || Number(payload.crew_capacity) < 1) {
-    throw new Error('A valid crew capacity is required.');
-  }
   if (vessel.year_built !== undefined && vessel.year_built !== null) {
     const year = Number(vessel.year_built);
     if (!Number.isInteger(year) || year < 1900 || year > new Date().getFullYear()) {
@@ -1656,8 +1682,10 @@ export async function saveGuide(guide: Partial<DbGuide>): Promise<DbGuide> {
     return saved;
   }
 
-  const payload = {
-    full_name: guide.full_name?.trim(),
+  const fullName = guide.full_name?.trim();
+  if (!fullName) throw new Error('A staff member name is required.');
+  const payload: TablesInsert<'guides'> = {
+    full_name: fullName,
     role: guide.role || 'guide',
     languages: guide.languages || ['English', 'Arabic'],
     phone: guide.phone || null,

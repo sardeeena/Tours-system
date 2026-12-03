@@ -1,9 +1,12 @@
+-- ARCHIVAL SNAPSHOT ONLY — NOT AUTHORITATIVE AND NOT SAFE FOR FRESH DEPLOYMENT.
+-- The ordered supabase/migrations/ history is the sole deployable source of truth.
+-- See docs/database-schema-authority.md for known drift and verification requirements.
 -- ==============================================================================
--- RED SEA VOYAGES & MARITIME EXCURSIONS - CANONICAL COMPLETE DATABASE SCHEMA
--- Authoritative Supabase Database Schema: "complete_schema.sql"
+-- AWESOME ADVENTURE TOURS - HISTORICAL DATABASE SCHEMA SNAPSHOT
+-- Retained for historical reference only; not a deployable schema source.
 -- ==============================================================================
--- Consolidated from all 14 historical database migrations, seed profiles,
--- and application service data contracts.
+-- Historical consolidation from an early migration set; see the ordered migration history for current schema.
+-- This snapshot is not suitable for fresh database initialization.
 --
 -- TARGET ENVIRONMENT:
 --   • PostgreSQL 15+ / Supabase Managed Cloud Platform

@@ -1,4 +1,4 @@
-import { UserRole } from './database';
+import { UserRole, Json } from './database';
 import { Booking } from './booking';
 
 export type LeadStage =
@@ -56,7 +56,7 @@ export interface CrmLead {
   estimatedValue: number;
   currency: string;
   stage: LeadStage;
-  status: 'active' | 'converted' | 'lost' | 'archived';
+  status: string;
   score: number;
   notes?: string | null;
   tags?: string[];
@@ -109,7 +109,7 @@ export interface CrmCommunication {
   leadId?: string | null;
   bookingId?: string | null;
   channel: CommChannel;
-  direction: 'inbound' | 'outbound';
+  direction: string;
   summary: string;
   content?: string | null;
   staffName: string;
@@ -145,19 +145,19 @@ export interface CrmConversationRecord {
   customerId?: string | null;
   leadId?: string | null;
   bookingId?: string | null;
-  channel: 'whatsapp' | 'email' | 'phone' | 'web_chat' | 'sms';
-  direction: 'inbound' | 'outbound';
+  channel: string;
+  direction: string;
   senderIdentifier: string;
   recipientIdentifier: string;
   subject?: string | null;
   messageBody: string;
-  provider: ConversationProvider;
+  provider: string;
   providerMessageId?: string | null;
-  providerStatus: ConversationProviderStatus;
+  providerStatus: string;
   errorDetails?: string | null;
   staffId?: string | null;
   staffName: string;
-  metadata?: Record<string, any>;
+  metadata?: Json | null;
   createdAt: string;
 }
 
@@ -204,12 +204,12 @@ export interface CrmActivity {
   customerId?: string | null;
   leadId?: string | null;
   bookingId?: string | null;
-  eventType: CrmEventType;
+  eventType: string;
   title: string;
   description?: string | null;
   actor: string;
   staffName?: string | null;
-  metadata?: Record<string, any>;
+  metadata?: Json | null;
   createdAt: string;
 }
 
@@ -218,7 +218,7 @@ export interface CrmTag {
   name: string;
   description?: string | null;
   color: string;
-  category: 'tier' | 'loyalty' | 'interest' | 'general';
+  category: string | null;
   usageCount: number;
   createdAt: string;
 }

@@ -22,7 +22,7 @@ export const ExclusiveTripsPage: React.FC<Props> = () => {
   const [country, setCountry] = useState('');
   const [hotel, setHotel] = useState('');
   const [requests, setRequests] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup'|'pay_online'>('pay_at_pickup');
+  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup'>('pay_at_pickup');
   const [loading, setLoading] = useState(true);
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -169,7 +169,7 @@ export const ExclusiveTripsPage: React.FC<Props> = () => {
                 <label className="text-sm font-semibold">Hotel / pickup<input value={hotel} onChange={(e)=>setHotel(e.target.value)} className="mt-1 w-full rounded-lg border border-stone-300 dark:border-slate-600 bg-transparent p-3"/></label>
               </div>
               <label className="block text-sm font-semibold">Special requests <span className="font-normal text-stone-500">(optional)</span><textarea rows={2} value={requests} onChange={(e)=>setRequests(e.target.value)} className="mt-1 w-full rounded-lg border border-stone-300 dark:border-slate-600 bg-transparent p-3"/></label>
-              <label className="block text-sm font-semibold">Payment preference<select value={paymentMethod} onChange={(e)=>setPaymentMethod(e.target.value as any)} className="mt-1 w-full rounded-lg border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-3"><option value="pay_at_pickup">Pay on the day</option><option value="pay_online">Pay online (payment arranged after request)</option></select></label>
+              <label className="block text-sm font-semibold">Payment preference<select value={paymentMethod} onChange={() => setPaymentMethod('pay_at_pickup')} className="mt-1 w-full rounded-lg border border-stone-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-3"><option value="pay_at_pickup">Pay on the day</option></select></label>
               {error && <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 p-3 text-sm flex gap-2"><AlertCircle size={16} className="shrink-0"/>{error}</p>}
               <div className="border-t border-stone-200 dark:border-slate-700 pt-4 flex justify-between items-center"><span className="font-semibold">Total for the entire trip</span><strong className="text-xl">{money(selectedTrip.fixed_trip_price, selectedTrip.currency)}</strong></div>
               <button type="submit" disabled={submitting || slotsLoading || !selectedDepartureId || !departures.length} className="w-full rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-50 text-white py-3.5 font-bold">{submitting ? 'Reserving…' : 'Reserve this private trip'}</button>

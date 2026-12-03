@@ -1,173 +1,86 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 /**
- * ==============================================================================
- * AUTOMATED SCHEMA PARITY & ANTI-DIVERGENCE ENFORCEMENT TEST
- * ==============================================================================
- * Prevents silent divergence between the incremental migration history in
- * supabase/migrations/*.sql and the authoritative fresh-build complete_schema.sql.
+ * Schema authority guard.
  *
- * Verifies:
- * 1. Identical table inventory across the complete schema snapshot and incremental migrations.
- * 2. All canonical public RPCs are represented in the complete schema and migration history; migration-only helper functions are allowed.
- * 3. Identical database triggers and event bindings.
- * 4. Naming consistency (e.g. operational_assignments vs deprecated operations_assignments).
- * 5. Idempotent policy declarations (preventing SQLSTATE 42710 duplicate policies).
- * ==============================================================================
+ * The historical root-level SQL snapshots are known to be stale. They must
+ * never be treated as deployable schema or compared as if they were current.
+ * The ordered Supabase migration chain is the only deployable source of truth.
+ * Live column/RPC/policy parity is verified by the Supabase CI integration job.
  */
-
 function runParityCheck() {
-  console.log('================================================================');
-  console.log('  Supabase Schema Parity & Anti-Divergence Validation');
-  console.log('================================================================\n');
+  const root = process.cwd();
+  const migrationsDir = path.join(root, 'supabase/migrations');
+  const migrationFiles = fs.readdirSync(migrationsDir).filter((file) => file.endsWith('.sql')).sort();
+  if (migrationFiles.length === 0) throw new Error('No Supabase migrations found.');
 
-  const completeSchemaPath = path.resolve('complete_schema.sql');
-  const migrationsDir = path.resolve('supabase/migrations');
+  const versions = migrationFiles.map((file) => file.split('_', 1)[0]);
+  const invalid = migrationFiles.filter((file) => !/^\d{14}_[a-z0-9_]+\.sql$/i.test(file));
+  if (invalid.length) throw new Error('Invalid migration filenames: ' + invalid.join(', '));
+  const duplicates = versions.filter((version, index) => versions.indexOf(version) !== index);
+  if (duplicates.length) throw new Error('Duplicate migration versions: ' + [...new Set(duplicates)].join(', '));
 
-  if (!fs.existsSync(completeSchemaPath)) {
-    console.error('❌ Fatal: complete_schema.sql not found at project root.');
-    process.exit(1);
-  }
-
-  const completeSql = fs.readFileSync(completeSchemaPath, 'utf8');
-  const migrationFiles = fs
-    .readdirSync(migrationsDir)
-    .filter((f) => f.endsWith('.sql'))
-    .sort();
-
-  console.log(`Auditing ${migrationFiles.length} incremental migrations against complete_schema.sql...\n`);
-
-  // 1. Audit Tables
-  // The baseline tracks public (and legacy unqualified) relations only. Parse
-  // optional schema qualifiers explicitly so private.foo is never mistaken for
-  // a table named "private".
-  const completeTables = new Set<string>();
-  const tableRegex = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:(\w+)\.)?(\w+)/gi;
-  let m: RegExpExecArray | null;
-  while ((m = tableRegex.exec(completeSql)) !== null) {
-    const schema = m[1]?.toLowerCase();
-    if (!schema || schema === 'public') completeTables.add(m[2].toLowerCase());
-  }
-
-  const migrationTables = new Set<string>();
-  for (const f of migrationFiles) {
-    const content = fs.readFileSync(path.join(migrationsDir, f), 'utf8');
-    let m2: RegExpExecArray | null;
-    const r2 = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:(\w+)\.)?(\w+)/gi;
-    while ((m2 = r2.exec(content)) !== null) {
-      const schema = m2[1]?.toLowerCase();
-      if (!schema || schema === 'public') migrationTables.add(m2[2].toLowerCase());
+  const archivalFiles = [
+    'complete_schema.sql',
+    'supabase/schema.sql',
+    'supabase_complete_schema.sql',
+  ];
+  for (const relativePath of archivalFiles) {
+    const filePath = path.join(root, relativePath);
+    if (!fs.existsSync(filePath)) throw new Error('Expected retained historical schema snapshot missing: ' + relativePath);
+    const content = fs.readFileSync(filePath, 'utf8').slice(0, 1000);
+    if (!content.includes('ARCHIVAL') || !content.includes('supabase/migrations/')) {
+      throw new Error(relativePath + ' must be clearly marked archival and point to the migration source of truth.');
     }
   }
 
-  // Canonical baseline required tables (enforces that objects missing from BOTH files are caught)
-  const REQUIRED_CANONICAL_TABLES = [
-    'audit_logs', 'automation_events', 'booking_extras', 'booking_lifecycle_events', 'booking_passengers', 'bookings',
-    'categories', 'communication_messages', 'communication_templates', 'coupons',
-    'crm_activities', 'crm_communications', 'crm_conversations', 'crm_lead_stages',
-    'crm_notes', 'crm_segments', 'crm_tags', 'crm_tasks', 'customers', 'departures',
-    'destinations', 'faqs', 'guides', 'inquiries', 'invoices', 'leads', 'media_assets',
-    'newsletter_subscriptions', 'operational_assignments', 'payment_providers',
-    'payment_transactions', 'pickup_locations', 'pickup_schedules', 'profiles',
-    'rate_limit_buckets', 'refund_records', 'reviews', 'seo_metadata', 'site_settings',
-    'staff_notifications', 'tour_assigned_extras', 'tour_availability', 'tour_categories',
-    'tour_exclusions', 'tour_extras', 'tour_faqs', 'tour_highlights', 'tour_images',
-    'tour_inclusions', 'tour_itinerary', 'tour_pickup_locations', 'tour_vessels',
-    'tour_videos', 'tours', 'vessels', 'weather_bulletins',
-    'access_roles', 'access_permissions', 'user_roles', 'role_permissions',
-    'blog_categories', 'blog_posts', 'support_tickets', 'support_ticket_messages', 'support_ticket_events',
-    'email_provider_events', 'technical_events', 'visitor_sessions', 'visitor_events', 'visitor_consent_records',
-    'visitor_analytics_settings', 'customer_communication_consent_events', 'whatsapp_provider_status_events',
-    'content_translations'
-  ];
-
-  const missingFromBaseline = REQUIRED_CANONICAL_TABLES.filter((t) => !completeTables.has(t));
-  if (missingFromBaseline.length > 0) {
-    console.error('❌ Parity Failure: Canonical tables missing from complete_schema.sql:', missingFromBaseline);
-    process.exit(1);
+  const authorityDoc = fs.readFileSync(path.join(root, 'docs/database-schema-authority.md'), 'utf8');
+  if (!authorityDoc.includes('migration history is authoritative') || !authorityDoc.includes('not safe substitutes')) {
+    throw new Error('Database schema authority documentation is missing or incomplete.');
   }
 
-  const missingInMig = [...completeTables].filter((t) => !migrationTables.has(t));
-  const missingInComplete = [...migrationTables].filter((t) => !completeTables.has(t));
-
-  if (missingInMig.length > 0 || missingInComplete.length > 0) {
-    console.error('❌ Parity Failure: Tables diverged!');
-    if (missingInMig.length) console.error('   In complete_schema but missing in migrations:', missingInMig);
-    if (missingInComplete.length) console.error('   In migrations but missing in complete_schema:', missingInComplete);
-    process.exit(1);
-  }
-  console.log(`✓ Table Parity: Exact match across all ${completeTables.size} canonical tables (including rate_limit_buckets).`);
-
-  // 2. Audit Functions
-  const completeFns = new Set<string>();
-  const fnRegex = /CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(?:public\.)?([a-zA-Z0-9_]+)/gi;
-  while ((m = fnRegex.exec(completeSql)) !== null) {
-    completeFns.add(m[1].toLowerCase());
+  const sharedSupabaseClient = fs.readFileSync(path.join(root, 'src/services/supabaseClient.ts'), 'utf8');
+  if (!/const createSafeClient = \(\): SupabaseClient<Database>/.test(sharedSupabaseClient)
+      || !/export let supabase: SupabaseClient<Database> = createSafeClient\(\)/.test(sharedSupabaseClient)) {
+    throw new Error('The shared Supabase client must retain the generated Database generic at its exported boundary.');
   }
 
-  const migrationFns = new Set<string>();
-  for (const f of migrationFiles) {
-    const content = fs.readFileSync(path.join(migrationsDir, f), 'utf8');
-    let m2: RegExpExecArray | null;
-    const r2 = /CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(?:public\.)?([a-zA-Z0-9_]+)/gi;
-    while ((m2 = r2.exec(content)) !== null) {
-      migrationFns.add(m2[1].toLowerCase());
+  const serverSource = fs.readFileSync(path.join(root, 'server.ts'), 'utf8');
+  if (!/import type \{ Database \} from '\.\/src\/types\/database\.types'/.test(serverSource)
+      || !serverSource.includes('SupabaseClient<Database>')
+      || !serverSource.includes('createClient<Database>(')) {
+    throw new Error('Every server-side Supabase client must use the generated Database generic.');
+  }
+
+  const couponService = fs.readFileSync(path.join(root, 'src/services/couponService.ts'), 'utf8');
+  const couponAdmin = fs.readFileSync(path.join(root, 'src/components/admin/AdminCouponsList.tsx'), 'utf8');
+  if (!couponService.includes('usage_limit') || !couponService.includes('times_used')
+      || /max_redemptions|times_redeemed/.test(couponService + couponAdmin)) {
+    throw new Error('Coupon code must use the production usage_limit/times_used columns only.');
+  }
+
+  const generatedTypes = fs.readFileSync(path.join(root, 'src/types/database.types.ts'), 'utf8');
+  if (!generatedTypes.includes('export type Database =')) {
+    throw new Error('Generated Supabase Database types are missing.');
+  }
+  const tableSection = generatedTypes.match(/Tables:\s*\{([\s\S]*?)\n\s*\}\n\s*Views:/);
+  if (!tableSection) throw new Error('Generated Supabase public table types could not be parsed.');
+  const typedTables = tableSection[1].match(/^\s{6}[a-z0-9_]+:\s*\{/gm) || [];
+  if (typedTables.length !== 77) {
+    throw new Error('Generated public table type inventory changed (' + typedTables.length + '); regenerate from the active project and review the schema change.');
+  }
+  for (const required of ['bookings', 'exclusive_trips', 'exclusive_departures', 'exclusive_reservations', 'media_assets', 'support_tickets']) {
+    if (!new RegExp('^\\s{6}' + required + ':\\s*\\{', 'm').test(tableSection[1])) {
+      throw new Error('Generated Database types are missing required production table: ' + required);
     }
   }
 
-  // Canonical baseline required functions & RPCs
-  const REQUIRED_CANONICAL_FUNCTIONS = [
-    'check_atomic_rate_limit',
-    'check_public_submission_rate_limit',
-    'create_booking_atomic',
-    'get_executive_bi_metrics',
-    'get_tour_availability_schedule',
-    'handle_new_user',
-    'handle_updated_at',
-    'handle_user_confirmed',
-    'is_admin',
-    'lookup_booking_secure',
-    'protect_profile_role',
-    'query_custom_bi_report',
-    'recalculate_customer_stats',
-    'request_booking_cancellation_secure',
-    'set_admin_role_by_email'
-  ];
-
-  const missingFnsFromBaseline = REQUIRED_CANONICAL_FUNCTIONS.filter((f) => !completeFns.has(f));
-  if (missingFnsFromBaseline.length > 0) {
-    console.error('❌ Parity Failure: Canonical functions missing from complete_schema.sql:', missingFnsFromBaseline);
-    process.exit(1);
-  }
-
-  const missingFnInMig = [...completeFns].filter((f) => !migrationFns.has(f));
-
-  if (missingFnInMig.length > 0) {
-    console.error('❌ Parity Failure: Canonical functions missing from incremental migration history:', missingFnInMig);
-    process.exit(1);
-  }
-  console.log(`✓ Function Parity: All ${completeFns.size} canonical functions exist in migration history; migration-only helper functions are permitted.`);
-
-  // 3. Prohibit Deprecated Table Names
-  if (completeSql.includes('operations_assignments') || migrationFiles.some(f => fs.readFileSync(path.join(migrationsDir, f), 'utf8').includes('public.operations_assignments'))) {
-    console.error('❌ Parity Failure: Deprecated relation name "operations_assignments" detected! Canonical name is "operational_assignments".');
-    process.exit(1);
-  }
-  console.log('✓ Relation Naming: Zero occurrences of deprecated "operations_assignments".');
-
-  // 4. Validate handle_new_user() Security Hardening
-  const fnMatch = completeSql.match(/CREATE OR REPLACE FUNCTION public\.handle_new_user\(\)[\s\S]*?END;\s*\$\$/i);
-  const fnBody = fnMatch ? fnMatch[0] : '';
-  if (fnBody.includes("raw_user_meta_data->>'role'") || fnBody.includes("NEW.email = 'admin@")) {
-    console.error('❌ Parity Failure: handle_new_user() in complete_schema.sql contains privilege leaks!');
-    process.exit(1);
-  }
-  console.log('✓ Security Hardening: handle_new_user() strictly assigns customer role without email or metadata bypasses.');
-
-  console.log('\n================================================================');
-  console.log('✅ ALL PARITY CHECKS PASSED: Migrations and complete_schema.sql are fully synchronized.');
-  console.log('================================================================\n');
+  console.log('Schema authority checks passed.');
+  console.log('Migration history: ' + migrationFiles.length + ' ordered files, unique versions.');
+  console.log('Historical SQL snapshots: retained and explicitly marked archival.');
+  console.log('Local migration replay and RLS integration: verified by the Supabase CI job.');
+  console.log('Production live-schema comparison: requires a fresh approved inventory after migration deployment.');
 }
 
 runParityCheck();

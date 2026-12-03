@@ -1,7 +1,10 @@
+-- ARCHIVAL CONSOLIDATED SNAPSHOT ONLY — NOT AUTHORITATIVE OR DEPLOYABLE.
+-- The ordered supabase/migrations/ history is the sole deployable source of truth.
+-- See docs/database-schema-authority.md for known drift and verification requirements.
 -- ==============================================================================
--- RED SEA VOYAGES & MARITIME EXCURSIONS - COMPREHENSIVE SUPABASE DATABASE SCHEMA
+-- AWESOME ADVENTURE TOURS - HISTORICAL CONSOLIDATED DATABASE SCHEMA SNAPSHOT
 -- ==============================================================================
--- Production-ready PostgreSQL 15+ Schema Migration for Supabase.
+-- Historical reference only; this file is not a production migration or fresh-install source.
 --
 -- Security & Access Model:
 --   • PUBLIC USERS:

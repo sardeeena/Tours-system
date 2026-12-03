@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '../types/database.types';
 import { isExpectedAwesomeAdventureToursSupabaseUrl } from '../lib/supabaseProjectGuard';
 
 const isDevelopmentBuild = Boolean((import.meta as any).env?.DEV);
@@ -160,9 +161,9 @@ export const isSupabaseConfigured = (): boolean => {
 };
 
 // Create client instance safely
-const createSafeClient = (): SupabaseClient => {
+const createSafeClient = (): SupabaseClient<Database> => {
   if (isSupabaseConfigured()) {
-    return createClient(activeUrl, activeKey, {
+    return createClient<Database>(activeUrl, activeKey, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
@@ -172,12 +173,12 @@ const createSafeClient = (): SupabaseClient => {
   }
 
   // Fallback placeholder client (prevents immediate crashes on bootstrap if env not set)
-  return createClient('https://placeholder-project.supabase.co', 'placeholder-anon-key-000000000000000000000000', {
+  return createClient<Database>('https://placeholder-project.supabase.co', 'placeholder-anon-key-000000000000000000000000', {
     auth: { persistSession: false },
   });
 };
 
-export let supabase: SupabaseClient = createSafeClient();
+export let supabase: SupabaseClient<Database> = createSafeClient();
 
 /**
  * Re-initializes client when user updates keys in Admin Settings.

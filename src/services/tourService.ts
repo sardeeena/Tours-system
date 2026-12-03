@@ -28,6 +28,23 @@ import {
 import { PickupLocation, BookingExtra } from '../types/booking';
 import { ALL_TOURS } from '../data/toursData';
 import { clearPublicDataCache, readPublicDataCache, writePublicDataCache, PUBLIC_CATALOGUE_CACHE_TTL_MS } from './publicDataCache';
+function normalizeTourType(value: string | null | undefined): Tour['tourType'] {
+  if (value === 'Shared' || value === 'Private') return value;
+  throw new Error(`Unsupported tour_type value in database: ${String(value)}`);
+}
+
+function normalizeDurationCategory(value: string | null | undefined): Tour['durationCategory'] {
+  if (value === 'Half Day' || value === 'Full Day' || value === 'Multi Day' || value === 'Unspecified') return value;
+  if (value == null || value === '') return 'Unspecified';
+  throw new Error(`Unsupported duration_type value in database: ${value}`);
+}
+
+function normalizeTourDifficulty(value: string | null | undefined): Tour['difficulty'] {
+  if (value == null || value === '') return undefined;
+  if (value === 'Easy' || value === 'Moderate' || value === 'Adventurous') return value;
+  throw new Error(`Unsupported difficulty value in database: ${value}`);
+}
+
 
 /**
  * Transforms database tour record with related collections into the frontend Tour structure
@@ -94,9 +111,9 @@ export function mapDbTourToFrontendTour(
     destination: relations.destinationName || '',
     category: cats[0] || 'Excursion',
     categories: cats,
-    tourType: dbTour.tour_type,
+    tourType: normalizeTourType(dbTour.tour_type),
     isExclusive: Boolean(dbTour.is_exclusive),
-    durationCategory: dbTour.duration_type || 'Unspecified',
+    durationCategory: normalizeDurationCategory(dbTour.duration_type),
     durationHours: Number(dbTour.duration_hours) || 0,
     durationLabel: dbTour.duration || (dbTour.duration_hours ? `${dbTour.duration_hours} Hours` : ''),
     priceEur: Number(dbTour.price) || 0,
@@ -124,7 +141,7 @@ export function mapDbTourToFrontendTour(
     cancellationPolicy: dbTour.cancellation_policy || '',
     availableDays: dbTour.available_days || [],
     departureTime: dbTour.departure_time || '',
-    difficulty: dbTour.difficulty || undefined,
+    difficulty: normalizeTourDifficulty(dbTour.difficulty),
     ageRestrictions: dbTour.age_restrictions || '',
     reviews: relations.reviews,
     optionalExtras: relations.extras && relations.extras.length > 0 
@@ -505,6 +522,7 @@ export async function adminListTours(filters?: {
       duration_type: t.durationCategory,
       duration_hours: t.durationHours,
       tour_type: t.tourType,
+      is_exclusive: Boolean(t.isExclusive),
       status: (t as any).status || 'published',
       featured: !!t.badge,
       price: t.priceEur,
@@ -603,6 +621,7 @@ export async function adminGetTourById(id: string): Promise<TourWithRelations | 
       duration_type: found.durationCategory,
       duration_hours: found.durationHours,
       tour_type: found.tourType,
+      is_exclusive: Boolean(found.isExclusive),
       status: (found as any).status || 'published',
       featured: !!found.badge,
       price: found.priceEur,
@@ -767,6 +786,7 @@ export async function adminCreateTour(payload: AdminTourPayload): Promise<{ id: 
         duration_type: tourData.duration_type || 'Unspecified',
         duration_hours: Number(tourData.duration_hours ?? 0),
         tour_type: tourData.tour_type || 'Shared',
+        is_exclusive: Boolean(tourData.is_exclusive),
         status: tourData.status || 'draft',
         featured: !!tourData.featured,
         price: Number(tourData.price) || 0,
@@ -812,13 +832,17 @@ export async function adminCreateTour(payload: AdminTourPayload): Promise<{ id: 
     return createLocalTour();
   }
 
+  const title = tourData.title?.trim();
+  const slug = tourData.slug?.trim();
+  if (!title || !slug) throw new Error('A tour title and unique slug are required before saving.');
+
   try {
     // 1. Insert main tour record
     const { data: tourRecord, error: tourError } = await supabase
       .from('tours')
       .insert({
-        title: tourData.title,
-        slug: tourData.slug,
+        title,
+        slug,
         short_description: tourData.short_description || null,
         description: tourData.description || null,
         destination_id: tourData.destination_id || null,
@@ -898,9 +922,11 @@ export async function adminUpdateTour(id: string, payload: AdminTourPayload): Pr
         childPriceEur: Number(tourData.child_price) ?? existing.childPriceEur,
         privatePriceEur: Number(tourData.private_price) ?? existing.privatePriceEur,
         durationLabel: tourData.duration || existing.durationLabel,
+        durationCategory: normalizeDurationCategory(tourData.duration_type || existing.durationCategory),
         durationHours: Number(tourData.duration_hours) || existing.durationHours,
-        tourType: tourData.tour_type || existing.tourType,
+        tourType: normalizeTourType(tourData.tour_type || existing.tourType),
         maxGuests: tourData.max_guests || existing.maxGuests,
+        isExclusive: tourData.is_exclusive ?? existing.isExclusive,
         highlights: payload.highlights || existing.highlights,
         included: payload.inclusions || existing.included,
         excluded: payload.exclusions || existing.excluded,

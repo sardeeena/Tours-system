@@ -95,7 +95,7 @@ export interface BookingPricing {
   infantsCount?: number;
 }
 
-export type PaymentMethod = 'pay_at_pickup' | 'pay_online';
+export type PaymentMethod = 'pay_at_pickup';
 
 export type PaymentStatus = 'pending' | 'paid' | 'partially_paid' | 'refunded' | 'failed';
 

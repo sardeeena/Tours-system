@@ -7,6 +7,8 @@ import { generateContentWithModelFallback, getGeminiProviderErrorDetails } from 
 import { validateTranslationBatchResponse } from './src/server/translationBatchResponse';
 import { rateLimitNetworkKey } from './src/server/rateLimitNetwork';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from './src/types/database.types';
+import type { Json, Tables, TablesInsert, TablesUpdate } from './src/types/database';
 import path from 'path';
 import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease';
 import fs from 'fs';
@@ -29,6 +31,17 @@ import { resolveWhatsAppLocaleLanguageMap, selectWhatsAppTemplateLanguage } from
 import { isValidBookingReference } from './src/lib/security';
 
 dotenv.config();
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function nullableRpcText(value: string | null | undefined): string { return value as string; }
+function nullableRpcNumber(value: number | null | undefined): number { return value as number; }
+
+function toDatabaseJson(value: unknown): Json {
+  return JSON.parse(JSON.stringify(value)) as Json;
+}
 
 const app = express();
 // Hostinger serves this Node process behind one trusted reverse-proxy hop.
@@ -198,10 +211,10 @@ const SUPABASE_KEY_TYPE = supabaseConfig.keyType;
 const rawUserSupabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 const SUPABASE_USER_KEY = isSupabasePublishableKey(rawUserSupabaseKey) ? rawUserSupabaseKey!.trim() : null;
 
-let serverSupabase: SupabaseClient | null = null;
+let serverSupabase: SupabaseClient<Database> | null = null;
 if (SUPABASE_URL && SUPABASE_KEY) {
   try {
-    serverSupabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    serverSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_KEY, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -216,10 +229,10 @@ if (SUPABASE_URL && SUPABASE_KEY) {
 // Public server-rendered pages use the publishable/anon key so Supabase RLS
 // remains the authority for published catalogue and approved public settings.
 // Never use the server secret/service-role client to render visitor-facing HTML.
-let publicSupabase: SupabaseClient | null = null;
+let publicSupabase: SupabaseClient<Database> | null = null;
 if (SUPABASE_URL && SUPABASE_USER_KEY) {
   try {
-    publicSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    publicSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -235,13 +248,13 @@ if (SUPABASE_URL && SUPABASE_USER_KEY) {
 // per-client cache to collapse crawler bursts without sharing service-role and
 // publishable-key results or making administrator edits stale for long.
 const SITE_SETTINGS_CACHE_TTL_MS = 60_000;
-const siteSettingsCache = new WeakMap<SupabaseClient, Map<string, {
+const siteSettingsCache = new WeakMap<SupabaseClient<Database>, Map<string, {
   value: unknown;
   expiresAt: number;
   pending?: Promise<unknown>;
 }>>();
 
-async function getCachedSiteSetting(client: SupabaseClient, key: string): Promise<unknown | null> {
+async function getCachedSiteSetting(client: SupabaseClient<Database>, key: string): Promise<unknown | null> {
   let cache = siteSettingsCache.get(client);
   if (!cache) {
     cache = new Map();
@@ -374,7 +387,7 @@ async function authenticateToken(req: AuthenticatedRequest, res: Response, next:
     // Read the authoritative role from the caller's own profile using their verified JWT.
     // If the lookup is unavailable or the profile is missing, retain the least-privileged role.
     if (SUPABASE_URL && SUPABASE_USER_KEY) {
-      const userScopedSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+      const userScopedSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
         global: { headers: { Authorization: `Bearer ${token}` } },
         auth: { persistSession: false, autoRefreshToken: false },
       });
@@ -1045,7 +1058,7 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
     const failureReason = ['email.bounced', 'email.complained', 'email.failed', 'email.suppressed'].includes(eventType)
       ? `Resend event: ${eventType}`
       : null;
-    const update: Record<string, unknown> = { status: nextStatus, provider_message_id: data.email_id, updated_at: new Date().toISOString() };
+    const update: TablesUpdate<'communication_messages'> = { status: nextStatus, provider_message_id: String(data.email_id), updated_at: new Date().toISOString() };
     if (nextStatus === 'delivered') update.delivered_at = occurredAt;
     if (nextStatus === 'opened') update.opened_at = occurredAt;
     if (failureReason) update.failure_reason = failureReason;
@@ -1070,9 +1083,7 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
     // the same admin Communications History.
     if (!updatedMessages?.length) {
       const fallbackRecipient = recipient || 'unknown-recipient';
-      const { error: externalLogError } = await serverSupabase
-        .from('communication_messages')
-        .insert({
+      const externalMessage: TablesInsert<'communication_messages'> = {
           channel: 'Email',
           customer_name: fallbackRecipient,
           recipient_address: fallbackRecipient,
@@ -1086,7 +1097,10 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
           delivered_at: eventType === 'email.delivered' ? occurredAt : null,
           opened_at: ['email.opened', 'email.clicked'].includes(eventType) ? occurredAt : null,
           staff_name: 'External Email Provider',
-        });
+        };
+      const { error: externalLogError } = await serverSupabase
+        .from('communication_messages')
+        .insert(externalMessage);
       if (externalLogError && externalLogError.code !== '23505') {
         console.error('External Resend email audit insert failed:', externalLogError.message);
         return res.status(503).json({ success: false, error: 'Webhook was stored but its admin email record could not be created.' });
@@ -1341,8 +1355,8 @@ app.post('/api/webhooks/whatsapp', rateLimit(180, 60_000), async (req: Request, 
             p_provider_message_id: providerMessageId,
             p_status: status,
             p_event_at: eventAt,
-            p_error_code: failure.code,
-            p_failure_reason: failure.reason,
+            ...(failure.code ? { p_error_code: failure.code } : {}),
+            ...(failure.reason ? { p_failure_reason: failure.reason } : {}),
           });
           if (error) {
             console.error('[WhatsApp webhook] Status persistence failed:', error.message);
@@ -1630,7 +1644,7 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
     // Use the verified caller JWT for the RPC when present so auth.uid() remains
     // the real customer identity. Guest checkout uses the configured public key.
     const authorization = req.get('Authorization');
-    const requestClient = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    const requestClient = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
       global: authorization ? { headers: { Authorization: authorization } } : undefined,
     });
@@ -1654,9 +1668,9 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
         name: item.name || '',
         quantity: item.quantity ?? 1,
       })),
-      p_coupon_code: typeof couponCode === 'string' && couponCode.trim() ? couponCode.trim() : null,
+      p_coupon_code: nullableRpcText(typeof couponCode === 'string' && couponCode.trim() ? couponCode.trim() : null),
       p_payment_method: paymentMethod,
-      p_special_requests: specialRequests || null,
+      p_special_requests: nullableRpcText(specialRequests || null),
       p_idempotency_key: idempotencyKey,
       p_tour_language: typeof tourLanguage === 'string' ? tourLanguage : 'English',
       p_customer_locale: typeof customerLocale === 'string' ? customerLocale : 'en',
@@ -1671,24 +1685,25 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
       });
     }
 
-    const result = data as any;
-    if (!result || result.success !== true || !result.bookingReference) {
+    const result = isPlainRecord(data) ? data : null;
+    const bookingReference = typeof result?.bookingReference === 'string' ? result.bookingReference : '';
+    if (!result || result.success !== true || !bookingReference) {
       return res.status(400).json({
         success: false,
-        error: result?.error || 'The reservation could not be validated.',
+        error: typeof result?.error === 'string' ? result.error : 'The reservation could not be validated.',
       });
     }
 
-    const total = Number(result.totalEur || 0);
-    return res.status(result.isDuplicate ? 200 : 201).json({
+    const total = Number(result.totalEur ?? 0);
+    return res.status(result.isDuplicate === true ? 200 : 201).json({
       success: true,
       bookingId: result.bookingId,
       bookingReference: result.bookingReference,
       idempotencyKey,
       tour: { slug: tourSlug.trim() },
       date,
-      departureId: result.departureId || departureId,
-      departureTime: result.departureTime || null,
+      departureId: typeof result.departureId === 'string' ? result.departureId : departureId,
+      departureTime: typeof result.departureTime === 'string' ? result.departureTime : null,
       guests: { adults, children, infants, total: adults + children + infants },
       pricing: {
         totalEur: total,
@@ -1781,8 +1796,8 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
       return res.status(503).json({ success: false, found: false, error: 'The reservation lookup service is temporarily unavailable.' });
     }
 
-    const rawBooking = rpcResult && typeof rpcResult === 'object' ? (rpcResult as any) : null;
-    if (!rawBooking?.found || !rawBooking.bookingReference) {
+    const rawBooking = isPlainRecord(rpcResult) ? rpcResult : null;
+    if (!rawBooking || rawBooking.found !== true || typeof rawBooking.bookingReference !== 'string') {
       return res.status(404).json({ success: false, found: false, error: 'Booking not found or verification failed.' });
     }
 
@@ -1800,13 +1815,16 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
         tour: rawBooking.tour,
         pickup: rawBooking.pickup,
         pricing: rawBooking.pricing,
-        customer: {
-          firstName: rawBooking.customer?.firstName,
-          lastName: rawBooking.customer?.lastName,
-          emailMasked: rawBooking.customer?.emailMasked,
-          phoneMasked: rawBooking.customer?.phoneMasked,
-          country: rawBooking.customer?.country,
-        },
+        customer: (() => {
+          const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
+          return {
+            firstName: customer.firstName,
+            lastName: customer.lastName,
+            emailMasked: customer.emailMasked,
+            phoneMasked: customer.phoneMasked,
+            country: customer.country,
+          };
+        })(),
         extras: rawBooking.extras,
         specialRequests: rawBooking.specialRequests,
       },
@@ -2887,11 +2905,14 @@ function safeVisitorMetadata(value: any) {
   const screen = typeof source.screen_bucket === 'string' && /^(small|medium|large|xlarge)$/.test(source.screen_bucket) ? source.screen_bucket : null;
   const localeCandidate = safeShortText(source.locale, 35);
   const locale = localeCandidate && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeCandidate) ? localeCandidate : null;
-  const languagePreferences = Array.isArray(source.language_preferences)
-    ? Array.from(new Set(source.language_preferences.slice(0, 8).filter((item: unknown): item is string =>
-        typeof item === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(item)
-      ))).slice(0, 8)
-    : [];
+  const languagePreferences: string[] = [];
+  const rawLanguagePreferences: unknown[] = Array.isArray(source.language_preferences) ? source.language_preferences : [];
+  for (const item of rawLanguagePreferences) {
+    if (typeof item === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(item) && !languagePreferences.includes(item)) {
+      languagePreferences.push(item);
+      if (languagePreferences.length === 8) break;
+    }
+  }
   const platformFamily = ['Windows','macOS','Linux','Android','iOS','ChromeOS','Other'].includes(source.platform_family) ? source.platform_family : null;
   const viewportBucket = ['compact','standard','wide'].includes(source.viewport_bucket) ? source.viewport_bucket : null;
   const safeCampaignValue = (input: unknown, max: number) => {
@@ -2965,7 +2986,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       const { error: sessionError } = await serverSupabase.from('visitor_sessions').upsert({
         id: sessionId,
         visitor_id: visitorId,
-        user_id: req.user?.id || null,
+        user_id: req.user?.id ?? null,
         started_at: now,
         last_seen_at: now,
         landing_path: safePagePath(req.body?.landing_path),
@@ -2976,7 +2997,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       }, { onConflict: 'id', ignoreDuplicates: true });
       if (sessionError) throw sessionError;
       const { error: updateError } = await serverSupabase.from('visitor_sessions').update({
-        user_id: req.user?.id || null,
+        user_id: req.user?.id ?? null,
         last_seen_at: now,
         ended_at: null,
         ...sessionMetadata,
@@ -3027,12 +3048,12 @@ app.post('/api/visitor/events', rateLimit(90, 60_000), async (req: Authenticated
     const duration = Number(req.body?.duration_ms);
     const { data, error } = await serverSupabase.rpc('record_visitor_event', {
       p_session_id: sessionId,
-      p_user_id: req.user?.id || null,
+      p_user_id: nullableRpcText(req.user?.id ?? null),
       p_event_name: eventName,
       p_page_path: pagePath,
-      p_page_title: safeShortText(req.body?.page_title, 160),
-      p_duration_ms: Number.isFinite(duration) ? Math.max(0, Math.min(86_400_000, Math.round(duration))) : null,
-      p_event_data: safeVisitorEventData(req.body?.event_data),
+      p_page_title: nullableRpcText(safeShortText(req.body?.page_title, 160)),
+      p_duration_ms: nullableRpcNumber(Number.isFinite(duration) ? Math.max(0, Math.min(86_400_000, Math.round(duration))) : null),
+      p_event_data: toDatabaseJson(safeVisitorEventData(req.body?.event_data)),
     });
     if (error) throw error;
     if (data !== true) return res.status(204).end();
@@ -3177,7 +3198,7 @@ app.post('/api/admin/technical/visitors/erase', rateLimit(5, 60_000), async (req
       p_actor: req.user!.id,
     });
     if (error) throw error;
-    return res.json({ success: true, ...(data || {}) });
+    return res.json({ success: true, ...(isPlainRecord(data) ? data : {}) });
   } catch (error) {
     console.error('[Visitor privacy] Erasure failed:', error instanceof Error ? error.message : 'unknown error');
     return res.status(503).json({ success: false, error: 'Visitor analytics could not be erased. No business bookings or payment records were changed.' });
@@ -3263,7 +3284,7 @@ function validAuthUserId(value: unknown): value is string {
 async function writeAccountAudit(actorId: string, action: string, targetId: string, data: Record<string, unknown>) {
   if (!serverSupabase) return;
   const { error } = await serverSupabase.from('audit_logs').insert({
-    user_id: actorId, action, entity_type: 'auth_user', entity_id: targetId, new_data: data,
+    user_id: actorId, action, entity_type: 'auth_user', entity_id: targetId, new_data: toDatabaseJson(data),
   });
   if (error) console.error('[Admin account audit] Could not persist audit event:', error.message);
 }
@@ -3277,7 +3298,9 @@ const TRANSLATION_ENTITY_TYPES = new Set([
   'tour_faq','destination','blog_post','static_page','communication_template','ui_catalog',
 ]);
 
-const TRANSLATION_SOURCE_TABLES: Record<string, string> = {
+type TranslationSourceTable = 'tours' | 'tour_itinerary' | 'tour_highlights' | 'tour_inclusions' | 'tour_exclusions' | 'tour_faqs' | 'destinations' | 'blog_posts' | 'communication_templates';
+
+const TRANSLATION_SOURCE_TABLES: Record<string, TranslationSourceTable> = {
   tour: 'tours',
   tour_itinerary: 'tour_itinerary',
   tour_highlight: 'tour_highlights',
@@ -3297,6 +3320,48 @@ function stableTranslationJson(value: any): string {
   return JSON.stringify(value);
 }
 
+async function getTranslationSourceRow(table: TranslationSourceTable, entityKey: string): Promise<{ data: Record<string, unknown> | null; error: unknown }> {
+  switch (table) {
+    case 'tours': {
+      const result = await serverSupabase!.from('tours').select('*').eq('id', entityKey).eq('status', 'published').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'destinations': {
+      const result = await serverSupabase!.from('destinations').select('*').eq('id', entityKey).eq('status', 'published').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'blog_posts': {
+      const result = await serverSupabase!.from('blog_posts').select('*').eq('id', entityKey)
+        .in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString()).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'communication_templates': {
+      const result = await serverSupabase!.from('communication_templates').select('*').eq('id', entityKey).eq('locale', 'en').maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_itinerary': {
+      const result = await serverSupabase!.from('tour_itinerary').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_highlights': {
+      const result = await serverSupabase!.from('tour_highlights').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_inclusions': {
+      const result = await serverSupabase!.from('tour_inclusions').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_exclusions': {
+      const result = await serverSupabase!.from('tour_exclusions').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+    case 'tour_faqs': {
+      const result = await serverSupabase!.from('tour_faqs').select('*').eq('id', entityKey).maybeSingle();
+      return { data: isPlainRecord(result.data) ? result.data : null, error: result.error };
+    }
+  }
+}
+
 async function getTranslationSource(entityType: string, entityKey: string): Promise<any | null> {
   if (entityType === 'ui_catalog') return entityKey === 'site-ui' ? { id: 'site-ui', slug: 'site-ui', title: 'Interface messages', content: ENGLISH_UI_CATALOG } : null;
   if (!serverSupabase) return null;
@@ -3304,43 +3369,43 @@ async function getTranslationSource(entityType: string, entityKey: string): Prom
     if (entityKey === 'home') return { id: 'home', slug: 'home', title: 'Explore Egypt’s Red Sea Coast', heroHeadline: 'Explore Egypt’s Red Sea Coast', heroSubtitle: 'Boat trips, island visits, snorkeling, diving and desert safaris across Egypt’s Red Sea coast.', sections: [] };
     if (serverSupabase) {
       const raw = await getCachedSiteSetting(serverSupabase, 'pages_content');
-      const pages = Array.isArray(raw) ? raw : raw && typeof raw === 'object' && Array.isArray((raw as any).pages) ? (raw as any).pages : [];
-      const page = pages.find((item: any) => (item?.slug === entityKey || item?.id === entityKey) && item?.published !== false && item?.status !== 'draft' && item?.status !== 'unpublished');
+      const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
+      const page = pages.find((item) => (item.slug === entityKey || item.id === entityKey) && item.published !== false && item.status !== 'draft' && item.status !== 'unpublished');
       if (page) return page;
     }
     return INITIAL_STATIC_PAGES.find((page) => page.slug === entityKey || page.id === entityKey) || null;
   }
   const table = TRANSLATION_SOURCE_TABLES[entityType];
   if (!table) return null;
-  let query = serverSupabase.from(table).select('*');
-  if (entityType === 'communication_template') query = query.eq('locale', 'en');
-  if (entityType === 'blog_post') query = query.in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString());
-  else if (entityType === 'tour' || entityType === 'destination') query = query.eq('status', 'published');
-  const { data, error } = await query.eq('id', entityKey).maybeSingle();
+  const { data, error } = await getTranslationSourceRow(table, entityKey);
   if (error) throw error;
   if (!data) return null;
-  if (entityType.startsWith('tour_') && data.tour_id) {
+  if (entityType.startsWith('tour_') && typeof data.tour_id === 'string') {
     const { data: parentTour, error: parentError } = await serverSupabase.from('tours').select('id').eq('id', data.tour_id).eq('status', 'published').maybeSingle();
     if (parentError) throw parentError;
     if (!parentTour) return null;
   }
   if (entityType === 'tour') {
-    const relatedTables = [
-      ['tour_itinerary', 'itinerary'],
-      ['tour_highlights', 'highlights'],
-      ['tour_inclusions', 'included'],
-      ['tour_exclusions', 'excluded'],
-      ['tour_faqs', 'faqs'],
-    ] as const;
-    const related = await Promise.all(relatedTables.map(async ([table, key]) => {
-      const result = await serverSupabase!.from(table).select('*').eq('tour_id', entityKey);
+    const [itineraryResult, highlightsResult, inclusionsResult, exclusionsResult, faqsResult] = await Promise.all([
+      serverSupabase.from('tour_itinerary').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_highlights').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_inclusions').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_exclusions').select('*').eq('tour_id', entityKey),
+      serverSupabase.from('tour_faqs').select('*').eq('tour_id', entityKey),
+    ]);
+    for (const result of [itineraryResult, highlightsResult, inclusionsResult, exclusionsResult, faqsResult]) {
       if (result.error) throw result.error;
-      const rows = (result.data || []).slice().sort((a: any, b: any) =>
-        Number(a.sort_order || 0) - Number(b.sort_order || 0) || String(a.id || '').localeCompare(String(b.id || ''))
-      );
-      return [key, rows] as const;
-    }));
-    return { ...data, ...Object.fromEntries(related) };
+    }
+    const sortRows = <T extends { sort_order: number; id: string }>(rows: T[]) =>
+      [...rows].sort((a, b) => a.sort_order - b.sort_order || a.id.localeCompare(b.id));
+    return {
+      ...data,
+      itinerary: sortRows(itineraryResult.data || []),
+      highlights: sortRows(highlightsResult.data || []),
+      included: sortRows(inclusionsResult.data || []),
+      excluded: sortRows(exclusionsResult.data || []),
+      faqs: sortRows(faqsResult.data || []),
+    };
   }
   return data;
 }
@@ -3441,14 +3506,25 @@ app.get('/api/content-translations/locales', rateLimit(30, 60_000), cachePublicR
 
 async function getTranslationSourceBySlug(entityType: string, slug: string): Promise<any | null> {
   if (entityType === 'static_page') return getTranslationSource(entityType, slug);
-  const table = TRANSLATION_SOURCE_TABLES[entityType];
-  if (!table || !serverSupabase) return null;
-  let query = serverSupabase.from(table).select('id,slug');
-  if (entityType === 'blog_post') query = query.in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString());
-  else query = query.eq('status', 'published');
-  const { data, error } = await query.eq('slug', slug).maybeSingle();
-  if (error) throw error;
-  return data || null;
+  if (!serverSupabase) return null;
+
+  if (entityType === 'tour') {
+    const { data, error } = await serverSupabase.from('tours').select('id,slug').eq('slug', slug).eq('status', 'published').maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  if (entityType === 'destination') {
+    const { data, error } = await serverSupabase.from('destinations').select('id,slug').eq('slug', slug).eq('status', 'published').maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  if (entityType === 'blog_post') {
+    const { data, error } = await serverSupabase.from('blog_posts').select('id,slug').eq('slug', slug)
+      .in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString()).maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  return null;
 }
 
 app.get('/api/content-translations/target', rateLimit(90, 60_000), cachePublicResponse(60_000, 'private, no-store'), async (req: Request, res: Response) => {
@@ -3588,8 +3664,16 @@ async function getBulkTranslationCandidates(): Promise<Array<{ entity_type: stri
   for (const row of results[4].data || []) out.push({entity_type:'communication_template',entity_key:String(row.id)});
   out.push({entity_type:'static_page',entity_key:'home'});
   const raw = results[3].data?.value;
-  const pages = Array.isArray(raw) ? raw : raw && Array.isArray(raw.pages) ? raw.pages : [];
-  for (const page of pages) if (page?.slug && page.published !== false && page.status !== 'draft' && page.status !== 'unpublished') out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
+  const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
+  for (const candidate of pages) {
+    if (!isPlainRecord(candidate)) continue;
+    const slug = typeof candidate.slug === 'string' ? candidate.slug : null;
+    const pageId = typeof candidate.id === 'string' ? candidate.id : null;
+    const status = typeof candidate.status === 'string' ? candidate.status : null;
+    if (slug && candidate.published !== false && status !== 'draft' && status !== 'unpublished') {
+      out.push({ entity_type: 'static_page', entity_key: pageId || slug });
+    }
+  }
   for (const page of INITIAL_STATIC_PAGES) if (!out.some(x=>x.entity_type==='static_page' && x.entity_key===String(page.id || page.slug))) out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
   out.push({entity_type:'ui_catalog',entity_key:'site-ui'});
   return out;
@@ -4130,7 +4214,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       return res.status(503).json({ success: false, error: 'A publishable Supabase key is required for secure role synchronization.' });
     }
     const callerToken = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-    const callerSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    const callerSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       global: { headers: { Authorization: 'Bearer ' + callerToken } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -4143,7 +4227,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       const { data: roleResult, error: roleError } = await callerSupabase.rpc('admin_assign_user_roles', {
         p_user_id: targetId, p_role_slugs: ['customer'],
       });
-      if (roleError || !roleResult?.success) {
+      if (roleError || !isPlainRecord(roleResult) || roleResult.success !== true) {
         const rollbackMetadata = { ...(target.user.app_metadata || {}) };
         delete (rollbackMetadata as any).suspended_roles;
         await serverSupabase!.auth.admin.updateUserById(targetId, { app_metadata: rollbackMetadata });
@@ -4155,7 +4239,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       const { data: roleResult, error: roleError } = await callerSupabase.rpc('admin_assign_user_roles', {
         p_user_id: targetId, p_role_slugs: restoreRoles,
       });
-      if (roleError || !roleResult?.success) {
+      if (roleError || !isPlainRecord(roleResult) || roleResult.success !== true) {
         return res.status(502).json({ success: false, error: 'Could not restore the account role assignments. The account remains suspended.' });
       }
       const nextMetadata = { ...(target.user.app_metadata || {}) };
@@ -4470,8 +4554,8 @@ app.all('/api/db/query', rateLimit(60, 60_000), async (req: AuthenticatedRequest
           return res.status(503).json({ success: false, error: 'The reservation lookup service is temporarily unavailable.' });
         }
 
-        const rawBooking = rpcResult && typeof rpcResult === 'object' ? (rpcResult as any) : null;
-        if (!rawBooking?.found || !rawBooking.bookingReference) {
+        const rawBooking = isPlainRecord(rpcResult) ? rpcResult : null;
+        if (!rawBooking || rawBooking.found !== true || typeof rawBooking.bookingReference !== 'string') {
           return res.status(404).json({ success: false, error: 'Booking not found or verification failed.' });
         }
 
@@ -4488,13 +4572,16 @@ app.all('/api/db/query', rateLimit(60, 60_000), async (req: AuthenticatedRequest
             tour: rawBooking.tour,
             pickup: rawBooking.pickup,
             pricing: rawBooking.pricing,
-            customer: {
-              firstName: rawBooking.customer?.firstName,
-              lastName: rawBooking.customer?.lastName,
-              emailMasked: rawBooking.customer?.emailMasked,
-              phoneMasked: rawBooking.customer?.phoneMasked,
-              country: rawBooking.customer?.country,
-            },
+            customer: (() => {
+          const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
+          return {
+            firstName: customer.firstName,
+            lastName: customer.lastName,
+            emailMasked: customer.emailMasked,
+            phoneMasked: customer.phoneMasked,
+            country: customer.country,
+          };
+        })(),
             extras: rawBooking.extras,
             specialRequests: rawBooking.specialRequests,
           },
@@ -4688,19 +4775,20 @@ app.get('/sitemap.xml', cachePublicResponse(300_000, 'public, max-age=300, stale
 
     try {
       const rawPages = await getCachedSiteSetting(publicSupabase, 'pages_content');
-      const pages = Array.isArray(rawPages)
-        ? rawPages
-        : rawPages && typeof rawPages === 'object' && Array.isArray((rawPages as any).pages)
-          ? (rawPages as any).pages
+      const pages: Record<string, unknown>[] = Array.isArray(rawPages)
+        ? rawPages.filter(isPlainRecord)
+        : isPlainRecord(rawPages) && Array.isArray(rawPages.pages)
+          ? rawPages.pages.filter(isPlainRecord)
           : [];
 
       for (const page of pages) {
-        const slug = typeof page?.slug === 'string' ? page.slug.trim() : '';
+        const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
-        if (page?.published === false || page?.status === 'draft' || page?.status === 'unpublished' || page?.seoIndexable === false || seoExclusions.pageSlugs.has(slug)) continue;
+        if (page.published === false || page.status === 'draft' || page.status === 'unpublished' || page.seoIndexable === false || seoExclusions.pageSlugs.has(slug)) continue;
+        const updatedAt = typeof page.updated_at === 'string' ? page.updated_at : typeof page.lastUpdated === 'string' ? page.lastUpdated : undefined;
         urls.set(
           `${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}/${encodeURIComponent(slug)}`,
-          toSitemapDate(page?.updated_at || page?.lastUpdated)
+          toSitemapDate(updatedAt)
         );
       }
     } catch (error) {
@@ -4900,25 +4988,24 @@ app.get('/llms.txt', cachePublicResponse(300_000, 'public, max-age=300, stale-wh
   if (publicSupabase) {
     lines.push('', '## Exclusive private trips', '- Exclusive trips are booked as one complete private experience. The displayed fixed price applies to the entire trip, not per person.', '- Customers select a confirmed date and time and reserve the whole slot for their group.');
     try {
-      const { data: exclusiveTrips, error } = await (publicSupabase as any)
+      const { data: exclusiveTrips, error } = await publicSupabase
         .from('exclusive_trips')
         .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,status,is_exclusive)')
         .eq('is_active', true)
-        .eq('tours.status', 'published')
-        .eq('tours.is_exclusive', true)
         .order('created_at', { ascending: false });
       if (error) {
         console.warn('[SEO llms.txt] Exclusive catalogue query failed:', error.message);
       } else {
         for (const item of exclusiveTrips || []) {
-          const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-          const title = cleanPublicText(tour?.title, 160);
-          const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
+          const tour = item.tours;
+          if (!tour || tour.status !== 'published' || tour.is_exclusive !== true) continue;
+          const title = cleanPublicText(tour.title, 160);
+          const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
           if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
           const fixedPrice = Number(item.fixed_trip_price);
           const currency = typeof item.currency === 'string' ? item.currency.toUpperCase() : 'EUR';
           const priceText = Number.isFinite(fixedPrice) ? ` Fixed price for the entire trip: ${fixedPrice} ${currency}.` : '';
-          lines.push(`- [${title}](https://awesomeadventure.tours/exclusive): ${cleanPublicText(tour?.short_description, 350)}${priceText} Group size: ${item.minimum_guests}–${item.maximum_guests} guests.`);
+          lines.push(`- [${title}](https://awesomeadventure.tours/exclusive): ${cleanPublicText(tour.short_description, 350)}${priceText} Group size: ${item.minimum_guests}–${item.maximum_guests} guests.`);
         }
       }
     } catch (error) {
@@ -5026,21 +5113,21 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
         .select('title,slug,excerpt,content,seo_title,seo_description,published_at,updated_at,author_name,reading_time_minutes')
         .in('status', ['published', 'scheduled']).not('published_at', 'is', null).lte('published_at', now)
         .order('published_at', { ascending: false }).limit(200),
-      (publicSupabase as any).from('exclusive_trips')
-        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,description,duration,duration_hours,destinations(name))')
-        .eq('is_active', true).eq('tours.status', 'published').eq('tours.is_exclusive', true)
+      publicSupabase.from('exclusive_trips')
+        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,description,duration,duration_hours,status,is_exclusive,destinations(name))')
+        .eq('is_active', true)
         .order('created_at', { ascending: false }).limit(200),
     ]);
 
     const failedQuery = [tourResult, destinationResult, postResult, exclusiveResult].find((result) => result.error);
     if (failedQuery?.error) throw failedQuery.error;
 
-    const tours = (tourResult.data || []).filter((tour: any) => {
+    const tours = (tourResult.data || []).filter((tour) => {
       const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
       return !!tour.title && !seoExclusions.entityIds.has('tour:' + String(tour.id))
         && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug);
     });
-    const tourIds = tours.map((tour: any) => tour.id);
+    const tourIds = tours.map((tour) => tour.id);
     const [highlightResult, itineraryResult, inclusionResult, exclusionResult, faqResult, pickupMappingResult] = tourIds.length
       ? await Promise.all([
           publicSupabase.from('tour_highlights').select('tour_id,item,sort_order').in('tour_id', tourIds).order('sort_order', { ascending: true }),
@@ -5053,12 +5140,12 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       : [null, null, null, null, null, null];
 
     const relatedErrors = [highlightResult, itineraryResult, inclusionResult, exclusionResult, faqResult, pickupMappingResult]
-      .filter((result: any) => result?.error);
+      .filter((result) => result?.error);
     const firstRelatedError = relatedErrors[0];
     if (firstRelatedError?.error) throw firstRelatedError.error;
 
-    const groupByTour = (rows: any[] | null | undefined) => {
-      const grouped = new Map<string, any[]>();
+    const groupByTour = <T extends { tour_id: string }>(rows: readonly T[] | null | undefined) => {
+      const grouped = new Map<string, T[]>();
       for (const row of rows || []) {
         const key = String(row.tour_id);
         const values = grouped.get(key) || [];
@@ -5073,7 +5160,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
     const exclusionsByTour = groupByTour(exclusionResult?.data);
     const faqsByTour = groupByTour(faqResult?.data);
     const pickupLocationIds = [...new Set((pickupMappingResult?.data || [])
-      .map((mapping: any) => String(mapping.pickup_location_id))
+      .map((mapping) => String(mapping.pickup_location_id))
       .filter(Boolean))];
     const pickupLocationResult = pickupLocationIds.length
       ? await publicSupabase.from('pickup_locations')
@@ -5083,13 +5170,15 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       : { data: [], error: null };
     if (pickupLocationResult.error) throw pickupLocationResult.error;
     const pickupLocationsById = new Map((pickupLocationResult.data || [])
-      .map((location: any) => [String(location.id), location]));
-    const pickupZonesByTour = groupByTour((pickupMappingResult?.data || [])
-      .map((mapping: any) => ({
-        ...mapping,
-        pickup_location: pickupLocationsById.get(String(mapping.pickup_location_id)),
-      }))
-      .filter((mapping: any) => mapping.pickup_location));
+      .map((location) => [String(location.id), location]));
+    const pickupZonesByTour = new Map<string, Array<{ tour_id: string; pickup_location: NonNullable<ReturnType<typeof pickupLocationsById.get>> }>>();
+    for (const mapping of pickupMappingResult?.data || []) {
+      const location = pickupLocationsById.get(String(mapping.pickup_location_id));
+      if (!location) continue;
+      const current = pickupZonesByTour.get(mapping.tour_id) || [];
+      current.push({ tour_id: mapping.tour_id, pickup_location: location });
+      pickupZonesByTour.set(mapping.tour_id, current);
+    }
 
     const destinationTourCounts = new Map<string, number>();
     for (const tour of tourResult.data || []) {
@@ -5155,7 +5244,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       if (tour.pickup_available && pickupInfo) lines.push(`Pickup details: ${pickupInfo}`);
       const pickupZones = tour.pickup_available ? (pickupZonesByTour.get(id) || []) : [];
       if (pickupZones.length) {
-        const pickupZoneDetails = pickupZones.map((mapping: any) => {
+        const pickupZoneDetails = pickupZones.map((mapping) => {
           const location = mapping.pickup_location;
           const name = cleanPublicText(location.name, 120);
           const area = cleanPublicText(location.area, 300);
@@ -5175,7 +5264,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       if (tour.difficulty) lines.push(`Difficulty: ${cleanPublicText(tour.difficulty, 80)}`);
       if (tour.age_restrictions) lines.push(`Age guidance: ${cleanPublicText(tour.age_restrictions, 300)}`);
 
-      const listSection = (label: string, rows: any[] | undefined) => {
+      const listSection = <T extends { item: string | null }>(label: string, rows: readonly T[] | undefined) => {
         const values = (rows || []).map((row) => cleanPublicText(row.item, 300)).filter(Boolean);
         if (values.length) lines.push('', `**${label}**`, ...values.map((value) => `- ${value}`));
       };
@@ -5204,22 +5293,22 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
     }
 
     lines.push('', '## Exclusive private trips', 'Exclusive trips are reserved as one complete private experience. The fixed trip price applies to the entire trip and is not multiplied by the number of guests.');
-    for (const item of exclusiveResult.data || []) {
-      const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
+    for (const item of (exclusiveResult.data || []).filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true)) {
+      const tour = item.tours;
       const title = cleanPublicText(tour?.title, 160);
       const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
       if (!title || !slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
       const price = Number(item.fixed_trip_price);
       const currency = typeof item.currency === 'string' && /^[A-Z]{3}$/i.test(item.currency) ? item.currency.toUpperCase() : 'EUR';
       lines.push('', `### ${title}`, 'URL: https://awesomeadventure.tours/exclusive');
-      const description = seoPlainText(tour?.description || tour?.short_description, 3000);
+      const description = seoPlainText(tour.description || tour.short_description, 3000);
       if (description) lines.push(description);
       lines.push(
         `Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${currency}`,
         `Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests`,
-        `Duration: ${cleanPublicText(tour?.duration, 120) || 'See the public listing'}`
+        `Duration: ${cleanPublicText(tour.duration, 120) || 'See the public listing'}`
       );
-      const destination = Array.isArray(tour?.destinations) ? tour.destinations[0] : tour?.destinations;
+      const destination = tour.destinations;
       if (destination?.name) lines.push(`Destination: ${cleanPublicText(destination.name, 120)}`);
     }
 
@@ -5438,19 +5527,18 @@ app.post('/mcp', rateLimit(60, 60_000), async (req: Request, res: Response) => {
     if (toolName === 'search_exclusive_private_trips') {
       const queryText = typeof args.query === 'string' ? args.query.trim().slice(0, 120) : '';
       const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(20, args.limit)) : 10;
-      let query = (publicSupabase as any).from('exclusive_trips')
-        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,destinations(name))')
+      const { data, error } = await publicSupabase.from('exclusive_trips')
+        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,status,is_exclusive,destinations(name))')
         .eq('is_active', true)
-        .eq('tours.status', 'published')
-        .eq('tours.is_exclusive', true)
         .order('created_at', { ascending: false })
         .limit(limit);
-      if (queryText) query = query.ilike('tours.title', `%${queryText.replace(/[%_]/g, '')}%`);
-      const { data, error } = await query;
       if (error) throw error;
-      const trips = (data || []).map((item: any) => {
-        const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-        const destination = Array.isArray(tour?.destinations) ? tour.destinations[0] : tour?.destinations;
+      const trips = (data || [])
+        .filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true)
+        .filter((item) => !queryText || item.tours?.title?.toLocaleLowerCase().includes(queryText.toLocaleLowerCase()))
+        .map((item) => {
+        const tour = item.tours;
+        const destination = tour?.destinations;
         return {
           title: cleanPublicText(tour?.title, 160),
           description: cleanPublicText(tour?.short_description, 400),
@@ -5617,7 +5705,7 @@ async function loadAwesomeAdventureToursSeoOverride(entityType: string, identifi
   }
 }
 
-function publicTourStartingPrice(tour: any): number | null {
+function publicTourStartingPrice(tour: Pick<Tables<'tours'>, 'price' | 'private_price' | 'tour_type'>): number | null {
   const amount = getTourAdultRateEur({
     tourType: tour?.tour_type === 'Private' ? 'Private' : 'Shared',
     priceEur: Number(tour?.price) || 0,
@@ -5638,7 +5726,7 @@ function seoPrice(priceValue: unknown, currencyValue: unknown): string {
   }
 }
 
-async function loadAwesomeAdventureToursTours(): Promise<any[]> {
+async function loadAwesomeAdventureToursTours(): Promise<PublicSeoTourRow[]> {
   if (!publicSupabase) return [];
   try {
     const { data, error } = await publicSupabase.from('tours')
@@ -5655,47 +5743,74 @@ async function loadAwesomeAdventureToursTours(): Promise<any[]> {
   }
 }
 
-async function loadAwesomeAdventureToursPages(): Promise<any[]> {
-  let publishedPages: any[] = [];
+type PublicCmsPage = {
+  slug: string;
+  published?: boolean;
+  status?: string;
+  [key: string]: unknown;
+};
+
+type SeoDestinationRow = Pick<Tables<'destinations'>,
+  'id' | 'name' | 'slug' | 'tagline' | 'description' | 'main_image' | 'seo_title' | 'seo_description' | 'updated_at'
+>;
+
+type SeoTourCardRow = Pick<Tables<'tours'>,
+  'slug' | 'title' | 'short_description' | 'description' | 'duration' | 'currency' | 'price' | 'private_price' | 'tour_type'
+>;
+
+type PublicSeoTourRow = Pick<Tables<'tours'>,
+  'id' | 'destination_id' | 'title' | 'slug' | 'short_description' | 'description' | 'price' | 'private_price' |
+  'tour_type' | 'currency' | 'duration' | 'duration_hours' | 'pickup_info' | 'cancellation_policy' |
+  'departure_time' | 'updated_at' | 'sort_order'
+>;
+
+async function loadAwesomeAdventureToursPages(): Promise<PublicCmsPage[]> {
+  let publishedPages: PublicCmsPage[] = [];
   if (publicSupabase) {
     try {
       const value = await getCachedSiteSetting(publicSupabase, 'pages_content');
-      if (Array.isArray(value)) publishedPages = value;
-      else if (value && typeof value === 'object' && Array.isArray((value as any).pages)) publishedPages = (value as any).pages;
+      const candidates: unknown[] = Array.isArray(value)
+        ? value
+        : isPlainRecord(value) && Array.isArray(value.pages) ? value.pages : [];
+      publishedPages = candidates.filter((page): page is PublicCmsPage =>
+        isPlainRecord(page) && typeof page.slug === 'string'
+      );
     } catch (error) {
       console.warn('[SEO render] CMS pages query failed; safe defaults used:', error);
     }
   }
-  // Keep baseline public trust pages available even when the CMS contains a
-  // partial page list. CMS content wins, while missing SEO metadata and hero
-  // fields inherit safe, reviewed defaults from the matching static page.
-  const staticPageBySlug = new Map<string, typeof INITIAL_STATIC_PAGES[number]>(INITIAL_STATIC_PAGES.map((page) => [page.slug, page] as const));
-  const mergedPages = publishedPages
-    .filter((page: any) => page?.slug && page.published !== false && page.status !== 'draft' && page.status !== 'unpublished')
-    .map((page: any) => {
-    const fallback = typeof page?.slug === 'string' ? staticPageBySlug.get(page.slug) : undefined;
-    if (!fallback) return page;
-    return {
-      ...fallback,
-      ...page,
-      title: page.title || fallback.title,
-      heroHeadline: page.heroHeadline || page.hero_headline || fallback.heroHeadline,
-      heroSubtitle: page.heroSubtitle || page.hero_subtitle || fallback.heroSubtitle,
-      seoTitle: page.seoTitle || page.seo_title || fallback.seoTitle,
-      seoDescription: page.seoDescription || page.seo_description || fallback.seoDescription,
-      seoIndexable: page.seoIndexable ?? page.seo_indexable ?? fallback.seoIndexable,
-    };
-  });
-  const cmsSlugs = new Set(mergedPages
-    .map((page: any) => typeof page?.slug === 'string' ? page.slug : '')
-    .filter(Boolean));
-  return [
-    ...mergedPages,
-    ...INITIAL_STATIC_PAGES.filter((page) => !cmsSlugs.has(page.slug)),
-  ];
+
+  const staticPageBySlug = new Map<string, typeof INITIAL_STATIC_PAGES[number]>(
+    INITIAL_STATIC_PAGES.map((page) => [page.slug, page] as const)
+  );
+  const mergedPages: PublicCmsPage[] = publishedPages
+    .filter((page) => page.published !== false && page.status !== 'draft' && page.status !== 'unpublished')
+    .map((page) => {
+      const fallback = staticPageBySlug.get(page.slug);
+      if (!fallback) return page;
+      const textValue = (value: unknown, defaultValue: string) =>
+        typeof value === 'string' && value.trim() ? value : defaultValue;
+      return {
+        ...fallback,
+        ...page,
+        title: textValue(page.title, fallback.title),
+        heroHeadline: textValue(page.heroHeadline, textValue(page.hero_headline, fallback.heroHeadline)),
+        heroSubtitle: textValue(page.heroSubtitle, textValue(page.hero_subtitle, fallback.heroSubtitle)),
+        seoTitle: textValue(page.seoTitle, textValue(page.seo_title, fallback.seoTitle || fallback.title)),
+        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription || '')),
+        seoIndexable: typeof page.seoIndexable === 'boolean'
+          ? page.seoIndexable
+          : typeof page.seo_indexable === 'boolean' ? page.seo_indexable : fallback.seoIndexable,
+      };
+    });
+  const cmsSlugs = new Set(mergedPages.map((page) => page.slug));
+  const fallbackPages = INITIAL_STATIC_PAGES
+    .filter((page) => !cmsSlugs.has(page.slug))
+    .map((page) => ({ ...page }) as PublicCmsPage);
+  return [...mergedPages, ...fallbackPages];
 }
 
-async function loadAwesomeAdventureToursDestinations(): Promise<any[]> {
+async function loadAwesomeAdventureToursDestinations(): Promise<SeoDestinationRow[]> {
   if (!publicSupabase) return [];
   try {
     const { data, error } = await publicSupabase.from('destinations')
@@ -5705,30 +5820,30 @@ async function loadAwesomeAdventureToursDestinations(): Promise<any[]> {
       console.warn('[SEO render] Published destinations unavailable:', error.message);
       return [];
     }
-    return Array.isArray(data) ? data : [];
+    return data || [];
   } catch (error) {
     console.warn('[SEO render] Published destinations query failed:', error);
     return [];
   }
 }
 
-function seoDestinationCard(destination: any): string {
-  const slug = typeof destination?.slug === 'string' ? destination.slug.trim() : '';
-  const name = seoPlainText(destination?.name, 120);
+function seoDestinationCard(destination: SeoDestinationRow): string {
+  const slug = typeof destination.slug === 'string' ? destination.slug.trim() : '';
+  const name = seoPlainText(destination.name, 120);
   if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return '';
-  const description = seoPlainText(destination?.seo_description || destination?.description || destination?.tagline, 400);
+  const description = seoPlainText(destination.seo_description || destination.description || destination.tagline, 400);
   return `<article class="seo-tour-card"><h2><a href="/destinations/${encodeURIComponent(slug)}">${seoHtmlEscape(name)}</a></h2>
     ${description ? `<p>${seoHtmlEscape(description)}</p>` : ''}
     <p><a href="/destinations/${encodeURIComponent(slug)}">Explore ${seoHtmlEscape(name)}</a></p></article>`;
 }
 
-function seoTourCard(tour: any): string {
-  const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
-  const title = seoPlainText(tour?.title, 160);
+function seoTourCard(tour: SeoTourCardRow): string {
+  const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
+  const title = seoPlainText(tour.title, 160);
   if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return '';
-  const description = seoPlainText(tour?.short_description || tour?.description, 400);
-  const duration = seoPlainText(tour?.duration, 80);
-  const price = seoPrice(publicTourStartingPrice(tour), tour?.currency);
+  const description = seoPlainText(tour.short_description || tour.description, 400);
+  const duration = seoPlainText(tour.duration, 80);
+  const price = seoPrice(publicTourStartingPrice(tour), tour.currency);
   return `<article class="seo-tour-card"><h2><a href="/excursions/${encodeURIComponent(slug)}">${seoHtmlEscape(title)}</a></h2>
     ${description ? `<p>${seoHtmlEscape(description)}</p>` : ''}
     ${duration ? `<p>Duration: ${seoHtmlEscape(duration)}</p>` : ''}
@@ -5809,7 +5924,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let nofollow = false;
   let statusCode = 200;
   let pageKind: 'home' | 'catalogue' | 'destinations' | 'experiences' | 'tour' | 'destination' | 'static' | 'blog-index' | 'blog' | 'not-found' = 'not-found';
-  let tours: any[] = [];
+  let tours: PublicSeoTourRow[] = [];
   let currentTour: any = null;
   let currentBlogPost: any = null;
   let activeDestination: any = null;
@@ -5819,7 +5934,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let currentExclusions: any[] = [];
   let currentItinerary: any[] = [];
   let pageImage = HERO_IMAGE_URL;
-  let visibleDestinations: any[] = [];
+  let visibleDestinations: SeoDestinationRow[] = [];
   let seoEntityType = 'page';
   let seoIdentifier = 'home';
   let seoIdentifierIsPageSlug = true;
@@ -5929,33 +6044,35 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     seoIdentifierIsPageSlug = true;
     title = 'Exclusive Private Boat Trips & Yacht Charters in Egypt | Awesome Adventure Tours';
     description = 'Book a private speedboat, boat or yacht experience on Egypt’s Red Sea coast. One fixed price for the entire trip, with flexible group sizes and confirmed departure slots.';
-    let exclusiveItems: any[] = [];
+    let cards = '';
     if (publicSupabase) {
       try {
-        const { data, error } = await (publicSupabase as any).from('exclusive_trips')
-          .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,destinations(name),tour_images(image_url,is_primary,sort_order))')
+        const { data, error } = await publicSupabase.from('exclusive_trips')
+          .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,status,is_exclusive,destinations(name),tour_images(image_url,is_primary,sort_order))')
           .eq('is_active', true)
-          .eq('tours.status', 'published')
-          .eq('tours.is_exclusive', true)
           .order('created_at', { ascending: false });
-        if (error) console.warn('[SEO render] Exclusive catalogue unavailable:', error.message);
-        exclusiveItems = Array.isArray(data) ? data : [];
+        if (error) {
+          console.warn('[SEO render] Exclusive catalogue unavailable:', error.message);
+        } else {
+          const exclusiveItems = (data || []).filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true);
+          cards = exclusiveItems.map((item) => {
+            const tour = item.tours;
+            if (!tour) return '';
+            const name = seoPlainText(tour.title, 160);
+            if (!name) return '';
+            const summary = seoPlainText(tour.short_description, 400);
+            const price = Number(item.fixed_trip_price);
+            const currency = /^[A-Z]{3}$/.test(String(item.currency || '')) ? item.currency : 'EUR';
+            const imageRows = tour.tour_images || [];
+            const primary = imageRows.find((image) => image.is_primary) || imageRows[0];
+            const image = seoSafeImage(primary?.image_url);
+      return `<article class="seo-tour-card">${image ? `<img src="${seoHtmlEscape(image)}" alt="${seoHtmlEscape(name)}" loading="lazy" />` : ''}<h2>${seoHtmlEscape(name)}</h2>${summary ? `<p>${seoHtmlEscape(summary)}</p>` : ''}<p><strong>Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${seoHtmlEscape(currency)}.</strong></p><p>Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests.</p></article>`;
+          }).filter(Boolean).join('');
+        }
       } catch (error) {
         console.warn('[SEO render] Exclusive catalogue query failed:', error);
       }
     }
-    const cards = exclusiveItems.map((item: any) => {
-      const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-      const name = seoPlainText(tour?.title, 160);
-      if (!name) return '';
-      const summary = seoPlainText(tour?.short_description, 400);
-      const price = Number(item.fixed_trip_price);
-      const currency = /^[A-Z]{3}$/.test(String(item.currency || '')) ? item.currency : 'EUR';
-      const imageRows = Array.isArray(tour?.tour_images) ? tour.tour_images : [];
-      const primary = imageRows.find((image: any) => image.is_primary) || imageRows[0];
-      const image = seoSafeImage(primary?.image_url);
-      return `<article class="seo-tour-card">${image ? `<img src="${seoHtmlEscape(image)}" alt="${seoHtmlEscape(name)}" loading="lazy" />` : ''}<h2>${seoHtmlEscape(name)}</h2>${summary ? `<p>${seoHtmlEscape(summary)}</p>` : ''}<p><strong>Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${seoHtmlEscape(currency)}.</strong></p><p>Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests.</p></article>`;
-    }).filter(Boolean).join('');
     body = `<main id="seo-initial-content"><nav><a href="/">Home</a> / Exclusive Private Trips</nav><h1>Exclusive Private Boat Trips & Yacht Charters</h1><p>Enjoy your own private boat, speedboat or yacht experience. Each Exclusive reservation secures the entire departure slot for one group. The fixed price applies to the complete trip and does not increase with the number of guests within the allowed capacity.</p><p>Choose a confirmed date and time, select your group size and send your reservation request.</p><div class="seo-grid">${cards || '<section class="seo-exclusive-empty-state"><h2>Private charters by request</h2><p>There are no private trips available to reserve online at the moment. Contact our team to discuss a private boat or yacht outing and the options currently available.</p><p><a href="/contact">Contact our team</a></p></section>'}</div>
       <h2>Plan a private boat trip on Egypt’s Red Sea</h2>
       <p>A private charter gives your group the boat for your own outing rather than joining a shared excursion. It can be a relaxed way to spend time on the water with family or friends. The boat, route, departure point and available services depend on the private trip published in the listings above.</p>
@@ -6191,7 +6308,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     }
   } else {
     const pages = await loadAwesomeAdventureToursPages();
-    const page = pages.find((item: any) => item && item.slug === path.slice(1));
+    const page = pages.find((item) => item.slug === path.slice(1));
     if (page) {
       pageKind = 'static';
       seoIdentifier = String(page.slug);

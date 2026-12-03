@@ -1,6 +1,6 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError } from './supabaseClient';
 import { bookingRepository } from './bookingRepository';
-import { UserRole } from '../types/database';
+import { UserRole, TablesUpdate } from '../types/database';
 import { getStoredLocalUsers, LOCAL_USERS_KEY } from './authService';
 
 export interface UnifiedCustomer {
@@ -260,18 +260,18 @@ export async function updateCustomerDetails(
   const isUuid = (value: string | null | undefined): value is string =>
     Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value));
 
-  const profilePayload: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  const profilePayload: TablesUpdate<'profiles'> = { updated_at: new Date().toISOString() };
   if (updates.fullName !== undefined) profilePayload.full_name = updates.fullName;
   if (updates.phone !== undefined) profilePayload.phone = updates.phone;
   if (updates.country !== undefined) profilePayload.country = updates.country;
 
-  const customerPayload: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  const customerPayload: TablesUpdate<'customers'> = { updated_at: new Date().toISOString() };
   if (updates.fullName !== undefined) {
     customerPayload.first_name = updates.fullName.trim().split(/\s+/)[0] || '';
     customerPayload.last_name = updates.fullName.trim().split(/\s+/).slice(1).join(' ');
   }
-  if (updates.phone !== undefined) customerPayload.phone = updates.phone;
-  if (updates.country !== undefined) customerPayload.country = updates.country;
+  if (updates.phone !== undefined) customerPayload.phone = updates.phone ?? '';
+  if (updates.country !== undefined) customerPayload.country = updates.country ?? '';
   if (updates.hotel !== undefined) customerPayload.hotel = updates.hotel;
 
   let profileUpdated = false;

@@ -78,6 +78,29 @@ const CMS_TABLES_LIST: Omit<TableHealthCheck, 'status'>[] = [
   { table: 'profiles', label: 'User Roles & Admin Profiles', category: 'Security' },
 ];
 
+async function countCmsTableRows(table: string) {
+  switch (table) {
+    case 'tours': { const result = await supabase.from('tours').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'destinations': { const result = await supabase.from('destinations').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'categories': { const result = await supabase.from('categories').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'pickup_locations': { const result = await supabase.from('pickup_locations').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'tour_extras': { const result = await supabase.from('tour_extras').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'coupons': { const result = await supabase.from('coupons').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'faqs': { const result = await supabase.from('faqs').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'bookings': { const result = await supabase.from('bookings').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'customers': { const result = await supabase.from('customers').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'inquiries': { const result = await supabase.from('inquiries').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'newsletter_subscriptions': { const result = await supabase.from('newsletter_subscriptions').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'reviews': { const result = await supabase.from('reviews').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'tour_availability': { const result = await supabase.from('tour_availability').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'seo_metadata': { const result = await supabase.from('seo_metadata').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'site_settings': { const result = await supabase.from('site_settings').select('key', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    case 'profiles': { const result = await supabase.from('profiles').select('id', { count: 'exact', head: true }); return { count: result.count, error: result.error }; }
+    default:
+      throw new Error(`Unsupported CMS health-check table: ${table}`);
+  }
+}
+
 export const AdminSettings: React.FC = () => {
   const { showToast } = useToast();
   const { user } = useAuth();
@@ -233,9 +256,7 @@ export const AdminSettings: React.FC = () => {
 
     for (const item of CMS_TABLES_LIST) {
       try {
-        const { count, error } = await supabase
-          .from(item.table)
-          .select('*', { count: 'exact', head: true });
+        const { count, error } = await countCmsTableRows(item.table);
 
         if (error) {
           if (isSchemaMissingError(error)) {

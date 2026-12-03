@@ -1,5 +1,30 @@
 import { supabase, isSupabaseConfigured } from './supabaseClient';
+import { Json } from '../types/database';
 import { clearPublicDataCache, readPublicDataCache, writePublicDataCache, PUBLIC_CATALOGUE_CACHE_TTL_MS } from './publicDataCache';
+
+type RpcObject = { [key: string]: Json | undefined };
+
+function asRpcObject(value: Json | null): RpcObject | null {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? value as RpcObject
+    : null;
+}
+
+function requiredRpcString(result: RpcObject, key: string): string {
+  const value = result[key];
+  if (typeof value !== 'string' || value.length === 0) {
+    throw new Error(`The database response is missing ${key}.`);
+  }
+  return value;
+}
+
+function requiredRpcNumber(result: RpcObject, key: string): number {
+  const value = result[key];
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new Error(`The database response contains an invalid ${key}.`);
+  }
+  return value;
+}
 
 export interface ExclusiveTrip {
   id: string;
@@ -29,7 +54,7 @@ export interface ExclusiveDeparture {
   start_time: string;
   end_time: string;
   maximum_guests: number;
-  status: 'scheduled' | 'confirmed' | 'cancelled' | 'completed';
+  status: string;
   vessel_id: string | null;
   captain_id: string | null;
   guide_id: string | null;
@@ -45,7 +70,7 @@ export interface ExclusiveReservationInput {
   phone: string;
   country?: string;
   hotel?: string;
-  paymentMethod: 'pay_at_pickup' | 'pay_online';
+  paymentMethod: 'pay_at_pickup';
   specialRequests?: string;
   idempotencyKey: string;
 }
@@ -54,7 +79,7 @@ function requireSupabase() {
   if (!isSupabaseConfigured()) {
     throw new Error('Exclusive trip reservations are temporarily unavailable. Please try again later.');
   }
-  return supabase as any;
+  return supabase;
 }
 
 let refreshingExclusiveTrips = false;
@@ -117,24 +142,27 @@ export async function reserveExclusiveTrip(input: ExclusiveReservationInput) {
     p_last_name: input.lastName.trim(),
     p_email: input.email.trim().toLowerCase(),
     p_phone: input.phone.trim(),
-    p_country: input.country?.trim() || null,
-    p_hotel: input.hotel?.trim() || null,
+    ...(input.country?.trim() ? { p_country: input.country.trim() } : {}),
+    ...(input.hotel?.trim() ? { p_hotel: input.hotel.trim() } : {}),
     p_payment_method: input.paymentMethod,
-    p_special_requests: input.specialRequests?.trim() || null,
+    ...(input.specialRequests?.trim() ? { p_special_requests: input.specialRequests.trim() } : {}),
     p_idempotency_key: input.idempotencyKey,
   });
   if (error) throw new Error(error.message || 'Unable to reserve this exclusive trip.');
-  if (!data?.success) throw new Error(data?.error || 'The exclusive trip could not be reserved.');
-  return data as {
-    success: true;
-    duplicate: boolean;
-    reservationId: string;
-    bookingId: string;
-    reservationReference: string;
-    total: number;
-    currency: string;
-    status: string;
-    guestCount?: number;
+  const result = asRpcObject(data);
+  if (result?.success !== true) {
+    throw new Error(typeof result?.error === 'string' ? result.error : 'The exclusive trip could not be reserved.');
+  }
+  return {
+    success: true as const,
+    duplicate: result.duplicate === true,
+    reservationId: requiredRpcString(result, 'reservationId'),
+    bookingId: requiredRpcString(result, 'bookingId'),
+    reservationReference: requiredRpcString(result, 'reservationReference'),
+    total: requiredRpcNumber(result, 'total'),
+    currency: requiredRpcString(result, 'currency'),
+    status: requiredRpcString(result, 'status'),
+    guestCount: typeof result.guestCount === 'number' ? result.guestCount : undefined,
   };
 }
 
@@ -181,7 +209,7 @@ export async function saveExclusiveTrip(input: {
     p_is_active: input.isActive,
   });
   if (error) throw new Error(error.message || 'Unable to save Exclusive trip settings.');
-  if (!data?.success) throw new Error('Exclusive trip settings were not saved.');
+  if (asRpcObject(data)?.success !== true) throw new Error('Exclusive trip settings were not saved.');
   clearPublicDataCache('catalogue:exclusive-trips');
 }
 
@@ -231,11 +259,10 @@ export async function updateExclusiveReservation(
   const client = requireSupabase();
   const { data, error } = await client.rpc('update_exclusive_reservation_status', {
     p_reservation_id: reservationId,
-    p_status: changes.status || null,
-    p_payment_status: null,
+    ...(changes.status ? { p_status: changes.status } : {}),
   });
   if (error) throw new Error(error.message || 'Unable to update the Exclusive reservation and linked booking.');
-  if (!data?.success) throw new Error('The Exclusive reservation was not updated.');
+  if (asRpcObject(data)?.success !== true) throw new Error('The Exclusive reservation was not updated.');
 }
 
 export async function getExclusiveResourceOptions() {

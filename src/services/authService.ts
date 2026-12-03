@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError } from './supabaseClient';
-import { UserRole } from '../types/database';
+import { UserRole, TablesUpdate } from '../types/database';
 import { recordVisitorEvent } from './visitorAnalyticsService';
 import { validatePasswordStrength as validatePasswordPolicy } from '../lib/security';
 
@@ -715,7 +715,7 @@ export async function updateUserProfile(
     try {
       // public.profiles is the authoritative customer profile. Do not report
       // success based only on Auth metadata when this database write fails.
-      const profileUpdates: Record<string, any> = {
+      const profileUpdates: TablesUpdate<'profiles'> = {
         updated_at: new Date().toISOString(),
       };
       if (cleanFullName !== null) profileUpdates.full_name = cleanFullName;

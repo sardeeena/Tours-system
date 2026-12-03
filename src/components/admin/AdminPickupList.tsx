@@ -33,8 +33,13 @@ export const AdminPickupList: React.FC = () => {
   }, []);
 
   const handleSave = async () => {
-    if (!editingLoc || !editingLoc.name || !editingLoc.code) {
+    if (!editingLoc || !editingLoc.name?.trim() || !editingLoc.code?.trim()) {
       setErrorMsg('Code and Name are required.');
+      return;
+    }
+    const area = editingLoc.area?.trim();
+    if (!area) {
+      setErrorMsg('A pickup area is required.');
       return;
     }
 
@@ -49,7 +54,7 @@ export const AdminPickupList: React.FC = () => {
           id: `pickup-${Date.now()}`,
           code: editingLoc.code,
           name: editingLoc.name,
-          area: editingLoc.area || '',
+          area,
           fee_eur_per_person: Number(editingLoc.fee_eur_per_person) || 0,
           fee_eur_flat: 0,
           description: editingLoc.description || '',
@@ -73,7 +78,7 @@ export const AdminPickupList: React.FC = () => {
           .update({
             code: editingLoc.code,
             name: editingLoc.name,
-            area: editingLoc.area,
+            area,
             fee_eur_per_person: editingLoc.fee_eur_per_person,
             description: editingLoc.description,
             is_active: editingLoc.is_active ?? true,
@@ -86,7 +91,7 @@ export const AdminPickupList: React.FC = () => {
         const { error } = await supabase.from('pickup_locations').insert({
           code: editingLoc.code,
           name: editingLoc.name,
-          area: editingLoc.area,
+          area,
           fee_eur_per_person: Number(editingLoc.fee_eur_per_person) || 0,
           description: editingLoc.description,
           is_active: true,

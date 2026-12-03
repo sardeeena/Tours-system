@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError, isSchemaMissing, isSchemaMissingError, setSchemaMissing } from './supabaseClient';
-import { DbInquiry } from '../types/database';
+import { DbInquiry, TablesUpdate } from '../types/database';
 import { sanitizeString, isValidEmail, inquiryRateLimiter } from '../lib/security';
 import { publishAutomationEvent } from './communicationService';
 import { recordVisitorEvent } from './visitorAnalyticsService';
@@ -71,6 +71,7 @@ export async function createCustomerInquiry(
         ip_address: null,
         admin_notes: 'Dropped honeypot bot trap',
         assigned_staff_id: null,
+        website_url_hp: '',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       },
@@ -123,6 +124,7 @@ export async function createCustomerInquiry(
       ip_address: null,
       admin_notes: input.tour_title ? `Referenced Tour: ${input.tour_title}` : null,
       assigned_staff_id: null,
+      website_url_hp: '',
       created_at: now,
       updated_at: now,
     };
@@ -164,6 +166,7 @@ export async function createCustomerInquiry(
     ip_address: null,
     admin_notes: input.tour_title ? `Referenced Tour: ${input.tour_title}` : null,
     assigned_staff_id: null,
+    website_url_hp: '',
     created_at: result.receivedAt || now,
     updated_at: result.receivedAt || now,
   };
@@ -242,7 +245,7 @@ export async function updateInquiryStatus(
   assignedStaffId?: string | null
 ): Promise<boolean> {
   const now = new Date().toISOString();
-  const updates: Record<string, unknown> = { status, updated_at: now };
+  const updates: TablesUpdate<'inquiries'> = { status, updated_at: now };
   if (adminNotes !== undefined) updates.admin_notes = adminNotes;
   if (assignedStaffId !== undefined) updates.assigned_staff_id = assignedStaffId;
 
