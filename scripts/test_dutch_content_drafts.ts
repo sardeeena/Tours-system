@@ -119,4 +119,4 @@ for (const [id, time] of Object.entries({
   assert.equal(records.find((record) => record.entity_key === id)?.departure_time, time, 'Dutch departure time matches production source: ' + id);
 }
 
-console.log('Dutch review bundle checks passed: 113 content records, 1,202 UI messages, complete IDs and schema, unique slugs, and preserved placeholders.');
+console.log('Dutch review bundle checks passed: 113 content records, ' + Object.keys(ui.content).length + ' UI messages, complete IDs and schema, unique slugs, and preserved placeholders.');
