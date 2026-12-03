@@ -347,8 +347,8 @@ export const AdminCouponsList: React.FC = () => {
                       </td>
 
                       <td className="py-3 px-4 text-stone-300">
-                        {coupon.min_spend > 0 ? (
-                          <span>Min Spend: €{coupon.min_spend}</span>
+                        {(coupon.min_spend ?? 0) > 0 ? (
+                          <span>Min Spend: €{coupon.min_spend ?? 0}</span>
                         ) : (
                           <span className="text-stone-500">No minimum</span>
                         )}
@@ -373,7 +373,7 @@ export const AdminCouponsList: React.FC = () => {
 
                       <td className="py-3 px-4 text-[11px]">
                         <span className="font-semibold text-white">
-                          {coupon.times_used ?? coupon.times_redeemed ?? 0}
+                          {coupon.times_used ?? coupon.times_used ?? 0}
                         </span>
                         {coupon.usage_limit ? (
                           <span className="text-stone-400"> / {coupon.usage_limit} limit</span>
