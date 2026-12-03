@@ -539,7 +539,6 @@
         "private.text.6f93d008": "Der Check-in am Hafen beginnt 30 Minuten vor der Abfahrt",
         "private.text.6f99e38a": "Empfohlene Ausflüge aus dem Katalog: ",
         "private.text.6fd06daf": "Details zur Hotelabholung",
-        "private.text.70496040": "Zahlung bei der Hotelabholung, sofern dies für die Buchung vorgesehen ist",
         "private.text.70b7eb7b": "M/Y Red Sea Star VIP",
         "private.text.71307b5f": "z. B. Kapitän Marcus Smith",
         "private.text.716bcfcb": "● Stornierung wird geprüft ",
@@ -864,7 +863,6 @@
         "private.text.c53a1c15": " Erwachsene",
         "private.text.c5625b75": "3. Sofern für Ihre Buchung eine Abholung vorgesehen ist, sendet Ihnen unser Team per WhatsApp die bestätigte Uhrzeit und die Informationen zum Treffpunkt.",
         "private.text.c57136a9": "Abhol- und Abfahrtsdetails",
-        "private.text.c5cd6ab1": "ONLINE_BEZAHLEN",
         "private.text.c5d4e3ff": "Kind: ",
         "private.text.c5dd060a": "Gelegentliche Reiseinformationen zum Roten Meer und Angebote für Mitglieder. Jederzeit abbestellbar.",
         "private.text.c6d66d54": "Erwachsene",
@@ -929,7 +927,6 @@
         "private.text.d643187a": "Optionale ablehnen",
         "private.text.d65a1eba": "Geben Sie Ihre E-Mail-Adresse ein, um einen Link zum Zurücksetzen zu erhalten.",
         "private.text.d71ca52b": "Büro Hurghada",
-        "private.text.d7695aac": "Online bezahlen",
         "private.text.d7aa6ba2": " Zum Startbildschirm hinzufügen",
         "private.text.d7b46046": "Voyager",
         "private.text.d7c99b72": "Tickets filtern",
@@ -1228,7 +1225,7 @@
         "private.text.f6f925c3": "Online-Zahlungen nicht verfügbar",
         "private.text.17c3d25c": "AAT-"
       },
-      "private_ui_message_count": 1094,
+      "private_ui_message_count": 1091,
       "public_ui_message_count": 105
     }
   ]
