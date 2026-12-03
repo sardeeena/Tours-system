@@ -178,7 +178,7 @@ const createSafeClient = (): SupabaseClient<Database> => {
   });
 };
 
-export let supabase: SupabaseClient = createSafeClient();
+export let supabase: SupabaseClient<Database> = createSafeClient();
 
 /**
  * Re-initializes client when user updates keys in Admin Settings.
