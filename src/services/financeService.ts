@@ -34,22 +34,25 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
 
 function toInvoiceLineItems(value: Json): InvoiceLineItem[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is Record<string, unknown> =>
-    isPlainRecord(item)
-    && typeof item.id === 'string'
-    && typeof item.description === 'string'
-    && typeof item.quantity === 'number'
-    && typeof item.unitPrice === 'number'
-    && typeof item.total === 'number'
-    && ['tour', 'extra', 'pickup', 'discount', 'tax'].includes(String(item.type))
-  ).map((item) => ({
-    id: item.id as string,
-    description: item.description as string,
-    quantity: item.quantity as number,
-    unitPrice: item.unitPrice as number,
-    total: item.total as number,
-    type: item.type as InvoiceLineItem['type'],
-  }));
+  return value.flatMap((item): InvoiceLineItem[] => {
+    if (!isPlainRecord(item)
+      || typeof item.id !== 'string'
+      || typeof item.description !== 'string'
+      || typeof item.quantity !== 'number'
+      || typeof item.unitPrice !== 'number'
+      || typeof item.total !== 'number'
+      || !['tour', 'extra', 'pickup', 'discount', 'tax'].includes(String(item.type))) {
+      return [];
+    }
+    return [{
+      id: item.id,
+      description: item.description,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+      total: item.total,
+      type: item.type as InvoiceLineItem['type'],
+    }];
+  });
 }
 
 function toCompanyBillingDetails(value: Json): CompanyBillingDetails {
@@ -550,7 +553,11 @@ export async function listInvoices(filter?: {
       },
       tourTitle: row.tour_title || tourTitles.get(bookingDetails.get(row.booking_id)?.tourId || '') || '',
       tourDate: row.tour_date || bookingDetails.get(row.booking_id)?.bookingDate || '',
-      guests: {\n        adults: bookingDetails.get(row.booking_id)?.adults || 0,\n        children: bookingDetails.get(row.booking_id)?.children || 0,\n        infants: bookingDetails.get(row.booking_id)?.infants || 0,\n      },
+      guests: {
+        adults: bookingDetails.get(row.booking_id)?.adults || 0,
+        children: bookingDetails.get(row.booking_id)?.children || 0,
+        infants: bookingDetails.get(row.booking_id)?.infants || 0,
+      },
       lineItems: toInvoiceLineItems(row.line_items),
       subtotal: Number(row.subtotal || 0),
       discount: Number(row.discount || 0),
