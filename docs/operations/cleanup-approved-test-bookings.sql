@@ -45,6 +45,15 @@ BEGIN
     RAISE EXCEPTION 'Cleanup aborted: expected exactly % explicitly listed test bookings, found %.', cardinality(target_ids), found_count;
   END IF;
 
+  IF EXISTS (
+    SELECT 1
+    FROM public.bookings
+    WHERE id = ANY(target_ids)
+      AND (status NOT IN ('cancelled', 'pending') OR payment_method <> 'pay_at_pickup')
+  ) THEN
+    RAISE EXCEPTION 'Cleanup aborted: one or more approved test bookings have an unexpected status or payment method.';
+  END IF;
+
   -- Preserve the booking rows and every direct child/reference row before
   -- applying FK actions. SET NULL and CASCADE rows are backed up as well.
   INSERT INTO private.booking_test_cleanup_backup_20261203 (source_table, source_id, booking_id, record)
