@@ -8,7 +8,7 @@ import { validateTranslationBatchResponse } from './src/server/translationBatchR
 import { rateLimitNetworkKey } from './src/server/rateLimitNetwork';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './src/types/database.types';
-import type { Json, TablesInsert, TablesUpdate } from './src/types/database';
+import type { Json, Tables, TablesInsert, TablesUpdate } from './src/types/database';
 import path from 'path';
 import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease';
 import fs from 'fs';
@@ -4551,8 +4551,8 @@ app.all('/api/db/query', rateLimit(60, 60_000), async (req: AuthenticatedRequest
           return res.status(503).json({ success: false, error: 'The reservation lookup service is temporarily unavailable.' });
         }
 
-        const rawBooking = rpcResult && typeof rpcResult === 'object' ? (rpcResult as any) : null;
-        if (!rawBooking?.found || !rawBooking.bookingReference) {
+        const rawBooking = isPlainRecord(rpcResult) ? rpcResult : null;
+        if (!rawBooking || rawBooking.found !== true || typeof rawBooking.bookingReference !== 'string') {
           return res.status(404).json({ success: false, error: 'Booking not found or verification failed.' });
         }
 
@@ -5737,47 +5737,71 @@ async function loadAwesomeAdventureToursTours(): Promise<any[]> {
   }
 }
 
-async function loadAwesomeAdventureToursPages(): Promise<any[]> {
-  let publishedPages: any[] = [];
+type PublicCmsPage = {
+  slug: string;
+  published?: boolean;
+  status?: string;
+  [key: string]: unknown;
+};
+
+type SeoDestinationRow = Pick<Tables<'destinations'>,
+  'id' | 'name' | 'slug' | 'tagline' | 'description' | 'main_image' | 'seo_title' | 'seo_description' | 'updated_at'
+>;
+
+type SeoTourRow = Pick<Tables<'tours'>,
+  'id' | 'destination_id' | 'title' | 'slug' | 'short_description' | 'description' | 'duration' |
+  'duration_type' | 'duration_hours' | 'tour_type' | 'price' | 'private_price' | 'currency' |
+  'status' | 'updated_at' | 'pickup_available' | 'pickup_info' | 'cancellation_policy' |
+  'departure_time' | 'languages' | 'difficulty' | 'age_restrictions'
+>;
+
+async function loadAwesomeAdventureToursPages(): Promise<PublicCmsPage[]> {
+  let publishedPages: PublicCmsPage[] = [];
   if (publicSupabase) {
     try {
       const value = await getCachedSiteSetting(publicSupabase, 'pages_content');
-      if (Array.isArray(value)) publishedPages = value;
-      else if (value && typeof value === 'object' && Array.isArray((value as any).pages)) publishedPages = (value as any).pages;
+      const candidates: unknown[] = Array.isArray(value)
+        ? value
+        : isPlainRecord(value) && Array.isArray(value.pages) ? value.pages : [];
+      publishedPages = candidates.filter((page): page is PublicCmsPage =>
+        isPlainRecord(page) && typeof page.slug === 'string'
+      );
     } catch (error) {
       console.warn('[SEO render] CMS pages query failed; safe defaults used:', error);
     }
   }
-  // Keep baseline public trust pages available even when the CMS contains a
-  // partial page list. CMS content wins, while missing SEO metadata and hero
-  // fields inherit safe, reviewed defaults from the matching static page.
-  const staticPageBySlug = new Map<string, typeof INITIAL_STATIC_PAGES[number]>(INITIAL_STATIC_PAGES.map((page) => [page.slug, page] as const));
-  const mergedPages = publishedPages
-    .filter((page: any) => page?.slug && page.published !== false && page.status !== 'draft' && page.status !== 'unpublished')
-    .map((page: any) => {
-    const fallback = typeof page?.slug === 'string' ? staticPageBySlug.get(page.slug) : undefined;
-    if (!fallback) return page;
-    return {
-      ...fallback,
-      ...page,
-      title: page.title || fallback.title,
-      heroHeadline: page.heroHeadline || page.hero_headline || fallback.heroHeadline,
-      heroSubtitle: page.heroSubtitle || page.hero_subtitle || fallback.heroSubtitle,
-      seoTitle: page.seoTitle || page.seo_title || fallback.seoTitle,
-      seoDescription: page.seoDescription || page.seo_description || fallback.seoDescription,
-      seoIndexable: page.seoIndexable ?? page.seo_indexable ?? fallback.seoIndexable,
-    };
-  });
-  const cmsSlugs = new Set(mergedPages
-    .map((page: any) => typeof page?.slug === 'string' ? page.slug : '')
-    .filter(Boolean));
-  return [
-    ...mergedPages,
-    ...INITIAL_STATIC_PAGES.filter((page) => !cmsSlugs.has(page.slug)),
-  ];
+
+  const staticPageBySlug = new Map<string, typeof INITIAL_STATIC_PAGES[number]>(
+    INITIAL_STATIC_PAGES.map((page) => [page.slug, page] as const)
+  );
+  const mergedPages: PublicCmsPage[] = publishedPages
+    .filter((page) => page.published !== false && page.status !== 'draft' && page.status !== 'unpublished')
+    .map((page) => {
+      const fallback = staticPageBySlug.get(page.slug);
+      if (!fallback) return page;
+      const textValue = (value: unknown, defaultValue: string) =>
+        typeof value === 'string' && value.trim() ? value : defaultValue;
+      return {
+        ...fallback,
+        ...page,
+        title: textValue(page.title, fallback.title),
+        heroHeadline: textValue(page.heroHeadline, textValue(page.hero_headline, fallback.heroHeadline)),
+        heroSubtitle: textValue(page.heroSubtitle, textValue(page.hero_subtitle, fallback.heroSubtitle)),
+        seoTitle: textValue(page.seoTitle, textValue(page.seo_title, fallback.seoTitle)),
+        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription)),
+        seoIndexable: typeof page.seoIndexable === 'boolean'
+          ? page.seoIndexable
+          : typeof page.seo_indexable === 'boolean' ? page.seo_indexable : fallback.seoIndexable,
+      };
+    });
+  const cmsSlugs = new Set(mergedPages.map((page) => page.slug));
+  const fallbackPages = INITIAL_STATIC_PAGES
+    .filter((page) => !cmsSlugs.has(page.slug))
+    .map((page) => ({ ...page }) as PublicCmsPage);
+  return [...mergedPages, ...fallbackPages];
 }
 
-async function loadAwesomeAdventureToursDestinations(): Promise<any[]> {
+async function loadAwesomeAdventureToursDestinations(): Promise<SeoDestinationRow[]> {
   if (!publicSupabase) return [];
   try {
     const { data, error } = await publicSupabase.from('destinations')
@@ -5787,30 +5811,39 @@ async function loadAwesomeAdventureToursDestinations(): Promise<any[]> {
       console.warn('[SEO render] Published destinations unavailable:', error.message);
       return [];
     }
-    return Array.isArray(data) ? data : [];
+    return data || [];
   } catch (error) {
     console.warn('[SEO render] Published destinations query failed:', error);
     return [];
   }
 }
 
-function seoDestinationCard(destination: any): string {
-  const slug = typeof destination?.slug === 'string' ? destination.slug.trim() : '';
-  const name = seoPlainText(destination?.name, 120);
+function seoDestinationCard(destination: SeoDestinationRow): string {
+  const slug = typeof destination.slug === 'string' ? destination.slug.trim() : '';
+  const name = seoPlainText(destination.name, 120);
   if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return '';
-  const description = seoPlainText(destination?.seo_description || destination?.description || destination?.tagline, 400);
+  const description = seoPlainText(destination.seo_description || destination.description || destination.tagline, 400);
   return `<article class="seo-tour-card"><h2><a href="/destinations/${encodeURIComponent(slug)}">${seoHtmlEscape(name)}</a></h2>
     ${description ? `<p>${seoHtmlEscape(description)}</p>` : ''}
     <p><a href="/destinations/${encodeURIComponent(slug)}">Explore ${seoHtmlEscape(name)}</a></p></article>`;
 }
 
-function seoTourCard(tour: any): string {
-  const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
-  const title = seoPlainText(tour?.title, 160);
+function publicTourStartingPrice(tour: Pick<Tables<'tours'>, 'price' | 'private_price' | 'tour_type'>): number | null {
+  const candidates = tour.tour_type === 'Private' ? [tour.private_price, tour.price] : [tour.price, tour.private_price];
+  for (const value of candidates) {
+    const price = Number(value);
+    if (Number.isFinite(price) && price > 0) return price;
+  }
+  return null;
+}
+
+function seoTourCard(tour: SeoTourRow): string {
+  const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
+  const title = seoPlainText(tour.title, 160);
   if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return '';
-  const description = seoPlainText(tour?.short_description || tour?.description, 400);
-  const duration = seoPlainText(tour?.duration, 80);
-  const price = seoPrice(publicTourStartingPrice(tour), tour?.currency);
+  const description = seoPlainText(tour.short_description || tour.description, 400);
+  const duration = seoPlainText(tour.duration, 80);
+  const price = seoPrice(publicTourStartingPrice(tour), tour.currency);
   return `<article class="seo-tour-card"><h2><a href="/excursions/${encodeURIComponent(slug)}">${seoHtmlEscape(title)}</a></h2>
     ${description ? `<p>${seoHtmlEscape(description)}</p>` : ''}
     ${duration ? `<p>Duration: ${seoHtmlEscape(duration)}</p>` : ''}
