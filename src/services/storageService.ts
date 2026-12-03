@@ -385,18 +385,43 @@ export async function updateMediaAssetMetadata(
 async function listAllStorageFiles(folder: string) {
   const pageSize = 100;
   const allFiles: Array<{ id?: string | null; name: string; created_at?: string | null; metadata?: Record<string, unknown> | null }> = [];
-  for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await supabase.storage.from(MEDIA_BUCKET).list(folder, {
-      limit: pageSize,
-      offset,
-      sortBy: { column: 'created_at', order: 'desc' },
-    });
-    if (error) throw new Error(formatSupabaseError(error));
-    const page = data || [];
-    allFiles.push(...page);
-    if (page.length < pageSize) break;
+  const pendingFolders = [folder];
+  const visitedFolders = new Set<string>();
+
+  // Storage list() is not recursive: folder entries are markers with null id/metadata.
+  // Traverse every discovered child folder and paginate each folder independently.
+  while (pendingFolders.length > 0) {
+    const currentFolder = pendingFolders.pop()!;
+    if (visitedFolders.has(currentFolder)) continue;
+    visitedFolders.add(currentFolder);
+
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase.storage.from(MEDIA_BUCKET).list(currentFolder, {
+        limit: pageSize,
+        offset,
+        sortBy: { column: 'created_at', order: 'desc' },
+      });
+      if (error) throw new Error(formatSupabaseError(error));
+      const page = data || [];
+
+      for (const item of page) {
+        if (item.name === '.emptyFolderPlaceholder') continue;
+        const itemPath = currentFolder + '/' + item.name;
+        if (item.id === null && item.metadata === null) {
+          if (!visitedFolders.has(itemPath)) pendingFolders.push(itemPath);
+          continue;
+        }
+
+        // Return paths relative to the requested root folder. Callers add the
+        // validated root once, avoiding collisions between nested same-name files.
+        allFiles.push({ ...item, name: itemPath.slice(folder.length + 1) });
+      }
+
+      if (page.length < pageSize) break;
+    }
   }
-  return allFiles.filter((item) => item.name !== '.emptyFolderPlaceholder' && !(item.id === null && item.metadata === null));
+
+  return allFiles;
 }
 
 /**
@@ -421,6 +446,7 @@ export async function listStorageMedia(folder: string = 'tours'): Promise<Storag
 
   for (const file of storageFiles) {
     const storagePath = safeFolder + '/' + file.name;
+    const displayName = file.name.split('/').pop() || file.name;
     const asset = metadataByPath.get(storagePath);
     const { data: publicData } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(storagePath);
     itemsByPath.set(storagePath, asset ? {
@@ -436,12 +462,12 @@ export async function listStorageMedia(folder: string = 'tours'): Promise<Storag
       createdAt: asset.created_at,
     } : {
       id: file.id || storagePath,
-      name: file.name,
+      name: displayName,
       url: publicData.publicUrl,
       storagePath,
       sizeBytes: Number(file.metadata?.size) || 0,
       mimeType: String(file.metadata?.mimetype || 'image/jpeg'),
-      title: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+      title: displayName.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
       altText: '',
       tourId: null,
       createdAt: file.created_at || new Date().toISOString(),
