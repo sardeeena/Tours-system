@@ -1685,24 +1685,25 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
       });
     }
 
-    const result = data as any;
-    if (!result || result.success !== true || !result.bookingReference) {
+    const result = isPlainRecord(data) ? data : null;
+    const bookingReference = typeof result?.bookingReference === 'string' ? result.bookingReference : '';
+    if (!result || result.success !== true || !bookingReference) {
       return res.status(400).json({
         success: false,
-        error: result?.error || 'The reservation could not be validated.',
+        error: typeof result?.error === 'string' ? result.error : 'The reservation could not be validated.',
       });
     }
 
-    const total = Number(result.totalEur || 0);
-    return res.status(result.isDuplicate ? 200 : 201).json({
+    const total = Number(result.totalEur ?? 0);
+    return res.status(result.isDuplicate === true ? 200 : 201).json({
       success: true,
       bookingId: result.bookingId,
       bookingReference: result.bookingReference,
       idempotencyKey,
       tour: { slug: tourSlug.trim() },
       date,
-      departureId: result.departureId || departureId,
-      departureTime: result.departureTime || null,
+      departureId: typeof result.departureId === 'string' ? result.departureId : departureId,
+      departureTime: typeof result.departureTime === 'string' ? result.departureTime : null,
       guests: { adults, children, infants, total: adults + children + infants },
       pricing: {
         totalEur: total,
@@ -1795,8 +1796,8 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
       return res.status(503).json({ success: false, found: false, error: 'The reservation lookup service is temporarily unavailable.' });
     }
 
-    const rawBooking = rpcResult && typeof rpcResult === 'object' ? (rpcResult as any) : null;
-    if (!rawBooking?.found || !rawBooking.bookingReference) {
+    const rawBooking = isPlainRecord(rpcResult) ? rpcResult : null;
+    if (!rawBooking || rawBooking.found !== true || typeof rawBooking.bookingReference !== 'string') {
       return res.status(404).json({ success: false, found: false, error: 'Booking not found or verification failed.' });
     }
 
@@ -4768,19 +4769,20 @@ app.get('/sitemap.xml', cachePublicResponse(300_000, 'public, max-age=300, stale
 
     try {
       const rawPages = await getCachedSiteSetting(publicSupabase, 'pages_content');
-      const pages = Array.isArray(rawPages)
-        ? rawPages
-        : rawPages && typeof rawPages === 'object' && Array.isArray((rawPages as any).pages)
-          ? (rawPages as any).pages
+      const pages: Record<string, unknown>[] = Array.isArray(rawPages)
+        ? rawPages.filter(isPlainRecord)
+        : isPlainRecord(rawPages) && Array.isArray(rawPages.pages)
+          ? rawPages.pages.filter(isPlainRecord)
           : [];
 
       for (const page of pages) {
-        const slug = typeof page?.slug === 'string' ? page.slug.trim() : '';
+        const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
-        if (page?.published === false || page?.status === 'draft' || page?.status === 'unpublished' || page?.seoIndexable === false || seoExclusions.pageSlugs.has(slug)) continue;
+        if (page.published === false || page.status === 'draft' || page.status === 'unpublished' || page.seoIndexable === false || seoExclusions.pageSlugs.has(slug)) continue;
+        const updatedAt = typeof page.updated_at === 'string' ? page.updated_at : typeof page.lastUpdated === 'string' ? page.lastUpdated : undefined;
         urls.set(
           `${AWESOME_ADVENTURE_TOURS_PUBLIC_ORIGIN}/${encodeURIComponent(slug)}`,
-          toSitemapDate(page?.updated_at || page?.lastUpdated)
+          toSitemapDate(updatedAt)
         );
       }
     } catch (error) {
