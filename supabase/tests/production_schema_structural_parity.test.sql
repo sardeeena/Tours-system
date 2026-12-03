@@ -1,6 +1,7 @@
--- Exact production-derived structural contracts for a clean migration replay.
--- These fingerprints cover PostgreSQL types/defaults/identity metadata, constraints,
--- indexes, application triggers, and per-table RLS flags (not just TS column names).
+-- Exact structural contracts for a clean migration replay.
+-- Baseline fingerprints are production-derived. The approved Dec 3 migrations intentionally
+-- tighten two payment-method CHECK constraints and add one cancellation trigger (two event rows).
+-- The hashes below therefore represent the reviewed post-migration schema, not an unmodified baseline.
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SELECT plan(10);
@@ -31,8 +32,8 @@ SELECT is(
    JOIN pg_class t ON t.oid = c.conrelid
    JOIN pg_namespace n ON n.oid = t.relnamespace
    WHERE n.nspname = 'public'),
-  'b3cb23bc55bd9d9e6328f53255cffcd4',
-  'public primary, foreign-key, unique and check constraints match production'
+  '8ce5e5f5cad022ce77f1a29bca4acf0f',
+  'public constraints match the reviewed post-migration contract (pay-at-pickup only)'
 );
 
 SELECT is(
@@ -49,14 +50,14 @@ SELECT is(
 
 SELECT is(
   (SELECT count(*)::bigint FROM information_schema.triggers WHERE trigger_schema = 'public'),
-  283::bigint,
-  'all 283 production public trigger event rows exist'
+  285::bigint,
+  'all 283 baseline trigger event rows plus two cancellation-trigger event rows exist'
 );
 SELECT is(
   (SELECT md5(string_agg(concat_ws('|',event_object_schema,event_object_table,trigger_name,action_timing,event_manipulation,action_orientation,coalesce(action_condition,''),action_statement), E'\n' order by event_object_schema,event_object_table,trigger_name,event_manipulation))
    FROM information_schema.triggers WHERE trigger_schema = 'public'),
-  '0326e4e10d3eea7e4c6536a7bc5c7ce0',
-  'public trigger definitions and event timing match production'
+  '528bb1573f515c8c6e7574b45f73fe8b',
+  'public trigger definitions and event timing match the reviewed post-migration contract'
 );
 
 SELECT is(
