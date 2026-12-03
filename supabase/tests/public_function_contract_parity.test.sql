@@ -83,6 +83,23 @@ INSERT INTO expected_public_functions VALUES
   ('upsert_departure_with_availability', 'p_departure_id uuid, p_tour_id uuid, p_date date, p_start_time text, p_end_time text, p_capacity integer, p_status text, p_vessel_id uuid, p_guide_id uuid, p_driver_id uuid, p_notes text', 'jsonb', FALSE, 'search_path=""', FALSE, TRUE, TRUE),
   ('validate_inquiry_assigned_staff', '', 'trigger', TRUE, 'search_path=""', FALSE, FALSE, FALSE);
 
+SELECT diag(
+  'Missing production public function signatures: ' ||
+  COALESCE((
+    SELECT string_agg(e.proname || '(' || e.identity_args || ')', ', ' ORDER BY e.proname)
+    FROM expected_public_functions e
+    WHERE NOT EXISTS (
+      SELECT 1
+      FROM pg_proc p
+      JOIN pg_namespace n ON n.oid = p.pronamespace
+      WHERE n.nspname = 'public'
+        AND p.prokind = 'f'
+        AND p.proname = e.proname
+        AND pg_get_function_identity_arguments(p.oid) = e.identity_args
+    )
+  ), 'none')
+);
+
 SELECT ok(
   NOT EXISTS (
     SELECT 1
