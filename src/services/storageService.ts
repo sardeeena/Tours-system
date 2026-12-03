@@ -396,7 +396,7 @@ async function listAllStorageFiles(folder: string) {
     allFiles.push(...page);
     if (page.length < pageSize) break;
   }
-  return allFiles.filter((item) => item.name !== '.emptyFolderPlaceholder');
+  return allFiles.filter((item) => item.name !== '.emptyFolderPlaceholder' && !(item.id === null && item.metadata === null));
 }
 
 /**
