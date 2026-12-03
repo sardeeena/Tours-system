@@ -693,7 +693,6 @@
         "private.text.9aea44c6": "Meine Buchungen und Voucher ",
         "private.text.9b192fa2": "Supportticket erstellen",
         "private.text.9bbd03a0": "Sie können pro Antwort bis zu 5 Dateien anhängen.",
-        "private.text.9bd5aeea": "Online bezahlt",
         "private.text.9bdec6c1": "Supportanfrage senden",
         "private.text.9bee2498": "Diese Seite wurde nicht gefunden ",
         "private.text.9c3dd39d": "Was ist enthalten? ",
@@ -1229,7 +1228,7 @@
         "private.text.f6f925c3": "Online-Zahlungen nicht verfügbar",
         "private.text.17c3d25c": "AAT-"
       },
-      "private_ui_message_count": 1095,
+      "private_ui_message_count": 1094,
       "public_ui_message_count": 105
     }
   ]
