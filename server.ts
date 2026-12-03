@@ -5797,7 +5797,7 @@ async function loadAwesomeAdventureToursPages(): Promise<PublicCmsPage[]> {
         heroHeadline: textValue(page.heroHeadline, textValue(page.hero_headline, fallback.heroHeadline)),
         heroSubtitle: textValue(page.heroSubtitle, textValue(page.hero_subtitle, fallback.heroSubtitle)),
         seoTitle: textValue(page.seoTitle, textValue(page.seo_title, fallback.seoTitle || fallback.title)),
-        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription || fallback.title)),
+        seoDescription: textValue(page.seoDescription, textValue(page.seo_description, fallback.seoDescription || '')),
         seoIndexable: typeof page.seoIndexable === 'boolean'
           ? page.seoIndexable
           : typeof page.seo_indexable === 'boolean' ? page.seo_indexable : fallback.seoIndexable,
