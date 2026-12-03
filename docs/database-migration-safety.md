@@ -53,3 +53,23 @@ The latest read-only parity check recorded 183 local migration versions and 183 
 - `booking_lifecycle_events` has RLS enabled, no policies and grants only to `postgres` and `service_role`, consistent with a server-only event table.
 - Supabase advisor reports 119 unused-index candidates. Since statistics reset on 3 November, 306 of 513 indexes had zero scans; these represented about 8 MB of 24 MB total index storage. Some candidates are primary/unique or low-volume support/security indexes. No index was dropped. Require query plans, workload evidence and a reviewed migration before any removal.
 - Production `content_translations` currently contains 20 draft rows (10 German, 10 French), all unreviewed and unpublished. This is data state, not migration drift.
+
+## Post-merge production parity checkpoint — 3 December 2026
+
+After PR #352 was squash-merged as `62159fe2d244da2ab24b9c35066e34a88be99b49`, the repository contains 194 uniquely versioned migration files while the hosted Awesome Adventure Tours project still has 189 applied migration versions. All 189 hosted versions are present in the repository; five new versions remain pending:
+
+- `20261203000000_normalize_cancelled_booking_operations`
+- `20261203010000_enforce_pay_at_pickup_only`
+- `20261203020000_sync_storage_bucket_configuration`
+- `20261203030000_restore_rls_auto_enable_event_trigger`
+- `20261203040000_harden_private_booking_reference_counter`
+
+The five migrations passed the clean local Supabase migration/RLS replay in CI. They have **not** been applied to the hosted project. Do not mark them applied, run `apply_migration`, execute them through the SQL editor, or run `supabase db push` merely to close the count gap. Production migration deployment requires a fresh authenticated `supabase migration list --remote` preflight, review of the exact five-file diff, a verified recovery plan and explicit release approval.
+
+Current live hardening observations:
+- All 77 public tables have RLS enabled.
+- `private.booking_reference_counters` is the only application-owned table with RLS disabled. The `private` schema is not in the repository's PostgREST exposed-schema list, and anon/authenticated have no table privileges; the pending migration enables RLS and adds an explicit deny policy as defense in depth.
+- The `ensure_rls` event trigger is already present and enabled in production.
+- All 116 public/private foreign-key constraints referencing public/private/auth/storage objects are validated; a dynamic anti-join audit found no orphan rows.
+- All 347 public/private indexes are valid and ready; no unvalidated constraints were found. All 127 application triggers are enabled. All 82 SECURITY DEFINER functions have a pinned search_path.
+- The merged application code has been deployed by Hostinger from the exact main commit above. Post-deployment availability, browser smoke, production booking journey and Supabase migration/RLS CI checks passed. The live database migration history remains separate from that code deployment.
