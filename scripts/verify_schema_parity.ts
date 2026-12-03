@@ -16,7 +16,7 @@ function runParityCheck() {
   if (migrationFiles.length === 0) throw new Error('No Supabase migrations found.');
 
   const versions = migrationFiles.map((file) => file.split('_', 1)[0]);
-  const invalid = migrationFiles.filter((file) => !/^\\d{14}_[a-z0-9_]+\\.sql$/i.test(file));
+  const invalid = migrationFiles.filter((file) => !/^\d{14}_[a-z0-9_]+\.sql$/i.test(file));
   if (invalid.length) throw new Error('Invalid migration filenames: ' + invalid.join(', '));
   const duplicates = versions.filter((version, index) => versions.indexOf(version) !== index);
   if (duplicates.length) throw new Error('Duplicate migration versions: ' + [...new Set(duplicates)].join(', '));
@@ -26,12 +26,11 @@ function runParityCheck() {
     'supabase/schema.sql',
     'supabase_complete_schema.sql',
   ];
-  const notice = 'ARCHIVAL';
   for (const relativePath of archivalFiles) {
     const filePath = path.join(root, relativePath);
     if (!fs.existsSync(filePath)) throw new Error('Expected retained historical schema snapshot missing: ' + relativePath);
     const content = fs.readFileSync(filePath, 'utf8').slice(0, 1000);
-    if (!content.includes(notice) || !content.includes('supabase/migrations/')) {
+    if (!content.includes('ARCHIVAL') || !content.includes('supabase/migrations/')) {
       throw new Error(relativePath + ' must be clearly marked archival and point to the migration source of truth.');
     }
   }
@@ -45,14 +44,14 @@ function runParityCheck() {
   if (!generatedTypes.includes('export type Database =')) {
     throw new Error('Generated Supabase Database types are missing.');
   }
-  const tableSection = generatedTypes.match(/Tables:\\s*\\{([\\s\\S]*?)\\n\\s*\\}\\n\\s*Views:/);
+  const tableSection = generatedTypes.match(/Tables:\s*\{([\s\S]*?)\n\s*\}\n\s*Views:/);
   if (!tableSection) throw new Error('Generated Supabase public table types could not be parsed.');
-  const typedTables = tableSection[1].match(/^\\s{6}[a-z0-9_]+:\\s*\\{/gm) || [];
+  const typedTables = tableSection[1].match(/^\s{6}[a-z0-9_]+:\s*\{/gm) || [];
   if (typedTables.length !== 77) {
     throw new Error('Generated public table type inventory changed (' + typedTables.length + '); regenerate from the active project and review the schema change.');
   }
   for (const required of ['bookings', 'exclusive_trips', 'exclusive_departures', 'exclusive_reservations', 'media_assets', 'support_tickets']) {
-    if (!new RegExp('^\\\\s{6}' + required + ':\\\\s*\\\\{', 'm').test(tableSection[1])) {
+    if (!new RegExp('^\\s{6}' + required + ':\\s*\\{', 'm').test(tableSection[1])) {
       throw new Error('Generated Database types are missing required production table: ' + required);
     }
   }
