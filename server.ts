@@ -2976,7 +2976,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       const { error: sessionError } = await serverSupabase.from('visitor_sessions').upsert({
         id: sessionId,
         visitor_id: visitorId,
-        ...(req.user?.id ? { user_id: req.user.id } : {}),
+        user_id: req.user?.id ?? null,
         started_at: now,
         last_seen_at: now,
         landing_path: safePagePath(req.body?.landing_path),
@@ -2987,7 +2987,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       }, { onConflict: 'id', ignoreDuplicates: true });
       if (sessionError) throw sessionError;
       const { error: updateError } = await serverSupabase.from('visitor_sessions').update({
-        ...(req.user?.id ? { p_user_id: req.user.id } : {}),
+        user_id: req.user?.id ?? null,
         last_seen_at: now,
         ended_at: null,
         ...sessionMetadata,
