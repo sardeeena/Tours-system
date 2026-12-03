@@ -2,7 +2,7 @@
 -- Verifies the clean migration replay preserves public RPC signatures, security and grants.
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(4);
+SELECT plan(5);
 
 CREATE TEMP TABLE expected_public_functions (
   proname text NOT NULL,
@@ -165,6 +165,19 @@ SELECT ok(
       )
   ),
   'public function execute grants match production'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1
+    FROM pg_event_trigger
+    WHERE evtname = 'ensure_rls'
+      AND evtevent = 'ddl_command_end'
+      AND evtenabled = 'O'
+      AND evtfoid = 'public.rls_auto_enable()'::regprocedure
+      AND evttags @> ARRAY['CREATE TABLE','CREATE TABLE AS','SELECT INTO']::text[]
+  ),
+  'the production RLS auto-enable event trigger is present and enabled'
 );
 
 SELECT * FROM finish();
