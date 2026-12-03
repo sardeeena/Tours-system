@@ -348,7 +348,7 @@ export const AdminExtrasList: React.FC<AdminExtrasListProps> = ({ onNavigateTab 
           pricing_type: pricingType,
           is_active: isActive,
           sort_order: sortOrder,
-          image_url: editingExtra.image_url || undefined,
+          image_url: editingExtra.image_url || null,
           min_quantity: minQty,
           max_quantity: maxQty,
           created_at: new Date().toISOString(),
