@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError } from './supabaseClient';
-import { DbMediaAsset } from '../types/database';
+import { DbMediaAsset, TablesUpdate } from '../types/database';
 
 export const MEDIA_BUCKET = 'tour-media';
 const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
@@ -352,7 +352,7 @@ export async function updateMediaAssetMetadata(
 
   if (!isSupabaseConfigured()) throw new Error('Supabase is not configured; media metadata cannot be updated in production.');
 
-  const dbPayload: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  const dbPayload: TablesUpdate<'media_assets'> = { updated_at: new Date().toISOString() };
   if (updates.title !== undefined) dbPayload.title = updates.title;
   if (updates.altText !== undefined) dbPayload.alt_text = updates.altText;
   if (updates.tourId !== undefined) dbPayload.tour_id = updates.tourId;
