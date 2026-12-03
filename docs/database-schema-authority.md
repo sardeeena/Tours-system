@@ -28,3 +28,13 @@ These files are retained for historical context. They are not safe substitutes f
 - Keep private-schema objects private; do not expose them through the Supabase Data API to make type generation easier.
 
 Last audited against the active `awesomeadventure` Supabase project on December 2, 2026. Re-run the inventory after each schema migration; these counts are an audit baseline, not a permanent assertion.
+
+
+## Approved December 3, 2026 schema deltas
+
+The structural parity test uses the production inventory as its baseline, then accounts for the two reviewed changes introduced by the December 3 migration set:
+
+- `bookings_payment_method_check` and `exclusive_reservations_payment_method_check` are narrowed from allowing `pay_at_pickup` or `pay_online` to allowing only `pay_at_pickup`. This is intentional because online gateways must remain disabled.
+- `trg_normalize_cancelled_booking_operational_state` is added for INSERT and UPDATE of booking status/operational/pickup fields. PostgreSQL reports two rows in `information_schema.triggers` for its INSERT and UPDATE events.
+
+The post-migration constraint and trigger fingerprints are pinned in `supabase/tests/production_schema_structural_parity.test.sql`. Any future schema change must update the fingerprints only after reviewing the exact structural diff; do not simply replace expected hashes to silence a failure.
