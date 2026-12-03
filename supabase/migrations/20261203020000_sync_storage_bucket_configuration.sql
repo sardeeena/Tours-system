@@ -15,3 +15,15 @@ SET name = EXCLUDED.name,
     public = EXCLUDED.public,
     file_size_limit = EXCLUDED.file_size_limit,
     allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+-- Public buckets expose read access only; writes remain authenticated and
+-- permission/ownership gated by the existing RBAC policies.
+DROP POLICY IF EXISTS "Public can view avatar files" ON storage.objects;
+CREATE POLICY "Public can view avatar files"
+  ON storage.objects FOR SELECT TO public
+  USING (bucket_id = 'avatars');
+
+DROP POLICY IF EXISTS "Public can view tour media files" ON storage.objects;
+CREATE POLICY "Public can view tour media files"
+  ON storage.objects FOR SELECT TO public
+  USING (bucket_id = 'tour-media');
