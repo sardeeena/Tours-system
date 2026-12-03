@@ -41,7 +41,7 @@ export const CrmActivityTimeline: React.FC = () => {
     loadData();
   }, []);
 
-  const getEventIcon = (type: CrmEventType) => {
+  const getEventIcon = (type: string) => {
     switch (type) {
       case 'booking_created':
         return <CalendarCheck className="w-4 h-4 text-emerald-400" />;
