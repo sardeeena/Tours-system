@@ -32,7 +32,7 @@ assert.match(financeService, /function getMissingCompanyBillingFields/, 'Invoice
 assert.match(financeService, /status: 'draft'/, 'Invoice creation must always create a reviewable draft');
 assert.match(financeService, /export async function issueInvoice/, 'Authorized staff must be able to issue a reviewed draft');
 assert.match(financeService, /\.eq\('status', 'draft'\)/, 'Issuing must be conditional on the invoice still being a draft');
-assert.match(financeService, /company_details: companyDetails/, 'Issuing must persist the verified company details snapshot');
+assert.match(financeService, /company_details: toDatabaseJson\(companyDetails\)/, 'Issuing must persist the verified company details snapshot');
 
 assert.match(financeUi, /hasPermission\('finance\.update'\)/, 'Invoice issue controls must be permission-gated');
 assert.match(financeUi, /issueInvoice\(selectedInvoice\.id\)/, 'Invoice preview must call the issue workflow');
