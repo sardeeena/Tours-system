@@ -6,7 +6,7 @@ LANGUAGE plpgsql
 SET search_path = ''
 AS $$
 BEGIN
-  IF NEW.status = 'cancelled' AND OLD.status IS DISTINCT FROM NEW.status THEN
+  IF NEW.status = 'cancelled' THEN
     NEW.operational_status := 'Cancelled';
     NEW.pickup_status := 'Cancelled';
   END IF;
@@ -16,7 +16,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_normalize_cancelled_booking_operational_state ON public.bookings;
 CREATE TRIGGER trg_normalize_cancelled_booking_operational_state
-BEFORE UPDATE OF status ON public.bookings
+BEFORE INSERT OR UPDATE OF status, operational_status, pickup_status ON public.bookings
 FOR EACH ROW
 EXECUTE FUNCTION private.normalize_cancelled_booking_operational_state();
 
