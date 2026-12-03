@@ -3496,14 +3496,25 @@ app.get('/api/content-translations/locales', rateLimit(30, 60_000), cachePublicR
 
 async function getTranslationSourceBySlug(entityType: string, slug: string): Promise<any | null> {
   if (entityType === 'static_page') return getTranslationSource(entityType, slug);
-  const table = TRANSLATION_SOURCE_TABLES[entityType];
-  if (!table || !serverSupabase) return null;
-  let query = serverSupabase.from(table).select('id,slug');
-  if (entityType === 'blog_post') query = query.in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString());
-  else query = query.eq('status', 'published');
-  const { data, error } = await query.eq('slug', slug).maybeSingle();
-  if (error) throw error;
-  return data || null;
+  if (!serverSupabase) return null;
+
+  if (entityType === 'tour') {
+    const { data, error } = await serverSupabase.from('tours').select('id,slug').eq('slug', slug).eq('status', 'published').maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  if (entityType === 'destination') {
+    const { data, error } = await serverSupabase.from('destinations').select('id,slug').eq('slug', slug).eq('status', 'published').maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  if (entityType === 'blog_post') {
+    const { data, error } = await serverSupabase.from('blog_posts').select('id,slug').eq('slug', slug)
+      .in('status', ['published', 'scheduled']).lte('published_at', new Date().toISOString()).maybeSingle();
+    if (error) throw error;
+    return data || null;
+  }
+  return null;
 }
 
 app.get('/api/content-translations/target', rateLimit(90, 60_000), cachePublicResponse(60_000, 'private, no-store'), async (req: Request, res: Response) => {
