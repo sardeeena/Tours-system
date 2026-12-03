@@ -5720,7 +5720,7 @@ function seoPrice(priceValue: unknown, currencyValue: unknown): string {
   }
 }
 
-async function loadAwesomeAdventureToursTours(): Promise<any[]> {
+async function loadAwesomeAdventureToursTours(): Promise<PublicSeoTourRow[]> {
   if (!publicSupabase) return [];
   try {
     const { data, error } = await publicSupabase.from('tours')
@@ -5748,11 +5748,14 @@ type SeoDestinationRow = Pick<Tables<'destinations'>,
   'id' | 'name' | 'slug' | 'tagline' | 'description' | 'main_image' | 'seo_title' | 'seo_description' | 'updated_at'
 >;
 
-type SeoTourRow = Pick<Tables<'tours'>,
-  'id' | 'destination_id' | 'title' | 'slug' | 'short_description' | 'description' | 'duration' |
-  'duration_type' | 'duration_hours' | 'tour_type' | 'price' | 'private_price' | 'currency' |
-  'status' | 'updated_at' | 'pickup_available' | 'pickup_info' | 'cancellation_policy' |
-  'departure_time' | 'languages' | 'difficulty' | 'age_restrictions'
+type SeoTourCardRow = Pick<Tables<'tours'>,
+  'slug' | 'title' | 'short_description' | 'description' | 'duration' | 'currency' | 'price' | 'private_price' | 'tour_type'
+>;
+
+type PublicSeoTourRow = Pick<Tables<'tours'>,
+  'id' | 'destination_id' | 'title' | 'slug' | 'short_description' | 'description' | 'price' | 'private_price' |
+  'tour_type' | 'currency' | 'duration' | 'duration_hours' | 'pickup_info' | 'cancellation_policy' |
+  'departure_time' | 'updated_at' | 'sort_order'
 >;
 
 async function loadAwesomeAdventureToursPages(): Promise<PublicCmsPage[]> {
@@ -5828,7 +5831,7 @@ function seoDestinationCard(destination: SeoDestinationRow): string {
     <p><a href="/destinations/${encodeURIComponent(slug)}">Explore ${seoHtmlEscape(name)}</a></p></article>`;
 }
 
-function seoTourCard(tour: SeoTourRow): string {
+function seoTourCard(tour: SeoTourCardRow): string {
   const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
   const title = seoPlainText(tour.title, 160);
   if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) return '';
@@ -5915,7 +5918,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let nofollow = false;
   let statusCode = 200;
   let pageKind: 'home' | 'catalogue' | 'destinations' | 'experiences' | 'tour' | 'destination' | 'static' | 'blog-index' | 'blog' | 'not-found' = 'not-found';
-  let tours: any[] = [];
+  let tours: PublicSeoTourRow[] = [];
   let currentTour: any = null;
   let currentBlogPost: any = null;
   let activeDestination: any = null;
@@ -5925,7 +5928,7 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
   let currentExclusions: any[] = [];
   let currentItinerary: any[] = [];
   let pageImage = HERO_IMAGE_URL;
-  let visibleDestinations: any[] = [];
+  let visibleDestinations: SeoDestinationRow[] = [];
   let seoEntityType = 'page';
   let seoIdentifier = 'home';
   let seoIdentifierIsPageSlug = true;
