@@ -306,7 +306,6 @@
         "private.text.349192c0": "Antwort des Teams",
         "private.text.35756ac4": "Hotellobby",
         "private.text.35afca3b": "Abbrechen",
-        "private.text.35db8a91": "online_bezahlen",
         "private.text.36e4d02f": "Daten sicher in der Datenbank gespeichert und an den Marina-Desk weitergeleitet. ",
         "private.text.37222abd": "Nicht angegeben",
         "private.text.376c623c": "Findest du in deiner digitalen Bestätigungs-E-Mail oder im SMS-Voucher. ",
@@ -1230,7 +1229,7 @@
         "private.text.f6f925c3": "Online-Zahlungen nicht verfügbar",
         "private.text.17c3d25c": "AAT-"
       },
-      "private_ui_message_count": 1096,
+      "private_ui_message_count": 1095,
       "public_ui_message_count": 105
     }
   ]
