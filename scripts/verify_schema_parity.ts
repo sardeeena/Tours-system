@@ -46,6 +46,20 @@ function runParityCheck() {
     throw new Error('The shared Supabase client must retain the generated Database generic at its exported boundary.');
   }
 
+  const serverSource = fs.readFileSync(path.join(root, 'server.ts'), 'utf8');
+  if (!/import type \{ Database \} from '\.\/src\/types\/database\.types'/.test(serverSource)
+      || !serverSource.includes('SupabaseClient<Database>')
+      || !serverSource.includes('createClient<Database>(')) {
+    throw new Error('Every server-side Supabase client must use the generated Database generic.');
+  }
+
+  const couponService = fs.readFileSync(path.join(root, 'src/services/couponService.ts'), 'utf8');
+  const couponAdmin = fs.readFileSync(path.join(root, 'src/components/admin/AdminCouponsList.tsx'), 'utf8');
+  if (!couponService.includes('usage_limit') || !couponService.includes('times_used')
+      || /max_redemptions|times_redeemed/.test(couponService + couponAdmin)) {
+    throw new Error('Coupon code must use the production usage_limit/times_used columns only.');
+  }
+
   const generatedTypes = fs.readFileSync(path.join(root, 'src/types/database.types.ts'), 'utf8');
   if (!generatedTypes.includes('export type Database =')) {
     throw new Error('Generated Supabase Database types are missing.');
