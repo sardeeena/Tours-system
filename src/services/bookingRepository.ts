@@ -18,6 +18,12 @@ import { recordVisitorEvent } from './visitorAnalyticsService';
 
 const isDevelopmentBuild = Boolean((import.meta as any).env?.DEV);
 
+// Generated PostgREST RPC types do not express SQL NULLability for scalar
+// function parameters. These values are intentionally NULL when absent; the
+// underlying SQL RPCs explicitly handle NULL for these optional booking fields.
+const nullableRpcText = (value: string | null | undefined): string => value as string;
+
+
 export interface IBookingRepository {
   createBooking(booking: Booking): Promise<Booking>;
   getBooking(bookingReference: string): Promise<Booking | null>;
@@ -183,17 +189,17 @@ class SupabaseBookingRepository implements IBookingRepository {
         p_customer_email: booking.customer.email.trim().toLowerCase(),
         p_customer_phone: `${booking.customer.countryCode || ''} ${booking.customer.phoneNumber || ''}`.trim(),
         p_customer_country: booking.customer.country || 'International',
-        p_customer_hotel: booking.customer.hotelName || booking.pickup.hotelName || null,
-        p_pickup_location_id: booking.pickup.locationId || null,
-        p_pickup_room_number: booking.pickup.roomNumber || null,
-        p_coupon_code: booking.couponCode?.trim() || null,
+        p_customer_hotel: nullableRpcText(booking.customer.hotelName || booking.pickup.hotelName || null),
+        p_pickup_location_id: nullableRpcText(booking.pickup.locationId || null),
+        p_pickup_room_number: nullableRpcText(booking.pickup.roomNumber || null),
+        p_coupon_code: nullableRpcText(booking.couponCode?.trim() || null),
         p_extras: (booking.extras || []).map((e: any) => ({
           id: e.id || e.extraId || '',
           name: e.name,
           quantity: e.quantity || 1,
         })),
         p_payment_method: booking.paymentMethod || 'pay_at_pickup',
-        p_special_requests: booking.customer.specialRequests || null,
+        p_special_requests: nullableRpcText(booking.customer.specialRequests || null),
         p_idempotency_key: idempotencyKey,
         p_tour_language: booking.tourLanguage || 'English',
         p_customer_locale: booking.customerLocale || 'en',
@@ -606,7 +612,7 @@ class SupabaseBookingRepository implements IBookingRepository {
       const { data, error } = await supabase.rpc('admin_resolve_booking_cancellation', {
         p_reference: bookingReference.trim().toUpperCase(),
         p_decision: decision,
-        p_reason: reason?.trim().slice(0, 500) || null,
+        p_reason: reason?.trim().slice(0, 500),
       });
       if (error) throw new Error(formatSupabaseError(error));
       if (!data || (data as any).success !== true) {
