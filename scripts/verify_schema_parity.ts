@@ -40,6 +40,19 @@ function runParityCheck() {
     throw new Error('Database schema authority documentation is missing or incomplete.');
   }
 
+  const adminSettings = fs.readFileSync(path.join(root, 'src/components/admin/AdminSettings.tsx'), 'utf8');
+  if (adminSettings.includes('complete_schema.sql?raw')
+      || adminSettings.includes('supabase/schema.sql?raw')
+      || adminSettings.includes('supabase_complete_schema.sql?raw')
+      || adminSettings.includes('Copy Master Schema & Seed SQL')) {
+    throw new Error('Admin Settings must not bundle or offer archival SQL snapshots to browser users.');
+  }
+  if (!adminSettings.includes('Single-file fresh-install schema')
+      || !adminSettings.includes('It is not available yet')
+      || !adminSettings.includes('16 core operational tables')) {
+    throw new Error('Admin Settings must clearly distinguish the core table health sample from the future verified fresh-install schema.');
+  }
+
   const sharedSupabaseClient = fs.readFileSync(path.join(root, 'src/services/supabaseClient.ts'), 'utf8');
   if (!/const createSafeClient = \(\): SupabaseClient<Database>/.test(sharedSupabaseClient)
       || !/export let supabase: SupabaseClient<Database> = createSafeClient\(\)/.test(sharedSupabaseClient)) {

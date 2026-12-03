@@ -4,8 +4,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
-  Copy,
-  Check,
   RefreshCw,
   ExternalLink,
   Key,
@@ -172,13 +170,6 @@ export const AdminSettings: React.FC = () => {
   const [tablesHealth, setTablesHealth] = useState<TableHealthCheck[]>(
     CMS_TABLES_LIST.map((t) => ({ ...t, status: 'pending' }))
   );
-  const [copiedMasterSql, setCopiedMasterSql] = useState(false);
-  const [copiedSql, setCopiedSql] = useState(false);
-  const [copiedFixSql, setCopiedFixSql] = useState(false);
-  const [showMasterSqlPreview, setShowMasterSqlPreview] = useState(false);
-  const [masterSchemaSql, setMasterSchemaSql] = useState<string | null>(null);
-  const [showSqlPreview, setShowSqlPreview] = useState(false);
-  const [showFixSqlPreview, setShowFixSqlPreview] = useState(false);
 
   // Load all settings on mount
   useEffect(() => {
@@ -269,7 +260,7 @@ export const AdminSettings: React.FC = () => {
             updated.push({
               ...item,
               status: 'restricted',
-              message: 'RLS active (sign in as admin to read all)',
+              message: 'RLS or database permissions restrict this check',
             });
           } else {
             updated.push({
@@ -324,7 +315,7 @@ export const AdminSettings: React.FC = () => {
           setSchemaMissing(true);
           setTestResult({
             success: true,
-            message: `Connection established to Supabase! However, the database tables have not been created yet in PostgreSQL. Copy and execute the Schema SQL below in your Supabase SQL Editor.`,
+            message: 'Supabase connection succeeded, but the core destinations table is missing or not visible. Do not run historical SQL snapshots. Restore the reviewed migration chain from a secured release environment.',
           });
         } else {
           setTestResult({
@@ -336,7 +327,7 @@ export const AdminSettings: React.FC = () => {
         setSchemaMissing(false);
         setTestResult({
           success: true,
-          message: 'Supabase PostgreSQL & Auth connection verified! Database tables are healthy and responding.',
+          message: 'Supabase connection and the core destinations table responded. This check does not certify full schema or Storage parity.'
         });
       }
     } catch (err: any) {
@@ -347,38 +338,6 @@ export const AdminSettings: React.FC = () => {
     } finally {
       setIsTesting(false);
     }
-  };
-
-  const copyMasterSql = async () => {
-    const { default: sql } = await import('../../../complete_schema.sql?raw');
-    await navigator.clipboard.writeText(sql);
-    setCopiedMasterSql(true);
-    setTimeout(() => setCopiedMasterSql(false), 3000);
-    showToast('Consolidated schema SQL copied to clipboard', 'success');
-  };
-
-  const copyMigrationSql = async () => {
-    const { default: sql } = await import('../../../supabase/migrations/20260922000000_phase4_schema.sql?raw');
-    await navigator.clipboard.writeText(sql);
-    setCopiedSql(true);
-    setTimeout(() => setCopiedSql(false), 3000);
-    showToast('Phase 4 schema SQL copied to clipboard', 'success');
-  };
-
-  const copyFixSql = async () => {
-    const { default: sql } = await import('../../../supabase/migrations/20260928000000_fix_admin_auth_rls.sql?raw');
-    await navigator.clipboard.writeText(sql);
-    setCopiedFixSql(true);
-    setTimeout(() => setCopiedFixSql(false), 3000);
-    showToast('Admin RLS migration SQL copied to clipboard', 'success');
-  };
-
-  const toggleMasterSqlPreview = async () => {
-    if (!showMasterSqlPreview && masterSchemaSql === null) {
-      const { default: sql } = await import('../../../complete_schema.sql?raw');
-      setMasterSchemaSql(sql);
-    }
-    setShowMasterSqlPreview((current) => !current);
   };
 
   if (!isSuperAdmin) {
@@ -956,7 +915,7 @@ export const AdminSettings: React.FC = () => {
                   className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-stone-200 rounded border border-stone-700 font-medium transition-colors cursor-pointer disabled:opacity-40"
                 >
                   <Activity className={`w-3.5 h-3.5 ${isAuditingTables ? 'animate-spin' : ''}`} />
-                  <span>Audit Database Tables</span>
+                  <span>Audit Core Tables</span>
                 </button>
 
                 <button
@@ -998,7 +957,7 @@ export const AdminSettings: React.FC = () => {
                   <span>PostgreSQL Table Schema & Verification Matrix</span>
                 </h3>
                 <p className="text-[11px] text-stone-400 mt-0.5">
-                  16 normalized tables supporting tours, bookings, CRM, coupons, FAQs, and media storage.
+                  16 core operational tables are sampled here. This is not a complete schema or Storage audit; full parity is verified by the migration and database CI checks.
                 </p>
               </div>
               <button
@@ -1051,57 +1010,31 @@ export const AdminSettings: React.FC = () => {
             </div>
           </div>
 
-          {/* Master SQL Provisioning Box */}
-          <div className="bg-stone-950 border border-stone-800 rounded-xl p-6 space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-              <div className="flex items-center space-x-2.5">
-                <div className="w-8 h-8 rounded bg-emerald-500/20 border border-emerald-500 flex items-center justify-center text-emerald-400">
-                  <Database className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white flex items-center space-x-2">
-                    <span>Master PostgreSQL Schema & Storage Provisioning</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase">
-                      Complete
-                    </span>
-                  </h3>
-                  <p className="text-[11px] text-stone-400">
-                    Consolidated SQL script for tables, RLS policies, storage buckets (<code>tour-media</code>), and auth triggers.
-                  </p>
-                </div>
+          {/* Reviewed migration source guidance */}
+          <div className="bg-stone-950 border border-amber-500/30 rounded-xl p-6 space-y-4 text-xs">
+            <div className="flex items-start gap-3 border-b border-stone-800 pb-3">
+              <div className="w-8 h-8 shrink-0 rounded bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-300">
+                <Database className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white">Database schema source of truth</h3>
+                <p className="text-[11px] text-amber-200 mt-1">Reviewed, ordered Supabase migrations</p>
               </div>
             </div>
-
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stone-800">
-              <span className="text-stone-400 font-mono text-[11px]">
-                File: <code className="text-emerald-300">/complete_schema.sql</code> (~3,500 lines)
-              </span>
-              <div className="flex items-center space-x-2">
-                <button
-                  type="button"
-                  onClick={toggleMasterSqlPreview}
-                  className="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-stone-300 rounded border border-stone-700 text-xs font-medium transition-colors cursor-pointer"
-                >
-                  {showMasterSqlPreview ? 'Hide Script' : 'Preview SQL Script'}
-                </button>
-                <button
-                  type="button"
-                  onClick={copyMasterSql}
-                  className="flex items-center space-x-1.5 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold shadow transition-colors cursor-pointer"
-                >
-                  {copiedMasterSql ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedMasterSql ? 'Copied Master SQL!' : 'Copy Master Schema & Seed SQL'}</span>
-                </button>
-              </div>
+            <p className="text-stone-300 leading-relaxed">
+              The ordered <code>supabase/migrations/</code> history is the only deployable source of truth. The root-level SQL snapshots are archival references and are not safe for installation or repair.
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-stone-400">
+              <li>Do not copy or execute <code>complete_schema.sql</code>, <code>supabase/schema.sql</code>, or <code>supabase_complete_schema.sql</code>.</li>
+              <li>For a new Supabase project, provision the Supabase-managed Auth and Storage services, then replay the reviewed migration history from a secured release environment.</li>
+              <li>For a local clean replay, use <code>supabase db reset</code>. For a linked target, review the project ref and pending migration list before <code>supabase db push</code>.</li>
+            </ul>
+            <div className="rounded-lg border border-stone-800 bg-stone-900/60 p-3">
+              <p className="text-stone-200 font-semibold">Single-file fresh-install schema</p>
+              <p className="text-stone-400 mt-1">
+                A consolidated installer is a tracked release deliverable. It will be published only after clean migration replay, inclusion of application-owned Storage buckets and policies, and a successful second empty-project verification. It is not available yet.
+              </p>
             </div>
-
-            {showMasterSqlPreview && (
-              <div className="mt-4 p-4 bg-stone-900 rounded border border-stone-800 space-y-2">
-                <pre className="max-h-64 overflow-y-auto p-3 bg-stone-950 rounded text-[11px] font-mono text-stone-300 leading-relaxed whitespace-pre select-all">
-                  {masterSchemaSql ?? 'Loading schema preview...'}
-                </pre>
-              </div>
-            )}
           </div>
         </div>
       )}
