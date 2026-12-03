@@ -4980,25 +4980,24 @@ app.get('/llms.txt', cachePublicResponse(300_000, 'public, max-age=300, stale-wh
   if (publicSupabase) {
     lines.push('', '## Exclusive private trips', '- Exclusive trips are booked as one complete private experience. The displayed fixed price applies to the entire trip, not per person.', '- Customers select a confirmed date and time and reserve the whole slot for their group.');
     try {
-      const { data: exclusiveTrips, error } = await (publicSupabase as any)
+      const { data: exclusiveTrips, error } = await publicSupabase
         .from('exclusive_trips')
         .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,status,is_exclusive)')
         .eq('is_active', true)
-        .eq('tours.status', 'published')
-        .eq('tours.is_exclusive', true)
         .order('created_at', { ascending: false });
       if (error) {
         console.warn('[SEO llms.txt] Exclusive catalogue query failed:', error.message);
       } else {
         for (const item of exclusiveTrips || []) {
-          const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-          const title = cleanPublicText(tour?.title, 160);
-          const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
+          const tour = item.tours;
+          if (!tour || tour.status !== 'published' || tour.is_exclusive !== true) continue;
+          const title = cleanPublicText(tour.title, 160);
+          const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
           if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
           const fixedPrice = Number(item.fixed_trip_price);
           const currency = typeof item.currency === 'string' ? item.currency.toUpperCase() : 'EUR';
           const priceText = Number.isFinite(fixedPrice) ? ` Fixed price for the entire trip: ${fixedPrice} ${currency}.` : '';
-          lines.push(`- [${title}](https://awesomeadventure.tours/exclusive): ${cleanPublicText(tour?.short_description, 350)}${priceText} Group size: ${item.minimum_guests}–${item.maximum_guests} guests.`);
+          lines.push(`- [${title}](https://awesomeadventure.tours/exclusive): ${cleanPublicText(tour.short_description, 350)}${priceText} Group size: ${item.minimum_guests}–${item.maximum_guests} guests.`);
         }
       }
     } catch (error) {
@@ -5106,21 +5105,21 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
         .select('title,slug,excerpt,content,seo_title,seo_description,published_at,updated_at,author_name,reading_time_minutes')
         .in('status', ['published', 'scheduled']).not('published_at', 'is', null).lte('published_at', now)
         .order('published_at', { ascending: false }).limit(200),
-      (publicSupabase as any).from('exclusive_trips')
-        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,description,duration,duration_hours,destinations(name))')
-        .eq('is_active', true).eq('tours.status', 'published').eq('tours.is_exclusive', true)
+      publicSupabase.from('exclusive_trips')
+        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,description,duration,duration_hours,status,is_exclusive,destinations(name))')
+        .eq('is_active', true)
         .order('created_at', { ascending: false }).limit(200),
     ]);
 
     const failedQuery = [tourResult, destinationResult, postResult, exclusiveResult].find((result) => result.error);
     if (failedQuery?.error) throw failedQuery.error;
 
-    const tours = (tourResult.data || []).filter((tour: any) => {
+    const tours = (tourResult.data || []).filter((tour) => {
       const slug = typeof tour.slug === 'string' ? tour.slug.trim() : '';
       return !!tour.title && !seoExclusions.entityIds.has('tour:' + String(tour.id))
         && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug);
     });
-    const tourIds = tours.map((tour: any) => tour.id);
+    const tourIds = tours.map((tour) => tour.id);
     const [highlightResult, itineraryResult, inclusionResult, exclusionResult, faqResult, pickupMappingResult] = tourIds.length
       ? await Promise.all([
           publicSupabase.from('tour_highlights').select('tour_id,item,sort_order').in('tour_id', tourIds).order('sort_order', { ascending: true }),
@@ -5133,12 +5132,12 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       : [null, null, null, null, null, null];
 
     const relatedErrors = [highlightResult, itineraryResult, inclusionResult, exclusionResult, faqResult, pickupMappingResult]
-      .filter((result: any) => result?.error);
+      .filter((result) => result?.error);
     const firstRelatedError = relatedErrors[0];
     if (firstRelatedError?.error) throw firstRelatedError.error;
 
-    const groupByTour = (rows: any[] | null | undefined) => {
-      const grouped = new Map<string, any[]>();
+    const groupByTour = <T extends { tour_id: string }>(rows: readonly T[] | null | undefined) => {
+      const grouped = new Map<string, T[]>();
       for (const row of rows || []) {
         const key = String(row.tour_id);
         const values = grouped.get(key) || [];
@@ -5153,7 +5152,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
     const exclusionsByTour = groupByTour(exclusionResult?.data);
     const faqsByTour = groupByTour(faqResult?.data);
     const pickupLocationIds = [...new Set((pickupMappingResult?.data || [])
-      .map((mapping: any) => String(mapping.pickup_location_id))
+      .map((mapping) => String(mapping.pickup_location_id))
       .filter(Boolean))];
     const pickupLocationResult = pickupLocationIds.length
       ? await publicSupabase.from('pickup_locations')
@@ -5163,13 +5162,15 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       : { data: [], error: null };
     if (pickupLocationResult.error) throw pickupLocationResult.error;
     const pickupLocationsById = new Map((pickupLocationResult.data || [])
-      .map((location: any) => [String(location.id), location]));
-    const pickupZonesByTour = groupByTour((pickupMappingResult?.data || [])
-      .map((mapping: any) => ({
-        ...mapping,
-        pickup_location: pickupLocationsById.get(String(mapping.pickup_location_id)),
-      }))
-      .filter((mapping: any) => mapping.pickup_location));
+      .map((location) => [String(location.id), location]));
+    const pickupZonesByTour = new Map<string, Array<{ tour_id: string; pickup_location: NonNullable<ReturnType<typeof pickupLocationsById.get>> }>>();
+    for (const mapping of pickupMappingResult?.data || []) {
+      const location = pickupLocationsById.get(String(mapping.pickup_location_id));
+      if (!location) continue;
+      const current = pickupZonesByTour.get(mapping.tour_id) || [];
+      current.push({ tour_id: mapping.tour_id, pickup_location: location });
+      pickupZonesByTour.set(mapping.tour_id, current);
+    }
 
     const destinationTourCounts = new Map<string, number>();
     for (const tour of tourResult.data || []) {
@@ -5235,7 +5236,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       if (tour.pickup_available && pickupInfo) lines.push(`Pickup details: ${pickupInfo}`);
       const pickupZones = tour.pickup_available ? (pickupZonesByTour.get(id) || []) : [];
       if (pickupZones.length) {
-        const pickupZoneDetails = pickupZones.map((mapping: any) => {
+        const pickupZoneDetails = pickupZones.map((mapping) => {
           const location = mapping.pickup_location;
           const name = cleanPublicText(location.name, 120);
           const area = cleanPublicText(location.area, 300);
@@ -5255,7 +5256,7 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
       if (tour.difficulty) lines.push(`Difficulty: ${cleanPublicText(tour.difficulty, 80)}`);
       if (tour.age_restrictions) lines.push(`Age guidance: ${cleanPublicText(tour.age_restrictions, 300)}`);
 
-      const listSection = (label: string, rows: any[] | undefined) => {
+      const listSection = <T extends { item: string | null }>(label: string, rows: readonly T[] | undefined) => {
         const values = (rows || []).map((row) => cleanPublicText(row.item, 300)).filter(Boolean);
         if (values.length) lines.push('', `**${label}**`, ...values.map((value) => `- ${value}`));
       };
@@ -5284,22 +5285,22 @@ app.get('/llms-full.txt', cachePublicResponse(300_000, 'public, max-age=300, sta
     }
 
     lines.push('', '## Exclusive private trips', 'Exclusive trips are reserved as one complete private experience. The fixed trip price applies to the entire trip and is not multiplied by the number of guests.');
-    for (const item of exclusiveResult.data || []) {
-      const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
+    for (const item of (exclusiveResult.data || []).filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true)) {
+      const tour = item.tours;
       const title = cleanPublicText(tour?.title, 160);
       const slug = typeof tour?.slug === 'string' ? tour.slug.trim() : '';
       if (!title || !slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) continue;
       const price = Number(item.fixed_trip_price);
       const currency = typeof item.currency === 'string' && /^[A-Z]{3}$/i.test(item.currency) ? item.currency.toUpperCase() : 'EUR';
       lines.push('', `### ${title}`, 'URL: https://awesomeadventure.tours/exclusive');
-      const description = seoPlainText(tour?.description || tour?.short_description, 3000);
+      const description = seoPlainText(tour.description || tour.short_description, 3000);
       if (description) lines.push(description);
       lines.push(
         `Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${currency}`,
         `Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests`,
-        `Duration: ${cleanPublicText(tour?.duration, 120) || 'See the public listing'}`
+        `Duration: ${cleanPublicText(tour.duration, 120) || 'See the public listing'}`
       );
-      const destination = Array.isArray(tour?.destinations) ? tour.destinations[0] : tour?.destinations;
+      const destination = tour.destinations;
       if (destination?.name) lines.push(`Destination: ${cleanPublicText(destination.name, 120)}`);
     }
 
@@ -5518,19 +5519,18 @@ app.post('/mcp', rateLimit(60, 60_000), async (req: Request, res: Response) => {
     if (toolName === 'search_exclusive_private_trips') {
       const queryText = typeof args.query === 'string' ? args.query.trim().slice(0, 120) : '';
       const limit = Number.isInteger(args.limit) ? Math.max(1, Math.min(20, args.limit)) : 10;
-      let query = (publicSupabase as any).from('exclusive_trips')
-        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,destinations(name))')
+      const { data, error } = await publicSupabase.from('exclusive_trips')
+        .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,status,is_exclusive,destinations(name))')
         .eq('is_active', true)
-        .eq('tours.status', 'published')
-        .eq('tours.is_exclusive', true)
         .order('created_at', { ascending: false })
         .limit(limit);
-      if (queryText) query = query.ilike('tours.title', `%${queryText.replace(/[%_]/g, '')}%`);
-      const { data, error } = await query;
       if (error) throw error;
-      const trips = (data || []).map((item: any) => {
-        const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-        const destination = Array.isArray(tour?.destinations) ? tour.destinations[0] : tour?.destinations;
+      const trips = (data || [])
+        .filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true)
+        .filter((item) => !queryText || item.tours?.title?.toLocaleLowerCase().includes(queryText.toLocaleLowerCase()))
+        .map((item) => {
+        const tour = item.tours;
+        const destination = tour?.destinations;
         return {
           title: cleanPublicText(tour?.title, 160),
           description: cleanPublicText(tour?.short_description, 400),
@@ -6009,31 +6009,28 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
     seoIdentifierIsPageSlug = true;
     title = 'Exclusive Private Boat Trips & Yacht Charters in Egypt | Awesome Adventure Tours';
     description = 'Book a private speedboat, boat or yacht experience on Egypt’s Red Sea coast. One fixed price for the entire trip, with flexible group sizes and confirmed departure slots.';
-    let exclusiveItems: any[] = [];
+    let cards = '';
     if (publicSupabase) {
       try {
-        const { data, error } = await (publicSupabase as any).from('exclusive_trips')
-          .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,destinations(name),tour_images(image_url,is_primary,sort_order))')
+        const { data, error } = await publicSupabase.from('exclusive_trips')
+          .select('fixed_trip_price,currency,minimum_guests,maximum_guests,tours!inner(title,slug,short_description,duration,duration_hours,status,is_exclusive,destinations(name),tour_images(image_url,is_primary,sort_order))')
           .eq('is_active', true)
-          .eq('tours.status', 'published')
-          .eq('tours.is_exclusive', true)
           .order('created_at', { ascending: false });
-        if (error) console.warn('[SEO render] Exclusive catalogue unavailable:', error.message);
-        exclusiveItems = Array.isArray(data) ? data : [];
-      } catch (error) {
-        console.warn('[SEO render] Exclusive catalogue query failed:', error);
-      }
-    }
-    const cards = exclusiveItems.map((item: any) => {
-      const tour = Array.isArray(item.tours) ? item.tours[0] : item.tours;
-      const name = seoPlainText(tour?.title, 160);
-      if (!name) return '';
-      const summary = seoPlainText(tour?.short_description, 400);
-      const price = Number(item.fixed_trip_price);
-      const currency = /^[A-Z]{3}$/.test(String(item.currency || '')) ? item.currency : 'EUR';
-      const imageRows = Array.isArray(tour?.tour_images) ? tour.tour_images : [];
-      const primary = imageRows.find((image: any) => image.is_primary) || imageRows[0];
-      const image = seoSafeImage(primary?.image_url);
+        if (error) {
+          console.warn('[SEO render] Exclusive catalogue unavailable:', error.message);
+        } else {
+          const exclusiveItems = (data || []).filter((item) => item.tours?.status === 'published' && item.tours.is_exclusive === true);
+          cards = exclusiveItems.map((item) => {
+            const tour = item.tours;
+            if (!tour) return '';
+            const name = seoPlainText(tour.title, 160);
+            if (!name) return '';
+            const summary = seoPlainText(tour.short_description, 400);
+            const price = Number(item.fixed_trip_price);
+            const currency = /^[A-Z]{3}$/.test(String(item.currency || '')) ? item.currency : 'EUR';
+            const imageRows = tour.tour_images || [];
+            const primary = imageRows.find((image) => image.is_primary) || imageRows[0];
+            const image = seoSafeImage(primary?.image_url);
       return `<article class="seo-tour-card">${image ? `<img src="${seoHtmlEscape(image)}" alt="${seoHtmlEscape(name)}" loading="lazy" />` : ''}<h2>${seoHtmlEscape(name)}</h2>${summary ? `<p>${seoHtmlEscape(summary)}</p>` : ''}<p><strong>Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${seoHtmlEscape(currency)}.</strong></p><p>Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests.</p></article>`;
     }).filter(Boolean).join('');
     body = `<main id="seo-initial-content"><nav><a href="/">Home</a> / Exclusive Private Trips</nav><h1>Exclusive Private Boat Trips & Yacht Charters</h1><p>Enjoy your own private boat, speedboat or yacht experience. Each Exclusive reservation secures the entire departure slot for one group. The fixed price applies to the complete trip and does not increase with the number of guests within the allowed capacity.</p><p>Choose a confirmed date and time, select your group size and send your reservation request.</p><div class="seo-grid">${cards || '<section class="seo-exclusive-empty-state"><h2>Private charters by request</h2><p>There are no private trips available to reserve online at the moment. Contact our team to discuss a private boat or yacht outing and the options currently available.</p><p><a href="/contact">Contact our team</a></p></section>'}</div>
