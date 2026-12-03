@@ -103,7 +103,7 @@ WITH policy_rows AS (
 SELECT schemaname, tablename, count(*)::integer AS policy_count,
   md5(string_agg(
     jsonb_build_array(policyname,permissive,sorted_roles,cmd,qual,with_check)::text,
-    E'\\n' ORDER BY policyname
+    E'\n' ORDER BY policyname
   )) AS fingerprint
 FROM policy_rows
 GROUP BY schemaname, tablename;
