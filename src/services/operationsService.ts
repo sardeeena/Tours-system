@@ -58,6 +58,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Captain Tarek + 3 Marine Crew',
     created_at: '2026-01-10T08:00:00Z',
     updated_at: '2026-01-10T08:00:00Z',
+    updated_at: '2026-01-10T08:00:00Z',
   },
   {
     id: 'c0000001-0000-0000-0000-000000000002',
@@ -76,6 +77,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     next_maintenance: '2026-12-01',
     crew: 'Captain Farouk + 1 Deckhand',
     created_at: '2026-02-15T09:00:00Z',
+    updated_at: '2026-02-15T09:00:00Z',
     updated_at: '2026-02-15T09:00:00Z',
   },
   {
@@ -96,6 +98,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Captain Nabil + 2 Stewards',
     created_at: '2026-03-01T10:00:00Z',
     updated_at: '2026-03-01T10:00:00Z',
+    updated_at: '2026-03-01T10:00:00Z',
   },
   {
     id: 'c0000001-0000-0000-0000-000000000004',
@@ -114,6 +117,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     next_maintenance: '2026-12-10',
     crew: 'Captain Hossam + 1 Marine Biologist',
     created_at: '2026-03-10T11:00:00Z',
+    updated_at: '2026-03-10T11:00:00Z',
     updated_at: '2026-03-10T11:00:00Z',
   },
   {
@@ -134,6 +138,7 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Shipyard Team',
     created_at: '2026-01-01T08:00:00Z',
     updated_at: '2026-01-01T08:00:00Z',
+    updated_at: '2026-01-01T08:00:00Z',
   },
 ];
 
@@ -152,6 +157,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Senior Yacht Master with 15+ years Red Sea navigation.',
     created_at: '2026-01-05T08:00:00Z',
+    updated_at: '2026-01-05T08:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000002',
@@ -166,6 +172,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Speedboat and marine rescue certified.',
     created_at: '2026-01-05T08:00:00Z',
+    updated_at: '2026-01-05T08:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000003',
@@ -180,6 +187,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'PADI Master Scuba Diver Trainer; reef conservation expert.',
     created_at: '2026-01-12T09:00:00Z',
+    updated_at: '2026-01-12T09:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000004',
@@ -194,6 +202,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Ministry of Tourism licensed guide; Egyptology specialist.',
     created_at: '2026-01-15T10:00:00Z',
+    updated_at: '2026-01-15T10:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000005',
@@ -208,6 +217,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Air-conditioned Mercedes Sprinter VIP transfer driver.',
     created_at: '2026-01-20T10:00:00Z',
+    updated_at: '2026-01-20T10:00:00Z',
   },
   {
     id: 'd0000001-0000-0000-0000-000000000006',
@@ -222,6 +232,7 @@ const INITIAL_GUIDES: DbGuide[] = [
     availability_status: 'available',
     notes: 'Marine deckhand and first aid responder.',
     created_at: '2026-02-01T11:00:00Z',
+    updated_at: '2026-02-01T11:00:00Z',
   },
 ];
 
