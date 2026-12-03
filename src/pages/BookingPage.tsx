@@ -110,7 +110,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
   const [roomNumber, setRoomNumber] = useState<string>(initialDraft.roomNumber || '');
   const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>(initialDraft.selectedExtraIds || []);
   const [customer, setCustomer] = useState<CustomerInfo>(initialDraft.customer);
-  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup' | 'pay_online'>(initialDraft.paymentMethod || 'pay_at_pickup');
+  const [paymentMethod, setPaymentMethod] = useState<'pay_at_pickup'>('pay_at_pickup');
   const [couponCode, setCouponCode] = useState<string>(initialDraft.couponCode || '');
   const [checkoutIdempotencyKey, setCheckoutIdempotencyKey] = useState<string>(
     initialDraft.idempotencyKey || `idem_${crypto.randomUUID()}`
