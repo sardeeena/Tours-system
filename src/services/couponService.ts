@@ -1,5 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError, isSchemaMissing, isSchemaMissingError, setSchemaMissing } from './supabaseClient';
-import { DbCoupon } from '../types/database';
+import { DbCoupon, TablesUpdate } from '../types/database';
 
 const LOCAL_COUPONS_KEY = 'rse_coupons_cache';
 
@@ -14,10 +14,6 @@ const INITIAL_COUPONS: DbCoupon[] = [
     max_discount: 30,
     valid_from: new Date().toISOString(),
     valid_until: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString(),
-    usage_limit: 500,
-    max_redemptions: 500,
-    times_used: 42,
-    times_redeemed: 42,
     is_active: true,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -32,10 +28,6 @@ const INITIAL_COUPONS: DbCoupon[] = [
     max_discount: null,
     valid_from: new Date().toISOString(),
     valid_until: new Date(Date.now() + 180 * 24 * 60 * 60 * 1000).toISOString(),
-    usage_limit: 50,
-    max_redemptions: 50,
-    times_used: 8,
-    times_redeemed: 8,
     is_active: true,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -50,10 +42,6 @@ const INITIAL_COUPONS: DbCoupon[] = [
     max_discount: 25,
     valid_from: new Date().toISOString(),
     valid_until: null,
-    usage_limit: null,
-    max_redemptions: null,
-    times_used: 114,
-    times_redeemed: 114,
     is_active: true,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -111,13 +99,7 @@ export async function getCoupons(): Promise<DbCoupon[]> {
       return [];
     }
 
-    return data.map((item: any) => ({
-      ...item,
-      usage_limit: item.usage_limit ?? item.max_redemptions ?? null,
-      times_used: item.times_used ?? item.times_redeemed ?? 0,
-      max_redemptions: item.usage_limit ?? item.max_redemptions ?? null,
-      times_redeemed: item.times_used ?? item.times_redeemed ?? 0,
-    }));
+    return data;
   } catch (err) {
     if (isSchemaMissingError(err)) {
       setSchemaMissing(true);
@@ -130,7 +112,7 @@ export async function getCoupons(): Promise<DbCoupon[]> {
 }
 
 export async function createCoupon(
-  payload: Omit<DbCoupon, 'id' | 'created_at' | 'updated_at' | 'times_used' | 'times_redeemed'>
+  payload: Omit<DbCoupon, 'id' | 'created_at' | 'updated_at' | 'times_used'>
 ): Promise<DbCoupon> {
   const cleanCode = payload.code.trim().toUpperCase();
 
@@ -145,7 +127,6 @@ export async function createCoupon(
       id: `coupon-${Date.now()}`,
       code: cleanCode,
       times_used: 0,
-      times_redeemed: 0,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
@@ -163,10 +144,10 @@ export async function createCoupon(
         discount_type: payload.discount_type,
         discount_value: payload.discount_value,
         min_spend: payload.min_spend || 0,
-        max_discount: payload.max_discount || null,
+        max_discount: payload.max_discount ?? null,
         valid_from: payload.valid_from || new Date().toISOString(),
         valid_until: payload.valid_until || null,
-        usage_limit: payload.usage_limit ?? payload.max_redemptions ?? null,
+        usage_limit: payload.usage_limit ?? null,
         is_active: payload.is_active ?? true,
       })
       .select()
@@ -193,9 +174,7 @@ export async function updateCoupon(id: string, updates: Partial<DbCoupon>): Prom
   }
 
   try {
-    const dbPayload: any = { ...updates, updated_at: new Date().toISOString() };
-    if ('usage_limit' in updates) dbPayload.usage_limit = updates.usage_limit;
-    if ('max_redemptions' in updates && !('usage_limit' in updates)) dbPayload.usage_limit = updates.max_redemptions;
+    const dbPayload: TablesUpdate<'coupons'> = { ...updates, updated_at: new Date().toISOString() };
 
     const { error } = await supabase.from('coupons').update(dbPayload).eq('id', id);
     if (error) throw error;
