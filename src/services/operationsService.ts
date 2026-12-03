@@ -58,7 +58,6 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Captain Tarek + 3 Marine Crew',
     created_at: '2026-01-10T08:00:00Z',
     updated_at: '2026-01-10T08:00:00Z',
-    updated_at: '2026-01-10T08:00:00Z',
   },
   {
     id: 'c0000001-0000-0000-0000-000000000002',
@@ -77,7 +76,6 @@ const INITIAL_VESSELS: DbVessel[] = [
     next_maintenance: '2026-12-01',
     crew: 'Captain Farouk + 1 Deckhand',
     created_at: '2026-02-15T09:00:00Z',
-    updated_at: '2026-02-15T09:00:00Z',
     updated_at: '2026-02-15T09:00:00Z',
   },
   {
@@ -98,7 +96,6 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Captain Nabil + 2 Stewards',
     created_at: '2026-03-01T10:00:00Z',
     updated_at: '2026-03-01T10:00:00Z',
-    updated_at: '2026-03-01T10:00:00Z',
   },
   {
     id: 'c0000001-0000-0000-0000-000000000004',
@@ -118,7 +115,6 @@ const INITIAL_VESSELS: DbVessel[] = [
     crew: 'Captain Hossam + 1 Marine Biologist',
     created_at: '2026-03-10T11:00:00Z',
     updated_at: '2026-03-10T11:00:00Z',
-    updated_at: '2026-03-10T11:00:00Z',
   },
   {
     id: 'c0000001-0000-0000-0000-000000000005',
@@ -137,7 +133,6 @@ const INITIAL_VESSELS: DbVessel[] = [
     next_maintenance: '2026-11-30',
     crew: 'Shipyard Team',
     created_at: '2026-01-01T08:00:00Z',
-    updated_at: '2026-01-01T08:00:00Z',
     updated_at: '2026-01-01T08:00:00Z',
   },
 ];
