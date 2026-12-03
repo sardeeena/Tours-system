@@ -25,7 +25,7 @@ const nullableRpcText = (value: string | null | undefined): string => value as s
 const nullableRpcNumber = (value: number | null | undefined): number => value as number;
 
 function toDatabaseJson(value: unknown): NonNullable<Json> {
-  return JSON.parse(JSON.stringify(value)) as Json;
+  return JSON.parse(JSON.stringify(value)) as NonNullable<Json>;
 }
 
 const LOCAL_PAYMENTS_KEY = 'rse_fin_payments';
