@@ -54,7 +54,7 @@ function requireSupabase() {
   if (!isSupabaseConfigured()) {
     throw new Error('Exclusive trip reservations are temporarily unavailable. Please try again later.');
   }
-  return supabase as any;
+  return supabase;
 }
 
 let refreshingExclusiveTrips = false;
