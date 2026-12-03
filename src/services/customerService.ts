@@ -270,8 +270,8 @@ export async function updateCustomerDetails(
     customerPayload.first_name = updates.fullName.trim().split(/\s+/)[0] || '';
     customerPayload.last_name = updates.fullName.trim().split(/\s+/).slice(1).join(' ');
   }
-  if (updates.phone !== undefined) customerPayload.phone = updates.phone;
-  if (updates.country !== undefined) customerPayload.country = updates.country;
+  if (updates.phone !== undefined) customerPayload.phone = updates.phone ?? '';
+  if (updates.country !== undefined) customerPayload.country = updates.country ?? '';
   if (updates.hotel !== undefined) customerPayload.hotel = updates.hotel;
 
   let profileUpdated = false;
