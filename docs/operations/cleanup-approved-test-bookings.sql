@@ -108,13 +108,15 @@ BEGIN
 
   SELECT count(*) INTO actual_child_rows
   FROM private.booking_test_cleanup_backup_20261203
-  WHERE source_table <> 'bookings' AND booking_id = ANY(target_ids);
+  WHERE source_table <> 'bookings' AND booking_id = ANY(target_ids)
+    AND backed_up_at = transaction_timestamp();
   IF actual_child_rows <> expected_child_rows THEN
     RAISE EXCEPTION 'Cleanup aborted: backed up % child records but expected %.', actual_child_rows, expected_child_rows;
   END IF;
 
   IF (SELECT count(*) FROM private.booking_test_cleanup_backup_20261203
-      WHERE source_table = 'bookings' AND booking_id = ANY(target_ids)) <> cardinality(target_ids) THEN
+      WHERE source_table = 'bookings' AND booking_id = ANY(target_ids)
+        AND backed_up_at = transaction_timestamp()) <> cardinality(target_ids) THEN
     RAISE EXCEPTION 'Cleanup aborted: the complete booking-row backup could not be verified.';
   END IF;
 
