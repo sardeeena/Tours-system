@@ -38,3 +38,29 @@ The structural parity test uses the production inventory as its baseline, then a
 - `trg_normalize_cancelled_booking_operational_state` is added for INSERT and UPDATE of booking status/operational/pickup fields. PostgreSQL reports two rows in `information_schema.triggers` for its INSERT and UPDATE events.
 
 The post-migration constraint and trigger fingerprints are pinned in `supabase/tests/production_schema_structural_parity.test.sql`. Any future schema change must update the fingerprints only after reviewing the exact structural diff; do not simply replace expected hashes to silence a failure.
+
+## Required fresh-install deliverable
+
+A single, versioned, production-grade fresh-install schema is a release deliverable. The historical snapshots above do not satisfy this requirement.
+
+Create `supabase/fresh_install.sql` only after the approved migration chain has been replayed against a genuinely empty Supabase project and the final schema has been compared with that replay. It must represent the complete application-owned database contract, including:
+
+- all application-owned tables, columns, enums/domains, sequences, defaults, generated columns, constraints, indexes, views and materialized views;
+- all public/private functions and RPCs, including function ownership, security mode, pinned search paths and execution grants;
+- all triggers and event triggers;
+- RLS enablement/forced-RLS state, every application policy expression, schema/table/sequence/function grants and default privileges;
+- application-owned Storage bucket definitions, bucket limits/MIME rules, and all application policies on `storage.objects`;
+- required extensions and any application-owned reference/configuration rows needed for the application to start safely.
+
+The file must target a **new Supabase-managed project**. Supabase-managed `auth` and `storage` infrastructure is provisioned by Supabase and must not be recreated as if this were plain PostgreSQL. The installer must explicitly document those prerequisites and install the AAT-owned Storage buckets/policies. It must not include production customer data, auth users, bookings, payment records, uploaded objects, secrets, API keys, or environment-specific identifiers.
+
+Generation and release checks:
+
+1. Replay every tracked migration from an empty database using the same Supabase CLI path used in CI.
+2. Generate the consolidated SQL from that clean replay, not from one of the archival snapshots.
+3. Include the application-owned Storage configuration/policies that Supabase's schema dump intentionally omits.
+4. Verify the consolidated installer succeeds on a second empty Supabase database and produces the same structural fingerprints as the clean migration replay.
+5. Compare tables/columns, functions/signatures/grants, constraints/indexes, triggers, RLS policies, and bucket configuration; fail CI on any drift.
+6. Record the source commit, migration count, generation date, and verification results in the file header and this document.
+
+Until those checks pass, `supabase/fresh_install.sql` must not be advertised as complete or used for a fresh production installation. The ordered migrations remain the deployable source of truth.
