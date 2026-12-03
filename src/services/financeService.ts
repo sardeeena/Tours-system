@@ -311,7 +311,9 @@ export async function listPaymentProviders(): Promise<PaymentProvider[]> {
   const providers: PaymentProvider[] = (data || []).map((row) => ({
     id: row.id,
     name: row.name,
-    providerType: (['manual', 'gateway', 'bank_transfer', 'wallet'] as const).includes(row.provider_type as PaymentProvider['providerType'])\n      ? row.provider_type as PaymentProvider['providerType']\n      : row.is_manual ? 'manual' : 'gateway',
+    providerType: (['manual', 'gateway', 'bank_transfer', 'wallet'] as const).includes(row.provider_type as PaymentProvider['providerType'])
+      ? row.provider_type as PaymentProvider['providerType']
+      : row.is_manual ? 'manual' : 'gateway',
     isConnected: Boolean(row.is_connected),
     isManual: Boolean(row.is_manual),
     supportedCurrencies: row.supported_currencies || [],
