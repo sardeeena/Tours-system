@@ -3316,7 +3316,7 @@ async function getTranslationSource(entityType: string, entityKey: string): Prom
     if (entityKey === 'home') return { id: 'home', slug: 'home', title: 'Explore Egypt’s Red Sea Coast', heroHeadline: 'Explore Egypt’s Red Sea Coast', heroSubtitle: 'Boat trips, island visits, snorkeling, diving and desert safaris across Egypt’s Red Sea coast.', sections: [] };
     if (serverSupabase) {
       const raw = await getCachedSiteSetting(serverSupabase, 'pages_content');
-      const pages = Array.isArray(raw) ? raw : raw && typeof raw === 'object' && Array.isArray((raw as any).pages) ? (raw as any).pages : [];
+      const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
       const page = pages.find((item: any) => (item?.slug === entityKey || item?.id === entityKey) && item?.published !== false && item?.status !== 'draft' && item?.status !== 'unpublished');
       if (page) return page;
     }
