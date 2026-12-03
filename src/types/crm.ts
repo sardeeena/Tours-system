@@ -146,7 +146,7 @@ export interface CrmConversationRecord {
   leadId?: string | null;
   bookingId?: string | null;
   channel: string;
-  direction: 'inbound' | 'outbound';
+  direction: string;
   senderIdentifier: string;
   recipientIdentifier: string;
   subject?: string | null;
