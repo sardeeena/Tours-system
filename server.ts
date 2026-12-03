@@ -36,6 +36,8 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function nullableRpcText(value: string | null | undefined): string { return value as string; }
+
 function toDatabaseJson(value: unknown): Json {
   return JSON.parse(JSON.stringify(value)) as Json;
 }
@@ -1665,9 +1667,9 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
         name: item.name || '',
         quantity: item.quantity ?? 1,
       })),
-      ...(typeof couponCode === 'string' && couponCode.trim() ? { p_coupon_code: couponCode.trim() } : {}),
+      p_coupon_code: nullableRpcText(typeof couponCode === 'string' && couponCode.trim() ? couponCode.trim() : null),
       p_payment_method: paymentMethod,
-      ...(specialRequests ? { p_special_requests: specialRequests } : {}),
+      p_special_requests: nullableRpcText(specialRequests || null),
       p_idempotency_key: idempotencyKey,
       p_tour_language: typeof tourLanguage === 'string' ? tourLanguage : 'English',
       p_customer_locale: typeof customerLocale === 'string' ? customerLocale : 'en',
@@ -3038,7 +3040,7 @@ app.post('/api/visitor/events', rateLimit(90, 60_000), async (req: Authenticated
     const duration = Number(req.body?.duration_ms);
     const { data, error } = await serverSupabase.rpc('record_visitor_event', {
       p_session_id: sessionId,
-      p_user_id: req.user?.id || null,
+      ...(req.user?.id ? { p_user_id: req.user.id } : {}),
       p_event_name: eventName,
       p_page_path: pagePath,
       ...(safeShortText(req.body?.page_title, 160) ? { p_page_title: safeShortText(req.body?.page_title, 160)! } : {}),
@@ -3310,7 +3312,7 @@ function stableTranslationJson(value: any): string {
   return JSON.stringify(value);
 }
 
-async function getTranslationSourceRow(table: TranslationSourceTable, entityKey: string) {
+async function getTranslationSourceRow(table: TranslationSourceTable, entityKey: string): Promise<{ data: Record<string, unknown> | null; error: unknown }> {
   switch (table) {
     case 'tours': {
       const result = await serverSupabase!.from('tours').select('*').eq('id', entityKey).eq('status', 'published').maybeSingle();
@@ -3654,7 +3656,7 @@ async function getBulkTranslationCandidates(): Promise<Array<{ entity_type: stri
   for (const row of results[4].data || []) out.push({entity_type:'communication_template',entity_key:String(row.id)});
   out.push({entity_type:'static_page',entity_key:'home'});
   const raw = results[3].data?.value;
-  const pages = Array.isArray(raw) ? raw : raw && Array.isArray(raw.pages) ? raw.pages : [];
+  const pages = Array.isArray(raw) ? raw : isPlainRecord(raw) && Array.isArray(raw.pages) ? raw.pages : [];
   for (const page of pages) if (page?.slug && page.published !== false && page.status !== 'draft' && page.status !== 'unpublished') out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
   for (const page of INITIAL_STATIC_PAGES) if (!out.some(x=>x.entity_type==='static_page' && x.entity_key===String(page.id || page.slug))) out.push({entity_type:'static_page',entity_key:String(page.id || page.slug)});
   out.push({entity_type:'ui_catalog',entity_key:'site-ui'});
