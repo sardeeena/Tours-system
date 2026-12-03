@@ -323,7 +323,7 @@ export const OperationsVessels: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <span
                       className={`px-2.5 py-1 rounded text-xs font-bold border uppercase tracking-wider ${getStatusBadge(
-                        v.status,
+                        v.status ?? undefined,
                         v.is_active
                       )}`}
                     >
