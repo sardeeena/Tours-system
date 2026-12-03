@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured, formatSupabaseError } from './supabaseClient';
+import { Json } from '../types/database';
 import {
   FinancePayment,
   FinancePaymentMethod,
@@ -17,6 +18,15 @@ import { bookingRepository } from './bookingRepository';
 import { recordActivity } from './crmService';
 import { publishAutomationEvent } from './communicationService';
 import { getCompanySettings } from './siteSettingsService';
+
+// SQL RPC scalar arguments may accept NULL even though generated PostgREST
+// function signatures expose them as non-null strings/numbers.
+const nullableRpcText = (value: string | null | undefined): string => value as string;
+const nullableRpcNumber = (value: number | null | undefined): number => value as number;
+
+function toDatabaseJson(value: unknown): Json {
+  return JSON.parse(JSON.stringify(value)) as Json;
+}
 
 const LOCAL_PAYMENTS_KEY = 'rse_fin_payments';
 const LOCAL_INVOICES_KEY = 'rse_fin_invoices';
@@ -376,7 +386,7 @@ export async function recordPayment(paymentData: {
     p_provider: selectedProviderId,
     p_status: String(paymentData.paymentStatus),
     p_transaction_reference: transactionReference,
-    p_notes: paymentData.notes || null,
+    p_notes: nullableRpcText(paymentData.notes || null),
     p_recorded_by: paymentData.recordedBy || 'Staff',
     p_idempotency_key: idempotencyKey,
   });
@@ -699,8 +709,8 @@ export async function generateInvoiceForBooking(bookingReference: string): Promi
       balance: newInvoice.balance,
       currency: newInvoice.currency,
       status: newInvoice.status,
-      line_items: newInvoice.lineItems,
-      company_details: newInvoice.companyDetails,
+      line_items: toDatabaseJson(newInvoice.lineItems),
+      company_details: toDatabaseJson(newInvoice.companyDetails),
       notes: newInvoice.notes,
     })
     .select('*')
@@ -903,13 +913,13 @@ export async function requestRefund(refundData: {
   const idempotencyKey = `refund:${idempotencyHash}`;
   const { data, error } = await supabase.rpc('request_refund_atomic', {
     p_booking_reference: refundData.bookingReference,
-    p_payment_id: refundData.paymentId && UUID_PATTERN.test(refundData.paymentId) ? refundData.paymentId : null,
+    p_payment_id: nullableRpcText(refundData.paymentId && UUID_PATTERN.test(refundData.paymentId) ? refundData.paymentId : null),
     p_requested_amount: Number(refundData.requestedAmount),
     p_currency: refundData.currency.toUpperCase(),
     p_reason: refundData.reason.trim(),
     p_refund_method: refundData.refundMethod,
     p_requested_by: refundData.requestedBy || 'Staff',
-    p_notes: refundData.notes || null,
+    p_notes: nullableRpcText(refundData.notes || null),
     p_idempotency_key: idempotencyKey,
   });
 
@@ -967,8 +977,8 @@ export async function approveRefund(
     p_action: 'approve',
     p_amount: approvedAmount,
     p_actor: approvedBy,
-    p_reason: null,
-    p_transaction_reference: null,
+    p_reason: nullableRpcText(null),
+    p_transaction_reference: nullableRpcText(null),
   });
   if (error) return { success: false, error: formatSupabaseError(error) };
   const result = data as any;
@@ -1013,7 +1023,7 @@ export async function processRefund(
   const { data, error } = await supabase.rpc('transition_refund_atomic', {
     p_refund_id: refundId,
     p_action: 'process',
-    p_amount: null,
+    p_amount: nullableRpcNumber(null),
     p_actor: processedBy,
     p_reason: null,
     p_transaction_reference: txRef,
