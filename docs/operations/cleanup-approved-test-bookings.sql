@@ -1,5 +1,5 @@
 -- ONE-TIME, MANUAL MAINTENANCE SCRIPT. NOT A MIGRATION.
--- Scope is restricted to the 16 booking UUIDs explicitly approved as test data.
+-- Scope is restricted to the 17 booking UUIDs confirmed as test data in the December 3, 2026 production audit.
 -- Review the booking UUID list before execution. Run only after taking a managed
 -- Supabase backup and confirming the migration PR has been reviewed/deployed.
 BEGIN;
@@ -12,6 +12,11 @@ CREATE TABLE IF NOT EXISTS private.booking_test_cleanup_backup_20261203 (
   record jsonb NOT NULL,
   backed_up_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE private.booking_test_cleanup_backup_20261203 ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS booking_test_cleanup_backup_deny_client_access ON private.booking_test_cleanup_backup_20261203;
+CREATE POLICY booking_test_cleanup_backup_deny_client_access
+  ON private.booking_test_cleanup_backup_20261203 FOR ALL TO anon, authenticated
+  USING (false) WITH CHECK (false);
 REVOKE ALL ON TABLE private.booking_test_cleanup_backup_20261203 FROM PUBLIC, anon, authenticated;
 
 DO $$
@@ -32,7 +37,8 @@ DECLARE
     '96706b65-efce-49ca-902b-bdd5876fc094',
     '3b251a62-0ca4-439e-9621-6dcfba653b72',
     'ab7676a0-2ea6-4542-8caf-b094ac1d9a5d',
-    '23ecdeac-e456-4ff5-93b6-dc2d51e68e98'
+    '23ecdeac-e456-4ff5-93b6-dc2d51e68e98',
+    '5d368f0a-5720-4de5-8fba-fdb689557c09'
   ]::uuid[];
   found_count integer;
   child record;
@@ -102,4 +108,4 @@ COMMIT;
 
 -- Verify after execution:
 -- SELECT source_table, count(*) FROM private.booking_test_cleanup_backup_20261203 GROUP BY source_table ORDER BY source_table;
--- SELECT count(*) FROM public.bookings WHERE id IN ('eb83ea76-032b-4820-94f6-a5fb3b560f35','9ec7fd59-9cf9-41b2-8a1c-17625da08387','ccb90976-23bc-4fd3-855a-c4fd9b70401e','44218b11-4ac8-4afd-8284-149a7d55a7d7','5a92c272-96fa-4857-b479-1e43de8f9369','a1f2c636-cf82-44a1-a5f8-dd7a47417b50','b5a710ff-45ea-4fe9-ae86-d6596e1204b9','a819890c-9e98-495a-8b80-4fd54417ff19','c52d08d0-0a37-4c8f-9039-c470d2c38045','0a2c50a5-c2dc-4933-b54e-f12ecc3cf3f7','7ad76290-bed9-44a8-8335-0197bc775c44','e428524b-3189-47c2-b171-b9ac92662e40','96706b65-efce-49ca-902b-bdd5876fc094','3b251a62-0ca4-439e-9621-6dcfba653b72','ab7676a0-2ea6-4542-8caf-b094ac1d9a5d','23ecdeac-e456-4ff5-93b6-dc2d51e68e98');
+-- SELECT count(*) FROM public.bookings WHERE id IN ('eb83ea76-032b-4820-94f6-a5fb3b560f35','9ec7fd59-9cf9-41b2-8a1c-17625da08387','ccb90976-23bc-4fd3-855a-c4fd9b70401e','44218b11-4ac8-4afd-8284-149a7d55a7d7','5a92c272-96fa-4857-b479-1e43de8f9369','a1f2c636-cf82-44a1-a5f8-dd7a47417b50','b5a710ff-45ea-4fe9-ae86-d6596e1204b9','a819890c-9e98-495a-8b80-4fd54417ff19','c52d08d0-0a37-4c8f-9039-c470d2c38045','0a2c50a5-c2dc-4933-b54e-f12ecc3cf3f7','7ad76290-bed9-44a8-8335-0197bc775c44','e428524b-3189-47c2-b171-b9ac92662e40','96706b65-efce-49ca-902b-bdd5876fc094','3b251a62-0ca4-439e-9621-6dcfba653b72','ab7676a0-2ea6-4542-8caf-b094ac1d9a5d','23ecdeac-e456-4ff5-93b6-dc2d51e68e98','5d368f0a-5720-4de5-8fba-fdb689557c09');
