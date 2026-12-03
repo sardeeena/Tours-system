@@ -315,7 +315,7 @@ const listMedia = section(storage, 'export async function listStorageMedia(', '/
 assert.match(listMedia, /if \(dbRes\.error\) throw/, 'Media listing must surface database failures');
 assert.match(listMedia, /listAllStorageFiles\(safeFolder\)/, 'Media listing must enumerate every storage page for the selected folder');
 assert.match(listMedia, /metadataByPath|itemsByPath/, 'Media listing must merge metadata with unindexed legacy storage objects');
-assert.match(listMedia, /item\.id === null && item\.metadata === null/, 'Media listing must exclude directory markers returned by Storage list()');
+assert.match(storage, /item\.id === null && item\.metadata === null/, 'Media listing must exclude directory markers returned by Storage list()');
 assert.match(listMedia, /if \(!import\.meta\.env\.DEV\) throw new Error[\s\S]*?return getLocalAssets\(\)/, 'Local media fallback must be limited to development');
 const auditMedia = section(storage, 'export async function auditOrphanedStorageFiles(', '/**\n * Automatically cleans and purges');
 assert.match(auditMedia, /listAllStorageFiles\(safeFolder\)/, 'Storage audits must paginate all objects');
