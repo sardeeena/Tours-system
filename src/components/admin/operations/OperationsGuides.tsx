@@ -360,7 +360,7 @@ export const OperationsGuides: React.FC = () => {
 
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-bold border uppercase tracking-wider ${getAvailabilityBadge(
-                      g.availability_status,
+                      g.availability_status ?? undefined,
                       g.is_active
                     )}`}
                   >
