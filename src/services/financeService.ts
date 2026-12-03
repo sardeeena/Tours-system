@@ -32,6 +32,33 @@ function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function toInvoiceLineItems(value: Json): InvoiceLineItem[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is Record<string, unknown> =>
+    isPlainRecord(item)
+    && typeof item.id === 'string'
+    && typeof item.description === 'string'
+    && typeof item.quantity === 'number'
+    && typeof item.unitPrice === 'number'
+    && typeof item.total === 'number'
+    && ['tour', 'extra', 'pickup', 'discount', 'tax'].includes(String(item.type))
+  ).map((item) => ({
+    id: item.id as string,
+    description: item.description as string,
+    quantity: item.quantity as number,
+    unitPrice: item.unitPrice as number,
+    total: item.total as number,
+    type: item.type as InvoiceLineItem['type'],
+  }));
+}
+
+function toCompanyBillingDetails(value: Json): CompanyBillingDetails {
+  if (!isPlainRecord(value)) return COMPANY_DETAILS;
+  const required = ['name', 'tagline', 'address', 'city', 'country', 'phone', 'email', 'website'];
+  if (!required.every((key) => typeof value[key] === 'string')) return COMPANY_DETAILS;
+  return value as unknown as CompanyBillingDetails;
+}
+
 function isPaymentTransaction(value: unknown): value is Tables<'payment_transactions'> {
   return isPlainRecord(value)
     && typeof value.id === 'string'
@@ -281,7 +308,7 @@ export async function listPaymentProviders(): Promise<PaymentProvider[]> {
   const providers: PaymentProvider[] = (data || []).map((row) => ({
     id: row.id,
     name: row.name,
-    providerType: row.provider_type,
+    providerType: (['manual', 'gateway', 'bank_transfer', 'wallet'] as const).includes(row.provider_type as PaymentProvider['providerType'])\n      ? row.provider_type as PaymentProvider['providerType']\n      : row.is_manual ? 'manual' : 'gateway',
     isConnected: Boolean(row.is_connected),
     isManual: Boolean(row.is_manual),
     supportedCurrencies: row.supported_currencies || [],
@@ -512,7 +539,7 @@ export async function listInvoices(filter?: {
       id: row.id,
       invoiceNumber: row.invoice_number,
       bookingId: row.booking_id,
-      bookingReference: row.booking_reference || bookingDetails.get(row.booking_id)?.bookingReference || row.booking_id,
+      bookingReference: bookingDetails.get(row.booking_id)?.bookingReference || row.booking_id,
       customerId: row.customer_id || null,
       issueDate: row.issue_date,
       dueDate: row.due_date,
@@ -523,8 +550,8 @@ export async function listInvoices(filter?: {
       },
       tourTitle: row.tour_title || tourTitles.get(bookingDetails.get(row.booking_id)?.tourId || '') || '',
       tourDate: row.tour_date || bookingDetails.get(row.booking_id)?.bookingDate || '',
-      guests: bookingDetails.get(row.booking_id) || { adults: 0, children: 0, infants: 0, bookingReference: row.booking_id, bookingDate: '', tourId: '' },
-      lineItems: (row.line_items as InvoiceLineItem[]) || [],
+      guests: {\n        adults: bookingDetails.get(row.booking_id)?.adults || 0,\n        children: bookingDetails.get(row.booking_id)?.children || 0,\n        infants: bookingDetails.get(row.booking_id)?.infants || 0,\n      },
+      lineItems: toInvoiceLineItems(row.line_items),
       subtotal: Number(row.subtotal || 0),
       discount: Number(row.discount || 0),
       taxRatePercent: Number(row.subtotal) > 0 ? (Number(row.tax_amount || 0) / Number(row.subtotal)) * 100 : 0,
@@ -533,8 +560,8 @@ export async function listInvoices(filter?: {
       paid: Number(row.paid || 0),
       balance: Number(row.balance || 0),
       currency: row.currency || 'EUR',
-      status: row.status,
-      companyDetails: (row.company_details as CompanyBillingDetails) || COMPANY_DETAILS,
+      status: row.status as FinanceInvoice['status'],
+      companyDetails: toCompanyBillingDetails(row.company_details),
       notes: row.notes || null,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
