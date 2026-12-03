@@ -96,11 +96,16 @@ export async function createFaq(payload: TablesInsert<'faqs'>): Promise<DbFaq> {
   if (!isSupabaseConfigured()) {
     if (!import.meta.env.DEV) throw new Error('Supabase is not configured; FAQ changes cannot be saved in production.');
     const local = getLocalFaqs();
+    const now = new Date().toISOString();
     const newFaq: DbFaq = {
-      ...payload,
       id: `faq-${Date.now()}`,
-      created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+      category: payload.category || 'general',
+      question: payload.question,
+      answer: payload.answer,
+      sort_order: payload.sort_order ?? 0,
+      is_published: payload.is_published ?? false,
+      created_at: now,
+      updated_at: now,
     };
     saveLocalFaqs([...local, newFaq]);
     return newFaq;
