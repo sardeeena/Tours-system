@@ -373,7 +373,7 @@ export const AdminCouponsList: React.FC = () => {
 
                       <td className="py-3 px-4 text-[11px]">
                         <span className="font-semibold text-white">
-                          {coupon.times_used ?? coupon.times_used ?? 0}
+                          {coupon.times_used ?? 0}
                         </span>
                         {coupon.usage_limit ? (
                           <span className="text-stone-400"> / {coupon.usage_limit} limit</span>
