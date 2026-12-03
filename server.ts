@@ -6032,7 +6032,12 @@ async function renderAwesomeAdventureToursPublicHtml(pathname: string, template:
             const primary = imageRows.find((image) => image.is_primary) || imageRows[0];
             const image = seoSafeImage(primary?.image_url);
       return `<article class="seo-tour-card">${image ? `<img src="${seoHtmlEscape(image)}" alt="${seoHtmlEscape(name)}" loading="lazy" />` : ''}<h2>${seoHtmlEscape(name)}</h2>${summary ? `<p>${seoHtmlEscape(summary)}</p>` : ''}<p><strong>Fixed price for the entire trip: ${Number.isFinite(price) ? price.toFixed(2) : 'Contact us'} ${seoHtmlEscape(currency)}.</strong></p><p>Group size: ${Number(item.minimum_guests)}–${Number(item.maximum_guests)} guests.</p></article>`;
-    }).filter(Boolean).join('');
+          }).filter(Boolean).join('');
+        }
+      } catch (error) {
+        console.warn('[SEO render] Exclusive catalogue query failed:', error);
+      }
+    }
     body = `<main id="seo-initial-content"><nav><a href="/">Home</a> / Exclusive Private Trips</nav><h1>Exclusive Private Boat Trips & Yacht Charters</h1><p>Enjoy your own private boat, speedboat or yacht experience. Each Exclusive reservation secures the entire departure slot for one group. The fixed price applies to the complete trip and does not increase with the number of guests within the allowed capacity.</p><p>Choose a confirmed date and time, select your group size and send your reservation request.</p><div class="seo-grid">${cards || '<section class="seo-exclusive-empty-state"><h2>Private charters by request</h2><p>There are no private trips available to reserve online at the moment. Contact our team to discuss a private boat or yacht outing and the options currently available.</p><p><a href="/contact">Contact our team</a></p></section>'}</div>
       <h2>Plan a private boat trip on Egypt’s Red Sea</h2>
       <p>A private charter gives your group the boat for your own outing rather than joining a shared excursion. It can be a relaxed way to spend time on the water with family or friends. The boat, route, departure point and available services depend on the private trip published in the listings above.</p>
