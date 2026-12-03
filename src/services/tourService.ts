@@ -812,13 +812,17 @@ export async function adminCreateTour(payload: AdminTourPayload): Promise<{ id: 
     return createLocalTour();
   }
 
+  const title = tourData.title?.trim();
+  const slug = tourData.slug?.trim();
+  if (!title || !slug) throw new Error('A tour title and unique slug are required before saving.');
+
   try {
     // 1. Insert main tour record
     const { data: tourRecord, error: tourError } = await supabase
       .from('tours')
       .insert({
-        title: tourData.title,
-        slug: tourData.slug,
+        title,
+        slug,
         short_description: tourData.short_description || null,
         description: tourData.description || null,
         destination_id: tourData.destination_id || null,
