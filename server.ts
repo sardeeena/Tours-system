@@ -8,6 +8,7 @@ import { validateTranslationBatchResponse } from './src/server/translationBatchR
 import { rateLimitNetworkKey } from './src/server/rateLimitNetwork';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './src/types/database.types';
+import type { Json, TablesInsert, TablesUpdate } from './src/types/database';
 import path from 'path';
 import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease';
 import fs from 'fs';
@@ -30,6 +31,14 @@ import { resolveWhatsAppLocaleLanguageMap, selectWhatsAppTemplateLanguage } from
 import { isValidBookingReference } from './src/lib/security';
 
 dotenv.config();
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function toDatabaseJson(value: unknown): Json {
+  return JSON.parse(JSON.stringify(value)) as Json;
+}
 
 const app = express();
 // Hostinger serves this Node process behind one trusted reverse-proxy hop.
@@ -1046,7 +1055,7 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
     const failureReason = ['email.bounced', 'email.complained', 'email.failed', 'email.suppressed'].includes(eventType)
       ? `Resend event: ${eventType}`
       : null;
-    const update: Record<string, unknown> = { status: nextStatus, provider_message_id: data.email_id, updated_at: new Date().toISOString() };
+    const update: TablesUpdate<'communication_messages'> = { status: nextStatus, provider_message_id: String(data.email_id), updated_at: new Date().toISOString() };
     if (nextStatus === 'delivered') update.delivered_at = occurredAt;
     if (nextStatus === 'opened') update.opened_at = occurredAt;
     if (failureReason) update.failure_reason = failureReason;
@@ -1071,9 +1080,8 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
     // the same admin Communications History.
     if (!updatedMessages?.length) {
       const fallbackRecipient = recipient || 'unknown-recipient';
-      const { error: externalLogError } = await serverSupabase
-        .from('communication_messages')
-        .insert({
+      const externalMessage: TablesInsert<'communication_messages'> = {
+          channel: 'Email',
           channel: 'Email',
           customer_name: fallbackRecipient,
           recipient_address: fallbackRecipient,
@@ -1087,7 +1095,10 @@ app.post('/api/webhooks/resend', rateLimit(300, 60_000), async (req: Request, re
           delivered_at: eventType === 'email.delivered' ? occurredAt : null,
           opened_at: ['email.opened', 'email.clicked'].includes(eventType) ? occurredAt : null,
           staff_name: 'External Email Provider',
-        });
+        };
+      const { error: externalLogError } = await serverSupabase
+        .from('communication_messages')
+        .insert(externalMessage);
       if (externalLogError && externalLogError.code !== '23505') {
         console.error('External Resend email audit insert failed:', externalLogError.message);
         return res.status(503).json({ success: false, error: 'Webhook was stored but its admin email record could not be created.' });
@@ -1342,8 +1353,8 @@ app.post('/api/webhooks/whatsapp', rateLimit(180, 60_000), async (req: Request, 
             p_provider_message_id: providerMessageId,
             p_status: status,
             p_event_at: eventAt,
-            p_error_code: failure.code,
-            p_failure_reason: failure.reason,
+            ...(failure.code ? { p_error_code: failure.code } : {}),
+            ...(failure.reason ? { p_failure_reason: failure.reason } : {}),
           });
           if (error) {
             console.error('[WhatsApp webhook] Status persistence failed:', error.message);
@@ -1655,9 +1666,9 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
         name: item.name || '',
         quantity: item.quantity ?? 1,
       })),
-      p_coupon_code: typeof couponCode === 'string' && couponCode.trim() ? couponCode.trim() : null,
+      ...(typeof couponCode === 'string' && couponCode.trim() ? { p_coupon_code: couponCode.trim() } : {}),
       p_payment_method: paymentMethod,
-      p_special_requests: specialRequests || null,
+      ...(specialRequests ? { p_special_requests: specialRequests } : {}),
       p_idempotency_key: idempotencyKey,
       p_tour_language: typeof tourLanguage === 'string' ? tourLanguage : 'English',
       p_customer_locale: typeof customerLocale === 'string' ? customerLocale : 'en',
@@ -2888,7 +2899,7 @@ function safeVisitorMetadata(value: any) {
   const screen = typeof source.screen_bucket === 'string' && /^(small|medium|large|xlarge)$/.test(source.screen_bucket) ? source.screen_bucket : null;
   const localeCandidate = safeShortText(source.locale, 35);
   const locale = localeCandidate && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(localeCandidate) ? localeCandidate : null;
-  const languagePreferences = Array.isArray(source.language_preferences)
+  const languagePreferences: string[] = Array.isArray(source.language_preferences)
     ? Array.from(new Set(source.language_preferences.slice(0, 8).filter((item: unknown): item is string =>
         typeof item === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(item)
       ))).slice(0, 8)
@@ -2966,7 +2977,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       const { error: sessionError } = await serverSupabase.from('visitor_sessions').upsert({
         id: sessionId,
         visitor_id: visitorId,
-        user_id: req.user?.id || null,
+        ...(req.user?.id ? { user_id: req.user.id } : {}),
         started_at: now,
         last_seen_at: now,
         landing_path: safePagePath(req.body?.landing_path),
@@ -2977,7 +2988,7 @@ app.post('/api/visitor/consent', rateLimit(20, 60_000), async (req: Authenticate
       }, { onConflict: 'id', ignoreDuplicates: true });
       if (sessionError) throw sessionError;
       const { error: updateError } = await serverSupabase.from('visitor_sessions').update({
-        user_id: req.user?.id || null,
+        ...(req.user?.id ? { p_user_id: req.user.id } : {}),
         last_seen_at: now,
         ended_at: null,
         ...sessionMetadata,
@@ -3031,8 +3042,8 @@ app.post('/api/visitor/events', rateLimit(90, 60_000), async (req: Authenticated
       p_user_id: req.user?.id || null,
       p_event_name: eventName,
       p_page_path: pagePath,
-      p_page_title: safeShortText(req.body?.page_title, 160),
-      p_duration_ms: Number.isFinite(duration) ? Math.max(0, Math.min(86_400_000, Math.round(duration))) : null,
+      ...(safeShortText(req.body?.page_title, 160) ? { p_page_title: safeShortText(req.body?.page_title, 160)! } : {}),
+      ...(Number.isFinite(duration) ? { p_duration_ms: Math.max(0, Math.min(86_400_000, Math.round(duration))) } : {}),
       p_event_data: safeVisitorEventData(req.body?.event_data),
     });
     if (error) throw error;
@@ -3178,7 +3189,7 @@ app.post('/api/admin/technical/visitors/erase', rateLimit(5, 60_000), async (req
       p_actor: req.user!.id,
     });
     if (error) throw error;
-    return res.json({ success: true, ...(data || {}) });
+    return res.json({ success: true, ...(isPlainRecord(data) ? data : {}) });
   } catch (error) {
     console.error('[Visitor privacy] Erasure failed:', error instanceof Error ? error.message : 'unknown error');
     return res.status(503).json({ success: false, error: 'Visitor analytics could not be erased. No business bookings or payment records were changed.' });
@@ -3264,7 +3275,7 @@ function validAuthUserId(value: unknown): value is string {
 async function writeAccountAudit(actorId: string, action: string, targetId: string, data: Record<string, unknown>) {
   if (!serverSupabase) return;
   const { error } = await serverSupabase.from('audit_logs').insert({
-    user_id: actorId, action, entity_type: 'auth_user', entity_id: targetId, new_data: data,
+    user_id: actorId, action, entity_type: 'auth_user', entity_id: targetId, new_data: toDatabaseJson(data),
   });
   if (error) console.error('[Admin account audit] Could not persist audit event:', error.message);
 }
@@ -4144,7 +4155,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       const { data: roleResult, error: roleError } = await callerSupabase.rpc('admin_assign_user_roles', {
         p_user_id: targetId, p_role_slugs: ['customer'],
       });
-      if (roleError || !roleResult?.success) {
+      if (roleError || !isPlainRecord(roleResult) || roleResult.success !== true) {
         const rollbackMetadata = { ...(target.user.app_metadata || {}) };
         delete (rollbackMetadata as any).suspended_roles;
         await serverSupabase!.auth.admin.updateUserById(targetId, { app_metadata: rollbackMetadata });
