@@ -64,3 +64,14 @@ Generation and release checks:
 6. Record the source commit, migration count, generation date, and verification results in the file header and this document.
 
 Until those checks pass, `supabase/fresh_install.sql` must not be advertised as complete or used for a fresh production installation. The ordered migrations remain the deployable source of truth.
+
+## RLS policy inventory clarification
+
+The December 3 live inventory distinguishes application-exposed policies from private-schema defense-in-depth policies:
+
+- `public`: 273 policies
+- `storage`: 21 policies
+- `private`: 1 policy (`background_worker_leases_deny_client_access`)
+- Live total at audit: 295 policies
+
+The PR's 294-policy parity fingerprint covers the `public` and `storage` schemas (273 + 21), not the private-schema policy. The pending private booking-reference-counter hardening migration adds a second private-schema deny policy, so the expected total after that migration is 296 (273 + 21 + 2). Keep the schema scopes explicit in all future policy counts and parity tests.
