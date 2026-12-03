@@ -91,7 +91,7 @@ export const AdminPickupList: React.FC = () => {
         const { error } = await supabase.from('pickup_locations').insert({
           code: editingLoc.code,
           name: editingLoc.name,
-          area: editingLoc.area,
+          area,
           fee_eur_per_person: Number(editingLoc.fee_eur_per_person) || 0,
           description: editingLoc.description,
           is_active: true,
