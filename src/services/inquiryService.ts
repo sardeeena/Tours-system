@@ -166,6 +166,7 @@ export async function createCustomerInquiry(
     ip_address: null,
     admin_notes: input.tour_title ? `Referenced Tour: ${input.tour_title}` : null,
     assigned_staff_id: null,
+    website_url_hp: '',
     created_at: result.receivedAt || now,
     updated_at: result.receivedAt || now,
   };
