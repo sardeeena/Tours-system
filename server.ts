@@ -7,6 +7,7 @@ import { generateContentWithModelFallback, getGeminiProviderErrorDetails } from 
 import { validateTranslationBatchResponse } from './src/server/translationBatchResponse';
 import { rateLimitNetworkKey } from './src/server/rateLimitNetwork';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from './src/types/database.types';
 import path from 'path';
 import { HOSTINGER_ROBOTS_CONTENT } from './src/lib/hostingerRelease';
 import fs from 'fs';
@@ -198,10 +199,10 @@ const SUPABASE_KEY_TYPE = supabaseConfig.keyType;
 const rawUserSupabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
 const SUPABASE_USER_KEY = isSupabasePublishableKey(rawUserSupabaseKey) ? rawUserSupabaseKey!.trim() : null;
 
-let serverSupabase: SupabaseClient | null = null;
+let serverSupabase: SupabaseClient<Database> | null = null;
 if (SUPABASE_URL && SUPABASE_KEY) {
   try {
-    serverSupabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    serverSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_KEY, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -216,10 +217,10 @@ if (SUPABASE_URL && SUPABASE_KEY) {
 // Public server-rendered pages use the publishable/anon key so Supabase RLS
 // remains the authority for published catalogue and approved public settings.
 // Never use the server secret/service-role client to render visitor-facing HTML.
-let publicSupabase: SupabaseClient | null = null;
+let publicSupabase: SupabaseClient<Database> | null = null;
 if (SUPABASE_URL && SUPABASE_USER_KEY) {
   try {
-    publicSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    publicSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       auth: {
         persistSession: false,
         autoRefreshToken: false,
@@ -235,13 +236,13 @@ if (SUPABASE_URL && SUPABASE_USER_KEY) {
 // per-client cache to collapse crawler bursts without sharing service-role and
 // publishable-key results or making administrator edits stale for long.
 const SITE_SETTINGS_CACHE_TTL_MS = 60_000;
-const siteSettingsCache = new WeakMap<SupabaseClient, Map<string, {
+const siteSettingsCache = new WeakMap<SupabaseClient<Database>, Map<string, {
   value: unknown;
   expiresAt: number;
   pending?: Promise<unknown>;
 }>>();
 
-async function getCachedSiteSetting(client: SupabaseClient, key: string): Promise<unknown | null> {
+async function getCachedSiteSetting(client: SupabaseClient<Database>, key: string): Promise<unknown | null> {
   let cache = siteSettingsCache.get(client);
   if (!cache) {
     cache = new Map();
@@ -374,7 +375,7 @@ async function authenticateToken(req: AuthenticatedRequest, res: Response, next:
     // Read the authoritative role from the caller's own profile using their verified JWT.
     // If the lookup is unavailable or the profile is missing, retain the least-privileged role.
     if (SUPABASE_URL && SUPABASE_USER_KEY) {
-      const userScopedSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+      const userScopedSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
         global: { headers: { Authorization: `Bearer ${token}` } },
         auth: { persistSession: false, autoRefreshToken: false },
       });
@@ -1630,7 +1631,7 @@ app.post('/api/bookings/create', rateLimit(10, 60_000), async (req: Authenticate
     // Use the verified caller JWT for the RPC when present so auth.uid() remains
     // the real customer identity. Guest checkout uses the configured public key.
     const authorization = req.get('Authorization');
-    const requestClient = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    const requestClient = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
       global: authorization ? { headers: { Authorization: authorization } } : undefined,
     });
@@ -4130,7 +4131,7 @@ app.post('/api/admin/users/:userId/status', rateLimit(10, 60_000), async (req: A
       return res.status(503).json({ success: false, error: 'A publishable Supabase key is required for secure role synchronization.' });
     }
     const callerToken = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
-    const callerSupabase = createClient(SUPABASE_URL, SUPABASE_USER_KEY, {
+    const callerSupabase = createClient<Database>(SUPABASE_URL, SUPABASE_USER_KEY, {
       global: { headers: { Authorization: 'Bearer ' + callerToken } },
       auth: { persistSession: false, autoRefreshToken: false },
     });
