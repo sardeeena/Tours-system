@@ -3,6 +3,8 @@
 // Strongly typed interfaces matching the PostgreSQL schema
 // ==============================================================================
 
+import type { Tables as GeneratedTables } from './database.types';
+
 export type { Database, Json, Tables, TablesInsert, TablesUpdate } from './database.types';
 
 export type UserRole = 'admin' | 'super_admin' | 'manager' | 'staff' | 'customer';
@@ -221,38 +223,8 @@ export interface DbCustomer {
   updated_at: string;
 }
 
-export interface DbBooking {
-  id: string;
-  booking_reference: string;
-  booking_kind: 'standard' | 'exclusive';
-  exclusive_departure_id: string | null;
-  tour_id: string;
-  customer_id: string | null;
-  tour_language: string | null;
-  booking_date: string;
-  departure_id: string | null;
-  unit_price_adult: number;
-  unit_price_child: number;
-  customer_locale?: string | null;
-  status: 'pending' | 'confirmed' | 'cancellation_requested' | 'cancelled' | 'completed' | 'no_show';
-  payment_status: 'pending' | 'paid' | 'partially_paid' | 'refunded' | 'failed';
-  payment_method: 'pay_at_pickup';
-  adult_count: number;
-  child_count: number;
-  infant_count: number;
-  pickup_location_id: string | null;
-  pickup_hotel_name: string | null;
-  pickup_room_number: string | null;
-  subtotal: number;
-  extras_total: number;
-  discount: number;
-  total: number;
-  currency: string;
-  special_requests: string | null;
-  cancellation_reason: string | null;
-  created_at: string;
-  updated_at: string;
-}
+// Exact live PostgreSQL row shape; use this alias rather than duplicating booking columns.
+export type DbBooking = GeneratedTables<'bookings'>;
 
 export interface DbBookingExtra {
   id: string;
