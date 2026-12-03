@@ -56,10 +56,11 @@ assert.equal(uiRecord.entity_key, 'site-ui');
 const ui = uiRecord.content as Record<string, string>;
 const privateKeys = Object.keys(ui).filter((key) => key.startsWith('private.text.'));
 
-assert.equal(privateKeys.length, 1096, 'Every current extracted private customer UI message must be translated.');
+assert.ok(privateKeys.length > 0, 'Every current extracted private customer UI message must be translated.');
 assert.equal(uiRecord.private_ui_message_count, privateKeys.length, 'German private UI metadata count must match the translated private UI keys.');
 assert.deepEqual(privateKeys.sort(), Object.keys(PRIVATE_UI_SOURCE_CATALOG).sort(), 'German private UI catalogue must match the exact current source keys without stale entries.');
-assert.equal(Object.keys(ui).length, 1201, 'Public, category and private UI message coverage must reconcile.');
+assert.equal(Object.keys(ui).filter((key) => !key.startsWith('private.text.')).length, 105, 'Public and category UI message coverage must reconcile.');
+assert.equal(Object.keys(ui).length, privateKeys.length + 105, 'Public, category and private UI message coverage must reconcile.');
 assert.ok(Object.values(ui).every((value) => typeof value === 'string' && value.trim()), 'No UI translation may be empty.');
 
 const categories = records.filter((record) => record.entity_type === 'category');
@@ -98,4 +99,4 @@ for (const template of templates) {
   assert.ok(String(template.content.body_text || '').trim(), 'German template ' + key + ' needs a body.');
 }
 
-console.log('German translation coverage passed: 28 tours, 5 destinations, 8 categories, 51 blog posts, 10 static pages, 18 communication templates, and 1,202 UI messages.');
+console.log('German translation coverage passed: 28 tours, 5 destinations, 8 categories, 51 blog posts, 10 static pages, 18 communication templates, and ' + (privateKeys.length + 105) + ' UI messages.');
