@@ -59,7 +59,8 @@ function runParityCheck() {
   console.log('Schema authority checks passed.');
   console.log('Migration history: ' + migrationFiles.length + ' ordered files, unique versions.');
   console.log('Historical SQL snapshots: retained and explicitly marked archival.');
-  console.log('Live schema parity: verified separately by the Supabase CI integration job.');
+  console.log('Local migration replay and RLS integration: verified by the Supabase CI job.');
+  console.log('Production live-schema comparison: requires a fresh approved inventory after migration deployment.');
 }
 
 runParityCheck();
