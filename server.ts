@@ -1816,24 +1816,15 @@ app.all(['/api/bookings/lookup', '/api/booking/lookup'], rateLimit(10, 60_000), 
         pickup: rawBooking.pickup,
         pricing: rawBooking.pricing,
         customer: (() => {
-
           const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
-
           return {
-
             firstName: customer.firstName,
-
             lastName: customer.lastName,
-
             emailMasked: customer.emailMasked,
-
             phoneMasked: customer.phoneMasked,
-
             country: customer.country,
-
           };
-
-        )(),
+        })(),
         extras: rawBooking.extras,
         specialRequests: rawBooking.specialRequests,
       },
@@ -4582,24 +4573,15 @@ app.all('/api/db/query', rateLimit(60, 60_000), async (req: AuthenticatedRequest
             pickup: rawBooking.pickup,
             pricing: rawBooking.pricing,
             customer: (() => {
-
-              const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
-
-              return {
-
-                firstName: customer.firstName,
-
-                lastName: customer.lastName,
-
-                emailMasked: customer.emailMasked,
-
-                phoneMasked: customer.phoneMasked,
-
-                country: customer.country,
-
-              };
-
-            )(),
+          const customer = isPlainRecord(rawBooking.customer) ? rawBooking.customer : {};
+          return {
+            firstName: customer.firstName,
+            lastName: customer.lastName,
+            emailMasked: customer.emailMasked,
+            phoneMasked: customer.phoneMasked,
+            country: customer.country,
+          };
+        })(),
             extras: rawBooking.extras,
             specialRequests: rawBooking.specialRequests,
           },
