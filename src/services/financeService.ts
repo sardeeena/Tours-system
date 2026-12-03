@@ -24,7 +24,7 @@ import { getCompanySettings } from './siteSettingsService';
 const nullableRpcText = (value: string | null | undefined): string => value as string;
 const nullableRpcNumber = (value: number | null | undefined): number => value as number;
 
-function toDatabaseJson(value: unknown): Json {
+function toDatabaseJson(value: unknown): NonNullable<Json> {
   return JSON.parse(JSON.stringify(value)) as Json;
 }
 
@@ -1025,7 +1025,7 @@ export async function processRefund(
     p_action: 'process',
     p_amount: nullableRpcNumber(null),
     p_actor: processedBy,
-    p_reason: null,
+    p_reason: nullableRpcText(null),
     p_transaction_reference: txRef,
   });
   if (error) return { success: false, error: formatSupabaseError(error) };
@@ -1064,10 +1064,10 @@ export async function rejectRefund(
   const { data, error } = await supabase.rpc('transition_refund_atomic', {
     p_refund_id: refundId,
     p_action: 'reject',
-    p_amount: null,
+    p_amount: nullableRpcNumber(null),
     p_actor: rejectedBy,
     p_reason: reason.trim(),
-    p_transaction_reference: null,
+    p_transaction_reference: nullableRpcText(null),
   });
   if (error) return { success: false, error: formatSupabaseError(error) };
   const result = data as any;
