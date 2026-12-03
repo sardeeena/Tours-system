@@ -84,14 +84,14 @@ for (const [k, v] of Object.entries(TRANSLATIONS.nl)) {
   assert.ok((v as string).trim(), 'Runtime public UI value is non-empty: ' + k);
 }
 assert.deepEqual(Object.keys(privateUi).sort(), Object.keys(privateContent).sort(), 'Every extracted private UI source key is represented exactly once');
-assert.equal(Object.keys(privateUi).length, 1096);
+assert.equal(Object.keys(privateUi).length, 1091);
 for (const [k, v] of Object.entries(privateUi)) {
   assert.equal(typeof v, 'string');
   assert.ok((v as string).trim(), 'Private UI value is non-empty: ' + k);
   const placeholders = (s: string) => (s.match(/\{\{[^{}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|\$\{[^}]+\}/g) || []).sort();
   assert.deepEqual(placeholders(v as string), placeholders(privateContent[k]), 'Private UI placeholders are preserved: ' + k);
 }
-assert.equal(Object.keys(ui.content).length, 1201);
+assert.equal(Object.keys(ui.content).length, 1196);
 assert.equal(Object.keys(ui.content).filter((k) => k.startsWith('category.')).length, 24);
 assert.equal(EUROPEAN_LOCALE_ROLLOUT.find((locale) => locale.code === 'nl')?.rollout, 'planned');
 assert.ok(SUPPORTED_LANGUAGES.nl, 'Dutch runtime dictionary is registered but remains hidden until published');
