@@ -40,6 +40,12 @@ function runParityCheck() {
     throw new Error('Database schema authority documentation is missing or incomplete.');
   }
 
+  const sharedSupabaseClient = fs.readFileSync(path.join(root, 'src/services/supabaseClient.ts'), 'utf8');
+  if (!/const createSafeClient = \(\): SupabaseClient<Database>/.test(sharedSupabaseClient)
+      || !/export let supabase: SupabaseClient<Database> = createSafeClient\(\)/.test(sharedSupabaseClient)) {
+    throw new Error('The shared Supabase client must retain the generated Database generic at its exported boundary.');
+  }
+
   const generatedTypes = fs.readFileSync(path.join(root, 'src/types/database.types.ts'), 'utf8');
   if (!generatedTypes.includes('export type Database =')) {
     throw new Error('Generated Supabase Database types are missing.');
