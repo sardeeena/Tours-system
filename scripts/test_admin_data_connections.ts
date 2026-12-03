@@ -316,6 +316,11 @@ assert.match(listMedia, /if \(dbRes\.error\) throw/, 'Media listing must surface
 assert.match(listMedia, /listAllStorageFiles\(safeFolder\)/, 'Media listing must enumerate every storage page for the selected folder');
 assert.match(listMedia, /metadataByPath|itemsByPath/, 'Media listing must merge metadata with unindexed legacy storage objects');
 assert.match(storage, /item\.id === null && item\.metadata === null/, 'Media listing must exclude directory markers returned by Storage list()');
+assert.match(storage, /const pendingFolders = \[folder\]/, 'Storage enumeration must start from the selected folder');
+assert.match(storage, /while \(pendingFolders\.length > 0\)/, 'Storage enumeration must recursively visit nested folders');
+assert.match(storage, /item\.id === null && item\.metadata === null[\s\S]*?pendingFolders\.push\(itemPath\)/, 'Storage folder markers must be traversed instead of discarded');
+assert.match(storage, /name: itemPath\.slice\(folder\.length \+ 1\)/, 'Nested storage objects must retain their full path relative to the selected root');
+assert.match(listMedia, /const displayName = file\.name\.split\('\/'\)\.pop\(\)/, 'Nested object paths must not leak into the media display filename');
 assert.match(listMedia, /if \(!import\.meta\.env\.DEV\) throw new Error[\s\S]*?return getLocalAssets\(\)/, 'Local media fallback must be limited to development');
 const auditMedia = section(storage, 'export async function auditOrphanedStorageFiles(', '/**\n * Automatically cleans and purges');
 assert.match(auditMedia, /listAllStorageFiles\(safeFolder\)/, 'Storage audits must paginate all objects');
