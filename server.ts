@@ -5699,7 +5699,7 @@ async function loadAwesomeAdventureToursSeoOverride(entityType: string, identifi
   }
 }
 
-function publicTourStartingPrice(tour: any): number | null {
+function publicTourStartingPrice(tour: Pick<Tables<'tours'>, 'price' | 'private_price' | 'tour_type'>): number | null {
   const amount = getTourAdultRateEur({
     tourType: tour?.tour_type === 'Private' ? 'Private' : 'Shared',
     priceEur: Number(tour?.price) || 0,
@@ -5826,15 +5826,6 @@ function seoDestinationCard(destination: SeoDestinationRow): string {
   return `<article class="seo-tour-card"><h2><a href="/destinations/${encodeURIComponent(slug)}">${seoHtmlEscape(name)}</a></h2>
     ${description ? `<p>${seoHtmlEscape(description)}</p>` : ''}
     <p><a href="/destinations/${encodeURIComponent(slug)}">Explore ${seoHtmlEscape(name)}</a></p></article>`;
-}
-
-function publicTourStartingPrice(tour: Pick<Tables<'tours'>, 'price' | 'private_price' | 'tour_type'>): number | null {
-  const candidates = tour.tour_type === 'Private' ? [tour.private_price, tour.price] : [tour.price, tour.private_price];
-  for (const value of candidates) {
-    const price = Number(value);
-    if (Number.isFinite(price) && price > 0) return price;
-  }
-  return null;
 }
 
 function seoTourCard(tour: SeoTourRow): string {
