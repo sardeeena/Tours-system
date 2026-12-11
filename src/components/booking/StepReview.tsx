@@ -62,6 +62,23 @@ export const StepReview: React.FC<StepReviewProps> = ({
         </p>
       </div>
 
+      {/* Show the selected excursion's own cancellation terms before final confirmation. */}
+      <section aria-labelledby="booking-cancellation-heading" className="rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5 space-y-2">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4 text-amber-800" />
+          <h3 id="booking-cancellation-heading" className="text-sm font-bold text-amber-950">
+            Cancellation & refund policy
+          </h3>
+        </div>
+        {tour.cancellationPolicy?.trim() ? (
+          <p className="text-sm leading-relaxed text-amber-950">{tour.cancellationPolicy}</p>
+        ) : (
+          <p role="alert" className="text-sm leading-relaxed text-amber-950">
+            Cancellation terms have not been published for this excursion. Please contact our booking team before confirming.
+          </p>
+        )}
+      </section>
+
       {/* Review Section 1: Excursion & Schedule */}
       <div className="bg-white border border-[#E8E3DA] rounded-sm p-5 space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-stone-200">
