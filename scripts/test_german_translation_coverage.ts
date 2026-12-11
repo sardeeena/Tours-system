@@ -63,13 +63,21 @@ assert.equal(uiRecord.private_ui_message_count, privateKeys.length, 'German priv
 // that broader catalogue is regenerated and reviewed. The changed booking copy
 // is maintained in a dedicated, complete eight-locale review bundle.
 const bookingDisclosureDraft = JSON.parse(await readFile(join(directory, 'booking-disclosures.review-draft.json'), 'utf8'));
+const bookingSourceFiles = await Promise.all([
+  readFile(join(process.cwd(), 'src/pages/BookingPage.tsx'), 'utf8'),
+  readFile(join(process.cwd(), 'src/components/booking/StepReview.tsx'), 'utf8'),
+  readFile(join(process.cwd(), 'src/pages/SupportPage.tsx'), 'utf8'),
+]);
+const bookingSource = bookingSourceFiles.join('\\n');
 for (const key of [
   'private.text.75576647', 'private.text.ae6354be', 'private.text.e961dfee',
   'private.text.2e1a2844', 'private.text.f8abd072', 'private.text.5513ea7e',
   'private.text.28af319b', 'private.text.24b08efd',
 ]) {
   assert.ok(bookingDisclosureDraft.messages?.[key]?.trim(), 'German booking disclosure draft includes ' + key);
-  assert.ok(bookingDisclosureDraft.source_messages?.[key]?.trim(), 'German booking disclosure draft retains the English source for ' + key);
+  const sourceMessage = bookingDisclosureDraft.source_messages?.[key]?.trim();
+  assert.ok(sourceMessage, 'German booking disclosure draft retains the English source for ' + key);
+  assert.ok(bookingSource.includes(sourceMessage), 'Booking disclosure source message still exists in the application: ' + key);
 }
 assert.equal(Object.keys(ui).filter((key) => !key.startsWith('private.text.')).length, 105, 'Public and category UI message coverage must reconcile.');
 assert.equal(Object.keys(ui).length, privateKeys.length + 105, 'Public, category and private UI message coverage must reconcile.');
