@@ -132,7 +132,6 @@
     "private.text.1e7c9273": "De quelle aide avez-vous besoin ? ",
     "private.text.1e82bbe9": "Le service de prise en charge n’est pas encore configuré pour cette excursion.",
     "private.text.1eac5983": "Pays ",
-    "private.text.1eb87492": "Sélectionnez une date",
     "private.text.1ee0c88f": "Enregistrement...",
     "private.text.1ef56331": "E-mail de confirmation envoyé. Veuillez consulter votre boîte de réception.",
     "private.text.1f3f6dd2": "DEMANDE",
@@ -1097,7 +1096,7 @@
     "private.text.c878f116": "Les conditions d’annulation n’ont pas encore été publiées pour cette excursion. Veuillez contacter notre équipe de réservation avant de confirmer. ",
     "private.text.f72d956c": "Politique d’annulation et de remboursement "
   },
-  "coverage": 1093,
+  "coverage": 1092,
   "legacy_content": {
     "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
   }
