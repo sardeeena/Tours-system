@@ -1101,9 +1101,13 @@
     "private.text.f8abd072": "Les conditions d’annulation n’ont pas été publiées pour cette excursion. Veuillez contacter notre équipe de réservation avant de confirmer.",
     "private.text.5513ea7e": "Contactez notre équipe",
     "private.text.28af319b": "Les clients existants peuvent se connecter pour gérer leurs demandes d’assistance privées et les réponses. Si vous avez une question avant de réserver ou si vous ne pouvez pas accéder à votre compte, contactez directement notre équipe.",
-    "private.text.24b08efd": "Connexion client"
+    "private.text.24b08efd": "Connexion client",
+    "private.text.1f963425": "Réservation sécurisée d’excursion ",
+    "private.text.3313514a": "Veuillez vérifier vos dates, le lieu de prise en charge, les conditions d’annulation et vos coordonnées avant de confirmer. ",
+    "private.text.c878f116": "Les conditions d’annulation n’ont pas encore été publiées pour cette excursion. Veuillez contacter notre équipe de réservation avant de confirmer. ",
+    "private.text.f72d956c": "Politique d’annulation et de remboursement "
   },
-  "coverage": 1099,
+  "coverage": 1103,
   "legacy_content": {
     "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
   }
