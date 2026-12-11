@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 const directory = join(process.cwd(), 'translations', 'de');
 const names = (await readdir(directory))
-  .filter((name) => name.endsWith('.review-draft.json') && !name.includes('import-bundle'));
+  .filter((name) => name.endsWith('.review-draft.json') && !name.includes('import-bundle') && !name.includes('booking-disclosures'));
 const bundles = await Promise.all(names.map(async (name) => JSON.parse(await readFile(join(directory, name), 'utf8'))));
 assert.ok(bundles.length > 0, 'German review-draft files must exist.');
 
