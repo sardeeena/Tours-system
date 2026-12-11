@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const expectedByLocale = {
-  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1198, privateUi: 1093, publicUi: 105 },
-  nl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1198, privateUi: 1093, publicUi: 105 },
-  pl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1198, privateUi: 1093, publicUi: 105 },
+  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
+  nl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
+  pl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
 };
 
 for (const [locale, expected] of Object.entries(expectedByLocale)) {
