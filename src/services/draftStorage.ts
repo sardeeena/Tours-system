@@ -28,7 +28,7 @@ export const INITIAL_DRAFT_STATE: BookingDraftState = {
   departureId: '',
   departureTime: '',
   guests: {
-    adults: 2,
+    adults: 1,
     children: 0,
     infants: 0,
   },
@@ -65,7 +65,7 @@ export function loadBookingDraft(tourSlug?: string): BookingDraftState {
           ...parsed,
           // Ensure guests always valid
           guests: {
-            adults: Math.max(1, parsed.guests?.adults || 2),
+            adults: Math.max(1, parsed.guests?.adults ?? 1),
             children: Math.max(0, parsed.guests?.children || 0),
             infants: Math.max(0, parsed.guests?.infants || 0),
           },
