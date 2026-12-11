@@ -20,7 +20,8 @@ permissions:
 
 concurrency:
   group: production-lighthouse
-  cancel-in-progress: false
+  # A newer main release supersedes older production audits; cancel stale marker waits.
+  cancel-in-progress: true
 
 jobs:
   lighthouse:
