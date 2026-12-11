@@ -11,8 +11,8 @@
     "communication_template": 18,
     "ui_catalog": 1,
     "public_ui_messages": 105,
-    "private_ui_messages": 1094,
-    "ui_catalog_messages": 1199,
+    "private_ui_messages": 1093,
+    "ui_catalog_messages": 1198,
     "source_records": 113
   },
   "records": [
@@ -6578,16 +6578,15 @@
         "private.text.d996c6cc": "Kies 'Betalen bij ophalen bij het hotel' om te reserveren. Er wordt geen online kaartbetaling uitgevoerd.",
         "private.text.f6f925c3": "Online betalingen niet beschikbaar",
         "private.text.17c3d25c": "AAT-",
-        "private.text.75576647": "Veilig een excursie boeken",
-        "private.text.ae6354be": "Reserveringen worden rechtstreeks naar ons boekingsteam gestuurd. Controleer de annuleringsvoorwaarden van de gekozen excursie voordat je bevestigt.",
-        "private.text.e961dfee": "Controleer vóór bevestiging je data, ophaallocatie, annuleringsvoorwaarden en contactgegevens.",
-        "private.text.2e1a2844": "Annulerings- en restitutiebeleid",
-        "private.text.f8abd072": "De annuleringsvoorwaarden voor deze excursie zijn nog niet gepubliceerd. Neem contact op met ons boekingsteam voordat je bevestigt.",
         "private.text.5513ea7e": "Neem contact op met ons team",
         "private.text.28af319b": "Bestaande klanten kunnen inloggen om privé-supporttickets en antwoorden te beheren. Heb je een vraag voordat je boekt of kun je niet bij je account? Neem dan rechtstreeks contact op met ons team.",
-        "private.text.24b08efd": "Inloggen als klant"
+        "private.text.24b08efd": "Inloggen als klant",
+        "private.text.1f963425": "Veilig excursie boeken ",
+        "private.text.3313514a": "Controleer uw data, ophaallocatie, annuleringsvoorwaarden en contactgegevens voordat u bevestigt. ",
+        "private.text.c878f116": "De annuleringsvoorwaarden voor deze excursie zijn nog niet gepubliceerd. Neem contact op met ons boekingsteam voordat u bevestigt. ",
+        "private.text.f72d956c": "Annulerings- en restitutiebeleid "
       },
-      "private_ui_message_count": 1094,
+      "private_ui_message_count": 1093,
       "legacy_content": {
         "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
       },
