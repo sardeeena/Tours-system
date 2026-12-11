@@ -15,18 +15,18 @@ const counts = (type: string) => records.filter((record) => record.entity_type =
 
 assert.equal(nl.locale, 'nl');
 assert.equal(nl.source_project, 'uvtbtpxtrrmaublrztgv');
-assert.equal(counts('tour'), 28);
+assert.equal(counts('tour'), 29);
 assert.equal(counts('blog_post'), 51);
 assert.equal(counts('destination'), 5);
 assert.equal(counts('static_page'), 10);
 assert.equal(counts('communication_template'), 18);
 assert.equal(counts('ui_catalog'), 1);
-assert.equal(records.length, 113);
+assert.equal(records.length, 114);
 assert.deepEqual(nl.coverage, {
-  tour: 28, blog_post: 51, destination: 5, static_page: 10,
+  tour: 29, blog_post: 51, destination: 5, static_page: 10,
   communication_template: 18, ui_catalog: 1,
   public_ui_messages: 105, private_ui_messages: 1093,
-  ui_catalog_messages: 1198, source_records: 113,
+  ui_catalog_messages: 1198, source_records: 114,
 });
 
 const sourceKeys = new Set(refRecords.map(key));
