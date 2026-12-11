@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Calendar, CalendarDays, ChevronLeft, ChevronRight, Users, MapPin, Clock, AlertCircle, CheckCircle2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { Tour, CurrencyConfig } from '../../types';
 import { GuestCounts, DepartureSlot } from '../../types/booking';
-import { getEarliestSelectableDate, getTourDepartureSlotsFromServer } from '../../services/availabilityService';
+import { getEarliestSelectableDate, getTourDepartureSlotsFromServer, meetsNoticeRequirement } from '../../services/availabilityService';
 import { formatCurrencyAmount, getTourAdultRateEur, getTourChildRateEur } from '../../services/pricingService';
 import { useToast } from '../../contexts/ToastContext';
 
@@ -61,50 +61,51 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
   const earliestDate = useMemo(() => getEarliestSelectableDate(minimumNoticeHours), [minimumNoticeHours]);
   const { showToast } = useToast();
 
-  // Set default date to earliestDate if none set
+  // Recover invalid, expired, or too-soon dates from saved drafts. A saved
+  // departure is cleared by the parent whenever this correction changes date.
+  const dateIsSelectable = meetsNoticeRequirement(date, minimumNoticeHours);
+  const effectiveDate = dateIsSelectable ? date : earliestDate;
+
   React.useEffect(() => {
-    if (!date) {
+    if (!dateIsSelectable && date !== earliestDate) {
       onDateChange(earliestDate);
     }
-  }, [date, earliestDate, onDateChange]);
+  }, [date, dateIsSelectable, earliestDate, onDateChange]);
 
   const [calendarWeek, setCalendarWeek] = React.useState(0);
   const calendarStart = addBookingDays(parseBookingDate(earliestDate), calendarWeek * 7);
   const dateTiles = Array.from({ length: 7 }, (_, index) => addBookingDays(calendarStart, index));
   React.useEffect(() => {
-    if (!date) return;
-    const [year, month, day] = date.split('-').map(Number);
+    const [year, month, day] = effectiveDate.split('-').map(Number);
     const [startYear, startMonth, startDay] = earliestDate.split('-').map(Number);
     const selectedUtcDay = Date.UTC(year, month - 1, day);
     const firstUtcDay = Date.UTC(startYear, startMonth - 1, startDay);
     const nextWeek = Math.max(0, Math.floor((selectedUtcDay - firstUtcDay) / (7 * 86400000)));
     setCalendarWeek((current) => current === nextWeek ? current : nextWeek);
-  }, [date, earliestDate]);
+  }, [effectiveDate, earliestDate]);
 
   const [departureSlots, setDepartureSlots] = React.useState<DepartureSlot[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = React.useState(true);
   const [availabilityError, setAvailabilityError] = React.useState(false);
 
+  // Fetch only when the excursion or effective date changes. Selecting a
+  // departure must not trigger another network request for the same date.
   React.useEffect(() => {
     let active = true;
-    const selectedDate = date || earliestDate;
 
     setAvailabilityLoading(true);
     setAvailabilityError(false);
+    setDepartureSlots([]);
 
-    getTourDepartureSlotsFromServer(tour, selectedDate)
+    getTourDepartureSlotsFromServer(tour, effectiveDate)
       .then((result) => {
-        if (!active) return;
-        setDepartureSlots(result);
-        const current = result.find((slot) => slot.departureId === selectedDepartureId && slot.isAvailable);
-        onDepartureChange(current?.departureId || '', current?.startTime || '');
+        if (active) setDepartureSlots(result);
       })
       .catch((error) => {
         console.warn('Could not load confirmed departure slots:', error);
         if (active) {
           showToast('We could not verify availability for this date. Please try again before continuing.', 'error');
           setDepartureSlots([]);
-          onDepartureChange('', '');
           setAvailabilityError(true);
         }
       })
@@ -115,9 +116,20 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
     return () => {
       active = false;
     };
-  }, [tour, date, earliestDate, selectedDepartureId, onDepartureChange, showToast]);
+  }, [tour, effectiveDate, showToast]);
 
-  const selectedDeparture = departureSlots.find((slot) => slot.departureId === selectedDepartureId) || null;
+  // Reconcile a saved/current departure after availability has loaded. This
+  // effect is deliberately separate from fetching so selecting a time never
+  // causes the availability request to run again.
+  React.useEffect(() => {
+    if (availabilityLoading || !selectedDepartureId) return;
+    const current = departureSlots.find(
+      (slot) => slot.departureId === selectedDepartureId && slot.isAvailable
+    );
+    if (!current) onDepartureChange('', '');
+  }, [availabilityLoading, departureSlots, selectedDepartureId, onDepartureChange]);
+
+  const selectedDeparture = departureSlots.find((slot) => slot.departureId === selectedDepartureId && slot.isAvailable) || null;
 
   const handleAdultsChange = (delta: number) => {
     const next = Math.max(1, guests.adults + delta);
@@ -140,7 +152,7 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
   const totalPartySize = guests.adults + guests.children + guests.infants;
   const exceedsCapacity = Boolean(selectedDeparture?.isAvailable && totalPartySize > selectedDeparture.remainingCapacity);
   const isFormValid = Boolean(
-    date &&
+    dateIsSelectable &&
     !availabilityLoading &&
     !availabilityError &&
     selectedDeparture?.isAvailable &&
@@ -233,7 +245,7 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
         <div className="grid grid-cols-4 sm:grid-cols-7 gap-2" role="group" aria-label="Choose a booking date">
           {dateTiles.map((tile) => {
             const tileValue = formatBookingDate(tile);
-            const selected = date === tileValue;
+            const selected = effectiveDate === tileValue;
             return (
               <button key={tileValue} type="button" aria-pressed={selected} onClick={() => onDateChange(tileValue)} className={`aa-date-tile ${selected ? 'is-selected' : ''}`}>
                 <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide">{formatBookingWeekday(tile)}</span>
@@ -245,9 +257,9 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl bg-stone-50 px-3.5 py-3">
-          <div className="flex items-center gap-2 text-xs text-stone-600"><CalendarDays className="h-4 w-4 text-[#0A6C74]" /><span>{date ? formatBookingLongDate(parseBookingDate(date)) : 'Select a date'}</span></div>
+          <div className="flex items-center gap-2 text-xs text-stone-600"><CalendarDays className="h-4 w-4 text-[#0A6C74]" /><span>{formatBookingLongDate(parseBookingDate(effectiveDate))}</span></div>
           <label htmlFor="booking-date" className="flex items-center gap-2 text-xs font-semibold text-[#0A6C74] cursor-pointer">Choose another date
-            <input id="booking-date" type="date" required min={earliestDate} value={date} onChange={(e) => onDateChange(e.target.value)} className="aa-date-input" />
+            <input id="booking-date" type="date" required min={earliestDate} value={effectiveDate} onChange={(e) => onDateChange(e.target.value)} className="aa-date-input" />
           </label>
         </div>
 
