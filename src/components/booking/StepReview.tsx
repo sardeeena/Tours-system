@@ -58,7 +58,7 @@ export const StepReview: React.FC<StepReviewProps> = ({
           Review your booking
         </h2>
         <p className="text-xs text-stone-600 mt-1">
-          Please check your dates, pickup location, and contact information before paying.
+          Please check your dates, pickup location, cancellation terms, and contact information before confirming.
         </p>
       </div>
 
@@ -280,7 +280,7 @@ export const StepReview: React.FC<StepReviewProps> = ({
           onClick={onNext}
           className="px-7 py-3 bg-[#0A6C74] hover:bg-[#08565C] text-white text-xs sm:text-sm font-semibold rounded-sm transition-colors shadow-xs flex items-center space-x-2"
         >
-          <span>Continue to Payment</span>
+          <span>Continue</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
