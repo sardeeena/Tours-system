@@ -76,3 +76,66 @@ test('booking progress presents four clear stages on mobile, tablet and desktop 
       .toBeLessThanOrEqual(dimensions.viewport + 2);
   }
 });
+
+
+test('booking recovers an expired saved date and keeps a selected departure without refetching', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await page.addInitScript(() => {
+    localStorage.setItem('rse_supabase_url', 'https://booking-flow-test.supabase.co');
+    localStorage.setItem('rse_supabase_anon_key', 'sb_publishable_booking-flow-test-key-1234567890');
+    localStorage.setItem('rse_booking_draft_v1', JSON.stringify({
+      tourSlug,
+      date: '2020-01-01',
+      departureId: 'expired-departure',
+      departureTime: '07:00 AM',
+      currentStep: 1,
+    }));
+  });
+
+  let availabilityRequests = 0;
+  let requestedDate = '';
+  await page.route('**/rest/v1/rpc/get_tour_departure_slots*', async (route) => {
+    availabilityRequests += 1;
+    const body = route.request().postDataJSON() as { p_tour_identifier?: string; p_date?: string };
+    requestedDate = body.p_date || '';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{
+        departure_id: 'test-confirmed-departure',
+        tour_id: body.p_tour_identifier || 'test-tour',
+        date: requestedDate,
+        start_time: '08:30 AM',
+        end_time: '01:30 PM',
+        status: 'confirmed',
+        capacity: 20,
+        booked_count: 0,
+        remaining_capacity: 20,
+        is_available: true,
+        minimum_notice_hours: 0,
+      }]),
+    });
+  });
+
+  await page.goto(`/booking?tour=${tourSlug}`);
+  await expect(page.getByRole('heading', { name: 'Choose your date' })).toBeVisible();
+
+  const dateInput = page.getByLabel('Choose another date');
+  await expect.poll(async () => dateInput.inputValue()).not.toBe('2020-01-01');
+  await expect.poll(() => availabilityRequests).toBe(1);
+  expect(requestedDate).not.toBe('2020-01-01');
+
+  const departure = page.getByRole('button', { name: /08:30 AM/ });
+  await expect(departure).toBeVisible();
+  await departure.click();
+  await expect(departure).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /Choose Pickup/i })).toBeEnabled();
+
+  // Selecting a time updates only local selection state; it must not fetch
+  // the same date's availability a second time.
+  expect(availabilityRequests).toBe(1);
+
+  await page.getByRole('button', { name: /Choose Pickup/i }).click();
+  await expect(page.getByRole('progressbar', { name: 'Booking progress' })).toHaveAttribute('aria-valuenow', '2');
+});
