@@ -194,8 +194,11 @@ export const SupportPage: React.FC<{ staffMode?: boolean }> = ({ staffMode = fal
     return <main className="flex-1 max-w-xl mx-auto w-full px-4 py-20 text-center">
       <div className={panelClass + ' p-8'}><Headphones className="w-10 h-10 text-[#0A6C74] mx-auto mb-4"/>
         <h1 className="font-display text-2xl font-bold text-stone-900 dark:text-white">Awesome Adventure Tours Help & Support</h1>
-        <p className="text-sm text-stone-500 mt-2 mb-6">Sign in to send us a message and keep track of our replies.</p>
-        <a href="/login?redirect=%2Fsupport" className="inline-flex rounded-xl bg-[#0A6C74] text-white px-5 py-3 text-sm font-bold">Sign in to continue</a>
+        <p className="text-sm text-stone-500 mt-2 mb-6">Existing customers can sign in to manage private support tickets and replies. If you have a question before booking or cannot access your account, contact our team directly.</p>
+        <div className="flex flex-col sm:flex-row justify-center gap-3">
+          <a href="/contact" className="inline-flex justify-center rounded-xl bg-[#0A6C74] text-white px-5 py-3 text-sm font-bold">Contact our team</a>
+          <a href="/login?redirect=%2Fsupport" className="inline-flex justify-center rounded-xl border border-stone-300 text-stone-700 dark:text-slate-100 px-5 py-3 text-sm font-bold">Customer sign in</a>
+        </div>
       </div>
     </main>;
   }
