@@ -4,16 +4,16 @@
   "status": "translation-review-draft",
   "source_project": "uvtbtpxtrrmaublrztgv",
   "coverage": {
-    "tour": 28,
+    "tour": 29,
     "blog_post": 51,
     "destination": 5,
     "static_page": 10,
     "communication_template": 18,
     "ui_catalog": 1,
     "public_ui_messages": 105,
-    "private_ui_messages": 1091,
-    "ui_catalog_messages": 1196,
-    "source_records": 113
+    "private_ui_messages": 1092,
+    "ui_catalog_messages": 1197,
+    "source_records": 114
   },
   "records": [
     {
@@ -5562,7 +5562,6 @@
         "private.text.1e7c9273": "De quelle aide avez-vous besoin ? ",
         "private.text.1e82bbe9": "Le service de prise en charge n’est pas encore configuré pour cette excursion.",
         "private.text.1eac5983": "Pays ",
-        "private.text.1eb87492": "Selecteer een datum",
         "private.text.1ee0c88f": "Enregistrement...",
         "private.text.1ef56331": "E-mail de confirmation envoyé. Veuillez consulter votre boîte de réception.",
         "private.text.1f3f6dd2": "DEMANDE",
@@ -5702,7 +5701,6 @@
         "private.text.3eaa09b2": "demande",
         "private.text.3eb2a21c": "Enregistrement des modifications...",
         "private.text.3f1a4cc6": "Inscription en cours…",
-        "private.text.3f78d57b": "Continuer vers le paiement",
         "private.text.3f8203d5": " Demandeur ",
         "private.text.3f8e1355": "Mon profil et mes paramètres",
         "private.text.3fc30912": "Accueil Awesome Adventure Tours",
@@ -5725,7 +5723,6 @@
         "private.text.43b91496": "Comparez les itinéraires, l’équipement, les transferts et les tarifs ",
         "private.text.43bd174a": "Vérification...",
         "private.text.446fbf59": "Portail CMS d’administration",
-        "private.text.44eb1974": "Réservation directe d’un bateau ",
         "private.text.454fd049": "Vous êtes hors ligne. Certaines informations peuvent être temporairement indisponibles.",
         "private.text.45939473": "Lang",
         "private.text.462e0639": "Nous avons envoyé un lien d’activation à ",
@@ -6299,7 +6296,6 @@
         "private.text.cdfbccf3": "Mobiele navigatie",
         "private.text.ce3b1922": "Sécurité et mot de passe ",
         "private.text.ce4a2321": "Réservation confirmée",
-        "private.text.ce4cdb64": "Log in om ons een bericht te sturen en onze reacties te volgen.",
         "private.text.ceeac39a": "forfait",
         "private.text.cf2fe1ba": "Confirmer le mot de passe * ",
         "private.text.cf82f7c6": "Logo Awesome Adventure Tours",
@@ -6389,7 +6385,6 @@
         "private.text.e50e585b": "Code de bon prêt : REDSEA15",
         "private.text.e5a55e9b": "Ce code n’a pas pu être vérifié. Veuillez le contrôler et réessayer.",
         "private.text.e5fb207a": "Vous êtes prêt pour la mer Rouge ! ",
-        "private.text.e60263a9": "Connectez-vous pour continuer",
         "private.text.e609c72f": "Hulp en ondersteuning",
         "private.text.e60d5cd8": "Détails du profil",
         "private.text.e612c545": "Sécurité et informations sur le départ ",
@@ -6465,7 +6460,6 @@
         "private.text.f51e39f0": "50 % du tarif adulte",
         "private.text.f5240e27": "Payé",
         "private.text.f533c23f": "Surclassements et suppléments inclus dans la réservation ",
-        "private.text.f535ef30": "Veuillez vérifier vos dates, votre lieu de prise en charge et vos coordonnées avant de payer. ",
         "private.text.f5592c45": "Aucun service de prise en charge",
         "private.text.f57e0e94": "Merci pour votre avis ! ",
         "private.text.f58b0587": "● Annulé ",
@@ -6582,9 +6576,16 @@
         "private.text.ce8967a8": "Online afrekenen is niet beschikbaar",
         "private.text.d996c6cc": "Kies 'Betalen bij ophalen bij het hotel' om te reserveren. Er wordt geen online kaartbetaling uitgevoerd.",
         "private.text.f6f925c3": "Online betalingen niet beschikbaar",
-        "private.text.17c3d25c": "AAT-"
+        "private.text.17c3d25c": "AAT-",
+        "private.text.5513ea7e": "Neem contact op met ons team",
+        "private.text.28af319b": "Bestaande klanten kunnen inloggen om privé-supporttickets en antwoorden te beheren. Heb je een vraag voordat je boekt of kun je niet bij je account? Neem dan rechtstreeks contact op met ons team.",
+        "private.text.24b08efd": "Inloggen als klant",
+        "private.text.1f963425": "Veilig excursie boeken ",
+        "private.text.3313514a": "Controleer uw data, ophaallocatie, annuleringsvoorwaarden en contactgegevens voordat u bevestigt. ",
+        "private.text.c878f116": "De annuleringsvoorwaarden voor deze excursie zijn nog niet gepubliceerd. Neem contact op met ons boekingsteam voordat u bevestigt. ",
+        "private.text.f72d956c": "Annulerings- en restitutiebeleid "
       },
-      "private_ui_message_count": 1091,
+      "private_ui_message_count": 1092,
       "legacy_content": {
         "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
       },
@@ -7372,7 +7373,256 @@
       "content": {
         "title": "Hoe werden de Egyptische piramides gebouwd? Geschiedenis en bouwtechnieken",
         "excerpt": "Ontdek hoe de oude Egyptenaren de piramides bouwden: van de eerste architectonische ideeën tot de Grote Piramide van Gizeh. Lees over bouwmethoden, arbeiders, techniek en de bouwtijd.",
-        "content": "# Hoe werden de Egyptische piramides gebouwd? Geschiedenis en bouwtechnieken\n\n## Inleiding: een droom die de geschiedenis veranderde\n\nAl meer dan 4,500 jaar behoren de Egyptische piramides tot de grootste architectonische prestaties uit de menselijke geschiedenis. Boven het woestijnlandschap van Gizeh trekken deze indrukwekkende monumenten nog altijd bezoekers uit de hele wereld.\n\nHeb je je ooit afgevraagd hoe de oude Egyptenaren op het idee kwamen om piramides te bouwen? Hoe veranderden koninklijke graftradities in enorme stenen monumenten? Wie ontwierp ze, wie bouwde ze en hoeveel tijd kostte de Grote Piramide?\n\nHet verhaal van de piramides gaat niet alleen over stenen. Het vertelt ook over verbeeldingskracht, religie, wiskunde, techniek, organisatie en het uitzonderlijke vermogen van de oude Egyptische beschaving.\n\nOm te begrijpen hoe de Grote Piramide tot stand kwam, gaan we duizenden jaren terug naar het begin van de Egyptische piramidebouw.\n\n## 1. Het oorspronkelijke idee: waarom bouwden de Egyptenaren piramides?\n\nDe oorsprong van de piramidebouw hangt nauw samen met de opvattingen van de oude Egyptenaren over de dood en het hiernamaals.\n\nZij geloofden dat de dood niet het einde van het bestaan was. De ziel kon haar reis na de dood voortzetten en het lichaam moest daarom behouden blijven. Deze overtuigingen leidden tot uitgebreide begrafenisrituelen voor koningen en leden van de koninklijke familie.\n\nDe vroegste koninklijke graven stonden bekend als mastaba's: rechthoekige bouwwerken met een plat dak, schuine zijden en ondergrondse grafkamers.\n\nIn de loop der tijd experimenteerden koninklijke architecten met grotere en ambitieuzere ontwerpen. De monumenten moesten de rustplaats van de koning beschermen en zijn macht en band met de goden uitbeelden.\n\nOok de piramidevorm kreeg een religieuze betekenis, onder meer door de verbinding met de zon, de schepping en de reis van de koning naar het hiernamaals. Deze vorm ontstond niet in één keer, maar ontwikkelde zich door generaties van architectonische experimenten.\n\n## 2. De eerste grote stap: Djoser en Imhotep\n\nEen belangrijk keerpunt in de Egyptische bouwgeschiedenis vond plaats tijdens de Derde Dynastie, onder farao Djoser, rond de 27e eeuw v.Chr.\n\nZijn belangrijkste architect, Imhotep, ontwierp in Saqqara een vernieuwend monument. In plaats van één traditionele mastaba bouwden de arbeiders verschillende mastaba-achtige niveaus boven op elkaar. Zo ontstond de beroemde Trappenpiramide van Djoser, met zes niveaus.\n\nDit monument wordt algemeen beschouwd als de eerste grote piramide van Egypte en als een van de vroegste monumentale stenen gebouwen ter wereld.\n\nHet betekende een revolutie in de bouwtechniek. Steen werd niet langer alleen gebruikt voor kleinere architectonische details, maar werd het belangrijkste materiaal voor een enorm koninklijk monument.\n\nDe Trappenpiramide bewees dat Egyptische architecten gebouwen op een ongekende schaal konden ontwerpen en realiseren. Daarmee begon een nieuw tijdperk in de architectuur.\n\n## 3. Van trappenpiramides naar gladde piramides\n\nDe overgang naar de gladde piramides die we vandaag kennen, verliep geleidelijk en vereiste meerdere generaties experimenten.\n\nEen van de belangrijkste figuren in deze ontwikkeling was farao Snofroe, de stichter van de Vierde Dynastie en de vader van Cheops. Zijn bouwprojecten omvatten de piramide van Meidoem, de Knikpiramide en de Rode Piramide in Dahshur.\n\nDe Knikpiramide is bijzonder omdat de hellingshoek halverwege verandert. Dit wordt meestal gezien als een aanpassing tijdens de bouw, waarschijnlijk vanwege constructieve zorgen.\n\nDe Rode Piramide was een belangrijke doorbraak en wordt doorgaans beschouwd als de eerste succesvol voltooide echte gladde piramide van Egypte.\n\nDeze projecten leverden waardevolle ervaring op met meetkunde, steenbewerking, stabiliteit en de organisatie van grote bouwplaatsen. Toen Snofroes zoon Cheops farao werd, beschikten de Egyptische architecten al over veel van de kennis die nodig was voor een nog ambitieuzer bouwwerk.\n\n## 4. Het grote project: de Grote Piramide van Cheops\n\nRond 2550 v.Chr. gaf farao Cheops opdracht tot de bouw van wat de grootste piramide uit het oude Egypte zou worden.\n\nDe Grote Piramide van Gizeh vormde het middelpunt van een veel groter koninklijk complex met tempels, kleinere piramides, verhoogde wegen en andere bouwwerken voor de begrafenisrituelen van de koning.\n\nVoor de bouw begon, was een zorgvuldige planning nodig. De architecten moesten rekening houden met:\n\n- De ligging en draagkracht van het terrein.\n- De oriëntatie van het monument.\n- De afmetingen en hellingshoek van de zijden.\n- De plaats van de binnenkamers en gangen.\n- De aanvoer van miljoenen tonnen bouwmateriaal.\n- De organisatie van arbeiders, voedsel, water, gereedschap en vervoer.\n\nDe Grote Piramide was oorspronkelijk ongeveer 146.6 meter hoog. Nadat een groot deel van de buitenbekleding en de oorspronkelijke topstenen verloren ging, bedraagt de huidige hoogte ongeveer 138.5 meter.\n\nDe basis is aan elke zijde ongeveer 230 meter lang. Naar schatting zijn bij de bouw circa 2.3 miljoen stenen blokken gebruikt, al blijft het exacte aantal een schatting.\n\n## 5. Wie ontwierp de Grote Piramide?\n\nDe Grote Piramide wordt traditioneel in verband gebracht met Hemiunu, een koninklijke architect en bestuurder die algemeen wordt beschouwd als de belangrijkste architect of toezichthouder van het bouwproject van Cheops.\n\nToch was een monument van deze omvang nooit het werk van één persoon. Er was een grote organisatie nodig met architecten, landmeters, ingenieurs, steenhouwers, metselaars, vervoerders, ambachtslieden, bestuurders en bouwploegen.\n\nHet project was een nationale onderneming die werd ondersteund door de middelen en de bestuurlijke organisatie van de Egyptische staat. Het succes hing af van de samenwerking tussen duizenden mensen.\n\n## 6. Hoe wonnen de oude Egyptenaren het steenmateriaal?\n\nVoor de Grote Piramide waren enorme hoeveelheden steen uit verschillende gebieden nodig.\n\nDe meeste kalksteenblokken voor de kern kwamen uit steengroeven op het plateau van Gizeh, vlak bij de bouwplaats.\n\nDe hoogwaardige witte kalksteen voor de buitenbekleding werd aangevoerd vanuit de groeven van Toera, aan de oostelijke oever van de Nijl. Graniet voor belangrijke binnenkamers kwam uit Aswan, honderden kilometers zuidelijker.\n\nEgyptische arbeiders gebruikten koperen gereedschappen, stenen hamers, houten hulpmiddelen en andere praktische technieken om het gesteente los te maken en te bewerken.\n\nHet winnen van steen was zwaar werk. Blokken moesten uit de rots worden gehakt, losgemaakt, op maat gebracht en klaargemaakt voor vervoer. De keuze van het materiaal was belangrijk: elke steensoort had een eigen functie in het monument.\n\n## 7. Hoe werden miljoenen stenen blokken vervoerd?\n\nEen van de meest fascinerende vragen over de piramidebouw is hoe de Egyptenaren zulke zware blokken verplaatsten zonder moderne motoren of zware machines.\n\nArcheologische vondsten en afbeeldingen uit het oude Egypte geven belangrijke aanwijzingen. Stenen blokken werden op houten sledes gelegd en door groepen arbeiders voortgetrokken. Door het zand vóór de slede nat te maken, kon de wrijving worden verminderd en werd het slepen gemakkelijker.\n\nVoor vervoer over grotere afstanden speelde de Nijl een onmisbare rol. Boten vervoerden steen en andere benodigdheden over de rivier en via waterwegen die met het bouwgebied bij Gizeh verbonden waren.\n\nEen belangrijke historische aanwijzing is het dagboek van Merer, een papyrusdocument dat bij Wadi al-Jarf aan de Rode Zeekust is gevonden. Merer was een bestuurder die toezicht hield op een ploeg die tijdens de regering van Cheops fijne kalksteen van Toera naar de Grote Piramide vervoerde.\n\nDit document levert rechtstreeks historisch bewijs voor de logistiek en transportsystemen van het bouwproject. Het verbindt de bouw van de piramides bovendien met de oude scheepvaart en de geschiedenis van de Rode Zee.\n\n## 8. Hoe brachten de bouwers de stenen omhoog?\n\nHet horizontaal verplaatsen van de stenen was slechts een deel van de uitdaging. Naarmate de piramide hoger werd, moesten de blokken ook naar boven worden gebracht.\n\nEen veelbesproken verklaring is het gebruik van bouwhellingen. Onderzoekers hebben verschillende systemen voorgesteld:\n\n- **Rechte hellingen:** lange, schuine routes waarover blokken vanaf de grond naar hogere bouwlagen konden worden getrokken.\n- **Zigzaghellingen:** routes die langs de zijkanten van het bouwwerk van richting veranderden.\n- **Spiraalhellingen:** hellingen die mogelijk rondom de buitenkant van de piramide liepen.\n- **Combinatiesystemen:** verschillende methoden die afhankelijk van de hoogte en bouwfase werden gebruikt.\n\nEr bestaat geen algemeen aanvaarde reconstructie die ieder detail van de bouw verklaart. Archeologisch bewijs ondersteunt wel het gebruik van hellingen en georganiseerde transportsystemen, niet van moderne machines.\n\nDe prestatie is juist zo bijzonder omdat de Egyptenaren praktische oplossingen ontwikkelden met de materialen, hulpmiddelen en kennis waarover zij destijds beschikten.\n\n## 9. Wie waren de mensen achter de piramides?\n\nPopulaire verhalen beweerden lange tijd dat de piramides volledig door tot slaaf gemaakte mensen onder wrede omstandigheden waren gebouwd. Archeologische ontdekkingen hebben dit beeld sterk veranderd.\n\nOpgravingen bij Gizeh hebben nederzettingen, bakkerijen, werkplaatsen, opslagruimten en begraafplaatsen blootgelegd die met de bouwploegen in verband worden gebracht.\n\nDe beschikbare aanwijzingen wijzen op geschoolde vaste arbeiders en grotere groepen die volgens een rotatie- of seizoenssysteem werkten.\n\nOnder de arbeiders bevonden zich steenhouwers, bouwers, ambachtslieden, scheepsbemanningen, koks, bestuurders en vele andere specialisten.\n\nDeze mensen hadden voedsel, onderdak, water, medische zorg en gereedschap nodig. Het organiseren van al deze voorzieningen was op zichzelf al een grote prestatie.\n\nDe piramidebouw toont daarom niet alleen technische kennis, maar ook een geavanceerd systeem van staatsbestuur en nationale samenwerking.\n\n## 10. Hoe lang duurde de bouw van de Grote Piramide?\n\nDit is een van de meest gestelde vragen over de Egyptische piramides.\n\nDe bouw van de Grote Piramide van Cheops wordt doorgaans geschat op ongeveer 20 jaar. Dat past bij de traditionele schatting dat Cheops ongeveer 23 jaar regeerde.\n\nHet is wel belangrijk om onderscheid te maken tussen de eigenlijke bouwtijd en de langere periode die nodig was om het hele project voor te bereiden.\n\nDe voorbereiding kan bestaan hebben uit het kiezen van de locatie, het openen van steengroeven, het aanleggen van transportroutes, het klaarmaken van gereedschap en het organiseren van de arbeiders.\n\nOok het exacte aantal werknemers is onderwerp van discussie. Moderne schattingen spreken vaak over tienduizenden mensen, in plaats van de 100,000 arbeiders die de veel latere Griekse geschiedschrijver Herodotus noemde.\n\nDe Grote Piramide werd dus niet in één nacht gebouwd en evenmin met mysterieuze technologie. Het was het resultaat van jarenlange planning, techniek, arbeid en zorgvuldige organisatie.\n\n## 11. Hoe bereikten de Egyptenaren zo'n grote nauwkeurigheid?\n\nEen van de indrukwekkendste kenmerken van de Grote Piramide is de geometrische precisie.\n\nDe vier zijden zijn nauwkeurig uitgelijnd met de windrichtingen: noord, zuid, oost en west.\n\nEgyptische landmeters gebruikten waarschijnlijk astronomische waarnemingen, meetinstrumenten, richttechnieken en zorgvuldige berekeningen om de oriëntatie vast te stellen.\n\nOok moesten zij een stabiele fundering voorbereiden en de afmetingen van iedere bouwlaag controleren.\n\nDe gangen en kamers in de piramide tonen een indrukwekkend begrip van steenconstructies en bouwkundige vormgeving. Hoewel niet alle gebruikte methoden bekend zijn, laten de resultaten zien hoe hoog het wiskundige en praktische kennisniveau van de oude Egyptische bouwers was.\n\n## 12. Wat gebeurde er nadat de Grote Piramide klaar was?\n\nDe Grote Piramide stond niet op zichzelf. Zij maakte deel uit van een koninklijk grafcomplex voor religieuze en begrafenisrituelen.\n\nDe opvolgers van Cheops zetten de piramidebouw in Gizeh voort. Zijn zoon Chefren liet de tweede grote piramide bouwen; zijn kleinzoon Mykerinos gaf opdracht voor de derde, kleinere piramide.\n\nSamen vormden deze monumenten een van de bekendste archeologische landschappen ter wereld.\n\nIn de loop van duizenden jaren werden de piramides aangetast door natuurlijke erosie, het weghalen van stenen, politieke veranderingen en de bezoeken van reizigers en ontdekkingsreizigers.\n\nToch bleven hun monumentale structuren grotendeels overeind en inspireren zij nog steeds historici, architecten, ingenieurs en bezoekers.\n\n## 13. De piramides vandaag: een levend symbool van Egypte\n\nVandaag behoren de piramides van Gizeh tot de beroemdste historische monumenten ter wereld en vormen zij een essentieel onderdeel van de Egyptische culturele identiteit.\n\nBezoekers komen voor de oude geschiedenis, architectuur, archeologie en uitzonderlijke prestaties van vroege beschavingen.\n\nEen bezoek aan de piramides is meer dan een gelegenheid om foto's te maken. Het is een kans om de omvang te ervaren van een oud bouwproject dat de geschiedenis van de architectuur veranderde.\n\nVoor reizigers in Egypte biedt het plateau van Gizeh een onvergetelijke verbinding met een beschaving die duizenden jaren geleden tot bloei kwam.\n\n## Veelgestelde vragen over de Egyptische piramides\n\n### Hoe oud zijn de piramides van Gizeh?\nDe Grote Piramide werd rond 2550 v.Chr. gebouwd en is dus ongeveer 4,500 jaar oud.\n\n### Wie bouwde de Grote Piramide?\nFarao Cheops gaf opdracht tot de bouw. Een grote, georganiseerde groep geschoolde arbeiders, ambachtslieden en andere vakmensen voerde het werk uit.\n\n### Hoe lang duurde de bouw?\nDe meest gangbare schatting is ongeveer 20 jaar.\n\n### Hoeveel stenen zijn gebruikt?\nDe Grote Piramide bevat naar schatting ongeveer 2.3 miljoen stenen blokken.\n\n### Werden de piramides door slaven gebouwd?\nArcheologisch bewijs wijst op georganiseerde groepen geschoolde arbeiders, vaste werknemers en seizoensploegen. Het traditionele beeld van een volledige bouwploeg die uit tot slaaf gemaakte mensen bestond, wordt niet ondersteund door het beschikbare archeologische bewijs.\n\n### Hoe werden de stenen vervoerd?\nArbeiders gebruikten sledes en boten. De Nijl en de aangesloten waterwegen speelden een belangrijke rol bij het vervoer van materialen.\n\n### Kun je de piramides van Gizeh vandaag bezoeken?\nJa. Bezoekers kunnen het plateau van Gizeh verkennen, de drie grote piramides en de Grote Sfinx bekijken en, afhankelijk van de actuele toegangsregels en kaartverkoop, bepaalde piramides van binnen bezoeken.\n\n## Ontdek de wonderen van het oude Egypte met Awesome Adventure Tours\n\nEgypte is een land waar geschiedenis tot leven komt. Van de monumentale piramides bij Caïro tot de indrukwekkende tempels van Luxor en de oude wonderen langs de Nijl: elke bestemming vertelt een verhaal.\n\nBij Awesome Adventure Tours geloven we dat Egypte ontdekken meer moet zijn dan alleen beroemde plekken bezoeken. Het is een kans om de geschiedenis, cultuur en mensen achter deze monumenten beter te begrijpen.\n\nVerblijf je in Hurghada of Sharm el-Sheikh? Dan kun je het oude erfgoed van Egypte ontdekken tijdens georganiseerde excursies naar Caïro en andere historische bestemmingen.\n\nBekijk onze [excursies in Egypte](https://awesomeadventure.tours/excursions) en ontdek de fascinerende wereld van de farao's.\n\n**Awesome Adventure Tours – Ontdek Egypte, beleef de geschiedenis en maak onvergetelijke herinneringen.**"
+        "content": "# Hoe werden de Egyptische piramides gebouwd? Geschiedenis en bouwtechnieken\n\n## Inleiding: een droom die de geschiedenis veranderde\n\nAl meer dan 4,500 jaar behoren de Egyptische piramides tot de grootste architectonische prestaties uit de menselijke geschiedenis. Boven het woestijnlandschap van Gizeh trekken deze indrukwekkende monumenten nog altijd bezoekers uit de hele wereld.\n\nHeb je je ooit afgevraagd hoe de oude Egyptenaren op het idee kwamen om piramides te bouwen? Hoe veranderden koninklijke graftradities in enorme stenen monumenten? Wie ontwierp ze, wie bouwde ze en hoeveel tijd kostte de Grote Piramide?\n\nHet verhaal van de piramides gaat niet alleen over stenen. Het vertelt ook over verbeeldingskracht, religie, wiskunde, techniek, organisatie en het uitzonderlijke vermogen van de oude Egyptische beschaving.\n\nOm te begrijpen hoe de Grote Piramide tot stand kwam, gaan we duizenden jaren terug naar het begin van de Egyptische piramidebouw.\n\n## 1. Het oorspronkelijke idee: waarom bouwden de Egyptenaren piramides?\n\nDe oorsprong van de piramidebouw hangt nauw samen met de opvattingen van de oude Egyptenaren over de dood en het hiernamaals.\n\nZij geloofden dat de dood niet het einde van het bestaan was. De ziel kon haar reis na de dood voortzetten en het lichaam moest daarom behouden blijven. Deze overtuigingen leidden tot uitgebreide begrafenisrituelen voor koningen en leden van de koninklijke familie.\n\nDe vroegste koninklijke graven stonden bekend als mastaba's: rechthoekige bouwwerken met een plat dak, schuine zijden en ondergrondse grafkamers.\n\nIn de loop der tijd experimenteerden koninklijke architecten met grotere en ambitieuzere ontwerpen. De monumenten moesten de rustplaats van de koning beschermen en zijn macht en band met de goden uitbeelden.\n\nOok de piramidevorm kreeg een religieuze betekenis, onder meer door de verbinding met de zon, de schepping en de reis van de koning naar het hiernamaals. Deze vorm ontstond niet in één keer, maar ontwikkelde zich door generaties van architectonische experimenten.\n\n## 2. De eerste grote stap: Djoser en Imhotep\n\nEen belangrijk keerpunt in de Egyptische bouwgeschiedenis vond plaats tijdens de Derde Dynastie, onder farao Djoser, rond de 27e eeuw v.Chr.\n\nZijn belangrijkste architect, Imhotep, ontwierp in Saqqara een vernieuwend monument. In plaats van één traditionele mastaba bouwden de arbeiders verschillende mastaba-achtige niveaus boven op elkaar. Zo ontstond de beroemde Trappenpiramide van Djoser, met zes niveaus.\n\nDit monument wordt algemeen beschouwd als de eerste grote piramide van Egypte en als een van de vroegste monumentale stenen gebouwen ter wereld.\n\nHet betekende een revolutie in de bouwtechniek. Steen werd niet langer alleen gebruikt voor kleinere architectonische details, maar werd het belangrijkste materiaal voor een enorm koninklijk monument.\n\nDe Trappenpiramide bewees dat Egyptische architecten gebouwen op een ongekende schaal konden ontwerpen en realiseren. Daarmee begon een nieuw tijdperk in de architectuur.\n\n## 3. Van trappenpiramides naar gladde piramides\n\nDe overgang naar de gladde piramides die we vandaag kennen, verliep geleidelijk en vereiste meerdere generaties experimenten.\n\nEen van de belangrijkste figuren in deze ontwikkeling was farao Snofroe, de stichter van de Vierde Dynastie en de vader van Cheops. Zijn bouwprojecten omvatten de piramide van Meidoem, de Knikpiramide en de Rode Piramide in Dahshur.\n\nDe Knikpiramide is bijzonder omdat de hellingshoek halverwege verandert. Dit wordt meestal gezien als een aanpassing tijdens de bouw, waarschijnlijk vanwege constructieve zorgen.\n\nDe Rode Piramide was een belangrijke doorbraak en wordt doorgaans beschouwd als de eerste succesvol voltooide echte gladde piramide van Egypte.\n\nDeze projecten leverden waardevolle ervaring op met meetkunde, steenbewerking, stabiliteit en de organisatie van grote bouwplaatsen. Toen Snofroes zoon Cheops farao werd, beschikten de Egyptische architecten al over veel van de kennis die nodig was voor een nog ambitieuzer bouwwerk.\n\n## 4. Het grote project: de Grote Piramide van Cheops\n\nRond 2550 v.Chr. gaf farao Cheops opdracht tot de bouw van wat de grootste piramide uit het oude Egypte zou worden.\n\nDe Grote Piramide van Gizeh vormde het middelpunt van een veel groter koninklijk complex met tempels, kleinere piramides, verhoogde wegen en andere bouwwerken voor de begrafenisrituelen van de koning.\n\nVoor de bouw begon, was een zorgvuldige planning nodig. De architecten moesten rekening houden met:\n\n- De ligging en draagkracht van het terrein.\n- De oriëntatie van het monument.\n- De afmetingen en hellingshoek van de zijden.\n- De plaats van de binnenkamers en gangen.\n- De aanvoer van miljoenen tonnen bouwmateriaal.\n- De organisatie van arbeiders, voedsel, water, gereedschap en vervoer.\n\nDe Grote Piramide was oorspronkelijk ongeveer 146.6 meter hoog. Nadat een groot deel van de buitenbekleding en de oorspronkelijke topstenen verloren ging, bedraagt de huidige hoogte ongeveer 138.5 meter.\n\nDe basis is aan elke zijde ongeveer 230 meter lang. Naar schatting zijn bij de bouw circa 2.3 miljoen stenen blokken gebruikt, al blijft het exacte aantal een schatting.\n\n## 5. Wie ontwierp de Grote Piramide?\n\nDe Grote Piramide wordt traditioneel in verband gebracht met Hemiunu, een koninklijke architect en bestuurder die algemeen wordt beschouwd als de belangrijkste architect of toezichthouder van het bouwproject van Cheops.\n\nToch was een monument van deze omvang nooit het werk van één persoon. Er was een grote organisatie nodig met architecten, landmeters, ingenieurs, steenhouwers, metselaars, vervoerders, ambachtslieden, bestuurders en bouwploegen.\n\nHet project was een nationale onderneming die werd ondersteund door de middelen en de bestuurlijke organisatie van de Egyptische staat. Het succes hing af van de samenwerking tussen duizenden mensen.\n\n## 6. Hoe wonnen de oude Egyptenaren het steenmateriaal?\n\nVoor de Grote Piramide waren enorme hoeveelheden steen uit verschillende gebieden nodig.\n\nDe meeste kalksteenblokken voor de kern kwamen uit steengroeven op het plateau van Gizeh, vlak bij de bouwplaats.\n\nDe hoogwaardige witte kalksteen voor de buitenbekleding werd aangevoerd vanuit de groeven van Toera, aan de oostelijke oever van de Nijl. Graniet voor belangrijke binnenkamers kwam uit Aswan, honderden kilometers zuidelijker.\n\nEgyptische arbeiders gebruikten koperen gereedschappen, stenen hamers, houten hulpmiddelen en andere praktische technieken om het gesteente los te maken en te bewerken.\n\nHet winnen van steen was zwaar werk. Blokken moesten uit de rots worden gehakt, losgemaakt, op maat gebracht en klaargemaakt voor vervoer. De keuze van het materiaal was belangrijk: elke steensoort had een eigen functie in het monument.\n\n## 7. Hoe werden miljoenen stenen blokken vervoerd?\n\nEen van de meest fascinerende vragen over de piramidebouw is hoe de Egyptenaren zulke zware blokken verplaatsten zonder moderne motoren of zware machines.\n\nArcheologische vondsten en afbeeldingen uit het oude Egypte geven belangrijke aanwijzingen. Stenen blokken werden op houten sledes gelegd en door groepen arbeiders voortgetrokken. Door het zand vóór de slede nat te maken, kon de wrijving worden verminderd en werd het slepen gemakkelijker.\n\nVoor vervoer over grotere afstanden speelde de Nijl een onmisbare rol. Boten vervoerden steen en andere benodigdheden over de rivier en via waterwegen die met het bouwgebied bij Gizeh verbonden waren.\n\nEen belangrijke historische aanwijzing is het dagboek van Merer, een papyrusdocument dat bij Wadi al-Jarf aan de Rode Zeekust is gevonden. Merer was een bestuurder die toezicht hield op een ploeg die tijdens de regering van Cheops fijne kalksteen van Toera naar de Grote Piramide vervoerde.\n\nDit document levert rechtstreeks historisch bewijs voor de logistiek en transportsystemen van het bouwproject. Het verbindt de bouw van de piramides bovendien met de oude scheepvaart en de geschiedenis van de Rode Zee.\n\n## 8. Hoe brachten de bouwers de stenen omhoog?\n\nHet horizontaal verplaatsen van de stenen was slechts een deel van de uitdaging. Naarmate de piramide hoger werd, moesten de blokken ook naar boven worden gebracht.\n\nEen veelbesproken verklaring is het gebruik van bouwhellingen. Onderzoekers hebben verschillende systemen voorgesteld:\n\n- **Rechte hellingen:** lange, schuine routes waarover blokken vanaf de grond naar hogere bouwlagen konden worden getrokken.\n- **Zigzaghellingen:** routes die langs de zijkanten van het bouwwerk van richting veranderden.\n- **Spiraalhellingen:** hellingen die mogelijk rondom de buitenkant van de piramide liepen.\n- **Combinatiesystemen:** verschillende methoden die afhankelijk van de hoogte en bouwfase werden gebruikt.\n\nEr bestaat geen algemeen aanvaarde reconstructie die ieder detail van de bouw verklaart. Archeologisch bewijs ondersteunt wel het gebruik van hellingen en georganiseerde transportsystemen, niet van moderne machines.\n\nDe prestatie is juist zo bijzonder omdat de Egyptenaren praktische oplossingen ontwikkelden met de materialen, hulpmiddelen en kennis waarover zij destijds beschikten.\n\n## 9. Wie waren de mensen achter de piramides?\n\nPopulaire verhalen beweerden lange tijd dat de piramides volledig door tot slaaf gemaakte mensen onder wrede omstandigheden waren gebouwd. Archeologische ontdekkingen hebben dit beeld sterk veranderd.\n\nOpgravingen bij Gizeh hebben nederzettingen, bakkerijen, werkplaatsen, opslagruimten en begraafplaatsen blootgelegd die met de bouwploegen in verband worden gebracht.\n\nDe beschikbare aanwijzingen wijzen op geschoolde vaste arbeiders en grotere groepen die volgens een rotatie- of seizoenssysteem werkten.\n\nOnder de arbeiders bevonden zich steenhouwers, bouwers, ambachtslieden, scheepsbemanningen, koks, bestuurders en vele andere specialisten.\n\nDeze mensen hadden voedsel, onderdak, water, medische zorg en gereedschap nodig. Het organiseren van al deze voorzieningen was op zichzelf al een grote prestatie.\n\nDe piramidebouw toont daarom niet alleen technische kennis, maar ook een geavanceerd systeem van staatsbestuur en nationale samenwerking.\n\n## 10. Hoe lang duurde de bouw van de Grote Piramide?\n\nDit is een van de meest gestelde vragen over de Egyptische piramides.\n\nDe bouw van de Grote Piramide van Cheops wordt doorgaans geschat op ongeveer 20 jaar. Dat past bij de traditionele schatting dat Cheops ongeveer 23 jaar regeerde.\n\nHet is wel belangrijk om onderscheid te maken tussen de eigenlijke bouwtijd en de langere periode die nodig was om het hele project voor te bereiden.\n\nDe voorbereiding kan bestaan hebben uit het kiezen van de locatie, het openen van steengroeven, het aanleggen van transportroutes, het klaarmaken van gereedschap en het organiseren van de arbeiders.\n\nOok het exacte aantal werknemers is onderwerp van discussie. Moderne schattingen spreken vaak over tienduizenden mensen, in plaats van de 100,000 arbeiders die de veel latere Griekse geschiedschrijver Herodotus noemde.\n\nDe Grote Piramide werd dus niet in één nacht gebouwd en evenmin met mysterieuze technologie. Het was het resultaat van jarenlange planning, techniek, arbeid en zorgvuldige organisatie.\n\n## 11. Hoe bereikten de Egyptenaren zo'n grote nauwkeurigheid?\n\nEen van de indrukwekkendste kenmerken van de Grote Piramide is de geometrische precisie.\n\nDe vier zijden zijn nauwkeurig uitgelijnd met de windrichtingen: noord, zuid, oost en west.\n\nEgyptische landmeters gebruikten waarschijnlijk astronomische waarnemingen, meetinstrumenten, richttechnieken en zorgvuldige berekeningen om de oriëntatie vast te stellen.\n\nOok moesten zij een stabiele fundering voorbereiden en de afmetingen van iedere bouwlaag controleren.\n\nDe gangen en kamers in de piramide tonen een indrukwekkend begrip van steenconstructies en bouwkundige vormgeving. Hoewel niet alle gebruikte methoden bekend zijn, laten de resultaten zien hoe hoog het wiskundige en praktische kennisniveau van de oude Egyptische bouwers was.\n\n## 12. Wat gebeurde er nadat de Grote Piramide klaar was?\n\nDe Grote Piramide stond niet op zichzelf. Zij maakte deel uit van een koninklijk grafcomplex voor religieuze en begrafenisrituelen.\n\nDe opvolgers van Cheops zetten de piramidebouw in Gizeh voort. Zijn zoon Chefren liet de tweede grote piramide bouwen; zijn kleinzoon Mykerinos gaf opdracht voor de derde, kleinere piramide.\n\nSamen vormden deze monumenten een van de bekendste archeologische landschappen ter wereld.\n\nIn de loop van duizenden jaren werden de piramides aangetast door natuurlijke erosie, het weghalen van stenen, politieke veranderingen en de bezoeken van reizigers en ontdekkingsreizigers.\n\nToch bleven hun monumentale structuren grotendeels overeind en inspireren zij nog steeds historici, architecten, ingenieurs en bezoekers.\n\n## 13. De piramides vandaag: een levend symbool van Egypte\n\nVandaag behoren de piramides van Gizeh tot de beroemdste historische monumenten ter wereld en vormen zij een essentieel onderdeel van de Egyptische culturele identiteit.\n\nBezoekers komen voor de oude geschiedenis, architectuur, archeologie en uitzonderlijke prestaties van vroege beschavingen.\n\nEen bezoek aan de piramides is meer dan een gelegenheid om foto's te maken. Het is een kans om de omvang te ervaren van een oud bouwproject dat de geschiedenis van de architectuur veranderde.\n\nVoor reizigers in Egypte biedt het plateau van Gizeh een onvergetelijke verbinding met een beschaving die duizenden jaren geleden tot bloei kwam.\n\n## Veelgestelde vragen over de Egyptische piramides\n\n### Hoe oud zijn de piramides van Gizeh?\nDe Grote Piramide werd rond 2550 v.Chr. gebouwd en is dus ongeveer 4,500 jaar oud.\n\n### Wie bouwde de Grote Piramide?\nFarao Cheops gaf opdracht tot de bouw. Een grote, georganiseerde groep geschoolde arbeiders, ambachtslieden en andere vakmensen voerde het werk uit.\n\n### Hoe lang duurde de bouw?\nDe meest gangbare schatting is ongeveer 20 jaar.\n\n### Hoeveel stenen zijn gebruikt?\nDe Grote Piramide bevat naar schatting ongeveer 2.3 miljoen stenen blokken.\n\n### Werden de piramides door slaven gebouwd?\nArcheologisch bewijs wijst op georganiseerde groepen geschoolde arbeiders, vaste werknemers en seizoensploegen. Het traditionele beeld van een volledige bouwploeg die uit tot slaaf gemaakte mensen bestond, wordt niet ondersteund door het beschikbare archeologische bewijs.\n\n### Hoe werden de stenen vervoerd?\nArbeiders gebruikten sledes en boten. De Nijl en de aangesloten waterwegen speelden een belangrijke rol bij het vervoer van materialen.\n\n### Kun je de piramides van Gizeh vandaag bezoeken?\nJa. Bezoekers kunnen het plateau van Gizeh verkennen, de drie grote piramides en de Grote Sfinx bekijken en, afhankelijk van de actuele toegangsregels en kaartverkoop, bepaalde piramides van binnen bezoeken.\n\n## Ontdek de wonderen van het oude Egypte met Awesome Adventure Tours\n\nEgypte is een land waar geschiedenis tot leven komt. Van de monumentale piramides bij Caïro tot de indrukwekkende tempels van Luxor en de oude wonderen langs de Nijl: elke bestemming vertelt een verhaal.\n\nBij Awesome Adventure Tours geloven we dat Egypte ontdekken meer moet zijn dan alleen beroemde plekken bezoeken. Het is een kans om de geschiedenis, cultuur en mensen achter deze monumenten beter te begrijpen.\n\nVerblijf je in Hurghada of Sharm el-Sheikh? Dan kun je het oude erfgoed van Egypte ontdekken tijdens georganiseerde excursies naar Caïro en andere historische bestemmingen.\n\nBekijk onze [excursies in Egypte](https://awesomeadventure.tours/excursions) en ontdek de fascinerende wereld van de farao's.\n\n**Awesome Adventure Tours – Ontdek Egypte, beleef de geschiedenis en maak onvergetelijke herinneringen.**\n\nBekijk ook onze gids voor de bestemming [Caïro](https://awesomeadventure.tours/destinations/cairo).\n\nBoek onze [dagtocht naar Caïro vanuit Sharm el-Sheikh](https://awesomeadventure.tours/booking?tour=cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh).\n\nBekijk ook onze [excursie door het oude Caïro](https://awesomeadventure.tours/excursions/old-cairo-full-day-tour-islamic-coptic-heritage-with-lunch)."
+      }
+    },
+    {
+      "entity_type": "tour",
+      "entity_key": "980578cd-615c-46f9-a53b-1fddf084552b",
+      "locale": "nl",
+      "source_slug": "sharm-el-sheikh-panoramic-glass-bottom-boat-adventure",
+      "translated_slug": "panoramische-glasbodemboottocht-sharm-el-sheikh",
+      "title": "Panoramische glasbodemboottocht in Sharm el-Sheikh",
+      "summary": "Ontdek de kleurrijke onderwaterwereld van de Rode Zee zonder nat te worden. Bekijk koraalriffen en tropische vissen vanuit een comfortabele panoramische onderwatercabine. Hoteltransfers in Sharm el-Sheikh zijn inbegrepen.",
+      "seo_title": "Panoramische glasbodemboottocht in Sharm el-Sheikh",
+      "seo_description": "Bekijk de koraalriffen van de Rode Zee vanuit een panoramische semi-onderzeeër in Sharm el-Sheikh. Ideaal voor gezinnen en niet-zwemmers.",
+      "duration": "3 uur",
+      "duration_type": "Halve dag",
+      "departure_time": "10:00 AM",
+      "age_restrictions": "",
+      "pickup_info": "Ophalen bij het hotel is inbegrepen bij alle hotels in Sharm el-Sheikh.",
+      "cancellation_policy": "Gratis annuleren kan tot 24 uur voor vertrek. Bij annulering 12 uur voor vertrek krijgt u 50% terug. Annuleringen binnen 6 uur voor vertrek worden niet terugbetaald; de datum kan wel tegen een toeslag worden gewijzigd.",
+      "notes": [],
+      "content": {
+        "title": "Panoramische glasbodemboottocht in Sharm el-Sheikh",
+        "description": "Benieuwd wat er onder het kristalheldere water van de Rode Zee te zien is? Ontdek de verborgen onderwaterwereld zonder zwemkleding aan te trekken of het water in te gaan.\n\nDeze panoramische semi-onderzeeërtocht in Sharm el-Sheikh is een comfortabele manier om het onderwaterleven te bekijken. De ervaring begint met ophalen bij uw hotel in een voertuig met airconditioning, gevolgd door een transfer naar de aanlegplaats aan de kust.\n\nAan boord gaat u naar de speciaal ingerichte onderwatercabine. Door de grote panoramische ramen heeft u een prachtig uitzicht op het zeeleven. Terwijl de boot door het heldere water vaart, ziet u kleurrijke vissen tussen de koraalriffen zwemmen. Met meer dan 18 onderwaterramen kunt u het rif vanuit verschillende hoeken bekijken terwijl u comfortabel blijft zitten.\n\nAnders dan bij snorkeltochten hoeft u niet te kunnen zwemmen en heeft u geen duikuitrusting of eerdere ervaring in het water nodig. Leun achterover en geniet van het uitzicht.\n\nDeze tocht is bijzonder geschikt voor gezinnen met kinderen, niet-zwemmers en reizigers die liever ontspannen op zee blijven zonder nat te worden.\n\nNa ongeveer twee uur onderwaterlandschappen te hebben bewonderd, keert u terug naar de kust en wordt u comfortabel naar uw hotel gebracht. Een eenvoudige maar onvergetelijke manier om een andere kant van Sharm el-Sheikh en de Rode Zee te ontdekken.",
+        "durationLabel": "3 uur",
+        "highlights": [
+          "Ontdek de kleurrijke onderwaterwereld van de Rode Zee zonder nat te worden",
+          "Geniet van een panoramische semi-onderzeeërtocht in Sharm el-Sheikh",
+          "Bekijk koraalriffen en tropische vissen door meer dan 18 onderwaterramen",
+          "Ontspan in een comfortabele kijkcabine onder de waterlijn",
+          "Ideaal voor gezinnen, kinderen en mensen die niet kunnen zwemmen",
+          "Profiteer van ophalen en terugbrengen bij uw hotel in een voertuig met airconditioning",
+          "Kies uit beschikbare ochtend- of middagvertrektijden"
+        ],
+        "itinerary": [
+          {
+            "time": "10;30",
+            "title": "Ophalen bij het hotel",
+            "description": "Uw ervaring begint met ophalen bij uw hotel in Sharm el-Sheikh. Reis comfortabel met een voertuig met airconditioning naar de aanlegplaats.",
+            "sort_order": 1
+          },
+          {
+            "time": "11:00",
+            "title": "Aankomst en instappen",
+            "description": "Maak kennis met de bemanning en stap aan boord van de panoramische semi-onderzeeër. Neem plaats in de speciaal ontworpen onderwaterkijkcabine.",
+            "sort_order": 2
+          },
+          {
+            "time": "11:30",
+            "title": "Panoramische onderwaterervaring",
+            "description": "Daal af naar de onderste kijkcabine en geniet van het uitzicht door de grote onderwaterramen. Bekijk kleurrijke vissen, koraalformaties en ander zeeleven terwijl de boot door het heldere water van de Rode Zee vaart.",
+            "sort_order": 3
+          },
+          {
+            "time": "12:30",
+            "title": "Ontspannen en genieten van het uitzicht",
+            "description": "Neem de tijd om het onderwaterlandschap te bewonderen en mooie herinneringen aan deze bijzondere ervaring vast te leggen.",
+            "sort_order": 4
+          },
+          {
+            "time": "13:00",
+            "title": "Terug naar de kust",
+            "description": "Na ongeveer twee uur keert u terug naar de aanlegplaats en wordt u naar uw hotel gebracht.",
+            "sort_order": 5
+          }
+        ],
+        "included": [
+          {
+            "item": "Gratis ophalen en terugbrengen bij hotels in Sharm el-Sheikh",
+            "sort_order": 1
+          },
+          {
+            "item": "Retourvervoer in een voertuig met airconditioning",
+            "sort_order": 2
+          },
+          {
+            "item": "Panoramische semi-onderzeeër / glasbodemboottocht",
+            "sort_order": 3
+          },
+          {
+            "item": "Toegang tot de onderwaterkijkcabine",
+            "sort_order": 4
+          },
+          {
+            "item": "Fles mineraalwater",
+            "sort_order": 5
+          },
+          {
+            "item": "Excursie van ongeveer twee uur",
+            "sort_order": 6
+          }
+        ],
+        "excluded": [
+          {
+            "item": "Eten en maaltijden",
+            "sort_order": 1
+          },
+          {
+            "item": "Optionele souvenirfoto’s",
+            "sort_order": 2
+          },
+          {
+            "item": "Fooien (optioneel)",
+            "sort_order": 3
+          },
+          {
+            "item": "Persoonlijke uitgaven",
+            "sort_order": 4
+          },
+          {
+            "item": "Aanvullende diensten die niet bij de inbegrepen onderdelen worden genoemd",
+            "sort_order": 5
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Hoe kan ik de glasbodemboottocht boeken?",
+            "answer": "U kunt rechtstreeks via onze website boeken door uw gewenste datum, vertrektijd en aantal deelnemers te kiezen. Vul uw hotelgegevens in en rond uw reservering in enkele stappen af.",
+            "section": "faq",
+            "sort_order": 1
+          },
+          {
+            "question": "Wat is het annuleringsbeleid?",
+            "answer": "U kunt uw boeking kosteloos annuleren tot 12 uur vóór het geplande vertrek.",
+            "section": "faq",
+            "sort_order": 2
+          },
+          {
+            "question": "Kan ik de datum van mijn boeking wijzigen?",
+            "answer": "Ja. Een datumwijziging is mogelijk tot 24 uur voor vertrek, afhankelijk van de beschikbaarheid.",
+            "section": "faq",
+            "sort_order": 3
+          },
+          {
+            "question": "Welke betaalmethoden zijn beschikbaar?",
+            "answer": "Tijdens het afrekenen kunt u kiezen uit de beschikbare betaalmethoden, waaronder gangbare creditcards en contante betaling.",
+            "section": "faq",
+            "sort_order": 4
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Een camera of smartphone.",
+            "section": "what_to_bring",
+            "sort_order": 1
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Contant geld voor persoonlijke uitgaven.",
+            "section": "what_to_bring",
+            "sort_order": 2
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Een handdoek.",
+            "section": "what_to_bring",
+            "sort_order": 3
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Een zwemkleding (optioneel).",
+            "section": "what_to_bring",
+            "sort_order": 4
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Een zonnebril.",
+            "section": "what_to_bring",
+            "sort_order": 5
+          },
+          {
+            "question": "Meenemen",
+            "answer": "Een kleine tas voor persoonlijke spullen.",
+            "section": "what_to_bring",
+            "sort_order": 6
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Volg tijdens de hele tocht de veiligheidsinstructies van de bemanning.",
+            "section": "important_information",
+            "sort_order": 1
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Gebruik de aangewezen trappen en toegangspunten wanneer u de kijkcabine in- of uitgaat.",
+            "section": "important_information",
+            "sort_order": 2
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Houd u vast aan de leuningen wanneer u zich op de boot verplaatst, vooral bij een ruwe zee.",
+            "section": "important_information",
+            "sort_order": 3
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Blijf zitten zolang de boot vaart en u zich in de onderwaterkijkcabine bevindt.",
+            "section": "important_information",
+            "sort_order": 4
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Leun niet over relingen en ga niet naar afgesloten gedeelten.",
+            "section": "important_information",
+            "sort_order": 5
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Houd kinderen tijdens de hele ervaring onder toezicht van een volwassene.",
+            "section": "important_information",
+            "sort_order": 6
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Ren niet en loop niet onnodig rond aan boord.",
+            "section": "important_information",
+            "sort_order": 7
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Bewaar uw persoonlijke spullen veilig en uit de buurt van natte gedeelten.",
+            "section": "important_information",
+            "sort_order": 8
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Laat het personeel weten als u zich ongemakkelijk voelt of zeeziek wordt.",
+            "section": "important_information",
+            "sort_order": 9
+          },
+          {
+            "question": "Belangrijke informatie",
+            "answer": "Respecteer het zeeleven en gooi niets in zee.",
+            "section": "important_information",
+            "sort_order": 10
+          }
+        ],
+        "pickupInfo": "Ophalen bij het hotel is inbegrepen bij alle hotels in Sharm el-Sheikh.",
+        "cancellationPolicy": "Gratis annuleren kan tot 24 uur voor vertrek. Bij annulering 12 uur voor vertrek krijgt u 50% terug. Annuleringen binnen 6 uur voor vertrek worden niet terugbetaald; de datum kan wel tegen een toeslag worden gewijzigd.",
+        "ageRestrictions": "",
+        "labels": {
+          "highlights": "Hoogtepunten",
+          "itinerary": "Programma",
+          "included": "Inbegrepen",
+          "excluded": "Niet inbegrepen",
+          "faqs": "Veelgestelde vragen",
+          "pickupInfo": "Ophaalinformatie",
+          "cancellationPolicy": "Annuleringsbeleid",
+          "ageRestrictions": "Leeftijdsbeperkingen",
+          "bookNow": "Boek nu",
+          "browseMore": "Bekijk meer excursies"
+        }
       }
     }
   ],

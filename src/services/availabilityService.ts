@@ -18,8 +18,21 @@ export function getEarliestSelectableDate(minNoticeHours: number = APP_CONFIG.DE
   }).format(cutoffTime);
 }
 
+export function isValidBookingDate(dateStr: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!match) return false;
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day;
+}
+
 export function isDateInPast(dateStr: string): boolean {
-  if (!dateStr) return true;
+  if (!isValidBookingDate(dateStr)) return true;
   const todayStr = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo',
     year: 'numeric',
@@ -30,7 +43,7 @@ export function isDateInPast(dateStr: string): boolean {
 }
 
 export function meetsNoticeRequirement(dateStr: string, minNoticeHours: number): boolean {
-  if (!dateStr) return false;
+  if (!isValidBookingDate(dateStr)) return false;
   return dateStr >= getEarliestSelectableDate(minNoticeHours);
 }
 
@@ -192,7 +205,7 @@ export async function getTourDepartureSlotsFromServer(
   tour: Tour,
   selectedDate: string
 ): Promise<DepartureSlot[]> {
-  if (!selectedDate || isDateInPast(selectedDate)) return [];
+  if (!meetsNoticeRequirement(selectedDate, getTourMinimumNoticeHours(tour))) return [];
 
   if (!isSupabaseConfigured()) {
     if (import.meta.env.DEV) return [];

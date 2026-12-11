@@ -476,7 +476,7 @@ export const BookingPage: React.FC<BookingPageProps> = ({
         {/* Header Title */}
         <div className="mb-6">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#0A6C74]">
-            Direct Vessel Reservation
+            Secure Excursion Booking
           </span>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0E1B2A] tracking-tight">
             Reserve Your Excursion

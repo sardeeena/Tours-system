@@ -11,7 +11,7 @@ const records = bundle.records as any[];
 const count = (type: string) => records.filter((record) => record.entity_type === type).length;
 
 assert.equal(bundle.locale, 'fr');
-assert.equal(count('tour'), 28, 'All 28 published tours have French drafts');
+assert.equal(count('tour'), 29, 'All 29 current published tours have French drafts');
 assert.equal(count('blog_post'), 51, 'All 51 current published blog posts have French drafts');
 assert.equal(count('destination'), 5, 'All 5 current published destinations have French drafts');
 assert.equal(count('communication_template'), 18, 'All 18 English communication templates in the rollout source have French drafts');
@@ -140,7 +140,7 @@ for (const source of staticSources) {
     'Static page preserves all source sections, keys, placeholders, links and numeric facts: ' + key);
 }
 assert.equal(staticSources.length, 10, 'Home plus all nine fallback static pages are covered');
-assert.equal(records.length, 113, 'The full French review bundle contains every current source candidate');
+assert.equal(records.length, 114, 'The full French review bundle contains every current source candidate');
 assert.deepEqual(bundle.source_data_warnings, [], 'French tour source warnings are resolved against current production records');
 
 const luxor = records.find((record) => record.entity_type === 'tour' && record.entity_key === 'b4ef01ac-9971-441f-a8af-fcea73e4a0cb');

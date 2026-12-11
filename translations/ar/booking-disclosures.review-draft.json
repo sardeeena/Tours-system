@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "locale": "ar",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "scope": "booking-disclosures-and-public-support",
+  "source_messages": {
+    "private.text.75576647": "Secure Excursion Booking",
+    "private.text.ae6354be": "Reservations are sent directly to our booking operations team. Review the cancellation terms for your selected excursion before confirming.",
+    "private.text.e961dfee": "Please check your dates, pickup location, cancellation terms, and contact information before confirming.",
+    "private.text.2e1a2844": "Cancellation & refund policy",
+    "private.text.f8abd072": "Cancellation terms have not been published for this excursion. Please contact our booking team before confirming.",
+    "private.text.5513ea7e": "Contact our team",
+    "private.text.28af319b": "Existing customers can sign in to manage private support tickets and replies. If you have a question before booking or cannot access your account, contact our team directly.",
+    "private.text.24b08efd": "Customer sign in"
+  },
+  "messages": {
+    "private.text.75576647": "حجز رحلة آمن",
+    "private.text.ae6354be": "تُرسل الحجوزات مباشرةً إلى فريق الحجوزات لدينا. يُرجى مراجعة شروط الإلغاء الخاصة بالرحلة التي اخترتها قبل التأكيد.",
+    "private.text.e961dfee": "يُرجى مراجعة التواريخ وموقع الاستلام وشروط الإلغاء وبيانات الاتصال قبل التأكيد.",
+    "private.text.2e1a2844": "سياسة الإلغاء واسترداد الأموال",
+    "private.text.f8abd072": "لم تُنشر شروط الإلغاء لهذه الرحلة. يُرجى التواصل مع فريق الحجوزات لدينا قبل التأكيد.",
+    "private.text.5513ea7e": "تواصل مع فريقنا",
+    "private.text.28af319b": "يمكن للعملاء الحاليين تسجيل الدخول لإدارة طلبات الدعم الخاصة والردود عليها. إذا كان لديك سؤال قبل الحجز أو تعذّر عليك الوصول إلى حسابك، فتواصل مع فريقنا مباشرةً.",
+    "private.text.24b08efd": "تسجيل دخول العميل"
+  },
+  "notes": "Unpublished review draft. These translations are not imported or published automatically."
+}

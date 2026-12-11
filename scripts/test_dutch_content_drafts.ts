@@ -15,18 +15,18 @@ const counts = (type: string) => records.filter((record) => record.entity_type =
 
 assert.equal(nl.locale, 'nl');
 assert.equal(nl.source_project, 'uvtbtpxtrrmaublrztgv');
-assert.equal(counts('tour'), 28);
+assert.equal(counts('tour'), 29);
 assert.equal(counts('blog_post'), 51);
 assert.equal(counts('destination'), 5);
 assert.equal(counts('static_page'), 10);
 assert.equal(counts('communication_template'), 18);
 assert.equal(counts('ui_catalog'), 1);
-assert.equal(records.length, 113);
+assert.equal(records.length, 114);
 assert.deepEqual(nl.coverage, {
-  tour: 28, blog_post: 51, destination: 5, static_page: 10,
+  tour: 29, blog_post: 51, destination: 5, static_page: 10,
   communication_template: 18, ui_catalog: 1,
-  public_ui_messages: 105, private_ui_messages: 1091,
-  ui_catalog_messages: 1196, source_records: 113,
+  public_ui_messages: 105, private_ui_messages: 1092,
+  ui_catalog_messages: 1197, source_records: 114,
 });
 
 const sourceKeys = new Set(refRecords.map(key));
@@ -84,14 +84,14 @@ for (const [k, v] of Object.entries(TRANSLATIONS.nl)) {
   assert.ok((v as string).trim(), 'Runtime public UI value is non-empty: ' + k);
 }
 assert.deepEqual(Object.keys(privateUi).sort(), Object.keys(privateContent).sort(), 'Every extracted private UI source key is represented exactly once');
-assert.equal(Object.keys(privateUi).length, 1091);
+assert.equal(Object.keys(privateUi).length, 1092);
 for (const [k, v] of Object.entries(privateUi)) {
   assert.equal(typeof v, 'string');
   assert.ok((v as string).trim(), 'Private UI value is non-empty: ' + k);
   const placeholders = (s: string) => (s.match(/\{\{[^{}]+\}\}|\{[A-Za-z0-9_.-]+\}|%[sd]|\$\{[^}]+\}/g) || []).sort();
   assert.deepEqual(placeholders(v as string), placeholders(privateContent[k]), 'Private UI placeholders are preserved: ' + k);
 }
-assert.equal(Object.keys(ui.content).length, 1196);
+assert.equal(Object.keys(ui.content).length, 1197);
 assert.equal(Object.keys(ui.content).filter((k) => k.startsWith('category.')).length, 24);
 assert.equal(EUROPEAN_LOCALE_ROLLOUT.find((locale) => locale.code === 'nl')?.rollout, 'planned');
 assert.ok(SUPPORTED_LANGUAGES.nl, 'Dutch runtime dictionary is registered but remains hidden until published');

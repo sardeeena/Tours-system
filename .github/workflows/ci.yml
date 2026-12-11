@@ -187,6 +187,9 @@ jobs:
       - name: Verify booking identifier and production fallback behavior
         run: npm run test:booking
 
+      - name: Verify saved booking date recovery and minimum-notice boundaries
+        run: npm run test:booking-date-eligibility
+
       - name: Verify strict tour-specific pickup mapping policy
         run: npm run test:pickup-policy
 
