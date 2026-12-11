@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "locale": "de",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "scope": "booking-disclosures-and-public-support",
+  "source_messages": {
+    "private.text.75576647": "Secure Excursion Booking",
+    "private.text.ae6354be": "Reservations are sent directly to our booking operations team. Review the cancellation terms for your selected excursion before confirming.",
+    "private.text.e961dfee": "Please check your dates, pickup location, cancellation terms, and contact information before confirming.",
+    "private.text.2e1a2844": "Cancellation & refund policy",
+    "private.text.f8abd072": "Cancellation terms have not been published for this excursion. Please contact our booking team before confirming.",
+    "private.text.5513ea7e": "Contact our team",
+    "private.text.28af319b": "Existing customers can sign in to manage private support tickets and replies. If you have a question before booking or cannot access your account, contact our team directly.",
+    "private.text.24b08efd": "Customer sign in"
+  },
+  "messages": {
+    "private.text.75576647": "Sichere Ausflugsbuchung",
+    "private.text.ae6354be": "Reservierungen werden direkt an unser Buchungsteam übermittelt. Prüfen Sie die Stornierungsbedingungen Ihres ausgewählten Ausflugs, bevor Sie bestätigen.",
+    "private.text.e961dfee": "Bitte prüfen Sie Ihre Termine, den Abholort, die Stornierungsbedingungen und Ihre Kontaktdaten, bevor Sie bestätigen.",
+    "private.text.2e1a2844": "Stornierungs- und Erstattungsbedingungen",
+    "private.text.f8abd072": "Für diesen Ausflug wurden keine Stornierungsbedingungen veröffentlicht. Bitte kontaktieren Sie unser Buchungsteam, bevor Sie bestätigen.",
+    "private.text.5513ea7e": "Kontaktieren Sie unser Team",
+    "private.text.28af319b": "Bestehende Kunden können sich anmelden, um private Support-Tickets und Antworten zu verwalten. Wenn Sie vor der Buchung eine Frage haben oder keinen Zugriff auf Ihr Konto haben, kontaktieren Sie unser Team direkt.",
+    "private.text.24b08efd": "Kundenanmeldung"
+  },
+  "notes": "Unpublished review draft. These translations are not imported or published automatically."
+}
