@@ -11,7 +11,7 @@ const records = bundle.records as any[];
 const count = (type: string) => records.filter((record) => record.entity_type === type).length;
 
 assert.equal(bundle.locale, 'fr');
-assert.equal(count('tour'), 29, 'All 28 published tours have French drafts');
+assert.equal(count('tour'), 29, 'All 29 current published tours have French drafts');
 assert.equal(count('blog_post'), 51, 'All 51 current published blog posts have French drafts');
 assert.equal(count('destination'), 5, 'All 5 current published destinations have French drafts');
 assert.equal(count('communication_template'), 18, 'All 18 English communication templates in the rollout source have French drafts');
