@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "locale": "es",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "scope": "booking-disclosures-and-public-support",
+  "source_messages": {
+    "private.text.75576647": "Secure Excursion Booking",
+    "private.text.ae6354be": "Reservations are sent directly to our booking operations team. Review the cancellation terms for your selected excursion before confirming.",
+    "private.text.e961dfee": "Please check your dates, pickup location, cancellation terms, and contact information before confirming.",
+    "private.text.2e1a2844": "Cancellation & refund policy",
+    "private.text.f8abd072": "Cancellation terms have not been published for this excursion. Please contact our booking team before confirming.",
+    "private.text.5513ea7e": "Contact our team",
+    "private.text.28af319b": "Existing customers can sign in to manage private support tickets and replies. If you have a question before booking or cannot access your account, contact our team directly.",
+    "private.text.24b08efd": "Customer sign in"
+  },
+  "messages": {
+    "private.text.75576647": "Reserva segura de excursiones",
+    "private.text.ae6354be": "Las reservas se envían directamente a nuestro equipo de reservas. Revisa las condiciones de cancelación de la excursión seleccionada antes de confirmar.",
+    "private.text.e961dfee": "Comprueba las fechas, el lugar de recogida, las condiciones de cancelación y tus datos de contacto antes de confirmar.",
+    "private.text.2e1a2844": "Política de cancelación y reembolso",
+    "private.text.f8abd072": "Las condiciones de cancelación de esta excursión aún no se han publicado. Ponte en contacto con nuestro equipo de reservas antes de confirmar.",
+    "private.text.5513ea7e": "Contacta con nuestro equipo",
+    "private.text.28af319b": "Los clientes actuales pueden iniciar sesión para gestionar sus solicitudes privadas de asistencia y las respuestas. Si tienes alguna pregunta antes de reservar o no puedes acceder a tu cuenta, ponte en contacto directamente con nuestro equipo.",
+    "private.text.24b08efd": "Acceso de clientes"
+  },
+  "notes": "Unpublished review draft. These translations are not imported or published automatically."
+}
