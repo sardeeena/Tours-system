@@ -11,8 +11,8 @@
     "static_page": 10,
     "ui_catalog": 1,
     "public_ui_messages": 105,
-    "private_ui_messages": 1093,
-    "ui_catalog_messages": 1198,
+    "private_ui_messages": 1092,
+    "ui_catalog_messages": 1197,
     "source_records": 114,
     "total_records": 114
   },
@@ -4748,7 +4748,6 @@
         "private.text.1e7c9273": "De quelle aide avez-vous besoin ? ",
         "private.text.1e82bbe9": "Le service de prise en charge n’est pas encore configuré pour cette excursion.",
         "private.text.1eac5983": "Pays ",
-        "private.text.1eb87492": "Sélectionnez une date",
         "private.text.1ee0c88f": "Enregistrement...",
         "private.text.1ef56331": "E-mail de confirmation envoyé. Veuillez consulter votre boîte de réception.",
         "private.text.1f3f6dd2": "DEMANDE",
