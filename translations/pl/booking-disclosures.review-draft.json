@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "locale": "pl",
+  "status": "translation-review-draft",
+  "source_project": "uvtbtpxtrrmaublrztgv",
+  "scope": "booking-disclosures-and-public-support",
+  "source_messages": {
+    "private.text.75576647": "Secure Excursion Booking",
+    "private.text.ae6354be": "Reservations are sent directly to our booking operations team. Review the cancellation terms for your selected excursion before confirming.",
+    "private.text.e961dfee": "Please check your dates, pickup location, cancellation terms, and contact information before confirming.",
+    "private.text.2e1a2844": "Cancellation & refund policy",
+    "private.text.f8abd072": "Cancellation terms have not been published for this excursion. Please contact our booking team before confirming.",
+    "private.text.5513ea7e": "Contact our team",
+    "private.text.28af319b": "Existing customers can sign in to manage private support tickets and replies. If you have a question before booking or cannot access your account, contact our team directly.",
+    "private.text.24b08efd": "Customer sign in"
+  },
+  "messages": {
+    "private.text.75576647": "Bezpieczna rezerwacja wycieczki",
+    "private.text.ae6354be": "Rezerwacje są przekazywane bezpośrednio do naszego zespołu rezerwacji. Przed potwierdzeniem sprawdź warunki anulowania wybranej wycieczki.",
+    "private.text.e961dfee": "Przed potwierdzeniem sprawdź daty, miejsce odbioru, warunki anulowania oraz dane kontaktowe.",
+    "private.text.2e1a2844": "Zasady anulowania i zwrotów",
+    "private.text.f8abd072": "Warunki anulowania tej wycieczki nie zostały opublikowane. Przed potwierdzeniem skontaktuj się z naszym zespołem rezerwacji.",
+    "private.text.5513ea7e": "Skontaktuj się z naszym zespołem",
+    "private.text.28af319b": "Dotychczasowi klienci mogą się zalogować, aby zarządzać prywatnymi zgłoszeniami do pomocy technicznej i odpowiedziami. Jeśli masz pytanie przed rezerwacją lub nie możesz uzyskać dostępu do konta, skontaktuj się bezpośrednio z naszym zespołem.",
+    "private.text.24b08efd": "Logowanie klienta"
+  },
+  "notes": "Unpublished review draft. These translations are not imported or published automatically."
+}
