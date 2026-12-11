@@ -84,6 +84,13 @@ test('booking recovers an expired saved date and keeps a selected departure with
   await page.addInitScript((slug) => {
     localStorage.setItem('rse_supabase_url', 'https://booking-flow-test.supabase.co');
     localStorage.setItem('rse_supabase_anon_key', 'sb_publishable_booking-flow-test-key-1234567890');
+    localStorage.setItem('aat_cookie_consent_v1', JSON.stringify({
+      necessary: true,
+      analytics: false,
+      marketing: false,
+      updatedAt: new Date().toISOString(),
+      version: '2',
+    }));
     localStorage.setItem('rse_booking_draft_v1', JSON.stringify({
       tourSlug: slug,
       date: '2020-01-01',
