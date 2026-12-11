@@ -93,6 +93,50 @@ test('booking recovers an expired saved date and keeps a selected departure with
     }));
   }, tourSlug);
 
+  // Supply a deterministic public catalogue row so this journey remains
+  // isolated from production data and does not require live Supabase credentials.
+  await page.route('**/rest/v1/tours*', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{
+        id: 'test-tour-id',
+        slug: tourSlug,
+        title: 'Orange Bay Test Excursion',
+        short_description: 'A test excursion for the booking journey.',
+        description: 'A deterministic browser-test excursion.',
+        destination_id: 'test-destination',
+        duration: '4 hours',
+        duration_type: 'Half Day',
+        duration_hours: 4,
+        tour_type: 'Shared',
+        is_exclusive: false,
+        status: 'published',
+        featured: false,
+        price: 20,
+        child_price: 10,
+        private_price: null,
+        rating: 4.8,
+        review_count: 0,
+        badge: null,
+        languages: ['English'],
+        max_guests: 20,
+        pickup_available: true,
+        pickup_info: 'Hotel pickup is available.',
+        cancellation_policy: 'Test cancellation policy.',
+        available_days: [],
+        departure_time: '08:30 AM',
+        difficulty: 'Easy',
+        age_restrictions: '',
+        sort_order: 1,
+        destinations: { id: 'test-destination', name: 'Hurghada', slug: 'hurghada' },
+        tour_categories: [],
+        tour_images: [{ image_url: 'https://example.com/test-tour.jpg', is_primary: true, sort_order: 1 }],
+        tour_highlights: [],
+      }]),
+    });
+  });
+
   let availabilityRequests = 0;
   let requestedDate = '';
   await page.route('**/rest/v1/rpc/get_tour_departure_slots*', async (route) => {
