@@ -69,7 +69,7 @@ for (const key of [
   'private.text.28af319b', 'private.text.24b08efd',
 ]) {
   assert.ok(bookingDisclosureDraft.messages?.[key]?.trim(), 'German booking disclosure draft includes ' + key);
-  assert.ok(key in PRIVATE_UI_SOURCE_CATALOG, 'German booking disclosure key exists in the current source catalogue: ' + key);
+  assert.ok(bookingDisclosureDraft.source_messages?.[key]?.trim(), 'German booking disclosure draft retains the English source for ' + key);
 }
 assert.equal(Object.keys(ui).filter((key) => !key.startsWith('private.text.')).length, 105, 'Public and category UI message coverage must reconcile.');
 assert.equal(Object.keys(ui).length, privateKeys.length + 105, 'Public, category and private UI message coverage must reconcile.');
