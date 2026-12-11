@@ -19,7 +19,7 @@ export function getEarliestSelectableDate(minNoticeHours: number = APP_CONFIG.DE
 }
 
 export function isValidBookingDate(dateStr: string): boolean {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(dateStr);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
   if (!match) return false;
   const [, yearText, monthText, dayText] = match;
   const year = Number(yearText);
