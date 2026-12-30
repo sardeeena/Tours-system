@@ -108,13 +108,19 @@ function mergeRows(sourceRows: any[], translatedRows: any[], fields: string[], l
     return result;
   });
 }
+function normalizeItinerary(rows: any[]): any[] {
+  return rows.map((row) => row?.time === '00:00' && /very important note/i.test(String(row?.title || ''))
+    ? { ...row, time: '' }
+    : row);
+}
+
 function expectedPayload(type: string, source: AnyRecord): AnyRecord {
   if (type === 'ui_catalog') return { content: source.content || {} };
   if (type === 'tour') return {
     title: source.title, summary: source.short_description || source.description || '',
     content: {
       title:source.title, description:source.description || source.short_description || '', durationLabel:source.duration || '',
-      highlights:(source.highlights || []).map((x:any)=>x.item || x), itinerary:source.itinerary || [],
+      highlights:(source.highlights || []).map((x:any)=>x.item || x), itinerary:normalizeItinerary(source.itinerary || []),
       included:source.included || [], excluded:source.excluded || [], faqs:source.faqs || [],
       pickupInfo:source.pickup_info || '', cancellationPolicy:source.cancellation_policy || '',
       ageRestrictions:source.age_restrictions || '',

@@ -12,6 +12,9 @@ assert.equal(EMAIL_LOGO_URL, 'https://awesomeadventure.tours/logo.png');
 assert.match(rendered, /https:\/\/awesomeadventure\.tours\/logo\.png/);
 assert.doesNotMatch(rendered, /logo\.jpg/);
 assert.match(rendered, /alt="Awesome Adventure Tours"/);
+assert.match(rendered, /bgcolor="#ffffff"/);
+assert.doesNotMatch(rendered, /background:#101b2b|background:#0e1b2a/i);
+assert.doesNotMatch(rendered, /color:#aab5c5/i);
 assert.match(rendered, /&lt;Welcome&gt;/);
 assert.doesNotMatch(rendered, /<script>alert\(1\)<\/script>/);
 assert.match(rendered, /href="https:\/\/awesomeadventure\.tours\/unsubscribe\?token=a&amp;source=email"/);
@@ -55,6 +58,8 @@ for (const template of templates) {
   const path = 'supabase/templates/' + template;
   assert.ok(existsSync(path), 'Auth template exists: ' + template);
   const html = readFileSync(path, 'utf8');
+  assert.doesNotMatch(html, /background:#101b2b|background:#0e1b2a|background:#f3f5f8/i, 'Auth template uses white surfaces: ' + template);
+  assert.match(html, /color-scheme/i, 'Auth template requests light color scheme: ' + template);
   assert.match(html, /https:\/\/awesomeadventure\.tours\/logo\.png/, 'Auth template uses the final production logo: ' + template);
   assert.doesNotMatch(html, /logo\.jpg/, 'Auth template does not reference the retired logo: ' + template);
 }

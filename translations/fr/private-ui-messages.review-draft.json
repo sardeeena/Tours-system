@@ -56,7 +56,6 @@
     "private.text.0c67ec17": "Parlez-nous du bateau, de l’équipage, des arrêts snorkeling, du déjeuner ou des transferts...",
     "private.text.0cdc5c5a": "FORFAIT",
     "private.text.0d4f5578": " excursions correspondent à ce prix ",
-    "private.text.0da3a1c3": "Au moins un adulte est requis pour chaque réservation.",
     "private.text.0df25669": "EXPÉRIENCE",
     "private.text.0e7f297f": "Âge : 2 à 11 ans",
     "private.text.0e8bc73c": "Motif de l’annulation (facultatif) ",
@@ -105,7 +104,6 @@
     "private.text.17bf4fb4": "Nous avons envoyé un lien de vérification à ",
     "private.text.17fb6ce6": "Informations rapides ",
     "private.text.1827dbb7": "Choisir une photo de profil",
-    "private.text.184f75c0": "Impossible de vérifier les horaires de départ. Veuillez réessayer dans un instant.",
     "private.text.186a9ddb": "Échec de la mise à jour du profil.",
     "private.text.18743595": "À partir de",
     "private.text.18c3268e": "Prix total :",
@@ -1094,9 +1092,13 @@
     "private.text.1f963425": "Réservation sécurisée d’excursion ",
     "private.text.3313514a": "Veuillez vérifier vos dates, le lieu de prise en charge, les conditions d’annulation et vos coordonnées avant de confirmer. ",
     "private.text.c878f116": "Les conditions d’annulation n’ont pas encore été publiées pour cette excursion. Veuillez contacter notre équipe de réservation avant de confirmer. ",
-    "private.text.f72d956c": "Politique d’annulation et de remboursement "
+    "private.text.f72d956c": "Politique d’annulation et de remboursement ",
+    "private.text.213e90fa": "Réessayer",
+    "private.text.99b66ca7": "Le nombre de voyageurs dépasse les limites de réservation. Veuillez ajuster les quantités avant de continuer.",
+    "private.text.c438b242": "Au moins un adulte est requis. Limites par réservation : 100 adultes, 100 enfants et 50 nourrissons. La capacité du départ est partagée entre les différentes réservations.",
+    "private.text.f39f59a4": "Impossible de vérifier les horaires de départ. Veuillez réessayer."
   },
-  "coverage": 1092,
+  "coverage": 1094,
   "legacy_content": {
     "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
   }

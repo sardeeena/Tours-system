@@ -106,18 +106,18 @@ test('release audit verifies the full published blog index and seasickness artic
   expect(robots).toMatch(/\bfollow\b/i);
 });
 
-test('release audit verifies Luxor destination and excursion self-canonicals', async ({ page }) => {
+test('release audit verifies a published destination and current Luxor excursion self-canonicals', async ({ page }) => {
   test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run this metadata audit once on desktop to avoid duplicate production crawl traffic');
   const urls = [
-    'https://awesomeadventure.tours/destinations/luxor',
+    'https://awesomeadventure.tours/destinations/hurghada',
+    'https://awesomeadventure.tours/excursions/valley-of-the-kings-full-day-tour-in-luxor',
     'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
-    'https://awesomeadventure.tours/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
   ];
   for (const url of urls) {
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45_000 });
-    expect(response?.status()).toBe(200);
-    expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(url);
+    expect(response?.status(), url + ' should return HTTP 200').toBe(200);
+    expect(await page.locator('link[rel="canonical"]').getAttribute('href'), url + ' should self-canonicalize').toBe(url);
     const robots = (await page.locator('meta[name="robots"]').getAttribute('content')) || '';
     expect(robots).toMatch(/\bindex\b/i);
     expect(robots).toMatch(/\bfollow\b/i);
@@ -125,26 +125,26 @@ test('release audit verifies Luxor destination and excursion self-canonicals', a
 });
 
 
-test('release audit verifies Luxor URLs are in the sitemap and reachable from public indexes', async ({ page }) => {
+test('release audit verifies the published Hurghada destination and current Luxor excursions are in public indexes', async ({ page }) => {
   test.skip(process.env.PRODUCTION_RELEASE_AUDIT !== 'true' && process.env.GITHUB_EVENT_NAME !== 'pull_request', 'Run on PR validation or after the tested release is deployed');
   test.skip((page.viewportSize()?.width || 0) <= 768, 'Run once on desktop to avoid duplicate production crawl traffic');
 
-  const luxorUrls = [
-    'https://awesomeadventure.tours/destinations/luxor',
+  const publishedUrls = [
+    'https://awesomeadventure.tours/destinations/hurghada',
+    'https://awesomeadventure.tours/excursions/valley-of-the-kings-full-day-tour-in-luxor',
     'https://awesomeadventure.tours/excursions/from-hurghada-luxor-day-trip-karnak-temple-valley-of-the-kings',
-    'https://awesomeadventure.tours/excursions/luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch',
   ];
   const sitemapResponse = await page.request.get('https://awesomeadventure.tours/sitemap.xml');
   expect(sitemapResponse.status()).toBe(200);
   const sitemap = await sitemapResponse.text();
-  for (const url of luxorUrls) expect(sitemap).toContain('<loc>' + url + '</loc>');
+  for (const url of publishedUrls) expect(sitemap).toContain('<loc>' + url + '</loc>');
 
   const destinationResponse = await page.goto('/destinations', { waitUntil: 'domcontentloaded', timeout: 45_000 });
   expect(destinationResponse?.status()).toBe(200);
-  const luxorDestination = page.getByRole('button', { name: /Explore Luxor excursions and schedules/i });
-  await expect(luxorDestination).toBeVisible({ timeout: 45_000 });
-  await luxorDestination.click();
-  await page.waitForURL((url) => url.pathname === '/destinations/luxor');
+  const hurghadaDestination = page.getByRole('button', { name: /Explore Hurghada excursions and schedules/i });
+  await expect(hurghadaDestination).toBeVisible({ timeout: 45_000 });
+  await hurghadaDestination.click();
+  await page.waitForURL((url) => url.pathname === '/destinations/hurghada');
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
 
   const excursionResponse = await page.goto('/excursions', { waitUntil: 'domcontentloaded', timeout: 45_000 });

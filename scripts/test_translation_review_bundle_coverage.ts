@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const expectedByLocale = {
-  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
-  nl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
-  pl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
+  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1199, privateUi: 1094, publicUi: 105 },
+  nl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1199, privateUi: 1094, publicUi: 105 },
+  pl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1199, privateUi: 1094, publicUi: 105 },
 };
 
 for (const [locale, expected] of Object.entries(expectedByLocale)) {
@@ -91,7 +91,7 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
   }
   if (locale === 'pl') {
-    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
+    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','sharm-el-sheikh-parasailing-ride-optional-banana-boat','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
     for (const slug of correctedTourSlugs) {
       const tour = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === slug);
       assert.ok(tour, 'Polish source-remediated tour exists: ' + slug);
