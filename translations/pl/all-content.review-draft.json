@@ -5391,169 +5391,182 @@
     },
     {
       "entity_type": "tour",
-      "entity_key": "9d5ffc61-a204-4fcc-9f8c-e10b3499dfa9",
+      "entity_key": "deba9504-7422-4491-9625-5693efc670f0",
       "locale": "pl",
-      "source_slug": "luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch",
-      "translated_slug": "prywatna-wycieczka-zachodni-brzeg-luksoru-dolina-krolow-krolowych-hatszepsut-lunch",
-      "title": "Prywatna wycieczka po zachodnim brzegu Luksoru: Dolina Królów i Królowych, świątynia Hatszepsut i lunch",
-      "summary": "Odkryj zachodni brzeg Luksoru podczas prywatnej wycieczki z przewodnikiem-egiptologiem. Zwiedź Dolinę Królów i Królowych, świątynię Hatszepsut oraz Kolosy Memnona; lunch jest wliczony w cenę.",
-      "seo_title": "Prywatna wycieczka po zachodnim brzegu Luksoru z lunchem",
-      "seo_description": "Odwiedź Dolinę Królów i Królowych, świątynię Hatszepsut i Kolosy Memnona z prywatnym przewodnikiem-egiptologiem. Lunch w cenie.",
-      "duration": "6 godzin",
-      "duration_type": "Cały dzień",
-      "departure_time": "07:00 AM, 08:00 AM, 09:00 AM",
+      "source_slug": "sharm-el-sheikh-parasailing-ride-optional-banana-boat",
+      "translated_slug": "sharm-el-sheikh-parasailing-opcjonalna-przejazdzka-na-bananie",
+      "title": "Parasailing w Sharm el-Sheikh z opcjonalną przejażdżką na bananie",
+      "summary": "Wznieś się nad Morzem Czerwonym podczas krótkiego lotu parasailingowego z mariny w Sharm el-Sheikh. W cenie transfer z hotelu, sprzęt bezpieczeństwa i instruktaż; dostępna jest też opcjonalna przejażdżka na bananie.",
+      "seo_title": "Parasailing w Sharm el-Sheikh z opcjonalną przejażdżką na bananie",
+      "seo_description": "Przeżyj parasailing nad Morzem Czerwonym z transferem z hotelu, instruktażem i sprzętem bezpieczeństwa. Opcjonalnie wybierz przejażdżkę na bananie.",
+      "duration": "2 godziny",
+      "duration_type": "Pół dnia",
+      "departure_time": "10:00 AM, 11:00 AM, 12:00 PM",
       "age_restrictions": "",
-      "pickup_info": "* Bezpłatny odbiór ze wszystkich hoteli w mieście Luksor.\n* Hotele poza miastem Luksor mogą wiązać się z dodatkową opłatą.\n* Podczas rezerwacji podaj nazwę hotelu, a potwierdzimy godzinę odbioru.",
-      "cancellation_policy": "* Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.\n* Anulowanie 12 godzin przed wycieczką: zwrot 50% kosztów.\n* Anulowanie 6 godzin przed wycieczką: brak zwrotu kosztów, ale za opłatą można zmienić termin.",
+      "pickup_info": "Odbiór i dowóz do hotelu w Sharm el-Sheikh są wliczone w cenę. Godzina odbioru zostanie potwierdzona przy rezerwacji.",
+      "cancellation_policy": "Bezpłatne anulowanie jest możliwe do 24 godzin przed wyjazdem. Przy anulowaniu 12 godzin przed wyjazdem otrzymasz zwrot 50%. Przy anulowaniu w ciągu 6 godzin przed wyjazdem zwrot nie przysługuje, ale termin można zmienić za dodatkową opłatą.",
       "content": {
-        "title": "Prywatna wycieczka po zachodnim brzegu Luksoru: Dolina Królów i Królowych, świątynia Hatszepsut i lunch",
-        "description": "Poznaj fascynujący świat starożytnego Egiptu podczas prywatnej wyprawy na zachodni brzeg Luksoru. W towarzystwie profesjonalnego przewodnika-egiptologa odkryjesz jedne z najważniejszych stanowisk archeologicznych w regionie i poznasz historie królów, królowych oraz władców starożytnych Teb.\n\nDzień rozpocznie się odbiorem z hotelu w Luksorze prywatnym, klimatyzowanym samochodem. Następnie udasz się do Doliny Królów, legendarnej nekropolii faraonów, gdzie zobaczysz pięknie zdobione królewskie grobowce.\n\nKolejnym punktem będzie Dolina Królowych, miejsce spoczynku królewskich małżonek i członków rodziny królewskiej. Znajduje się tam również słynny grobowiec Nefertari, znany z wyjątkowych dekoracji.\n\nNastępnie odwiedzisz imponującą świątynię Hatszepsut, niezwykły zabytek wzniesiony na klifach Deir el-Bahari. Poznasz historię tej wyjątkowej władczyni, której dziedzictwo uczyniło ją jedną z najbardziej fascynujących postaci starożytnego Egiptu.\n\nPrzed opuszczeniem zachodniego brzegu zatrzymasz się przy Kolosach Memnona — dwóch ogromnych posągach, które od tysięcy lat stoją na równinie tebańskiej.\n\nPo zwiedzaniu tych historycznych miejsc zjesz tradycyjny egipski lunch w lokalnej restauracji, a następnie wygodnie wrócisz do hotelu.",
-        "durationLabel": "6 godzin",
+        "title": "Parasailing w Sharm el-Sheikh z opcjonalną przejażdżką na bananie",
+        "description": "Transfer z hotelu zawiezie Cię do mariny w Sharm el-Sheikh. Załoga dopasuje uprząż i przeprowadzi krótką instrukcję bezpieczeństwa. Następnie łódź wypłynie na morze, a spadochron uniesie Cię z tylnej platformy. Możesz lecieć samodzielnie lub w tandemie i przez kilka minut podziwiać plażę, linię brzegową oraz pustynię za miastem. Załoga sprowadzi Cię z powrotem na platformę, a kierowca odwiezie Cię do hotelu. Jeśli wybierzesz opcję banana boat, przed powrotem na brzeg zakończysz wycieczkę przejażdżką po falach.",
+        "durationLabel": "2 godziny",
         "highlights": [
-          "Odkryj słynną Dolinę Królów",
-          "Poznaj królewskie nekropolie w Dolinie Królowych",
-          "Odwiedź wspaniałą świątynię Hatszepsut",
-          "Zobacz imponujące Kolosy Memnona",
-          "Poznaj historię starożytnego Egiptu z prywatnym przewodnikiem-egiptologiem",
-          "Skosztuj tradycyjnego egipskiego lunchu w lokalnej restauracji"
+          "Leć samodzielnie lub w tandemie nad wybrzeżem Morza Czerwonego",
+          "Podziwiaj z powietrza plażę, linię brzegową i pustynię",
+          "Skorzystaj z instruktażu bezpieczeństwa i opieki profesjonalnej załogi",
+          "Opcjonalnie dodaj przejażdżkę na bananie",
+          "Odbiór i dowóz do hotelu w Sharm el-Sheikh",
+          "Butelka wody jest wliczona w cenę"
         ],
         "itinerary": [
           {
-            "time": "",
+            "time": "Odbiór",
             "title": "Odbiór z hotelu",
-            "description": "Spotkaj się z prywatnym przewodnikiem i kierowcą w hotelu w Luksorze, a następnie przejedź klimatyzowanym samochodem na zachodni brzeg."
+            "description": "Kierowca odbierze Cię z hotelu w Sharm el-Sheikh.",
+            "sort_order": 1
           },
           {
-            "time": "",
-            "title": "Dolina Królów",
-            "description": "Zwiedź królewską nekropolię i odkryj zdobione grobowce faraonów starożytnego Egiptu."
+            "time": "Transfer",
+            "title": "Przyjazd do mariny",
+            "description": "Krótki transfer zawiezie Cię do mariny w Sharm el-Sheikh.",
+            "sort_order": 2
           },
           {
-            "time": "",
-            "title": "Dolina Królowych",
-            "description": "Odwiedź miejsce pochówku królewskich małżonek i poznaj słynny grobowiec Nefertari."
+            "time": "Przed lotem",
+            "title": "Instruktaż bezpieczeństwa i dopasowanie uprzęży",
+            "description": "Załoga dopasuje uprząż i przeprowadzi krótką instrukcję bezpieczeństwa.",
+            "sort_order": 3
           },
           {
-            "time": "",
-            "title": "Świątynia Hatszepsut",
-            "description": "Podziwiaj imponujące tarasy świątyni i poznaj życie oraz dziedzictwo królowej Hatszepsut."
+            "time": "Na morzu",
+            "title": "Na Morzu Czerwonym",
+            "description": "Łódź opuszcza marinę i wypływa na Morze Czerwone.",
+            "sort_order": 4
           },
           {
-            "time": "",
-            "title": "Kolosy Memnona",
-            "description": "Zatrzymaj się przy dwóch monumentalnych posągach i zrób wyjątkowe zdjęcia."
+            "time": "Lot",
+            "title": "Lot parasailingowy",
+            "description": "Spadochron uniesie Cię z tylnej platformy na kilka minut w powietrze — samodzielnie lub w tandemie.",
+            "sort_order": 5
           },
           {
-            "time": "",
-            "title": "Lunch i powrót",
-            "description": "Zjedz egipski lunch w lokalnej restauracji, a następnie prywatnym transportem wróć do hotelu."
+            "time": "Opcjonalnie",
+            "title": "Przejażdżka na bananie",
+            "description": "Jeśli wybierzesz opcję banana boat, zakończysz wycieczkę przejażdżką po falach.",
+            "sort_order": 6
+          },
+          {
+            "time": "Powrót",
+            "title": "Powrót do mariny i hotelu",
+            "description": "Załoga sprowadzi Cię z powrotem na platformę, a kierowca odwiezie Cię do hotelu.",
+            "sort_order": 7
+          },
+          {
+            "time": "00:00",
+            "title": "Bardzo ważna uwaga",
+            "description": "Wszystkie godziny i aktywności są orientacyjne i mogą się zmieniać w zależności od harmonogramu wycieczki.",
+            "sort_order": 8
           }
         ],
         "included": [
-          "Odbiór z hotelu i powrót do hotelu w Luksorze",
-          "Prywatny transport klimatyzowanym samochodem",
-          "Profesjonalny przewodnik-egiptolog",
-          "Lunch w lokalnej restauracji"
+          {
+            "item": "Odbiór z hotelu i powrót do hotelu",
+            "sort_order": 1
+          },
+          {
+            "item": "Transport klimatyzowanym pojazdem",
+            "sort_order": 2
+          },
+          {
+            "item": "Lot parasailingowy",
+            "sort_order": 3
+          },
+          {
+            "item": "Sprzęt bezpieczeństwa",
+            "sort_order": 4
+          },
+          {
+            "item": "Profesjonalny instruktor",
+            "sort_order": 5
+          },
+          {
+            "item": "Butelka wody",
+            "sort_order": 6
+          }
         ],
         "excluded": [
-          "Bilety wstępu do stanowisk archeologicznych i świątyń",
-          "Dodatkowe opłaty za wejście do grobowców",
-          "Napiwki i wydatki osobiste"
+          {
+            "item": "Zdjęcia i filmy (dostępne za dodatkową opłatą)",
+            "sort_order": 1
+          },
+          {
+            "item": "Jedzenie i napoje",
+            "sort_order": 2
+          }
         ],
         "faqs": [
           {
-            "question": "Ile trwa wycieczka po zachodnim brzegu Luksoru?",
-            "answer": "Wycieczka trwa około 6 godzin, wliczając odbiór i powrót do hotelu, zwiedzanie głównych stanowisk archeologicznych oraz lunch w lokalnej restauracji.",
-            "section": "faq"
-          },
-          {
             "question": "Co należy zabrać?",
-            "answer": "Wygodne buty do chodzenia.",
-            "section": "what_to_bring"
+            "answer": "Ręcznik.",
+            "section": "what_to_bring",
+            "sort_order": 1
           },
           {
             "question": "Ważne informacje",
-            "answer": "Podczas całej wycieczki stosuj się do wskazówek przewodnika.",
-            "section": "important_information"
+            "answer": "Aktywność nie jest odpowiednia dla kobiet w ciąży.",
+            "section": "important_information",
+            "sort_order": 2
           },
           {
-            "question": "Jakie zabytki odwiedzimy podczas wycieczki?",
-            "answer": "Zwiedzisz Dolinę Królów, Dolinę Królowych, imponującą świątynię Hatszepsut oraz słynne Kolosy Memnona.",
-            "section": "faq"
-          },
-          {
-            "question": "Co należy zabrać?",
-            "answer": "Okulary przeciwsłoneczne i kapelusz.",
-            "section": "what_to_bring"
-          },
-          {
-            "question": "Ważne informacje",
-            "answer": "Na wszystkich stanowiskach archeologicznych pozostawaj w wyznaczonych strefach dla zwiedzających.",
-            "section": "important_information"
-          },
-          {
-            "question": "Czy jest to wycieczka prywatna czy wspólna wycieczka grupowa?",
-            "answer": "To prywatne doświadczenie: zwiedzasz we własnym gronie, korzystasz z prywatnego transportu i opieki dedykowanego przewodnika.",
-            "section": "faq"
+            "question": "Jak długo trwa lot?",
+            "answer": "Sam lot w powietrzu trwa kilka minut. Cała wycieczka, obejmująca odbiór z hotelu, rejs łodzią i powrót, trwa około 2 godzin.",
+            "section": "faq",
+            "sort_order": 3
           },
           {
             "question": "Co należy zabrać?",
-            "answer": "Krem z filtrem przeciwsłonecznym.",
-            "section": "what_to_bring"
+            "answer": "Strój kąpielowy.",
+            "section": "what_to_bring",
+            "sort_order": 4
           },
           {
             "question": "Ważne informacje",
-            "answer": "Podczas zwiedzania starożytnych zabytków i nierównych nawierzchni noś odpowiednie obuwie.",
-            "section": "important_information"
+            "answer": "Maksymalna waga: 75 kg przy locie samodzielnym i 150 kg przy locie w tandemie.",
+            "section": "important_information",
+            "sort_order": 5
           },
           {
-            "question": "Czy będzie nam towarzyszył przewodnik-egiptolog?",
-            "answer": "Tak, profesjonalny przewodnik-egiptolog będzie towarzyszył Ci przez całą wycieczkę, opowiadając ciekawe historie i przekazując informacje o cywilizacji starożytnego Egiptu.",
-            "section": "faq"
+            "question": "Czy obowiązuje limit wagi?",
+            "answer": "Tak. Maksymalna waga wynosi 75 kg przy locie samodzielnym i 150 kg przy locie w tandemie.",
+            "section": "faq",
+            "sort_order": 6
+          },
+          {
+            "question": "Ważne informacje",
+            "answer": "Sam lot trwa kilka minut; cała wycieczka zajmuje około 2 godzin, łącznie z odbiorem i rejsem łodzią.",
+            "section": "important_information",
+            "sort_order": 7
           },
           {
             "question": "Co należy zabrać?",
-            "answer": "Butelkę wody.",
-            "section": "what_to_bring"
+            "answer": "Ręcznik i strój kąpielowy. Sprzęt bezpieczeństwa jest zapewniony na łodzi.",
+            "section": "faq",
+            "sort_order": 8
           },
           {
             "question": "Ważne informacje",
-            "answer": "Pamiętaj o nawodnieniu, szczególnie podczas upałów.",
-            "section": "important_information"
-          },
-          {
-            "question": "Czy lunch jest wliczony w cenę wycieczki?",
-            "answer": "Tak, lunch w lokalnej egipskiej restauracji jest wliczony w cenę. Podczas wycieczki skosztujesz tradycyjnych egipskich potraw.",
-            "section": "faq"
-          },
-          {
-            "question": "Co należy zabrać?",
-            "answer": "Aparat fotograficzny lub smartfon.",
-            "section": "what_to_bring"
+            "answer": "W marinie może być tłoczno, dlatego przed lotem może wystąpić krótkie oczekiwanie.",
+            "section": "important_information",
+            "sort_order": 9
           },
           {
             "question": "Ważne informacje",
-            "answer": "Nie dotykaj starożytnych zabytków ani artefaktów i nie wspinaj się na nie.",
-            "section": "important_information"
-          },
-          {
-            "question": "Czy bilety wstępu są wliczone w cenę rezerwacji?",
-            "answer": "Nie, bilety wstępu do stanowisk archeologicznych i świątyń nie są wliczone w cenę. Można je kupić osobno na miejscu.",
-            "section": "faq"
-          },
-          {
-            "question": "Co należy zabrać?",
-            "answer": "Gotówkę na wydatki osobiste i opcjonalne bilety wstępu.",
-            "section": "what_to_bring"
-          },
-          {
-            "question": "Ważne informacje",
-            "answer": "Przez cały czas pilnuj swoich rzeczy osobistych.",
-            "section": "important_information"
+            "answer": "Loty mogą zostać odwołane z powodu złej pogody lub silnego wiatru.",
+            "section": "important_information",
+            "sort_order": 10
           }
         ],
-        "pickupInfo": "* Bezpłatny odbiór ze wszystkich hoteli w mieście Luksor.\n* Hotele poza miastem Luksor mogą wiązać się z dodatkową opłatą.\n* Podczas rezerwacji podaj nazwę hotelu, a potwierdzimy godzinę odbioru.",
-        "cancellationPolicy": "* Bezpłatne anulowanie do 24 godzin przed rozpoczęciem wycieczki.\n* Anulowanie 12 godzin przed wycieczką: zwrot 50% kosztów.\n* Anulowanie 6 godzin przed wycieczką: brak zwrotu kosztów, ale za opłatą można zmienić termin.",
+        "pickupInfo": "Odbiór i dowóz do hotelu w Sharm el-Sheikh są wliczone w cenę. Godzina odbioru zostanie potwierdzona przy rezerwacji.",
+        "cancellationPolicy": "Bezpłatne anulowanie jest możliwe do 24 godzin przed wyjazdem. Przy anulowaniu 12 godzin przed wyjazdem otrzymasz zwrot 50%. Przy anulowaniu w ciągu 6 godzin przed wyjazdem zwrot nie przysługuje, ale termin można zmienić za dodatkową opłatą.",
         "ageRestrictions": "",
         "labels": {
           "highlights": "Najważniejsze atrakcje",
