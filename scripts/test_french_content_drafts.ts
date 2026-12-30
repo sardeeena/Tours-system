@@ -151,7 +151,7 @@ assert.match(luxor.content.description, /prise en charge à votre hôtel à Loux
 assert.match(luxor.content.itinerary[0].title, /Prise en charge à l’hôtel à Louxor/);
 assert.match(luxor.content.itinerary[7].description, /retour à votre hôtel à Louxor/);
 assert.match(luxor.content.faqs.find((faq: any) => faq.question === 'Où commence l’excursion ?')?.answer || '', /prise en charge et le retour sont inclus/i);
-assert.equal(bundle.records.filter((record) => record.review_note).length, 2, 'Only the confirmed horse-riding age-price gap and unscheduled West Bank itinerary remain flagged');
+assert.equal(bundle.records.filter((record) => record.review_note).length, 1, 'Only the confirmed horse-riding age-price gap remains flagged; the unpublished West Bank draft has been replaced by a current published excursion');
 assert.ok(!records.find((record) => record.entity_key === 'b3524f6e-ef5a-4585-ae5a-d6569e3a1468')?.review_note, 'Desert safari truncated-highlight warning is stale; production and translation now contain the full safety instruction');
 assert.ok(!records.find((record) => record.entity_key === '17e6cedc-b281-4528-a42b-35faee49ac57')?.review_note, 'Cairo itinerary no longer contains the former placeholder step');
 assert.ok(!records.find((record) => record.entity_key === 'd55aaf3f-582c-4207-b7dc-ee67f92a3677')?.review_note, 'Orange Bay FAQ now contains the source-approved fee clarification');
