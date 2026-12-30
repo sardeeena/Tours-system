@@ -1079,4 +1079,8 @@ export const PRIVATE_UI_SOURCE_CATALOG: Record<string, string> = {
   "private.text.ff4def07": "Install Red Sea App",
   "private.text.ff566677": "Password Updated",
   "private.text.ff566f40": "Last Name "
+  "private.text.213e90fa": "Try again",
+  "private.text.99b66ca7": "Guest counts exceed the reservation limits. Please adjust the numbers before continuing.",
+  "private.text.c438b242": "At least one adult is required. Per reservation limits: 100 adults, 100 children and 50 infants. Departure capacity is shared across separate reservations.",
+  "private.text.f39f59a4": "We couldn't check departure times. Please try again.",
 };
