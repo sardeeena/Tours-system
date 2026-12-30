@@ -58,6 +58,8 @@ for (const template of templates) {
   const path = 'supabase/templates/' + template;
   assert.ok(existsSync(path), 'Auth template exists: ' + template);
   const html = readFileSync(path, 'utf8');
+  assert.doesNotMatch(html, /background:#101b2b|background:#0e1b2a|background:#f3f5f8/i, 'Auth template uses white surfaces: ' + template);
+  assert.match(html, /color-scheme/i, 'Auth template requests light color scheme: ' + template);
   assert.match(html, /https:\/\/awesomeadventure\.tours\/logo\.png/, 'Auth template uses the final production logo: ' + template);
   assert.doesNotMatch(html, /logo\.jpg/, 'Auth template does not reference the retired logo: ' + template);
 }
