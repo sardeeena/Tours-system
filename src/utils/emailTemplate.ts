@@ -26,13 +26,13 @@ function renderEmailShell(heading: string, preheader: string, content: string, f
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>', safeHeading, '</title></head>',
     '<body bgcolor="#ffffff" style="margin:0;padding:0;background:#ffffff;font-family:Arial,Helvetica,sans-serif;color:#172033;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">', safePreheader, '</div>',
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="background:#ffffff;padding:24px 10px;"><tr><td align="center">',
-    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #e7ebf0;border-radius:14px;overflow:hidden;">',
+    '<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#fff;border:1px solid #e7ebf0;border-radius:14px;overflow:hidden;">',
     '<tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;padding:24px 20px;border-bottom:1px solid #e8edf2;"><img src="', EMAIL_LOGO_URL, '" width="190" alt="Awesome Adventure Tours" style="display:block;width:190px;max-width:70%;height:auto;border:0;outline:none;text-decoration:none;"></td></tr>',
     '<tr><td style="padding:28px 24px 20px;"><h1 style="margin:0 0 20px;color:#142238;font-size:23px;line-height:1.3;font-weight:700;">', safeHeading, '</h1>', content, '</td></tr>',
     '<tr><td style="padding:0 24px 26px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="border-top:1px solid #e8edf2;padding-top:18px;">',
     '<p style="margin:0 0 7px;color:#172033;font-size:13px;font-weight:700;">Awesome Adventure Tours</p><p style="margin:0 0 7px;color:#64748b;font-size:12px;line-height:1.6;">Hurghada, Red Sea, Egypt</p>',
     '<p style="margin:0;color:#64748b;font-size:12px;line-height:1.6;">Need assistance? <a href="mailto:', EMAIL_SUPPORT_EMAIL, '" style="color:#9b7428;text-decoration:underline;">Contact our team</a></p></td></tr></table></td></tr>',
-    '<tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;padding:18px 20px;border-top:1px solid #e8edf2;">', safeFooter, '<p style="margin:0;color:#aab5c5;font-size:11px;line-height:1.6;">© ', String(new Date().getUTCFullYear()), ' Awesome Adventure Tours. All rights reserved.</p></td></tr>',
+    '<tr><td align="center" bgcolor="#ffffff" style="background:#ffffff;padding:18px 20px;border-top:1px solid #e8edf2;">', safeFooter, '<p style="margin:0;color:#64748b;font-size:11px;line-height:1.6;">© ', String(new Date().getUTCFullYear()), ' Awesome Adventure Tours. All rights reserved.</p></td></tr>',
     '</table></td></tr></table></body></html>'
   ].join('');
 }
