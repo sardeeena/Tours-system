@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const expectedByLocale = {
-  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1201, privateUi: 1096, publicUi: 105 },
+  fr: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1199, privateUi: 1094, publicUi: 105 },
   nl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
   pl: { total: 114, tour: 29, blog_post: 51, destination: 5, static_page: 10, communication_template: 18, ui: 1197, privateUi: 1092, publicUi: 105 },
 };
