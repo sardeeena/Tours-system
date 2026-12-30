@@ -6785,214 +6785,183 @@
     },
     {
       "entity_type": "tour",
-      "entity_key": "9d5ffc61-a204-4fcc-9f8c-e10b3499dfa9",
+      "entity_key": "deba9504-7422-4491-9625-5693efc670f0",
       "locale": "fr",
-      "source_slug": "luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch",
-      "translated_slug": "visite-privee-rive-ouest-louxor-rois-reines-temple-hatchepsout-dejeuner",
-      "title": "Visite privée de la rive ouest de Louxor : rois, reines et temple d’Hatchepsout avec déjeuner",
-      "summary": "Découvrez la rive ouest de Louxor lors d’une visite privée avec guide égyptologue. Explorez les vallées des Rois et des Reines, le temple d’Hatchepsout et les colosses de Memnon, avec déjeuner inclus.",
-      "seo_title": "Visite privée de la rive ouest de Louxor avec déjeuner",
-      "seo_description": "Visitez les vallées des Rois et des Reines, le temple d’Hatchepsout et les colosses de Memnon avec un guide égyptologue privé et un déjeuner.",
-      "duration": "6 heures",
-      "duration_type": "Journée complète",
-      "departure_time": "07:00 AM, 08:00 AM, 09:00 AM",
+      "source_slug": "sharm-el-sheikh-parasailing-ride-optional-banana-boat",
+      "translated_slug": "sharm-el-sheikh-parachute-ascensionnel-option-bouee-banane",
+      "title": "Sharm el-Sheikh : parachute ascensionnel avec option bouée banane",
+      "summary": "Survolez la mer Rouge lors d’un vol en parachute ascensionnel au départ de la marina de Sharm el-Sheikh. Transfert depuis l’hôtel, équipement de sécurité et briefing inclus, avec une option bouée banane.",
+      "seo_title": "Parachute ascensionnel à Sharm el-Sheikh avec option bouée banane",
+      "seo_description": "Profitez d’un vol en parachute ascensionnel au-dessus de la mer Rouge, avec transfert depuis votre hôtel, briefing et équipement de sécurité. Ajoutez une sortie en bouée banane en option.",
+      "duration": "2 heures",
+      "duration_type": "Demi-journée",
+      "departure_time": "10:00 AM, 11:00 AM, 12:00 PM",
       "age_restrictions": "",
-      "pickup_info": "Prise en charge gratuite dans tous les hôtels de la ville de Louxor. Des frais supplémentaires peuvent s’appliquer pour les hôtels situés en dehors de la ville. Veuillez nous communiquer le nom de votre hôtel lors de la réservation afin que nous puissions confirmer l’heure de prise en charge.",
-      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
+      "pickup_info": "Le transfert aller-retour depuis votre hôtel à Sharm el-Sheikh est inclus. L’heure de prise en charge sera confirmée avec votre réservation.",
+      "cancellation_policy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation dans les 6 heures précédant le départ, aucun remboursement n’est prévu, mais la date peut être modifiée moyennant des frais supplémentaires.",
       "content": {
-        "title": "Visite privée de la rive ouest de Louxor : rois, reines et temple d’Hatchepsout avec déjeuner",
-        "description": "Plongez dans l’univers fascinant de l’Égypte ancienne lors d’un voyage privé sur la rive ouest de Louxor. Accompagné d’un guide égyptologue professionnel, découvrez certains des sites archéologiques les plus remarquables de la région et les histoires des rois, des reines et des souverains de l’ancienne Thèbes.\n\nVotre journée commence par une prise en charge à votre hôtel de Louxor dans un véhicule privé climatisé. Dirigez-vous vers la vallée des Rois, célèbre nécropole des pharaons, où vous pourrez découvrir des tombeaux royaux magnifiquement décorés.\n\nContinuez vers la vallée des Reines, dernière demeure des épouses royales et des membres de la famille royale. Le site abrite également le célèbre tombeau de Néfertari, réputé pour ses décorations exceptionnelles.\n\nVisitez ensuite l’impressionnant temple d’Hatchepsout, monument spectaculaire construit dans les falaises de Deir el-Bahari. Découvrez l’histoire de cette souveraine remarquable, dont l’héritage a fait l’une des figures les plus fascinantes de l’Égypte ancienne.\n\nAvant de quitter la rive ouest, arrêtez-vous aux colosses de Memnon, deux statues monumentales qui se dressent dans la plaine thébaine depuis des milliers d’années.\n\nAprès la découverte de ces sites historiques, savourez un déjeuner égyptien traditionnel dans un restaurant local, puis retournez confortablement à votre hôtel.",
-        "durationLabel": "6 heures",
+        "title": "Sharm el-Sheikh : parachute ascensionnel avec option bouée banane",
+        "description": "Votre transfert depuis l’hôtel vous conduit à la marina de Sharm el-Sheikh. L’équipage ajuste votre harnais et vous donne un bref briefing de sécurité. Le bateau prend ensuite la mer et le parachute vous élève depuis la plateforme arrière. En solo ou en tandem, vous profitez de quelques minutes en altitude, avec une vue dégagée sur la plage, le littoral et le désert derrière la ville. L’équipage vous ramène ensuite sur la plateforme, puis votre chauffeur vous reconduit à l’hôtel. Si vous choisissez l’option bouée banane, vous terminez par une balade sur les vagues avant de revenir à terre.",
+        "durationLabel": "2 heures",
         "highlights": [
-          "Explorez la célèbre vallée des Rois",
-          "Découvrez les sépultures royales de la vallée des Reines",
-          "Visitez le magnifique temple d’Hatchepsout",
-          "Admirez les impressionnants colosses de Memnon",
-          "Découvrez l’histoire de l’Égypte ancienne avec un guide égyptologue privé",
-          "Savourez un déjeuner égyptien traditionnel dans un restaurant local"
+          "Survolez la côte de la mer Rouge en solo ou en tandem",
+          "Admirez depuis les airs la plage, le littoral et le désert",
+          "Profitez d’un briefing de sécurité et d’un équipage professionnel",
+          "Ajoutez une sortie en bouée banane en option",
+          "Transfert aller-retour depuis votre hôtel à Sharm el-Sheikh",
+          "Une bouteille d’eau est incluse"
         ],
         "itinerary": [
           {
-            "time": "",
+            "time": "Prise en charge",
             "title": "Prise en charge à l’hôtel",
-            "description": "Retrouvez votre guide privé et votre chauffeur à votre hôtel de Louxor, puis rejoignez la rive ouest dans un véhicule climatisé.",
+            "description": "Votre chauffeur vient vous chercher à votre hôtel à Sharm el-Sheikh.",
             "sort_order": 1
           },
           {
-            "time": "",
-            "title": "Vallée des Rois",
-            "description": "Explorez la nécropole royale et découvrez les tombeaux décorés des pharaons de l’Égypte ancienne.",
+            "time": "Transfert",
+            "title": "Arrivée à la marina",
+            "description": "Un court trajet vous conduit à la marina de Sharm el-Sheikh.",
             "sort_order": 2
           },
           {
-            "time": "",
-            "title": "Vallée des Reines",
-            "description": "Visitez le lieu de sépulture des reines royales et découvrez le célèbre tombeau de Néfertari.",
+            "time": "Avant le vol",
+            "title": "Briefing de sécurité et ajustement du harnais",
+            "description": "L’équipage ajuste votre harnais et vous donne un bref briefing de sécurité.",
             "sort_order": 3
           },
           {
-            "time": "",
-            "title": "Temple d’Hatchepsout",
-            "description": "Admirez les impressionnantes terrasses du temple et découvrez la vie et l’héritage de la reine Hatchepsout.",
+            "time": "Sortie en bateau",
+            "title": "Sur la mer Rouge",
+            "description": "Le bateau quitte la marina et prend la mer Rouge.",
             "sort_order": 4
           },
           {
-            "time": "",
-            "title": "Colosses de Memnon",
-            "description": "Arrêtez-vous devant les deux statues monumentales et prenez des photos mémorables.",
+            "time": "Vol",
+            "title": "Vol en parachute ascensionnel",
+            "description": "Le parachute vous soulève depuis l’arrière du bateau pour quelques minutes dans les airs, en solo ou en tandem.",
             "sort_order": 5
           },
           {
-            "time": "",
-            "title": "Déjeuner et retour",
-            "description": "Savourez un déjeuner égyptien dans un restaurant local avant votre transfert privé de retour à l’hôtel.",
+            "time": "En option",
+            "title": "Sortie en bouée banane",
+            "description": "Si vous avez choisi l’option bouée banane, vous terminez par une balade sur les vagues.",
             "sort_order": 6
+          },
+          {
+            "time": "Retour",
+            "title": "Retour à la marina et à votre hôtel",
+            "description": "L’équipage vous ramène sur la plateforme et votre chauffeur vous reconduit à votre hôtel.",
+            "sort_order": 7
+          },
+          {
+            "time": "00:00",
+            "title": "Remarque très importante",
+            "description": "Tous les horaires et toutes les activités sont approximatifs et peuvent varier selon le programme de l’excursion.",
+            "sort_order": 8
           }
         ],
         "included": [
           {
-            "item": "Prise en charge et retour à l’hôtel à Louxor",
+            "item": "Prise en charge et retour à l’hôtel",
             "sort_order": 1
           },
           {
-            "item": "Transport privé climatisé",
+            "item": "Transport dans un véhicule climatisé",
             "sort_order": 2
           },
           {
-            "item": "Guide égyptologue professionnel",
+            "item": "Vol en parachute ascensionnel",
             "sort_order": 3
           },
           {
-            "item": "Déjeuner dans un restaurant local",
+            "item": "Équipement de sécurité",
             "sort_order": 4
+          },
+          {
+            "item": "Moniteur professionnel",
+            "sort_order": 5
+          },
+          {
+            "item": "Bouteille d’eau",
+            "sort_order": 6
           }
         ],
         "excluded": [
           {
-            "item": "Billets d’entrée aux sites archéologiques et aux temples",
+            "item": "Photos et vidéos (achat en option)",
             "sort_order": 1
           },
           {
-            "item": "Frais d’entrée supplémentaires aux tombeaux",
+            "item": "Nourriture et boissons",
             "sort_order": 2
-          },
-          {
-            "item": "Pourboires et dépenses personnelles",
-            "sort_order": 3
           }
         ],
         "faqs": [
           {
-            "question": "Combien de temps dure la visite de la rive ouest de Louxor ?",
-            "answer": "La visite dure environ 6 heures, prise en charge et retour à l’hôtel, visites des principaux sites archéologiques et déjeuner dans un restaurant local compris.",
-            "section": "faq",
+            "question": "Que faut-il apporter ?",
+            "answer": "Une serviette.",
+            "section": "what_to_bring",
             "sort_order": 1
           },
           {
-            "question": "Que faut-il apporter ?",
-            "answer": "Des chaussures de marche confortables.",
-            "section": "what_to_bring",
+            "question": "Informations importantes",
+            "answer": "Cette activité ne convient pas aux femmes enceintes.",
+            "section": "important_information",
             "sort_order": 2
           },
           {
-            "question": "Informations importantes",
-            "answer": "Suivez les consignes de votre guide tout au long de la visite.",
-            "section": "important_information",
+            "question": "Combien de temps dure le vol ?",
+            "answer": "Le vol en altitude dure quelques minutes. L’ensemble de la sortie, avec le transfert depuis l’hôtel, la sortie en bateau et le retour, dure environ 2 heures.",
+            "section": "faq",
             "sort_order": 3
           },
           {
-            "question": "Quels sites historiques visiterons-nous pendant la visite ?",
-            "answer": "Vous découvrirez la vallée des Rois, la vallée des Reines, l’impressionnant temple d’Hatchepsout et les célèbres colosses de Memnon.",
-            "section": "faq",
+            "question": "Que faut-il apporter ?",
+            "answer": "Un maillot de bain.",
+            "section": "what_to_bring",
             "sort_order": 4
           },
           {
-            "question": "Que faut-il apporter ?",
-            "answer": "Des lunettes de soleil et un chapeau.",
-            "section": "what_to_bring",
+            "question": "Informations importantes",
+            "answer": "Poids maximum : 75 kg pour un vol en solo et 150 kg pour un vol en tandem.",
+            "section": "important_information",
             "sort_order": 5
           },
           {
-            "question": "Informations importantes",
-            "answer": "Restez dans les zones de visite désignées sur tous les sites archéologiques.",
-            "section": "important_information",
+            "question": "Y a-t-il une limite de poids ?",
+            "answer": "Oui. Le poids maximum est de 75 kg pour un vol en solo et de 150 kg pour un vol en tandem.",
+            "section": "faq",
             "sort_order": 6
           },
           {
-            "question": "S’agit-il d’une visite privée ou d’une excursion en groupe ?",
-            "answer": "Il s’agit d’une expérience privée : vous profitez de la visite avec votre propre groupe, un transport privé et un guide dédié.",
-            "section": "faq",
+            "question": "Informations importantes",
+            "answer": "Le vol en altitude dure quelques minutes ; l’ensemble de la sortie dure environ 2 heures, transfert et sortie en bateau compris.",
+            "section": "important_information",
             "sort_order": 7
           },
           {
-            "question": "Que faut-il apporter ?",
-            "answer": "De la crème solaire.",
-            "section": "what_to_bring",
+            "question": "Que dois-je apporter ?",
+            "answer": "Une serviette et un maillot de bain. L’équipement de sécurité est fourni sur le bateau.",
+            "section": "faq",
             "sort_order": 8
           },
           {
             "question": "Informations importantes",
-            "answer": "Portez des chaussures adaptées pour marcher sur les sites antiques et les surfaces irrégulières.",
+            "answer": "La marina peut être très fréquentée ; une courte attente avant votre vol est normale.",
             "section": "important_information",
             "sort_order": 9
           },
           {
-            "question": "Un guide égyptologue nous accompagnera-t-il ?",
-            "answer": "Oui, un guide égyptologue professionnel vous accompagnera pendant toute la visite et partagera des récits passionnants ainsi que des informations historiques sur la civilisation de l’Égypte ancienne.",
-            "section": "faq",
+            "question": "Informations importantes",
+            "answer": "Les vols peuvent être annulés en cas de mauvais temps ou de vent fort.",
+            "section": "important_information",
             "sort_order": 10
-          },
-          {
-            "question": "Que faut-il apporter ?",
-            "answer": "Une bouteille d’eau.",
-            "section": "what_to_bring",
-            "sort_order": 11
-          },
-          {
-            "question": "Informations importantes",
-            "answer": "Pensez à bien vous hydrater, surtout lorsqu’il fait chaud.",
-            "section": "important_information",
-            "sort_order": 12
-          },
-          {
-            "question": "Le déjeuner est-il compris dans le prix de la visite ?",
-            "answer": "Oui, le déjeuner dans un restaurant égyptien local est inclus ; vous pourrez déguster des plats traditionnels pendant l’excursion.",
-            "section": "faq",
-            "sort_order": 13
-          },
-          {
-            "question": "Que faut-il apporter ?",
-            "answer": "Un appareil photo ou un smartphone.",
-            "section": "what_to_bring",
-            "sort_order": 14
-          },
-          {
-            "question": "Informations importantes",
-            "answer": "Ne touchez pas aux monuments anciens et ne grimpez pas dessus ; respectez également les objets archéologiques.",
-            "section": "important_information",
-            "sort_order": 15
-          },
-          {
-            "question": "Les billets d’entrée sont-ils inclus dans le prix de la réservation ?",
-            "answer": "Non, les billets d’entrée aux sites archéologiques et aux temples ne sont pas inclus. Vous pouvez les acheter séparément sur place.",
-            "section": "faq",
-            "sort_order": 16
-          },
-          {
-            "question": "Que faut-il apporter ?",
-            "answer": "Un peu d’argent liquide pour les dépenses personnelles et les billets d’entrée facultatifs.",
-            "section": "what_to_bring",
-            "sort_order": 17
-          },
-          {
-            "question": "Informations importantes",
-            "answer": "Gardez vos effets personnels en sécurité à tout moment.",
-            "section": "important_information",
-            "sort_order": 18
           }
         ],
-        "pickupInfo": "Prise en charge gratuite dans tous les hôtels de la ville de Louxor. Des frais supplémentaires peuvent s’appliquer pour les hôtels situés en dehors de la ville. Veuillez nous communiquer le nom de votre hôtel lors de la réservation afin que nous puissions confirmer l’heure de prise en charge.",
-        "cancellationPolicy": "Annulation gratuite jusqu’à 24 heures avant le début de l’excursion. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation 6 heures avant le départ, aucun remboursement n’est prévu ; la date peut toutefois être modifiée moyennant des frais.",
+        "pickupInfo": "Le transfert aller-retour depuis votre hôtel à Sharm el-Sheikh est inclus. L’heure de prise en charge sera confirmée avec votre réservation.",
+        "cancellationPolicy": "Annulation gratuite jusqu’à 24 heures avant le départ. En cas d’annulation 12 heures avant le départ, 50 % sont remboursés. En cas d’annulation dans les 6 heures précédant le départ, aucun remboursement n’est prévu, mais la date peut être modifiée moyennant des frais supplémentaires.",
+        "ageRestrictions": "",
         "labels": {
           "highlights": "Points forts",
           "itinerary": "Programme",
@@ -7004,10 +6973,8 @@
           "ageRestrictions": "Restrictions d’âge",
           "bookNow": "Réserver maintenant",
           "browseMore": "Voir d’autres excursions"
-        },
-        "ageRestrictions": ""
-      },
-      "review_note": "Les six étapes de l’itinéraire n’ont pas d’horaire dans la source de production ; les horaires restent volontairement non renseignés. Confirmer les horaires réels avant publication."
+        }
+      }
     },
     {
       "entity_type": "tour",
