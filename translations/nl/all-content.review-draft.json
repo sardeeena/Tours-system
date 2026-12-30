@@ -11,8 +11,8 @@
     "communication_template": 18,
     "ui_catalog": 1,
     "public_ui_messages": 105,
-    "private_ui_messages": 1092,
-    "ui_catalog_messages": 1197,
+    "private_ui_messages": 1094,
+    "ui_catalog_messages": 1199,
     "source_records": 114
   },
   "records": [
@@ -5486,7 +5486,6 @@
         "private.text.0c67ec17": "Parlez-nous du bateau, de l’équipage, des arrêts snorkeling, du déjeuner ou des transferts...",
         "private.text.0cdc5c5a": "FORFAIT",
         "private.text.0d4f5578": " excursions correspondent à ce prix ",
-        "private.text.0da3a1c3": "Voor elke boeking is minimaal één volwassene vereist.",
         "private.text.0df25669": "EXPÉRIENCE",
         "private.text.0e7f297f": "Âge : 2 à 11 ans",
         "private.text.0e8bc73c": "Motif de l’annulation (facultatif) ",
@@ -5535,7 +5534,6 @@
         "private.text.17bf4fb4": "Nous avons envoyé un lien de vérification à ",
         "private.text.17fb6ce6": "Informations rapides ",
         "private.text.1827dbb7": "Choisir une photo de profil",
-        "private.text.184f75c0": "De vertrektijden konden niet worden gecontroleerd. Probeer het zo meteen opnieuw.",
         "private.text.186a9ddb": "Échec de la mise à jour du profil.",
         "private.text.18743595": "À partir de",
         "private.text.18c3268e": "Prix total :",
@@ -6583,9 +6581,13 @@
         "private.text.1f963425": "Veilig excursie boeken ",
         "private.text.3313514a": "Controleer uw data, ophaallocatie, annuleringsvoorwaarden en contactgegevens voordat u bevestigt. ",
         "private.text.c878f116": "De annuleringsvoorwaarden voor deze excursie zijn nog niet gepubliceerd. Neem contact op met ons boekingsteam voordat u bevestigt. ",
-        "private.text.f72d956c": "Annulerings- en restitutiebeleid "
+        "private.text.f72d956c": "Annulerings- en restitutiebeleid ",
+        "private.text.213e90fa": "Probeer opnieuw",
+        "private.text.99b66ca7": "Het aantal gasten overschrijdt de reserveringslimieten. Pas de aantallen aan voordat u verdergaat.",
+        "private.text.c438b242": "Er is minimaal één volwassene vereist. Limieten per reservering: 100 volwassenen, 100 kinderen en 50 baby's. De capaciteit per vertrek wordt gedeeld tussen afzonderlijke reserveringen.",
+        "private.text.f39f59a4": "De vertrektijden konden niet worden gecontroleerd. Probeer het opnieuw."
       },
-      "private_ui_message_count": 1092,
+      "private_ui_message_count": 1094,
       "legacy_content": {
         "private.text.e2f282f4": "Un problème a interrompu cette page. Rechargez-la pour réessayer. Les détails de votre réservation n’ont pas été envoyés depuis cet écran de récupération. "
       },
