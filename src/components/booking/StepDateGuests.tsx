@@ -87,6 +87,7 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
   const [departureSlots, setDepartureSlots] = React.useState<DepartureSlot[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = React.useState(true);
   const [availabilityError, setAvailabilityError] = React.useState(false);
+  const [availabilityAttempt, setAvailabilityAttempt] = React.useState(0);
 
   // Fetch only when the excursion or effective date changes. Selecting a
   // departure must not trigger another network request for the same date.
@@ -116,7 +117,7 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
     return () => {
       active = false;
     };
-  }, [tour, effectiveDate, showToast]);
+  }, [tour, effectiveDate, showToast, availabilityAttempt]);
 
   // Reconcile a saved/current departure after availability has loaded. This
   // effect is deliberately separate from fetching so selecting a time never
@@ -271,7 +272,7 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
           {availabilityLoading ? (
             <div role="status" className="rounded-xl bg-stone-50 p-4 text-sm text-stone-600">Checking available departures…</div>
           ) : availabilityError ? (
-            <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">We couldn't check departure times. Please try again in a moment.</div>
+            <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex flex-wrap items-center justify-between gap-3"><span>We couldn't check departure times. Please try again.</span><button type="button" onClick={() => setAvailabilityAttempt((attempt) => attempt + 1)} className="rounded-full border border-amber-700 px-4 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-700">Try again</button></div>
           ) : departureSlots.length === 0 ? (
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-600">No departures are scheduled for this date. Please choose another date.</div>
           ) : (
