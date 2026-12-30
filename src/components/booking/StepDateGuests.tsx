@@ -133,17 +133,17 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
   const selectedDeparture = departureSlots.find((slot) => slot.departureId === selectedDepartureId && slot.isAvailable) || null;
 
   const handleAdultsChange = (delta: number) => {
-    const next = Math.max(1, guests.adults + delta);
+    const next = Math.min(100, Math.max(1, guests.adults + delta));
     onGuestsChange({ ...guests, adults: next });
   };
 
   const handleChildrenChange = (delta: number) => {
-    const next = Math.max(0, guests.children + delta);
+    const next = Math.min(100, Math.max(0, guests.children + delta));
     onGuestsChange({ ...guests, children: next });
   };
 
   const handleInfantsChange = (delta: number) => {
-    const next = Math.max(0, guests.infants + delta);
+    const next = Math.min(50, Math.max(0, guests.infants + delta));
     onGuestsChange({ ...guests, infants: next });
   };
 
@@ -151,12 +151,14 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
   const availableLanguages = languageOptions.length > 0 ? languageOptions : ['English'];
 
   const totalPartySize = guests.adults + guests.children + guests.infants;
+  const guestCountsWithinBookingLimits = guests.adults >= 1 && guests.adults <= 100 && guests.children >= 0 && guests.children <= 100 && guests.infants >= 0 && guests.infants <= 50;
   const exceedsCapacity = Boolean(selectedDeparture?.isAvailable && totalPartySize > selectedDeparture.remainingCapacity);
   const isFormValid = Boolean(
     dateIsSelectable &&
     !availabilityLoading &&
     !availabilityError &&
     selectedDeparture?.isAvailable &&
+    guestCountsWithinBookingLimits &&
     !exceedsCapacity
   );
   const adultRate = getTourAdultRateEur(tour);
@@ -308,21 +310,22 @@ export const StepDateGuests: React.FC<StepDateGuestsProps> = ({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {([
-            { key: 'adults', label: 'Adults', age: '12 years and over', count: guests.adults, rate: formatCurrencyAmount(adultRate, currency), change: handleAdultsChange, min: 1 },
-            { key: 'children', label: 'Children', age: '2–11 years', count: guests.children, rate: formatCurrencyAmount(childRate, currency), change: handleChildrenChange, min: 0 },
-            { key: 'infants', label: 'Infants', age: 'Under 2 years', count: guests.infants, rate: 'Free', change: handleInfantsChange, min: 0 },
+            { key: 'adults', label: 'Adults', age: '12 years and over', count: guests.adults, rate: formatCurrencyAmount(adultRate, currency), change: handleAdultsChange, min: 1, max: 100 },
+            { key: 'children', label: 'Children', age: '2–11 years', count: guests.children, rate: formatCurrencyAmount(childRate, currency), change: handleChildrenChange, min: 0, max: 100 },
+            { key: 'infants', label: 'Infants', age: 'Under 2 years', count: guests.infants, rate: 'Free', change: handleInfantsChange, min: 0, max: 50 },
           ] as const).map((guest) => (
             <div key={guest.key} className="aa-guest-card">
               <div className="flex items-start justify-between gap-2"><div><span className="block font-bold text-stone-900">{guest.label}</span><span className="mt-1 block text-[11px] text-stone-500">{guest.age}</span></div><span className="rounded-full bg-[#F0F7F6] px-2.5 py-1 text-[11px] font-semibold text-[#0A6C74]">{guest.rate}</span></div>
               <div className="mt-5 flex items-center justify-between">
                 <button type="button" disabled={guest.count <= guest.min} onClick={() => guest.change(-1)} aria-label={`Remove one ${guest.label.toLowerCase()}`} className="aa-stepper-button"><Minus className="h-4 w-4" /></button>
                 <span className="font-display text-2xl font-bold tabular-nums text-[#0E1B2A]" aria-live="polite">{guest.count}</span>
-                <button type="button" onClick={() => guest.change(1)} aria-label={`Add one ${guest.label.toLowerCase()}`} className="aa-stepper-button"><Plus className="h-4 w-4" /></button>
+                <button type="button" disabled={guest.count >= guest.max} onClick={() => guest.change(1)} aria-label={`Add one ${guest.label.toLowerCase()}`} className="aa-stepper-button"><Plus className="h-4 w-4" /></button>
               </div>
             </div>
           ))}
         </div>
-        <p className="text-xs text-stone-500">At least one adult is required for every booking.</p>
+        <p className="text-xs text-stone-500">At least one adult is required. Per reservation limits: 100 adults, 100 children and 50 infants. Departure capacity is shared across separate reservations.</p>
+        {!guestCountsWithinBookingLimits && <p role="alert" className="text-xs text-amber-800">Guest counts exceed the reservation limits. Please adjust the numbers before continuing.</p>}
       </section>
 
       {/* CTA Button */}
