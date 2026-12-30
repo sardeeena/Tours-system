@@ -91,7 +91,7 @@ for (const [locale, expected] of Object.entries(expectedByLocale)) {
     assert.equal(bundle.coverage.public_ui_messages, 105, 'Polish public UI catalogue includes all current category messages');
   }
   if (locale === 'pl') {
-    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','luxor-west-bank-private-tour-kings-queens-hatshepsut-temple-with-lunch','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
+    const correctedTourSlugs = ['afternoon-desert-safari-with-echo-mountains-bedouin-village','cairo-pyramids-sphinx-egyptian-museum-day-trip-from-sharm-el-sheikh','sharm-el-sheikh-parasailing-ride-optional-banana-boat','orange-bay-island-boat-trip-from-hurghada','valley-of-the-kings-full-day-tour-in-luxor'];
     for (const slug of correctedTourSlugs) {
       const tour = bundle.records.find((record) => record.entity_type === 'tour' && record.source_slug === slug);
       assert.ok(tour, 'Polish source-remediated tour exists: ' + slug);
